@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Calculate an invoice balance after a partial payment and copy a polite follow-up email. Free, no sign-up, USD.">
 <title>Partial Payment Calculator &amp; Invoice Reminder | YooLab Studio</title>
+<link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/get-paid/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Partial Payment Calculator &amp; Invoice Reminder">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:title" content="Partial Payment Calculator &amp; Invoice Reminder | YooLab Studio">
 <meta property="og:description" content="Calculate an invoice balance after a partial payment and copy a polite follow-up email. Free, no sign-up, USD.">
+<meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/get-paid/">
+<meta name="twitter:card" content="summary">
 <style>
 :root{color-scheme:light;--ink:#153f39;--muted:#526d67;--pale:#f4f3ea;--paper:#fffefa;--line:#d4ded6;--gold:#f7cc78}
 *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(100% - 36px,925px);margin:0 auto;padding:32px 0}
@@ -81,12 +85,12 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <p id="status" role="status"></p></section>
 </div>
 <div class="foot"><span>Calculations stay in this tab. No sign-up or data upload.</span><span>Use the net invoice total after any credits.</span></div>
-<p id="cta" hidden>Tracking several invoices? <a id="tracker" rel="noopener" target="_blank">See the freelance tracker in action →</a></p>
+<p id="cta" hidden>Tracking several invoices? <a id="tracker" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
 </main>
 <script>
 'use strict';
 // Set only to the verified long Gumroad product URL for the paid freelancer tracker.
-const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=get_paid_tool';
+const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=get_paid_tool&utm_content=result';
 const byId=id=>document.getElementById(id);
 if(TRACKER_URL){
   try{const u=new URL(TRACKER_URL);
@@ -137,4 +141,5 @@ byId('copy').onclick=async()=>{
 };
 render();
 </script>
+<script src="../cta-track.js" defer></script>
 </body></html>

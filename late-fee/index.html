@@ -6,9 +6,13 @@
 <title>Late Fee &amp; Due Date Calculator for Invoices | YooLab Studio</title>
 <meta name="description" content="Find an invoice due date from Net 7, 15, 30 or 60 terms, count the days overdue, work out the late fee and total, and copy a polite reminder. Free, no sign-up, USD.">
 <meta name="theme-color" content="#14213d">
+<link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/late-fee/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Late Fee &amp; Due Date Calculator for Invoices">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:title" content="Late Fee &amp; Due Date Calculator for Invoices | YooLab Studio">
 <meta property="og:description" content="Due date, days overdue, late fee and total for one invoice, plus a polite reminder you can copy. Free, no sign-up.">
+<meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/late-fee/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M7 19h18M7 24h18' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 10h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -304,7 +308,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
         <h2 id="ctaTitle">Chasing more than one invoice?</h2>
         <p>The Freelance Income, Expense &amp; Tax Tracker keeps every invoice, payment and tax set-aside in one spreadsheet.</p>
       </div>
-      <a id="ctaLink" href="#" target="_blank" rel="noopener">See the tracker on Gumroad</a>
+      <a id="ctaLink" href="#" target="_blank" rel="noopener" data-cta-tool="late-fee" data-cta-placement="result" data-cta-campaign="late_fee_tool">See the tracker on Gumroad</a>
     </section>
 
     <section class="notes">
@@ -327,7 +331,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
 <script>
 // Paste the Gumroad product link here. The button stays hidden unless this is a
 // valid https://yoolabstudio.gumroad.com/l/... URL.
-const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=late_fee_tool';
+const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=late_fee_tool&utm_content=result';
 
 // Link back to the tools hub. Leave empty to hide it.
 const HUB_URL = '../';
@@ -614,5 +618,6 @@ const RELATED_TOOLS = [
   reset();
 })();
 </script>
+<script src="../cta-track.js" defer></script>
 </body>
 </html>

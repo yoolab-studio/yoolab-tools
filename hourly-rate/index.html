@@ -6,9 +6,13 @@
 <meta name="theme-color" content="#f5f7fa">
 <meta name="description" content="Find your minimum freelance hourly rate and a fixed project quote in USD. Account for business expenses, taxes and non-billable time. Copy a client-ready estimate for free.">
 <title>Hourly Rate &amp; Project Quote Calculator | YooLab Studio</title>
+<link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/hourly-rate/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hourly Rate &amp; Project Quote Calculator">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:title" content="Hourly Rate &amp; Project Quote Calculator | YooLab Studio">
 <meta property="og:description" content="Find your minimum freelance hourly rate and a fixed project quote in USD. Account for business expenses, taxes and non-billable time.">
+<meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/hourly-rate/">
+<meta name="twitter:card" content="summary">
 <style>
 :root{color-scheme:light;--paper:#f5f7fa;--ink:#13233b;--dim:#54647a;--edge:#dfe5ed;--blue:#2355ce;--card:#fff;--sea:#70e4ce;--warn:#aa2c20}
 *{box-sizing:border-box}
@@ -210,7 +214,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
      <div><span><i class="costs"></i>Expenses</span><strong id="overhead">—</strong></div>
     </div>
    </section>
-   <a id="offer" hidden target="_blank" rel="noopener">Track income and expenses on Gumroad ↗</a>
+   <a id="offer" hidden target="_blank" rel="noopener" data-cta-tool="hourly-rate" data-cta-placement="result" data-cta-campaign="hourly_rate_tool">Track income and expenses on Gumroad ↗</a>
   </div>
  </div>
  <details class="method">
@@ -222,7 +226,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
 </main>
 <footer class="wrap"><span>© YooLab Studio</span><span>Your numbers stay in this tab. All amounts in USD.</span></footer>
 <script>
-const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=hourly_rate_tool';
+const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=hourly_rate_tool&utm_content=result';
 const $ = id => document.getElementById(id);
 function productLink(raw) {
   if (typeof raw !== 'string' || !/^https:\/\/yoolabstudio\.gumroad\.com\/l\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?\/?(?:\?[^#\s\\]*)?(?:#[^\s\\]*)?$/i.test(raw) || /[\u0000-\u0020\u007f]/.test(raw)) return '';
@@ -353,5 +357,6 @@ $('copyRate').addEventListener('click',()=>copy('rate'));
 window.addEventListener('pageshow',refresh);
 refresh();
 </script>
+<script src="../cta-track.js" defer></script>
 </body>
 </html>

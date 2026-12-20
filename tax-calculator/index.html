@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freelance Tax & Take-Home Pay Calculator (USD) | YooLab Studio</title>
+  <title>Freelance Tax &amp; Take-Home Pay Calculator (USD) | YooLab Studio</title>
   <meta name="description" content="Free US freelance tax and take-home pay calculator by YooLab Studio. Estimate net profit, quarterly estimated tax, monthly tax savings target, and real take-home pay." />
-  <meta property="og:title" content="Freelance Tax & Take-Home Pay Calculator (USD) | YooLab Studio" />
-  <meta property="og:description" content="Calculate your freelance net profit, quarterly estimated tax, monthly tax set-aside, and real take-home pay in seconds. No login required." />
+  <link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/tax-calculator/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="YooLab Studio" />
+  <meta property="og:title" content="Freelance Tax &amp; Take-Home Pay Calculator (USD) | YooLab Studio" />
+  <meta property="og:description" content="Calculate your freelance net profit, quarterly estimated tax, monthly tax set-aside, and real take-home pay in seconds. No login required." />
+  <meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/tax-calculator/" />
+  <meta name="twitter:card" content="summary" />
   <style>
     :root {
       --bg: #f6f8fa;
@@ -688,7 +692,7 @@
             <strong>Track every invoice, expense & quarterly tax automatically</strong>
             <span>Get the 2027 Freelance Finance Tracker (Excel + Google Sheets, no macros).</span>
           </div>
-          <a id="gumroadLink" class="btn-cta" href="#" target="_blank" rel="noopener">Open Tracker →</a>
+          <a id="gumroadLink" class="btn-cta" href="#" target="_blank" rel="noopener" data-cta-tool="tax-calculator" data-cta-placement="result" data-cta-campaign="tax_calc_tool">Open Tracker →</a>
         </div>
       </section>
     </main>
@@ -700,7 +704,7 @@
   </div>
 
   <script>
-    const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=tax_calc_tool';
+    const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=tax_calc_tool&utm_content=result';
 
     (function () {
       const grossInput = document.getElementById('grossRevenue');
@@ -885,5 +889,6 @@
       calculate();
     })();
   </script>
+  <script src="../cta-track.js" defer></script>
 </body>
 </html>
