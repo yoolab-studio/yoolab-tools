@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Fee &amp; Due Date Calculator for Invoices | YooLab Studio</title>
+<meta name="description" content="Find an invoice due date from Net 7, 15, 30 or 60 terms, count the days overdue, work out the late fee and total, and copy a polite reminder. Free, no sign-up, USD.">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Late Fee &amp; Due Date Calculator for Invoices">
+<meta property="og:description" content="Due date, days overdue, late fee and total for one invoice, plus a polite reminder you can copy. Free, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M7 19h18M7 24h18' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 10h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ink: #14213d;
+  --ink-2: #47546b;
+  --desk: #e9f0ea;
+  --paper: #ffffff;
+  --rule: #c5d5ca;
+  --rule-soft: #dfe9e2;
+  --line: #7c8f85;
+  --ok: #1b6b57;
+  --late: #b3261e;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--sans); }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+.masthead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 22px; }
+.brand { font: 600 1.0625rem/1.2 var(--serif); color: var(--ink); }
+.masthead a { font-size: .9375rem; color: var(--ink); text-underline-offset: 3px; }
+
+.intro { padding: 36px 0 28px; max-width: 40rem; }
+h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif); letter-spacing: -.01em; }
+.intro p { margin: 0; font-size: 1.0625rem; color: var(--ink-2); }
+h2 { margin: 0; font: 600 1.25rem/1.25 var(--serif); }
+
+/* One sheet of paper, divided by rules rather than split into cards */
+.sheet { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
+.calc { display: grid; }
+.pane { padding: 24px 20px; min-width: 0; }
+.statement { border-top: 1px solid var(--rule); }
+.reminder { border-top: 1px solid var(--rule); }
+.pane-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; margin-bottom: 20px; }
+.pane-head div { display: flex; gap: 14px; }
+
+.linkbtn { background: none; border: 0; padding: 6px 2px; font: inherit; font-size: .9375rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Form */
+.field { margin: 0 0 18px; }
+fieldset.field { border: 0; padding: 0; min-width: 0; }
+.field > label, .field > legend { display: block; padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
+.hint, .err { margin: 6px 0 0; font-size: .8125rem; color: var(--ink-2); }
+.err { color: var(--late); }
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 3px;
+}
+input[aria-invalid="true"] { border-color: var(--late); }
+
+.terms { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.terms input { position: absolute; opacity: 0; pointer-events: none; }
+.terms label { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 4px; font-size: .9375rem; font-weight: 600; border-left: 1px solid var(--line); cursor: pointer; }
+.terms label:first-of-type { border-left: 0; }
+.terms input:checked + label { background: var(--ink); color: #fff; }
+.terms input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: -5px; }
+.terms input:checked:focus-visible + label { outline-color: #fff; }
+
+.affix { display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+.affix.invalid { border-color: var(--late); }
+.affix > span { display: flex; align-items: center; color: var(--ink-2); }
+.affix > span:first-child { padding-left: 12px; }
+.affix > span:last-child { padding-right: 12px; }
+.affix input { min-height: 42px; border: 0; background: transparent; }
+.affix > span:first-child + input { padding-left: 6px; }
+.affix input:focus-visible { outline: 0; }
+.affix:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fee { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+
+/* Statement */
+.span { display: flex; height: 14px; margin: 4px 0 8px; background: #fff; border: 1px solid var(--ink); }
+.span i { display: block; height: 100%; }
+.span[data-state="late"] .a { background: var(--ink); }
+.span[data-state="late"] .b { background: var(--late); }
+.span[data-state="open"] .a { background: var(--ok); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; min-height: 1.25rem; margin: 0 0 14px; font-size: .8125rem; color: var(--ink-2); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--ink); background: var(--sw, #fff); }
+
+.ledger { margin: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.row dt { font-size: .9375rem; color: var(--ink-2); }
+.row dd { margin: 0; text-align: right; font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.row dd.sub { grid-column: 1 / -1; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-2); overflow-wrap: anywhere; }
+.row dd.sub:empty { display: none; }
+.row dd.is-late { color: var(--late); }
+/* Accountants put a double rule above the figure that matters */
+.row.total { padding: 16px 0 0; border-top: 3px double var(--ink); border-bottom: 0; }
+.row.total dt { font-weight: 600; color: var(--ink); }
+.row.total dd { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1.1; }
+
+/* Reminder */
+.reminder-grid { display: grid; gap: 4px 32px; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; font-size: .9375rem; }
+.check input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); }
+textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertical; overflow: hidden; }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.btn { min-height: 44px; padding: 12px 18px; font: 600 1rem/1.2 var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.btn:hover { background: #0c1630; }
+.copied { font-size: .875rem; color: var(--ok); }
+
+/* Product link: only shown when TRACKER_URL is valid */
+.cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; }
+.cta h2 { color: #fff; }
+.cta p { margin: 6px 0 0; max-width: 36rem; color: #d5dbe7; }
+.cta a { display: inline-block; padding: 13px 18px; font-weight: 600; color: var(--ink); background: #fff; border-radius: 3px; text-decoration: none; }
+.cta a:hover { background: var(--desk); }
+.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.notes { max-width: 42rem; padding: 12px 0 0; }
+.notes h2 { margin: 28px 0 8px; }
+.notes p { margin: 0 0 12px; color: var(--ink-2); }
+
+.foot { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
+.foot p { margin: 0 0 6px; }
+.foot a { color: var(--ink); text-underline-offset: 3px; }
+
+@media (min-width: 480px) {
+  .fee { grid-template-columns: 7.5rem minmax(0, 1fr); }
+}
+@media (min-width: 880px) {
+  .calc { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .pane { padding: 32px; }
+  .statement { border-top: 0; border-left: 1px solid var(--rule); }
+  .reminder-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 64px; }
+  .cta { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; }
+}
+
+/* YooLab shared mini navigation */
+.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
+.yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
+.yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a[aria-current="page"]{font-weight:800}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+</style>
+</head>
+<body>
+<div class="yl-nav" role="navigation" aria-label="YooLab free tools">
+  <div class="yl-nav-in">
+    <a class="yl-brand" href="../">YooLab Studio</a>
+    <div class="yl-links">
+      <a href="../">All Tools</a>
+      <a href="../get-paid/">Get Paid</a>
+      <a href="../late-fee/" aria-current="page">Late Fee</a>
+      <a href="../tax-calculator/">Tax Calc</a>
+      <a href="../hourly-rate/">Hourly Rate</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="brand">YooLab Studio</span>
+    <a id="hubLink" href="#" hidden>All free tools</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Late fee and due date calculator</h1>
+      <p>Enter the invoice date, the payment terms and the amount. You get the due date, the days overdue, the late fee and the total, plus a polite reminder to copy.</p>
+    </div>
+
+    <noscript><p>Turn on JavaScript to calculate the due date and late fee. The method is explained further down this page.</p></noscript>
+
+    <div class="sheet">
+      <div class="calc">
+
+        <form class="pane" id="calc" novalidate autocomplete="off">
+          <div class="pane-head">
+            <h2>Invoice</h2>
+            <div>
+              <button type="button" class="linkbtn" id="example">Use example</button>
+              <button type="button" class="linkbtn" id="clear">Clear</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="invoiceDate">Invoice date</label>
+            <input type="date" id="invoiceDate">
+          </div>
+
+          <fieldset class="field">
+            <legend>Payment terms</legend>
+            <div class="terms">
+              <input type="radio" name="terms" id="t7" value="7"><label for="t7">Net 7</label>
+              <input type="radio" name="terms" id="t15" value="15"><label for="t15">Net 15</label>
+              <input type="radio" name="terms" id="t30" value="30" checked><label for="t30">Net 30</label>
+              <input type="radio" name="terms" id="t60" value="60"><label for="t60">Net 60</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="amount">Invoice amount (USD)</label>
+            <div class="affix" id="amountBox">
+              <span aria-hidden="true">$</span>
+              <input type="text" id="amount" inputmode="decimal" placeholder="0.00" aria-describedby="amountErr">
+            </div>
+            <p class="err" id="amountErr" hidden>Enter a dollar amount, like 1200 or 1,200.50.</p>
+          </div>
+
+          <div class="field">
+            <label for="rate">Late fee</label>
+            <div class="fee">
+              <div class="affix" id="rateBox">
+                <input type="text" id="rate" inputmode="decimal" value="1.5" aria-describedby="rateErr rateHint">
+                <span aria-hidden="true">%</span>
+              </div>
+              <select id="feeType" aria-label="How the late fee is charged">
+                <option value="monthly" selected>per month, pro-rated by day</option>
+                <option value="once">charged once</option>
+              </select>
+            </div>
+            <p class="err" id="rateErr" hidden>Enter a percentage, like 1.5.</p>
+            <p class="hint" id="rateHint">Use the rate written in your contract or on the invoice.</p>
+          </div>
+
+          <div class="field">
+            <label for="asOf">Count days up to</label>
+            <input type="date" id="asOf" aria-describedby="asOfHint">
+            <p class="hint" id="asOfHint">Starts on today's date. Change it to see the fee on another day.</p>
+          </div>
+        </form>
+
+        <section class="pane statement" aria-labelledby="statementTitle">
+          <div class="pane-head"><h2 id="statementTitle">Statement</h2></div>
+
+          <div class="span" id="span" data-state="empty" role="img" aria-label="No invoice date yet"><i class="a" id="spanA"></i><i class="b" id="spanB"></i></div>
+          <p class="legend" id="legend"></p>
+
+          <dl class="ledger" aria-live="polite">
+            <div class="row">
+              <dt>Due date</dt>
+              <dd id="dueOut">—</dd>
+              <dd class="sub" id="dueNote">Enter an invoice date to start.</dd>
+            </div>
+            <div class="row">
+              <dt>Days overdue</dt>
+              <dd id="overdueOut">—</dd>
+              <dd class="sub" id="overdueNote"></dd>
+            </div>
+            <div class="row">
+              <dt>Late fee</dt>
+              <dd id="feeOut">—</dd>
+              <dd class="sub" id="feeNote"></dd>
+            </div>
+            <div class="row total">
+              <dt>Total due</dt>
+              <dd id="totalOut">—</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="pane reminder" aria-labelledby="reminderTitle">
+        <div class="pane-head"><h2 id="reminderTitle">Reminder to send</h2></div>
+        <div class="reminder-grid">
+          <div>
+            <div class="field">
+              <label for="clientName">Client's first name (optional)</label>
+              <input type="text" id="clientName" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="invoiceNo">Invoice number (optional)</label>
+              <input type="text" id="invoiceNo" autocomplete="off">
+            </div>
+            <label class="check"><input type="checkbox" id="mentionFee" checked><span>Mention the late fee once the invoice is overdue</span></label>
+          </div>
+          <div>
+            <label class="vh" for="reminderText">Reminder text</label>
+            <textarea id="reminderText" rows="7" placeholder="Enter an invoice date and the reminder is drafted here. You can edit it before copying."></textarea>
+            <div class="copyrow">
+              <button type="button" class="btn" id="copyBtn">Copy reminder</button>
+              <span class="copied" id="copyStatus" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta" id="cta" aria-labelledby="ctaTitle" hidden>
+      <div>
+        <h2 id="ctaTitle">Chasing more than one invoice?</h2>
+        <p>The Freelance Income, Expense &amp; Tax Tracker keeps every invoice, payment and tax set-aside in one spreadsheet.</p>
+      </div>
+      <a id="ctaLink" href="#" target="_blank" rel="noopener">See the tracker on Gumroad</a>
+    </section>
+
+    <section class="notes">
+      <h2>How the numbers are worked out</h2>
+      <p>The due date is the invoice date plus the number of days in your terms. Net 30 means the full amount is due 30 calendar days after the invoice date, weekends included.</p>
+      <p>Days overdue are the calendar days from the due date to the date you are counting up to. An invoice paid on its due date is not overdue.</p>
+      <p>A monthly late fee is pro-rated by day: amount × monthly rate × days overdue ÷ 30. A fee charged once is simply amount × rate, however many days have passed. Neither method compounds.</p>
+
+      <h2>Before you charge a late fee</h2>
+      <p>A late fee is only collectible if the client agreed to it, usually in the contract or on the invoice itself. Many freelancers write 1% to 1.5% per month into their terms, and some states and countries cap what you can charge. Treat the figures here as an estimate, not legal advice.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>YooLab Studio. Calculations stay in this tab, and nothing you type is uploaded.</p>
+    <p id="related" hidden></p>
+  </footer>
+</div>
+
+<script>
+// Paste the Gumroad product link here. The button stays hidden unless this is a
+// valid https://yoolabstudio.gumroad.com/l/... URL.
+const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=late_fee_tool';
+
+// Link back to the tools hub. Leave empty to hide it.
+const HUB_URL = '../';
+
+// Other free tools to list in the footer. Leave the list empty to hide it.
+const RELATED_TOOLS = [
+  { label: 'Partial payment calculator and invoice reminder', url: '../get-paid/' }
+];
+
+(function () {
+  'use strict';
+
+  var DAY = 86400000;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('calc');
+
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var dateShort = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  var dateWithDay = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  var dateLong = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+  // Dates are handled as UTC midnights so daylight saving never shifts a day.
+  function parseDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var check = new Date(t);
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+    return t;
+  }
+  function toInputValue(t) { return new Date(t).toISOString().slice(0, 10); }
+  function today() { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+  // Returns null for an empty field, NaN for something that is not a number.
+  function parseNumber(value) {
+    var s = String(value == null ? '' : value).replace(/[$,%\s]/g, '');
+    if (s === '') return null;
+    if (!/^\d*\.?\d*$/.test(s) || s === '.') return NaN;
+    return parseFloat(s);
+  }
+  function roundCents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function days(n) { return n + (n === 1 ? ' day' : ' days'); }
+  function trimRate(n) { return String(Math.round(n * 1000) / 1000); }
+
+  function calculate(input) {
+    var out = { due: null, daysOverdue: null, daysUntilDue: null, fee: null, total: null };
+    if (input.invoiceDate == null) return out;
+    out.due = input.invoiceDate + input.termDays * DAY;
+    var diff = Math.round((input.asOf - out.due) / DAY);
+    out.daysOverdue = Math.max(0, diff);
+    out.daysUntilDue = Math.max(0, -diff);
+    if (input.amount == null) return out;
+    var fee = 0;
+    if (out.daysOverdue > 0 && input.rate > 0) {
+      fee = input.feeType === 'once'
+        ? input.amount * input.rate / 100
+        : input.amount * (input.rate / 100) * (out.daysOverdue / 30);
+    }
+    out.fee = roundCents(fee);
+    out.total = roundCents(input.amount + out.fee);
+    return out;
+  }
+
+  function buildReminder(input, result) {
+    if (result.due == null) return '';
+    var name = input.clientName || 'there';
+    var what = 'my invoice';
+    if (input.invoiceNo) what = 'invoice ' + (/^\d/.test(input.invoiceNo) ? '#' : '') + input.invoiceNo;
+    var amount = input.amount != null ? ' for ' + money.format(input.amount) : '';
+    var due = dateLong.format(result.due);
+
+    if (result.daysOverdue > 0) {
+      var text = 'Hi ' + name + ', I hope you\'re well. This is a friendly reminder that ' + what + amount +
+        ' was due on ' + due + ' and is now ' + days(result.daysOverdue) + ' past due.';
+      if (input.mentionFee && result.fee > 0) {
+        text += ' Under our payment terms, a late fee of ' + money.format(result.fee) +
+          ' applies, which brings the total to ' + money.format(result.total) + '.';
+      }
+      return text + ' Could you let me know when I can expect payment? Thank you!';
+    }
+    if (result.daysUntilDue === 0) {
+      return 'Hi ' + name + ', a friendly reminder that ' + what + amount + ' is due today, ' + due +
+        '. Thank you for taking care of it!';
+    }
+    return 'Hi ' + name + ', a quick heads-up that ' + what + amount + ' is due on ' + due +
+      '. If anything is missing on your side, just let me know. Thank you!';
+  }
+
+  function readInput() {
+    var amount = parseNumber($('amount').value);
+    var rate = parseNumber($('rate').value);
+    var checked = form.querySelector('input[name="terms"]:checked');
+    return {
+      invoiceDate: parseDate($('invoiceDate').value),
+      termDays: checked ? +checked.value : 30,
+      amountInvalid: Number.isNaN(amount),
+      rateInvalid: Number.isNaN(rate),
+      amount: Number.isNaN(amount) ? null : amount,
+      rate: rate == null || Number.isNaN(rate) ? 0 : rate,
+      feeType: $('feeType').value,
+      asOf: parseDate($('asOf').value) != null ? parseDate($('asOf').value) : today(),
+      clientName: $('clientName').value.trim(),
+      invoiceNo: $('invoiceNo').value.trim(),
+      mentionFee: $('mentionFee').checked
+    };
+  }
+
+  function setInvalid(inputId, boxId, errId, invalid) {
+    $(inputId).setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    $(boxId).classList.toggle('invalid', invalid);
+    $(errId).hidden = !invalid;
+  }
+
+  function renderSpan(input, r) {
+    var span = $('span'), a = $('spanA'), b = $('spanB'), legend = $('legend');
+    legend.textContent = '';
+    if (r.due == null) {
+      span.dataset.state = 'empty';
+      a.style.width = b.style.width = '0';
+      span.setAttribute('aria-label', 'No invoice date yet');
+      return;
+    }
+    var first, second, parts;
+    if (r.daysOverdue > 0) {
+      span.dataset.state = 'late';
+      first = Math.min(97, Math.max(3, input.termDays / (input.termDays + r.daysOverdue) * 100));
+      second = 100 - first;
+      parts = [['Terms: ' + days(input.termDays), 'var(--ink)'], ['Past due: ' + days(r.daysOverdue), 'var(--late)']];
+    } else {
+      span.dataset.state = 'open';
+      var elapsed = Math.min(input.termDays, Math.max(0, input.termDays - r.daysUntilDue));
+      first = elapsed / input.termDays * 100;
+      second = 100 - first;
+      parts = [['Elapsed: ' + elapsed + ' of ' + days(input.termDays), 'var(--ok)'], ['Left: ' + days(r.daysUntilDue), '#fff']];
+    }
+    a.style.width = first + '%';
+    b.style.width = second + '%';
+    span.setAttribute('aria-label', parts[0][0] + '. ' + parts[1][0] + '.');
+    parts.forEach(function (p) {
+      var s = document.createElement('span');
+      s.textContent = p[0];
+      s.style.setProperty('--sw', p[1]);
+      legend.appendChild(s);
+    });
+  }
+
+  function render() {
+    var input = readInput();
+    var r = calculate(input);
+
+    setInvalid('amount', 'amountBox', 'amountErr', input.amountInvalid);
+    setInvalid('rate', 'rateBox', 'rateErr', input.rateInvalid);
+    renderSpan(input, r);
+
+    var dueOut = $('dueOut'), dueNote = $('dueNote');
+    var overdueOut = $('overdueOut'), overdueNote = $('overdueNote');
+    var feeOut = $('feeOut'), feeNote = $('feeNote'), totalOut = $('totalOut');
+
+    if (r.due == null) {
+      dueOut.textContent = overdueOut.textContent = feeOut.textContent = totalOut.textContent = '—';
+      dueNote.textContent = 'Enter an invoice date to start.';
+      overdueNote.textContent = feeNote.textContent = '';
+      overdueOut.classList.remove('is-late');
+    } else {
+      dueOut.textContent = dateWithDay.format(r.due);
+      var weekday = new Date(r.due).getUTCDay();
+      dueNote.textContent = 'Net ' + input.termDays + ' from ' + dateShort.format(input.invoiceDate) +
+        (weekday === 6 ? '. Falls on a Saturday.' : weekday === 0 ? '. Falls on a Sunday.' : '');
+
+      overdueOut.textContent = String(r.daysOverdue);
+      overdueOut.classList.toggle('is-late', r.daysOverdue > 0);
+      overdueNote.textContent = r.daysOverdue > 0 ? 'As of ' + dateShort.format(input.asOf)
+        : r.daysUntilDue === 0 ? 'Due today' : 'Due in ' + days(r.daysUntilDue);
+
+      if (r.fee == null) {
+        feeOut.textContent = totalOut.textContent = '—';
+        feeNote.textContent = input.amountInvalid ? '' : 'Enter the invoice amount.';
+      } else {
+        feeOut.textContent = money.format(r.fee);
+        totalOut.textContent = money.format(r.total);
+        if (r.daysOverdue === 0) feeNote.textContent = 'No fee until the invoice is past due.';
+        else if (!(input.rate > 0)) feeNote.textContent = 'No late fee rate entered.';
+        else if (input.feeType === 'once') feeNote.textContent = trimRate(input.rate) + '% of ' + money.format(input.amount) + ', charged once';
+        else feeNote.textContent = money.format(input.amount) + ' × ' + trimRate(input.rate) + '% × ' + r.daysOverdue + ' ÷ 30';
+      }
+    }
+
+    $('reminderText').value = buildReminder(input, r);
+    fitReminder();
+    $('copyStatus').textContent = '';
+  }
+
+  // Grow the reminder box so the whole message is visible without scrolling.
+  function fitReminder() {
+    var box = $('reminderText');
+    box.style.height = 'auto';
+    box.style.height = (box.scrollHeight + 2) + 'px';
+  }
+
+  function reset() {
+    form.reset();
+    $('clientName').value = $('invoiceNo').value = '';
+    $('mentionFee').checked = true;
+    $('asOf').value = toInputValue(today());
+    render();
+  }
+
+  $('example').addEventListener('click', function () {
+    form.reset();
+    var now = today();
+    $('invoiceDate').value = toInputValue(now - 45 * DAY);
+    $('asOf').value = toInputValue(now);
+    $('amount').value = '1,200.00';
+    $('clientName').value = 'Jordan';
+    $('invoiceNo').value = '1042';
+    $('mentionFee').checked = true;
+    render();
+  });
+  $('clear').addEventListener('click', reset);
+  $('reminderText').addEventListener('input', fitReminder);
+  window.addEventListener('resize', fitReminder);
+
+  ['calc', 'clientName', 'invoiceNo', 'mentionFee'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var box = $('reminderText'), status = $('copyStatus');
+    if (!box.value) { status.textContent = 'Enter an invoice date first.'; return; }
+    var done = function (ok) { status.textContent = ok ? 'Copied' : 'Select the text and copy it by hand.'; };
+    var fallback = function () {
+      box.focus(); box.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  // Product link: shown only for a real YooLab Gumroad product URL.
+  function isTrackerUrl(value) {
+    try {
+      var u = new URL(value);
+      return u.protocol === 'https:' && u.hostname === 'yoolabstudio.gumroad.com' &&
+        /^\/l\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?\/?$/.test(u.pathname);
+    } catch (e) { return false; }
+  }
+  if (isTrackerUrl(TRACKER_URL)) {
+    $('ctaLink').href = TRACKER_URL;
+    $('cta').hidden = false;
+  }
+
+  // Internal links: same site or https only.
+  function safeLink(value) {
+    if (!value) return null;
+    try {
+      var u = new URL(value, window.location.href);
+      return (u.protocol === 'https:' || u.origin === window.location.origin) ? u.href : null;
+    } catch (e) { return null; }
+  }
+  var hub = safeLink(HUB_URL);
+  if (hub) { $('hubLink').href = hub; $('hubLink').hidden = false; }
+
+  var related = (Array.isArray(RELATED_TOOLS) ? RELATED_TOOLS : []).filter(function (t) { return t && t.label && safeLink(t.url); });
+  if (related.length) {
+    var p = $('related');
+    p.appendChild(document.createTextNode('More free tools: '));
+    related.forEach(function (t, i) {
+      if (i) p.appendChild(document.createTextNode(', '));
+      var link = document.createElement('a');
+      link.href = safeLink(t.url);
+      link.textContent = t.label;
+      p.appendChild(link);
+    });
+    p.hidden = false;
+  }
+
+  reset();
+})();
+</script>
+</body>
+</html>

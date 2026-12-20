@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rebirth1216-lgtm.github.io/yoolab-tools/sitemap.xml

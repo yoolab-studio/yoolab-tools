@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Tax & Take-Home Pay Calculator (USD) | YooLab Studio</title>
+  <meta name="description" content="Free US freelance tax and take-home pay calculator by YooLab Studio. Estimate net profit, quarterly estimated tax, monthly tax savings target, and real take-home pay." />
+  <meta property="og:title" content="Freelance Tax & Take-Home Pay Calculator (USD) | YooLab Studio" />
+  <meta property="og:description" content="Calculate your freelance net profit, quarterly estimated tax, monthly tax set-aside, and real take-home pay in seconds. No login required." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f8;
+      --text: #111827;
+      --muted: #52606d;
+      --border: #dce3ea;
+      --primary: #0f4c5c;
+      --primary-hover: #0b3a47;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 680px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 10px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix,
+    .suffix {
+      position: absolute;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .prefix {
+      left: 13px;
+    }
+
+    .suffix {
+      right: 13px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    .has-prefix {
+      padding-left: 30px !important;
+    }
+
+    .has-suffix {
+      padding-right: 34px !important;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .input-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+    }
+
+    .privacy-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .primary-metric {
+      background: linear-gradient(135deg, #0f4c5c 0%, #146373 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .primary-metric .m-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .primary-metric .m-value {
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 4px 0 2px;
+    }
+
+    .primary-metric .m-sub {
+      font-size: 0.86rem;
+      opacity: 0.9;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+    }
+
+    .metric-tile .m-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .metric-tile .m-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .metric-tile .m-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .metric-tile.highlight-tax {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+
+    .metric-tile.highlight-tax .m-value {
+      color: var(--warn);
+    }
+
+    .metric-tile.highlight-save {
+      background: var(--accent-soft);
+      border-color: #b7e4dc;
+    }
+
+    .metric-tile.highlight-save .m-value {
+      color: var(--accent);
+    }
+
+    .breakdown {
+      margin-bottom: 18px;
+    }
+
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #e5ebf1;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .seg-takehome {
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .seg-tax {
+      background: #d97706;
+      transition: width 0.2s ease;
+    }
+
+    .seg-expense {
+      background: #94a3b8;
+      transition: width 0.2s ease;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: #b8c4d0;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-status.show {
+      opacity: 1;
+    }
+
+    .cta-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cta-box[hidden] {
+      display: none !important;
+    }
+
+    .cta-text strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .cta-text span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  
+/* YooLab shared mini navigation */
+.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
+.yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
+.yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a[aria-current="page"]{font-weight:800}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+</style>
+</head>
+<body>
+<div class="yl-nav" role="navigation" aria-label="YooLab free tools">
+  <div class="yl-nav-in">
+    <a class="yl-brand" href="../">YooLab Studio</a>
+    <div class="yl-links">
+      <a href="../">All Tools</a>
+      <a href="../get-paid/">Get Paid</a>
+      <a href="../late-fee/">Late Fee</a>
+      <a href="../tax-calculator/" aria-current="page">Tax Calc</a>
+      <a href="../hourly-rate/">Hourly Rate</a>
+    </div>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>YooLab Studio</span>
+      </div>
+      <span class="badge">Free Tool · 100% Client-Side · USD</span>
+    </header>
+
+    <section class="hero">
+      <h1>Freelance Tax & Take-Home Pay Calculator (USD)</h1>
+      <p>Enter your annual revenue, deductible business expenses, and estimated tax rate to see your real take-home pay, quarterly estimated tax payments, and monthly tax savings target.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card" aria-label="Calculator Inputs">
+        <h2 class="card-title">1. Your Numbers (Annual USD)</h2>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="grossRevenue">Gross Revenue</label>
+            <span class="hint">Total client income billed/collected</span>
+          </div>
+          <div class="input-box">
+            <span class="prefix">$</span>
+            <input id="grossRevenue" class="has-prefix" type="number" min="0" step="100" value="85000" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="businessExpenses">Business Expenses</label>
+            <span class="hint">Software, gear, office, contractors</span>
+          </div>
+          <div class="input-box">
+            <span class="prefix">$</span>
+            <input id="businessExpenses" class="has-prefix" type="number" min="0" step="100" value="15000" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="taxRate">Estimated Tax Rate</label>
+            <span class="hint">Federal + state + self-employment</span>
+          </div>
+          <div class="input-box">
+            <input id="taxRate" class="has-suffix" type="number" min="0" max="100" step="0.5" value="30" inputmode="decimal" />
+            <span class="suffix">%</span>
+          </div>
+          <div class="presets" aria-label="Common tax rate presets">
+            <button type="button" class="preset-btn" data-rate="25">25% (Lower bracket)</button>
+            <button type="button" class="preset-btn active" data-rate="30">30% (US solo rule of thumb)</button>
+            <button type="button" class="preset-btn" data-rate="35">35% (High-tax state)</button>
+          </div>
+        </div>
+
+        <div class="input-footer">
+          <button type="button" id="resetBtn" class="reset-btn">Reset defaults</button>
+          <span class="privacy-note">Calculated locally in your browser.</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Calculation Results" aria-live="polite">
+        <h2 class="card-title">2. Your Take-Home & Tax Plan</h2>
+
+        <div id="lossAlert" class="alert" role="status">
+          Business expenses exceed gross revenue. Estimated tax is $0 until net profit is positive.
+        </div>
+
+        <div class="primary-metric">
+          <div class="m-label">Estimated Annual Take-Home Pay</div>
+          <div id="takeHomePay" class="m-value">$49,000</div>
+          <div id="takeHomeMonthly" class="m-sub">$4,083 / month after expenses & tax</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <div class="m-label">Net Profit</div>
+            <div id="netProfit" class="m-value">$70,000</div>
+            <div id="profitMargin" class="m-sub">82.4% profit margin</div>
+          </div>
+
+          <div class="metric-tile highlight-tax">
+            <div class="m-label">Quarterly Est. Tax</div>
+            <div id="quarterlyTax" class="m-value">$5,250</div>
+            <div id="annualTaxSub" class="m-sub">$21,000 / year total</div>
+          </div>
+
+          <div class="metric-tile highlight-save">
+            <div class="m-label">Monthly Savings Target</div>
+            <div id="monthlySavings" class="m-value">$1,750</div>
+            <div class="m-sub">Move to tax reserve / mo</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="breakdown-head">
+            <span>Where Every Dollar Goes</span>
+            <span id="effectiveRateLabel">24.7% of gross to tax</span>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <div id="segTakeHome" class="seg-takehome" style="width: 57.6%;"></div>
+            <div id="segTax" class="seg-tax" style="width: 24.7%;"></div>
+            <div id="segExpense" class="seg-expense" style="width: 17.7%;"></div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><i class="dot" style="background: var(--primary);"></i><span id="legTakeHome">Take-Home 57.6%</span></span>
+            <span class="legend-item"><i class="dot" style="background: #d97706;"></i><span id="legTax">Tax Reserve 24.7%</span></span>
+            <span class="legend-item"><i class="dot" style="background: #94a3b8;"></i><span id="legExpense">Expenses 17.6%</span></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="copyBtn" class="btn-secondary">Copy Summary</button>
+          <span id="copyStatus" class="copy-status">Copied to clipboard</span>
+        </div>
+
+        <div id="gumroadCta" class="cta-box" hidden>
+          <div class="cta-text">
+            <strong>Track every invoice, expense & quarterly tax automatically</strong>
+            <span>Get the 2027 Freelance Finance Tracker (Excel + Google Sheets, no macros).</span>
+          </div>
+          <a id="gumroadLink" class="btn-cta" href="#" target="_blank" rel="noopener">Open Tracker →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© YooLab Studio · Built for solo freelancers & independent contractors.</span>
+      <span>Planning estimate only, not tax or legal advice. Verify quarterly deadlines with your CPA.</span>
+    </footer>
+  </div>
+
+  <script>
+    const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=tax_calc_tool';
+
+    (function () {
+      const grossInput = document.getElementById('grossRevenue');
+      const expensesInput = document.getElementById('businessExpenses');
+      const taxRateInput = document.getElementById('taxRate');
+      const presetButtons = document.querySelectorAll('.preset-btn');
+      const resetBtn = document.getElementById('resetBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyStatus = document.getElementById('copyStatus');
+
+      const lossAlert = document.getElementById('lossAlert');
+      const takeHomePayEl = document.getElementById('takeHomePay');
+      const takeHomeMonthlyEl = document.getElementById('takeHomeMonthly');
+      const netProfitEl = document.getElementById('netProfit');
+      const profitMarginEl = document.getElementById('profitMargin');
+      const quarterlyTaxEl = document.getElementById('quarterlyTax');
+      const annualTaxSubEl = document.getElementById('annualTaxSub');
+      const monthlySavingsEl = document.getElementById('monthlySavings');
+
+      const effectiveRateLabel = document.getElementById('effectiveRateLabel');
+      const segTakeHome = document.getElementById('segTakeHome');
+      const segTax = document.getElementById('segTax');
+      const segExpense = document.getElementById('segExpense');
+      const legTakeHome = document.getElementById('legTakeHome');
+      const legTax = document.getElementById('legTax');
+      const legExpense = document.getElementById('legExpense');
+
+      const gumroadCta = document.getElementById('gumroadCta');
+      const gumroadLink = document.getElementById('gumroadLink');
+
+      let latestSummary = '';
+
+      function initCta() {
+        const trimmed = typeof TRACKER_URL === 'string' ? TRACKER_URL.trim() : '';
+        const validPattern = /^https:\/\/yoolabstudio\.gumroad\.com\/l\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/;
+        if (validPattern.test(trimmed)) {
+          gumroadLink.href = trimmed;
+          gumroadCta.hidden = false;
+        } else {
+          gumroadCta.hidden = true;
+        }
+      }
+
+      function formatUSD(amount) {
+        const absVal = Math.abs(amount);
+        const formatted = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0
+        }).format(absVal);
+        return amount < 0 ? '-' + formatted : formatted;
+      }
+
+      function clampNumber(val, min, max) {
+        const num = parseFloat(val);
+        if (!Number.isFinite(num)) return 0;
+        if (num < min) return min;
+        if (typeof max === 'number' && num > max) return max;
+        return num;
+      }
+
+      function syncPresetHighlight(rate) {
+        presetButtons.forEach((btn) => {
+          const btnRate = parseFloat(btn.getAttribute('data-rate'));
+          btn.classList.toggle('active', Math.abs(btnRate - rate) < 0.001);
+        });
+      }
+
+      function calculate() {
+        const gross = clampNumber(grossInput.value, 0);
+        const expenses = clampNumber(expensesInput.value, 0);
+        const taxRate = clampNumber(taxRateInput.value, 0, 100);
+
+        syncPresetHighlight(taxRate);
+
+        const netProfit = gross - expenses;
+        const taxableProfit = Math.max(0, netProfit);
+        const annualTax = taxableProfit * (taxRate / 100);
+        const quarterlyTax = annualTax / 4;
+        const monthlySavings = annualTax / 12;
+        const takeHomePay = netProfit - annualTax;
+        const takeHomeMonthly = takeHomePay / 12;
+
+        const marginPct = gross > 0 ? (netProfit / gross) * 100 : 0;
+        const effGrossTaxPct = gross > 0 ? (annualTax / gross) * 100 : 0;
+
+        lossAlert.classList.toggle('show', netProfit < 0);
+
+        takeHomePayEl.textContent = formatUSD(takeHomePay);
+        takeHomeMonthlyEl.textContent = formatUSD(takeHomeMonthly) + ' / month after expenses & tax';
+        netProfitEl.textContent = formatUSD(netProfit);
+        profitMarginEl.textContent = marginPct.toFixed(1) + '% profit margin';
+        quarterlyTaxEl.textContent = formatUSD(quarterlyTax);
+        annualTaxSubEl.textContent = formatUSD(annualTax) + ' / year total';
+        monthlySavingsEl.textContent = formatUSD(monthlySavings);
+
+        effectiveRateLabel.textContent = effGrossTaxPct.toFixed(1) + '% of gross to tax';
+
+        if (gross > 0) {
+          const expPct = Math.min(100, (expenses / gross) * 100);
+          const taxPct = Math.min(100 - expPct, (annualTax / gross) * 100);
+          const thPct = Math.max(0, 100 - expPct - taxPct);
+
+          segTakeHome.style.width = thPct.toFixed(1) + '%';
+          segTax.style.width = taxPct.toFixed(1) + '%';
+          segExpense.style.width = expPct.toFixed(1) + '%';
+
+          legTakeHome.textContent = 'Take-Home ' + thPct.toFixed(1) + '%';
+          legTax.textContent = 'Tax Reserve ' + taxPct.toFixed(1) + '%';
+          legExpense.textContent = 'Expenses ' + expPct.toFixed(1) + '%';
+        } else {
+          segTakeHome.style.width = '0%';
+          segTax.style.width = '0%';
+          segExpense.style.width = '0%';
+          legTakeHome.textContent = 'Take-Home 0.0%';
+          legTax.textContent = 'Tax Reserve 0.0%';
+          legExpense.textContent = 'Expenses 0.0%';
+        }
+
+        latestSummary = [
+          'YooLab Studio — Freelance Tax & Take-Home Summary (USD)',
+          'Gross Revenue: ' + formatUSD(gross),
+          'Business Expenses: ' + formatUSD(expenses),
+          'Net Profit: ' + formatUSD(netProfit) + ' (' + marginPct.toFixed(1) + '%)',
+          'Estimated Tax (' + taxRate + '%): ' + formatUSD(annualTax) + ' / year',
+          'Quarterly Estimated Tax: ' + formatUSD(quarterlyTax) + ' / quarter',
+          'Monthly Tax Savings Target: ' + formatUSD(monthlySavings) + ' / month',
+          'Estimated Take-Home Pay: ' + formatUSD(takeHomePay) + ' / year (' + formatUSD(takeHomeMonthly) + ' / month)'
+        ].join('\n');
+      }
+
+      [grossInput, expensesInput, taxRateInput].forEach((el) => {
+        el.addEventListener('input', calculate);
+      });
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          taxRateInput.value = btn.getAttribute('data-rate');
+          calculate();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        grossInput.value = '85000';
+        expensesInput.value = '15000';
+        taxRateInput.value = '30';
+        calculate();
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (!latestSummary) return;
+        const done = () => {
+          copyStatus.classList.add('show');
+          setTimeout(() => copyStatus.classList.remove('show'), 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestSummary).then(done).catch(() => {
+            fallbackCopy(latestSummary);
+            done();
+          });
+        } else {
+          fallbackCopy(latestSummary);
+          done();
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      initCta();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
