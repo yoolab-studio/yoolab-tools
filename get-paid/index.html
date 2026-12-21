@@ -45,7 +45,7 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 #copy{margin-top:auto;width:100%;font-size:16px;background:var(--gold);border-radius:11px;padding:13px 15px}
 #status{min-height:2.8em;font-size:13px;margin-top:9px;color:var(--muted)}
 .foot{flex-wrap:wrap;color:var(--muted);font-size:13px;gap:5px}
-#cta{border-top:1px solid #c8d3c9;margin-top:22px;padding-top:18px;font-size:15px}#cta a{display:inline-block;margin-left:4px}
+#cta{border-top:1px solid #c8d3c9;margin-top:22px;padding-top:18px;font-size:15px}#cta h2{font-size:17px;margin-bottom:4px}#cta a{display:inline-block;margin-left:4px}
 @media(max-width:735px){.grid{grid-template-columns:1fr;gap:14px;margin:19px 0 14px}.panel{padding:19px}.tiny{font-size:10px}main{padding:19px 0}header{padding-bottom:15px}h1{margin-top:23px}p.intro{font-size:15px}#cta a{margin:5px 0 0}textarea{flex-basis:262px}}
 @media(max-width:380px){.row{flex-wrap:wrap;gap:5px}.brand{font-size:16px}header{gap:5px}h2{font-size:17px}.panel{padding:15px}}
 
@@ -94,7 +94,10 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <p id="status" role="status"></p></section>
 </div>
 <div class="foot"><span>Calculations stay in this tab. No sign-up or data upload.</span><span>Use the net invoice total after any credits.</span></div>
-<p id="cta">Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
+<div id="cta">
+<h2 id="ctaTitle">Used the free calculator?</h2>
+<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
+</div>
 </main>
 <script>
 'use strict';
