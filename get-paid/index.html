@@ -96,18 +96,19 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <div class="foot"><span>Calculations stay in this tab. No sign-up or data upload.</span><span>Use the net invoice total after any credits.</span></div>
 <div id="cta">
 <h2 id="ctaTitle">Used the free calculator?</h2>
-<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
+<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
 <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
 </div>
 </main>
 <script>
 'use strict';
-// Set only to the verified long Gumroad product URL for the paid freelancer tracker.
-const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=referral&utm_campaign=get_paid_tool&utm_content=result';
+// Set only to the verified Gumroad product URL for the paid freelancer tracker.
+// /FIRST10 applies the First 10 buyers $6.99 discount automatically (Gumroad checkout has no code field).
+const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&utm_medium=referral&utm_campaign=get_paid_tool&utm_content=result';
 const byId=id=>document.getElementById(id);
 if(TRACKER_URL){
   try{const u=new URL(TRACKER_URL);
-    if(u.origin==='https://yoolabstudio.gumroad.com'&&!u.username&&!u.password&&/^\/l\/[a-zA-Z0-9_-]+\/?$/.test(u.pathname)){
+    if(u.origin==='https://yoolabstudio.gumroad.com'&&!u.username&&!u.password&&/^\/l\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(u.pathname)){
       byId('tracker').href=u.href;byId('cta').hidden=false
     }
   }catch{}
