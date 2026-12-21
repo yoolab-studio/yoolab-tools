@@ -8,19 +8,21 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 - `/tax-calculator/` — Freelance Tax & Take-Home Pay Calculator (USD)
 - `/hourly-rate/` — Hourly Rate & Project Quote Calculator
 - `/sitemap.xml`, `/robots.txt` — Search engine index files
+- `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all five pages
 - `/cta-track.js` — Local CTA click separation tracker (see below)
 
 Everything runs client-side; no data is uploaded. Tools link to the paid Freelance Income & Expense Tax Tracker on Gumroad.
 
 Published with GitHub Pages from the `main` branch.
 
-## Meta / social tags (prepared for sharing and Search Console)
+## Meta / social tags (sharing and Search Console)
 
-Every page (`/` and the four tools) carries: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url` and `twitter:card=summary`.
+Every page (`/` and the four tools) carries: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
 
+- Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`…/yoolab-tools/get-paid/`), matching the `sitemap.xml` entries.
-- `og:title` matches `<title>`; `og:description` is a concise English summary of what the tool calculates.
-- No OG/Twitter image is committed, so `twitter:card` is `summary` and no `og:image` is declared (never point it at a missing file).
+- `<title>` = `og:title` = `twitter:title`; `<meta name="description">` = `og:description` = `twitter:description`.
+- The share image is `https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all five pages.
 - External product links keep `rel="noopener"` (no `noreferrer`, no `no-referrer`).
 
 ## CTA click separation — what works now (client-side only)
@@ -61,6 +63,6 @@ JSON.parse(localStorage.getItem('yoolab_cta_counts_v1') || '{}')
 
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists all five live HTTPS URLs (hub + four tools) with `lastmod` `2026-12-20`, no trailing-slash mismatch against canonical URLs, and no extra parameters.
+- `sitemap.xml` lists all five live HTTPS URLs (hub + four tools) with `lastmod` `2026-12-21`, no trailing-slash mismatch against canonical URLs, and no extra parameters.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolab-studio.github.io/yoolab-tools/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.
