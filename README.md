@@ -19,13 +19,23 @@ Published with GitHub Pages from the `main` branch.
 
 ## Meta / social tags (sharing and Search Console)
 
-Every page (`/`, the five tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
+Every page (`/`, the five tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<meta name="robots" content="index,follow">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
 
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`…/yoolab-tools/get-paid/`), matching the `sitemap.xml` entries.
 - `<title>` = `og:title` = `twitter:title`; `<meta name="description">` = `og:description` = `twitter:description`.
-- The share image is `https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all six pages.
+- The share image is `https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all seven pages.
 - External product links keep `rel="noopener"` (no `noreferrer`, no `no-referrer`).
+
+## Structured data (JSON-LD)
+
+Each of the seven pages carries exactly one `<script type="application/ld+json">` block, generated from its own `<title>`, `<meta name="description">` and canonical URL so the structured values match the visible/social metadata:
+
+| Page | `@type` | Key fields |
+|---|---|---|
+| `/` | `CollectionPage` | `url`, `name`, `description`, `mainEntity` = `ItemList` (`numberOfItems: 6`) listing the five tools and `/faq/` with positions 1–6 |
+| `/get-paid/`, `/late-fee/`, `/tax-calculator/`, `/hourly-rate/`, `/1099-checker/` | `WebApplication` | `name` = title, `url` = canonical, `description` = meta description, `applicationCategory: "BusinessApplication"`, `operatingSystem: "Any"`, `isAccessibleForFree: true`, `offers: {"@type": "Offer", "price": "0", "priceCurrency": "USD"}` |
+| `/faq/` | `FAQPage` | `url`, `name`, 5 `Question` / `acceptedAnswer` pairs |
 
 ## CTA click separation — what works now (client-side only)
 
@@ -46,9 +56,9 @@ Every Gumroad CTA carries `data-cta-tool`, `data-cta-placement` and `data-cta-ca
 
 `cta-track.js` (plain vanilla JS, loaded locally by every page with `defer`) listens for clicks in the capture phase and, when a CTA link is clicked:
 
-1. dispatches a `yoolab_cta_click` `CustomEvent` on `document` with `detail = { event, cta_tool, cta_placement, cta_campaign, link_url, page_path, ts }`;
-2. pushes a GA4-style `yoolab_cta_click` object to `window.dataLayer` **if** that array already exists;
-3. increments a per-slot counter in `localStorage` under `yoolab_cta_counts_v1` (key format `tool:placement`).
+1. dispatches a `yoolab_cta_click` `CustomEvent` on `document` with `detail = { event, cta_tool, cta_placement, cta_campaign, link_url, page_path, is_qa, ts }`;
+2. pushes a GA4-style `yoolab_cta_click` object to `window.dataLayer` **if** that array already exists (same fields, including `is_qa`);
+3. increments a per-slot counter in `localStorage` under `yoolab_cta_counts_v1` (key format `tool:placement`), or under the separate `yoolab_cta_qa_counts_v1` when the page was opened with `?qa=1` or `?utm_source=qa` (`is_qa: true`). QA clicks never touch the normal `yoolab_cta_counts_v1` totals, and CTA hrefs / UTM parameters are unchanged.
 
 It is wrapped in `try/catch`, makes no network requests, sets no cookies, collects no PII, and never calls `preventDefault()` or changes `rel="noopener"` / `target` — navigation is never blocked.
 
@@ -57,6 +67,13 @@ Check the local counters in a browser console:
 ```js
 JSON.parse(localStorage.getItem('yoolab_cta_counts_v1') || '{}')
 // e.g. {"get-paid:result": 3, "hub:footer_tracker": 1}
+```
+
+QA clicks are kept apart:
+
+```js
+JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
+// e.g. {"get-paid:result": 2} — recorded only on pages opened with ?qa=1 or ?utm_source=qa
 ```
 
 ### What is local only vs. what needs GA4/GSC later
