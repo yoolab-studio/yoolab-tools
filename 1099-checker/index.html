@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do I Need a 1099-NEC or 1099-K for 2026? Free Checker | YooLab</title>
+<meta name="description" content="Paid under $2,000 by a client, or through PayPal or a card? See which clients should send a 1099-NEC for 2026, which won't, and how much income you still report. Free, no sign-up.">
+<link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/1099-checker/">
+<meta name="theme-color" content="#153f39">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:title" content="Do I Need a 1099-NEC or 1099-K for 2026? Free Checker | YooLab">
+<meta property="og:description" content="Paid under $2,000 by a client, or through PayPal or a card? See which clients should send a 1099-NEC for 2026, which won't, and how much income you still report. Free, no sign-up.">
+<meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/1099-checker/">
+<meta property="og:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio free freelance calculators: Get Paid, Late Fee, Tax Calculator, and Hourly Rate preview cards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Do I Need a 1099-NEC or 1099-K for 2026? Free Checker | YooLab">
+<meta name="twitter:description" content="Paid under $2,000 by a client, or through PayPal or a card? See which clients should send a 1099-NEC for 2026, which won't, and how much income you still report. Free, no sign-up.">
+<meta name="twitter:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M7 19h18M7 24h18' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 10h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ink: #153f39;
+  --ink-2: #526d67;
+  --desk: #f4f3ea;
+  --paper: #fffefa;
+  --rule: #d4ded6;
+  --rule-soft: #e3e9e1;
+  --line: #b9cac1;
+  --ok: #1b6b57;
+  --late: #b3261e;
+  --hatch: repeating-linear-gradient(135deg, #fff 0 3px, #9aa9b8 3px 4px);
+  --gold: #f7cc78;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--sans); }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; padding-top: 22px; }
+.brand { font: 600 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9375rem; }
+.masthead nav a { color: var(--ink); text-underline-offset: 3px; }
+.masthead nav a[aria-current] { text-decoration: none; font-weight: 600; }
+
+.intro { padding: 36px 0 28px; max-width: 42rem; }
+h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif); letter-spacing: -.01em; }
+.intro p { margin: 0; font-size: 1.0625rem; color: var(--ink-2); }
+h2 { margin: 0; font: 600 1.25rem/1.25 var(--serif); }
+
+.sheet { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--ink); border-radius: 22px; }
+.calc { display: grid; }
+.pane { padding: 24px 20px; min-width: 0; }
+.summary { border-top: 1px solid var(--rule); }
+.pane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; min-height: 36px; margin-bottom: 16px; }
+.pane-head div { display: flex; gap: 14px; }
+.linkbtn { white-space: nowrap; background: none; border: 0; padding: 6px 2px; font: inherit; font-size: .9375rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Business type */
+fieldset { border: 0; padding: 0; margin: 0 0 8px; min-width: 0; }
+legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
+.choice { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; font-size: .9375rem; }
+.choice input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); }
+
+/* Client lines */
+.clients { margin-top: 12px; border-top: 1px solid var(--rule-soft); }
+.client { display: grid; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+.client label { display: block; margin-bottom: 4px; font-size: .8125rem; font-weight: 600; }
+input[type="text"], select {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 3px;
+}
+.affix { display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+.affix.invalid { border-color: var(--late); }
+.affix > span { display: flex; align-items: center; padding-left: 12px; color: var(--ink-2); }
+.affix input { min-height: 42px; padding-left: 6px; border: 0; background: transparent; }
+.affix input:focus-visible { outline: 0; }
+.affix:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.remove { justify-self: start; }
+.status { margin: 0; font-size: .875rem; color: var(--ink-2); }
+.status strong { color: var(--ink); }
+.status::before, .legend span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: -1px;
+  border: 1px solid var(--ink); background: var(--sw, #fff);
+}
+.status[data-kind="nec"] { --sw: var(--ink); }
+.status[data-kind="under"], .status[data-kind="k"], .status[data-kind="corp"] { --sw: var(--hatch); }
+.status[data-kind="empty"]::before { display: none; }
+.status[data-kind="bad"] { color: var(--late); }
+.status[data-kind="bad"]::before { display: none; }
+.addrow { margin-top: 16px; }
+.btn-quiet { min-height: 44px; padding: 10px 16px; font: 600 .9375rem/1.2 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; }
+.btn-quiet:hover { background: var(--desk); }
+.hint { margin: 12px 0 0; font-size: .8125rem; color: var(--ink-2); }
+
+/* Summary */
+.split { display: flex; height: 14px; margin: 4px 0 8px; background: #fff; border: 1px solid var(--ink); }
+.split i { display: block; height: 100%; }
+.split .on { background: var(--ink); }
+.split .off { background: var(--hatch); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; min-height: 1.25rem; margin: 0 0 14px; font-size: .8125rem; color: var(--ink-2); }
+.legend .on { --sw: var(--ink); }
+.legend .off { --sw: var(--hatch); }
+
+.ledger { margin: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.row dt { font-size: .9375rem; color: var(--ink-2); }
+.row dd { margin: 0; text-align: right; font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.row dd.sub { grid-column: 1 / -1; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-2); }
+.row dd.sub:empty { display: none; }
+.row.total { padding: 16px 0 0; border-top: 3px double var(--ink); border-bottom: 0; }
+.row.total dt { font-weight: 600; color: var(--ink); }
+.row.total dd { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1.1; }
+.takeaway { margin: 14px 0 0; font-size: .9375rem; }
+.changed { margin: 10px 0 0; font-size: .875rem; color: var(--ink-2); }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
+.btn { min-height: 44px; padding: 12px 18px; font: 600 1rem/1.2 var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; }
+.btn:hover { background: #0c1630; }
+.copied { font-size: .875rem; color: var(--ok); }
+
+/* Product link: hidden by the script if TRACKER_URL is not a YooLab Gumroad link */
+.cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; border-radius: 22px; }
+.cta h2 { color: #fff; }
+.cta p { margin: 6px 0 0; max-width: 38rem; color: #d8e7df; }
+.cta a { display: inline-block; padding: 13px 18px; font-weight: 600; color: var(--ink); background: var(--gold); border-radius: 11px; text-decoration: none; }
+.cta a:hover { background: #fff; }
+.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.notes { max-width: 44rem; padding: 12px 0 0; }
+.notes h2 { margin: 28px 0 8px; }
+.notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
+.notes p { margin: 0 0 12px; color: var(--ink-2); }
+
+.foot { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
+.foot p { margin: 0 0 6px; }
+
+@media (min-width: 720px) {
+  .client { grid-template-columns: minmax(0, 1fr) 7.5rem 13.75rem auto; column-gap: 12px; align-items: end; }
+  /* The first line's labels act as column headings; later lines keep theirs for screen readers only. */
+  .client + .client label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .client .status { grid-column: 1 / -1; }
+  .client .remove { justify-self: end; }
+}
+@media (min-width: 980px) {
+  .calc { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+  .pane { padding: 32px; }
+  .summary { border-top: 0; border-left: 1px solid var(--rule); }
+  .summary-inner { position: sticky; top: 20px; }
+  .cta { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; }
+}
+/* YooLab shared mini navigation */
+.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
+.yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
+.yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a[aria-current="page"]{font-weight:800}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+
+/* Estimate-only notice, same wording as the tax calculator */
+.estimate-notice { max-width: 42rem; margin: 0 0 20px; padding: 11px 14px; border-radius: 10px; background: #fef3c7; border: 1px solid #fde68a; color: #7c3a06; font-size: .8438rem; line-height: 1.45; }
+.estimate-notice strong { color: #b45309; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="yl-nav" role="navigation" aria-label="YooLab free tools">
+  <div class="yl-nav-in">
+    <a class="yl-brand" href="../">YooLab Studio</a>
+    <div class="yl-links">
+      <a href="../">All Tools</a>
+      <a href="../get-paid/">Get Paid</a>
+      <a href="../late-fee/">Late Fee</a>
+      <a href="../tax-calculator/">Tax Calc</a>
+      <a href="../hourly-rate/">Hourly Rate</a>
+      <a href="../1099-checker/" aria-current="page">1099 Check</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <main>
+    <div class="intro">
+      <h1>Will my client send me a 1099?</h1>
+      <p>For payments made in 2026, a client only has to send a 1099-NEC once they've paid you $2,000 or more. The old line was $600. List what each client paid you and see who should send a form, who won't, and what you report either way.</p>
+    </div>
+    <p class="estimate-notice" role="note"><strong>Estimate only, not tax advice.</strong> Applies US federal 1099-NEC rules to payments made in 2026. Some states and special cases differ.</p>
+
+    <noscript><p>Turn on JavaScript to use the checker. The rules it applies are explained further down this page.</p></noscript>
+
+    <div class="sheet">
+      <div class="calc">
+
+        <form class="pane" id="form" novalidate autocomplete="off">
+          <div class="pane-head">
+            <h2>Clients who paid you in 2026</h2>
+            <div>
+              <button type="button" class="linkbtn" id="example">Use example</button>
+              <button type="button" class="linkbtn" id="clear">Clear</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>How is your business taxed?</legend>
+            <label class="choice"><input type="radio" name="entity" value="person" checked><span>Sole proprietor, partnership, or an LLC not taxed as a corporation</span></label>
+            <label class="choice"><input type="radio" name="entity" value="corp"><span>Corporation (C corp, S corp, or an LLC taxed as one)</span></label>
+          </fieldset>
+
+          <div class="clients" id="clients"></div>
+          <div class="addrow"><button type="button" class="btn-quiet" id="add">Add a client</button></div>
+          <p class="hint">Enter each client's total for the year on one line. Payment apps include PayPal, Stripe and marketplaces that pay you out. If a client paid partly that way, put that part on its own line.</p>
+        </form>
+
+        <section class="pane summary" aria-labelledby="summaryTitle">
+          <div class="summary-inner">
+            <div class="pane-head"><h2 id="summaryTitle">Your 2026 picture</h2></div>
+
+            <div class="split" id="split" role="img" aria-label="No amounts entered yet"><i class="on" id="splitOn"></i><i class="off" id="splitOff"></i></div>
+            <p class="legend" id="legend"></p>
+
+            <dl class="ledger" aria-live="polite">
+              <div class="row">
+                <dt>Expected on a 1099-NEC</dt>
+                <dd id="onOut">—</dd>
+                <dd class="sub" id="onNote">Enter an amount to start.</dd>
+              </div>
+              <div class="row">
+                <dt>No 1099-NEC expected</dt>
+                <dd id="offOut">—</dd>
+                <dd class="sub" id="offNote"></dd>
+              </div>
+              <div class="row total">
+                <dt>Income to report</dt>
+                <dd id="totalOut">—</dd>
+              </div>
+            </dl>
+            <p class="takeaway" id="takeaway" hidden></p>
+            <p class="changed" id="changed" hidden></p>
+
+            <div class="copyrow">
+              <button type="button" class="btn" id="copyBtn">Copy checklist</button>
+              <span class="copied" id="copyStatus" role="status"></span>
+            </div>
+            <label class="vh" for="checklist">Checklist text</label>
+            <textarea class="vh" id="checklist" readonly tabindex="-1"></textarea>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <div>
+        <h2 id="ctaTitle">No form doesn't mean no record</h2>
+        <p>The Freelance Income, Expense &amp; Tax Tracker keeps your income by client all year, so the total is ready whether a 1099 turns up or not.</p>
+      </div>
+      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&amp;utm_medium=cta&amp;utm_campaign=1099_checker_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool">See the tracker on Gumroad</a>
+    </section>
+
+    <section class="notes">
+      <h2>Questions freelancers ask in January</h2>
+
+      <h3>Do I have to report income if I didn't get a 1099?</h3>
+      <p>Yes. The $2,000 line decides whether a client has to file a form. It does not decide whether the money is taxable. You report everything you earned, from your own records, with or without forms.</p>
+
+      <h3>What is the 1099-NEC threshold for 2026?</h3>
+      <p>$2,000 per client for payments made during 2026, up from $600 in 2025 and earlier. Starting in 2027 the figure is adjusted for inflation each year; the IRS lists $2,100 for payments made in 2027. A client may still choose to send a form for a smaller amount.</p>
+
+      <h3>My client paid me through PayPal or by card. Why is there no 1099-NEC?</h3>
+      <p>Card and payment-app payments are reported by the payment company on Form 1099-K, not by your client on a 1099-NEC. Card processors have no minimum and report every amount. Payment apps and online marketplaces must report once payments on that platform total more than $20,000 and there are more than 200 transactions in a year. They may still send a form below those thresholds, and your state may have a lower threshold.</p>
+
+      <h3>When should my 1099-NEC arrive?</h3>
+      <p>Clients have to send 2026 forms by February 1, 2027. The usual deadline is January 31, which falls on a Sunday in 2027, so the IRS moves it to the next business day, Monday, February 1, 2027. If one is missing or wrong, ask the client first, and file on time using your own records.</p>
+
+      <h3>Does it matter that my business is a corporation?</h3>
+      <p>Usually. Payments to corporations are generally exempt from 1099-NEC reporting, except for attorneys' fees (legal services) and payments by federal executive agencies for services.</p>
+
+      <h2>What this checker covers</h2>
+      <p>It applies the US federal rules for Form 1099-NEC to payments made in 2026. It does not calculate the separate 1099-K threshold ($20,000 and more than 200 transactions per payment platform); card and payment-app payments are simply flagged as not 1099-NEC. Some states use lower thresholds, and special cases are not covered. Treat the result as a guide to which forms to expect, not as tax advice.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>YooLab Studio. Estimate only, not tax advice. Everything stays in this tab, and nothing you type is uploaded.</p>
+  </footer>
+</div>
+
+<script>
+// Product link. The block is hidden unless this is a valid
+// https://yoolabstudio.gumroad.com/l/... URL.
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/freelance-income-expense-tax-tracker?utm_source=webtool&utm_medium=cta&utm_campaign=1099_checker_tool&utm_content=result";
+
+// Added to the link so Gumroad shows which tool sent the visit.
+const TRACKER_UTM = "utm_source=webtool&utm_medium=cta&utm_campaign=1099_checker_tool&utm_content=result";
+
+// US federal figures for payments made in 2026. Review these every tax year.
+const NEC_THRESHOLD = 2000;   // Form 1099-NEC line for 2026 payments
+const OLD_THRESHOLD = 600;    // line used through 2025
+const FORMS_DUE = "February 1, 2027";
+
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), list = $('clients');
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var MAX_ROWS = 40, seq = 0;
+
+  // Returns null for an empty field, NaN for something that is not an amount.
+  function parseAmount(value) {
+    var s = String(value == null ? '' : value).replace(/[$,\s]/g, '');
+    if (s === '') return null;
+    if (!/^\d*\.?\d*$/.test(s) || s === '.') return NaN;
+    return parseFloat(s);
+  }
+  function roundCents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function clients(n) { return n + (n === 1 ? ' client' : ' clients'); }
+
+  // kind: empty | bad | corp | k | nec | under
+  function classify(amount, method, isCorp) {
+    if (amount == null || amount === 0) return 'empty';
+    if (Number.isNaN(amount)) return 'bad';
+    if (isCorp) return 'corp';
+    if (method === 'card') return 'k';
+    return amount >= NEC_THRESHOLD ? 'nec' : 'under';
+  }
+
+  var STATUS = {
+    empty: ['', ''],
+    bad: ['', 'Enter a dollar amount, like 1500 or 1,500.00.'],
+    nec: ['1099-NEC expected.', ' This client should send one by ' + FORMS_DUE + '.'],
+    under: ['No 1099-NEC required.', ' Under ' + money.format(NEC_THRESHOLD).replace('.00', '') + ' for the year. You still report it.'],
+    k: ['No 1099-NEC from this client.', ' The payment company reports card and app payments on a 1099-K (apps and marketplaces only over $20,000 and 200 transactions). You still report it.'],
+    corp: ['1099-NEC usually not required.', ' Payments to corporations are generally exempt. You still report it.']
+  };
+
+  function addRow(data) {
+    if (list.children.length >= MAX_ROWS) return null;
+    var id = ++seq, row = document.createElement('div');
+    row.className = 'client';
+    row.innerHTML =
+      '<div><label for="n' + id + '">Client</label><input type="text" id="n' + id + '" class="f-name" placeholder="Name (optional)"></div>' +
+      '<div><label for="a' + id + '">Paid in 2026</label><div class="affix"><span aria-hidden="true">$</span>' +
+      '<input type="text" id="a' + id + '" class="f-amount" inputmode="decimal" placeholder="0.00"></div></div>' +
+      '<div><label for="m' + id + '">How they paid</label><select id="m' + id + '" class="f-method">' +
+      '<option value="direct">Bank, check or cash</option>' +
+      '<option value="card">Card or payment app</option></select></div>' +
+      '<button type="button" class="linkbtn remove">Remove</button>' +
+      '<p class="status" data-kind="empty"></p>';
+    if (data) {
+      row.querySelector('.f-name').value = data.name || '';
+      row.querySelector('.f-amount').value = data.amount || '';
+      row.querySelector('.f-method').value = data.method || 'direct';
+    }
+    list.appendChild(row);
+    return row;
+  }
+
+  function readRows() {
+    var isCorp = form.querySelector('input[name="entity"]:checked').value === 'corp';
+    return Array.prototype.map.call(list.children, function (row, i) {
+      var amount = parseAmount(row.querySelector('.f-amount').value);
+      var method = row.querySelector('.f-method').value;
+      return {
+        el: row,
+        name: row.querySelector('.f-name').value.trim() || 'Client ' + (i + 1),
+        amount: amount,
+        method: method,
+        kind: classify(amount, method, isCorp),
+        // What the pre-2026 rule would have required, for the comparison line.
+        oldRule: !isCorp && method === 'direct' && amount >= OLD_THRESHOLD
+      };
+    });
+  }
+
+  function summarize(rows) {
+    var s = { on: 0, off: 0, onCount: 0, offCount: 0, oldCount: 0, any: false };
+    rows.forEach(function (r) {
+      if (r.kind === 'empty' || r.kind === 'bad') return;
+      s.any = true;
+      if (r.kind === 'nec') { s.on += r.amount; s.onCount++; } else { s.off += r.amount; s.offCount++; }
+      if (r.oldRule) s.oldCount++;
+    });
+    s.on = roundCents(s.on); s.off = roundCents(s.off); s.total = roundCents(s.on + s.off);
+    return s;
+  }
+
+  function buildChecklist(rows, s) {
+    if (!s.any) return '';
+    var why = { under: 'under ' + money.format(NEC_THRESHOLD).replace('.00', ''), k: 'paid by card or app, may appear on a 1099-K', corp: 'paid to a corporation' };
+    var lines = ['2026 income check', 'Income to report: ' + money.format(s.total), ''];
+    var on = rows.filter(function (r) { return r.kind === 'nec'; });
+    var off = rows.filter(function (r) { return r.kind === 'under' || r.kind === 'k' || r.kind === 'corp'; });
+    lines.push('Expect a Form 1099-NEC by ' + FORMS_DUE + ' from:');
+    if (on.length) on.forEach(function (r) { lines.push('- ' + r.name + ': ' + money.format(r.amount)); });
+    else lines.push('- nobody');
+    if (off.length) {
+      lines.push('', 'No 1099-NEC expected, still report:');
+      off.forEach(function (r) { lines.push('- ' + r.name + ': ' + money.format(r.amount) + ' (' + why[r.kind] + ')'); });
+    }
+    lines.push('', 'US federal rules for 2026 payments. A guide, not tax advice.');
+    return lines.join('\n');
+  }
+
+  function render() {
+    var rows = readRows(), s = summarize(rows);
+
+    rows.forEach(function (r, i) {
+      var st = r.el.querySelector('.status'), box = r.el.querySelector('.affix');
+      st.dataset.kind = r.kind;
+      st.textContent = '';
+      if (STATUS[r.kind][0]) { var b = document.createElement('strong'); b.textContent = STATUS[r.kind][0]; st.appendChild(b); }
+      st.appendChild(document.createTextNode(STATUS[r.kind][1]));
+      box.classList.toggle('invalid', r.kind === 'bad');
+      r.el.querySelector('.f-amount').setAttribute('aria-invalid', r.kind === 'bad' ? 'true' : 'false');
+      r.el.querySelector('.remove').setAttribute('aria-label', 'Remove ' + r.name);
+      r.el.querySelector('.remove').hidden = rows.length === 1;
+    });
+    $('add').hidden = rows.length >= MAX_ROWS;
+
+    var legend = $('legend'), split = $('split');
+    legend.textContent = '';
+    if (!s.any) {
+      $('onOut').textContent = $('offOut').textContent = $('totalOut').textContent = '—';
+      $('onNote').textContent = 'Enter an amount to start.';
+      $('offNote').textContent = '';
+      $('splitOn').style.width = $('splitOff').style.width = '0';
+      split.setAttribute('aria-label', 'No amounts entered yet');
+      $('takeaway').hidden = $('changed').hidden = true;
+    } else {
+      $('onOut').textContent = money.format(s.on);
+      $('offOut').textContent = money.format(s.off);
+      $('totalOut').textContent = money.format(s.total);
+      $('onNote').textContent = s.onCount ? clients(s.onCount) + ' should send a form by ' + FORMS_DUE : 'No client has to send one';
+      $('offNote').textContent = s.offCount ? clients(s.offCount) + '. Still taxable.' : '';
+      var share = s.total > 0 ? s.on / s.total * 100 : 0;
+      $('splitOn').style.width = share + '%';
+      $('splitOff').style.width = (100 - share) + '%';
+      split.setAttribute('aria-label', money.format(s.on) + ' expected on a 1099-NEC, ' + money.format(s.off) + ' with no 1099-NEC');
+      [['On a 1099-NEC', 'on'], ['No 1099-NEC', 'off']].forEach(function (p) {
+        var el = document.createElement('span'); el.className = p[1]; el.textContent = p[0]; legend.appendChild(el);
+      });
+      $('takeaway').hidden = false;
+      $('takeaway').textContent = 'You report all ' + money.format(s.total) + ' on your return, with or without forms.';
+      var changed = $('changed');
+      changed.hidden = !(s.oldCount > s.onCount);
+      changed.textContent = 'Under the $' + OLD_THRESHOLD + ' line used through 2025, ' + clients(s.oldCount) +
+        ' would have had to send a form. For 2026, ' + (s.onCount === 0 ? 'none do' : s.onCount === 1 ? '1 does' : s.onCount + ' do') + '.';
+    }
+
+    $('checklist').value = buildChecklist(rows, s);
+    $('copyStatus').textContent = '';
+  }
+
+  function reset(example) {
+    form.reset();
+    list.textContent = '';
+    (example || [null, null, null]).forEach(function (d) { addRow(d); });
+    render();
+  }
+
+  $('example').addEventListener('click', function () {
+    reset([
+      { name: 'Acme Co', amount: '4,800', method: 'direct' },
+      { name: 'Bright Studio', amount: '1,500', method: 'direct' },
+      { name: 'Corner Cafe', amount: '650', method: 'direct' },
+      { name: 'Delta Labs', amount: '3,200', method: 'card' }
+    ]);
+  });
+  $('clear').addEventListener('click', function () { reset(); });
+  $('add').addEventListener('click', function () {
+    var row = addRow();
+    render();
+    if (row) row.querySelector('.f-name').focus();
+  });
+  list.addEventListener('click', function (e) {
+    var btn = e.target.closest('.remove');
+    if (!btn) return;
+    btn.closest('.client').remove();
+    render();
+  });
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+
+  $('copyBtn').addEventListener('click', function () {
+    var box = $('checklist'), status = $('copyStatus');
+    if (!box.value) { status.textContent = 'Enter at least one amount first.'; return; }
+    var done = function (ok) { status.textContent = ok ? 'Copied' : 'Copying is blocked in this browser.'; };
+    var fallback = function () {
+      box.focus(); box.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  // Product link: shown only for a real YooLab Gumroad product URL.
+  function trackerLink(value) {
+    try {
+      var u = new URL(value);
+      var ok = u.protocol === 'https:' && u.hostname === 'yoolabstudio.gumroad.com' &&
+        /^\/l\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?\/?$/.test(u.pathname);
+      if (!ok) return null;
+      if (TRACKER_UTM && !u.searchParams.has('utm_source')) {
+        new URLSearchParams(TRACKER_UTM).forEach(function (v, k) { u.searchParams.set(k, v); });
+      }
+      return u.href;
+    } catch (e) { return null; }
+  }
+  var link = trackerLink(TRACKER_URL);
+  if (link) $('ctaLink').href = link; else $('cta').hidden = true;
+
+  reset();
+})();
+</script>
+<script src="../cta-track.js" defer></script>
+</body>
+</html>
