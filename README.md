@@ -8,8 +8,9 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 - `/tax-calculator/` — Freelance Tax & Take-Home Pay Calculator (USD)
 - `/hourly-rate/` — Hourly Rate & Project Quote Calculator
 - `/1099-checker/` — 1099-NEC Checker for 2026 payments (US federal, $2,000 threshold)
+- `/faq/` — 2027 Q1 Freelancer Tax & Late Fee FAQ (5 questions, FAQPage JSON-LD, links to the five tools)
 - `/sitemap.xml`, `/robots.txt` — Search engine index files
-- `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all six pages
+- `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all seven pages
 - `/cta-track.js` — Local CTA click separation tracker (see below)
 
 Everything runs client-side; no data is uploaded. Tools link to the paid Freelance Income & Expense Tax Tracker on Gumroad.
@@ -18,7 +19,7 @@ Published with GitHub Pages from the `main` branch.
 
 ## Meta / social tags (sharing and Search Console)
 
-Every page (`/` and the five tools) carries: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
+Every page (`/`, the five tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
 
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`…/yoolab-tools/get-paid/`), matching the `sitemap.xml` entries.
@@ -39,8 +40,9 @@ Every Gumroad CTA carries `data-cta-tool`, `data-cta-placement` and `data-cta-ca
 | `/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `result` |
 | `/hourly-rate/` | `hourly-rate` | `result` | `hourly_rate_tool` | `result` |
 | `/1099-checker/` | `1099-checker` | `result` | `1099_checker_tool` | `result` |
+| `/faq/` | `faq_2027q1` | `footer` | `faq_2027q1` | `faq_cta` |
 
-`utm_source=webtool` on every CTA; `utm_medium=referral` on the hub and the four calculators, `utm_medium=cta` on `/1099-checker/`. Every Gumroad CTA is a real `href` in the static HTML (with `target="_blank" rel="noopener"`), so the buttons work even before any script runs; the page scripts only re-validate the URL and unhide elements.
+`utm_source=webtool` on every CTA; `utm_medium=referral` on the hub and the four calculators, `utm_medium=cta` on `/1099-checker/` and `/faq/`. Every Gumroad CTA is a real `href` in the static HTML (with `target="_blank" rel="noopener"`), so the buttons work even before any script runs; the page scripts only re-validate the URL and unhide elements.
 
 `cta-track.js` (plain vanilla JS, loaded locally by every page with `defer`) listens for clicks in the capture phase and, when a CTA link is clicked:
 
@@ -65,6 +67,6 @@ JSON.parse(localStorage.getItem('yoolab_cta_counts_v1') || '{}')
 
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists all six live HTTPS URLs (hub + five tools) with `lastmod` `2026-12-21`, no trailing-slash mismatch against canonical URLs, and no extra parameters.
+- `sitemap.xml` lists all seven live HTTPS URLs (hub, five tools and FAQ) with `lastmod` `2026-12-21`, no trailing-slash mismatch against canonical URLs, and no extra parameters.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolab-studio.github.io/yoolab-tools/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.

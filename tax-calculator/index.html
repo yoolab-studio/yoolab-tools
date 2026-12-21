@@ -509,6 +509,19 @@
       display: none !important;
     }
 
+    .faq-hint {
+      margin: 16px 2px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .faq-hint a {
+      color: var(--primary);
+      font-weight: 600;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
     .cta-text strong {
       display: block;
       font-size: 0.92rem;
@@ -598,6 +611,7 @@
       <a href="../tax-calculator/" aria-current="page">Tax Calc</a>
       <a href="../hourly-rate/">Hourly Rate</a>
       <a href="../1099-checker/">1099 Check</a>
+      <a href="../faq/">FAQ</a>
     </div>
   </div>
 </div>
@@ -722,6 +736,8 @@
           <button type="button" id="copyBtn" class="btn-secondary">Copy Summary</button>
           <span id="copyStatus" class="copy-status">Copied to clipboard</span>
         </div>
+
+        <p class="faq-hint">When is the next estimated tax payment due? <a href="../faq/#q3">Read Q3 of the 2027 Q1 FAQ →</a></p>
 
         <div id="gumroadCta" class="cta-box">
           <div class="cta-text">
