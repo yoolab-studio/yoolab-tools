@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 IRS Mileage Deduction Calculator (72.5¢/76¢) | YooLab</title>
+  <meta name="description" content="Calculate your 2026 business mileage deduction with the split IRS rates — 72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec — for Schedule C. Free, no sign-up.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/mileage-deduction/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YooLab Studio">
+  <meta property="og:title" content="2026 IRS Mileage Deduction Calculator (72.5¢/76¢) | YooLab">
+  <meta property="og:description" content="Calculate your 2026 business mileage deduction with the split IRS rates — 72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec — for Schedule C. Free, no sign-up.">
+  <meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/mileage-deduction/">
+  <meta property="og:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YooLab Studio free freelance calculators: Get Paid, Late Fee, Tax Calculator, and Hourly Rate preview cards">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 IRS Mileage Deduction Calculator (72.5¢/76¢) | YooLab">
+  <meta name="twitter:description" content="Calculate your 2026 business mileage deduction with the split IRS rates — 72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec — for Schedule C. Free, no sign-up.">
+  <meta name="twitter:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are there two IRS business mileage rates for 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The IRS increased the 2026 standard business mileage rate mid-year: 72.5 cents per mile applies to business miles driven January 1 through June 30, 2026, and 76 cents per mile applies to miles driven July 1 through December 31, 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do freelancers report standard mileage deductions on 2026 taxes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sole proprietors and 1099 freelancers typically report business vehicle deductions on Schedule C (Form 1040), Line 9 (Car and truck expenses), along with mileage details in Part IV."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need trip dates to claim the 76-cent second-half rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because the rate changed on July 1, 2026, your mileage log must separate first-half and second-half trip dates so each period is multiplied by its applicable IRS rate."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ec;
+      --primary: #0f4c5c;
+      --primary-hover: #0a3642;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 26px 18px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero { margin-bottom: 22px; }
+
+    .hero h1 {
+      font-size: clamp(1.48rem, 3.2vw, 2.02rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .suffix {
+      position: absolute;
+      right: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 11px 52px 11px 13px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .rate-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .rate-pill {
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    .input-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .privacy-note { font-size: 0.75rem; color: var(--muted); }
+
+    .hero-metric {
+      background: linear-gradient(135deg, #0f4c5c 0%, #146373 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .hero-metric .m-label {
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+
+    .hero-metric .m-value {
+      font-size: clamp(1.85rem, 4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 3px 0;
+    }
+
+    .hero-metric .m-sub {
+      font-size: 0.86rem;
+      opacity: 0.93;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+    }
+
+    .tile.good {
+      background: var(--accent-soft);
+      border-color: #a7f3d0;
+    }
+
+    .tile.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+    }
+
+    .tile .t-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .tile .t-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tile.good .t-value { color: var(--accent); }
+    .tile.warn .t-value { color: var(--warn); }
+
+    .tile .t-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .summary-box {
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: var(--surface-alt); }
+
+    .copy-msg {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-msg.show { opacity: 1; }
+
+    .cta-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cta-box[hidden] { display: none !important; }
+
+    .cta-copy strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .cta-copy span {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 17px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover { background: var(--primary-hover); }
+
+    .faq { margin-top: 26px; }
+
+    .faq h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+/* YooLab shared mini navigation */
+.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
+.yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
+.yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a[aria-current="page"]{font-weight:800}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+.cta-copy .first10{display:block;margin-top:4px;font-size:.84rem;font-weight:600;color:var(--primary)}
+.cta-copy .first10 strong{display:inline;font-size:inherit;margin:0;color:inherit}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 IRS Mileage Deduction Calculator (72.5¢/76¢) | YooLab", "url": "https://yoolab-studio.github.io/yoolab-tools/mileage-deduction/", "description": "Calculate your 2026 business mileage deduction with the split IRS rates — 72.5¢/mi Jan–Jun, 76¢/mi Jul–Dec — for Schedule C. Free, no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolab-studio.github.io/yoolab-tools/"}}</script>
+</head>
+<body>
+<div class="yl-nav" role="navigation" aria-label="YooLab free tools">
+  <div class="yl-nav-in">
+    <a class="yl-brand" href="../">YooLab Studio</a>
+    <div class="yl-links">
+      <a href="../">All Tools</a>
+      <a href="../get-paid/">Get Paid</a>
+      <a href="../late-fee/">Late Fee</a>
+      <a href="../tax-calculator/">Tax Calc</a>
+      <a href="../hourly-rate/">Hourly Rate</a>
+      <a href="../1099-checker/">1099 Check</a>
+      <a href="../safe-harbor/">Safe Harbor</a>
+      <a href="../1099-k-reconciler/">1099-K Recon</a>
+      <a href="../mileage-deduction/" aria-current="page">Mileage</a>
+      <a href="../faq/">FAQ</a>
+    </div>
+  </div>
+</div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>YooLab Studio</span>
+      </a>
+      <span class="badge">Free Schedule C Tool · Offline · No Login</span>
+    </header>
+
+    <section class="hero">
+      <h1>2026 IRS Split Mileage Deduction Calculator (72.5¢ vs 76¢)</h1>
+      <p>Preparing your 2026 Schedule C in Q1 2027? Enter your Jan–Jun and Jul–Dec business miles separately to calculate your exact IRS standard mileage deduction and estimated tax savings.</p>
+    </section>
+
+    <main class="grid">
+      <section class="card" aria-label="Mileage Inputs">
+        <h2 class="card-title">1. Your 2026 Business Miles</h2>
+
+        <div class="rate-pill-row" aria-label="2026 IRS Standard Business Mileage Rates">
+          <span class="rate-pill">H1 (Jan 1 – Jun 30): $0.725 / mi</span>
+          <span class="rate-pill">H2 (Jul 1 – Dec 31): $0.760 / mi</span>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="h1Miles">Jan – Jun 2026 Business Miles</label>
+            <span class="hint">Client visits, errands, site work</span>
+          </div>
+          <div class="input-box">
+            <input id="h1Miles" type="number" min="0" step="10" value="3200" inputmode="decimal" />
+            <span class="suffix">mi</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="h2Miles">Jul – Dec 2026 Business Miles</label>
+            <span class="hint">Higher 76¢/mi second-half rate</span>
+          </div>
+          <div class="input-box">
+            <input id="h2Miles" type="number" min="0" step="10" value="3800" inputmode="decimal" />
+            <span class="suffix">mi</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="taxRate">Combined Marginal Tax Rate</label>
+            <span class="hint">Federal + state + self-employment</span>
+          </div>
+          <div class="input-box">
+            <input id="taxRate" type="number" min="0" max="60" step="1" value="30" inputmode="decimal" />
+            <span class="suffix">%</span>
+          </div>
+          <div class="presets" aria-label="Marginal tax rate presets">
+            <button type="button" class="preset-btn" data-rate="25">25% (Lower bracket)</button>
+            <button type="button" class="preset-btn active" data-rate="30">30% (Typical US solo)</button>
+            <button type="button" class="preset-btn" data-rate="37">37% (Higher / state tax)</button>
+          </div>
+        </div>
+
+        <div class="input-footer">
+          <button type="button" id="resetBtn" class="reset-btn">Reset defaults</button>
+          <span class="privacy-note">Calculated locally · zero tracking.</span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Deduction Results" aria-live="polite">
+        <h2 class="card-title">2. Schedule C Mileage Deduction Summary</h2>
+
+        <div class="hero-metric">
+          <div class="m-label">Total 2026 Business Mileage Deduction</div>
+          <div id="totalDeduction" class="m-value">$5,208.00</div>
+          <div id="totalMilesLine" class="m-sub">7,000 total business miles · +$133.00 extra from the H2 rate hike</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="tile">
+            <div class="t-label">H1 (Jan–Jun)</div>
+            <div id="h1Deduction" class="t-value">$2,320.00</div>
+            <div id="h1Sub" class="t-sub">3,200 mi × $0.725</div>
+          </div>
+
+          <div class="tile warn">
+            <div class="t-label">H2 (Jul–Dec)</div>
+            <div id="h2Deduction" class="t-value">$2,888.00</div>
+            <div id="h2Sub" class="t-sub">3,800 mi × $0.760</div>
+          </div>
+
+          <div class="tile good">
+            <div class="t-label">Est. Tax Savings</div>
+            <div id="taxSavings" class="t-value">$1,562.40</div>
+            <div id="taxRateSub" class="t-sub">At 30% marginal rate</div>
+          </div>
+        </div>
+
+        <div id="summaryBox" class="summary-box"></div>
+
+        <div class="btn-row">
+          <button type="button" id="copyBtn" class="btn-copy">Copy Schedule C Summary</button>
+          <span id="copyMsg" class="copy-msg">Copied to clipboard</span>
+        </div>
+
+        <div id="gumroadCta" class="cta-box" hidden>
+          <div class="cta-copy">
+            <strong id="ctaHeadline">Keep $1,562+ in your pocket in 2027 — log every deduction & quarterly tax in one sheet</strong>
+            <span>2027 Freelance Income, Expense & Tax Tracker (Excel + Google Sheets, Clean & Demo).</span>
+            <span class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></span>
+          </div>
+          <a id="gumroadLink" class="btn-cta" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=mileage_deduction_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="mileage-deduction" data-cta-placement="result" data-cta-campaign="mileage_deduction_tool">Open 2027 Tracker →</a>
+        </div>
+      </section>
+    </main>
+
+    <section class="faq" aria-label="Frequently Asked Questions">
+      <h2>2026 Split Mileage Rate — Quick Answers</h2>
+      <details>
+        <summary>Why can't I multiply my full-year 2026 miles by one single rate?</summary>
+        <p>The IRS raised the standard business mileage rate mid-year from 72.5¢/mile (Jan 1 – Jun 30, 2026) to 76¢/mile (Jul 1 – Dec 31, 2026). Using a single flat 72.5¢ rate underclaims your second-half deduction.</p>
+      </details>
+      <details>
+        <summary>Can I claim both standard mileage and actual gas/repair receipts?</summary>
+        <p>No. For a given vehicle, you choose either the standard mileage rate or actual expenses (fuel, maintenance, insurance, depreciation). Tolls and business parking fees can generally be added separately.</p>
+      </details>
+      <details>
+        <summary>What records should I keep for Schedule C Part IV?</summary>
+        <p>Keep a dated mileage log showing trip date, destination, business purpose, and miles driven, plus total odometer miles for the year (business, commuting, and personal).</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>© YooLab Studio · Built for US freelancers & Schedule C filers.</span>
+      <span>Estimate only, not tax or legal advice. Verify your final return with a qualified CPA or IRS guidance.</span>
+    </footer>
+  </div>
+
+  <script>
+    const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+
+    (function () {
+      const H1_RATE = 0.725;
+      const H2_RATE = 0.760;
+
+      const h1Input = document.getElementById("h1Miles");
+      const h2Input = document.getElementById("h2Miles");
+      const taxRateInput = document.getElementById("taxRate");
+      const presetBtns = document.querySelectorAll(".preset-btn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const totalDeductionEl = document.getElementById("totalDeduction");
+      const totalMilesLineEl = document.getElementById("totalMilesLine");
+      const h1DeductionEl = document.getElementById("h1Deduction");
+      const h1SubEl = document.getElementById("h1Sub");
+      const h2DeductionEl = document.getElementById("h2Deduction");
+      const h2SubEl = document.getElementById("h2Sub");
+      const taxSavingsEl = document.getElementById("taxSavings");
+      const taxRateSubEl = document.getElementById("taxRateSub");
+      const summaryBoxEl = document.getElementById("summaryBox");
+
+      const copyBtn = document.getElementById("copyBtn");
+      const copyMsg = document.getElementById("copyMsg");
+      const gumroadCta = document.getElementById("gumroadCta");
+      const gumroadLink = document.getElementById("gumroadLink");
+      const ctaHeadline = document.getElementById("ctaHeadline");
+
+      let latestSummary = "";
+
+      function fmtUSD(n, decimals) {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }).format(Number.isFinite(n) ? n : 0);
+      }
+
+      function fmtNum(n) {
+        return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(Number.isFinite(n) ? n : 0);
+      }
+
+      function clamp(val, min, max) {
+        const num = parseFloat(val);
+        if (!Number.isFinite(num)) return min;
+        if (num < min) return min;
+        if (typeof max === "number" && num > max) return max;
+        return num;
+      }
+
+      function initCta() {
+        const raw = typeof TRACKER_URL === "string" ? TRACKER_URL.trim() : "";
+        const valid = /^https:\/\/yoolabstudio\.gumroad\.com\/l\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/;
+        if (valid.test(raw)) {
+          const sep = raw.includes("?") ? "&" : "?";
+          gumroadLink.href = raw + sep + "utm_source=webtool&utm_medium=referral&utm_campaign=mileage_deduction_tool&utm_content=result";
+          gumroadCta.hidden = false;
+        } else {
+          gumroadCta.hidden = true;
+        }
+      }
+
+      function syncPresets(rate) {
+        presetBtns.forEach((b) => {
+          b.classList.toggle("active", Math.abs(parseFloat(b.dataset.rate) - rate) < 0.001);
+        });
+      }
+
+      function calculate() {
+        const h1 = clamp(h1Input.value, 0);
+        const h2 = clamp(h2Input.value, 0);
+        const rate = clamp(taxRateInput.value, 0, 60);
+
+        syncPresets(rate);
+
+        const h1Ded = h1 * H1_RATE;
+        const h2Ded = h2 * H2_RATE;
+        const totalMiles = h1 + h2;
+        const totalDed = h1Ded + h2Ded;
+        const extraFromH2 = h2 * (H2_RATE - H1_RATE);
+        const estSavings = totalDed * (rate / 100);
+
+        totalDeductionEl.textContent = fmtUSD(totalDed, 2);
+        totalMilesLineEl.textContent =
+          fmtNum(totalMiles) + " total business miles · +" + fmtUSD(extraFromH2, 2) + " extra from the Jul–Dec rate hike";
+        h1DeductionEl.textContent = fmtUSD(h1Ded, 2);
+        h1SubEl.textContent = fmtNum(h1) + " mi × $0.725";
+        h2DeductionEl.textContent = fmtUSD(h2Ded, 2);
+        h2SubEl.textContent = fmtNum(h2) + " mi × $0.760";
+        taxSavingsEl.textContent = fmtUSD(estSavings, 2);
+        taxRateSubEl.textContent = "At " + rate + "% marginal rate";
+
+        ctaHeadline.textContent =
+          "Keep " + fmtUSD(estSavings, 0) + "+ in your pocket in 2027 — log every deduction & quarterly tax in one sheet";
+
+        latestSummary = [
+          "2026 Schedule C Split Mileage Summary (YooLab Studio)",
+          "Jan 1 – Jun 30, 2026: " + fmtNum(h1) + " mi × $0.725 = " + fmtUSD(h1Ded, 2),
+          "Jul 1 – Dec 31, 2026: " + fmtNum(h2) + " mi × $0.760 = " + fmtUSD(h2Ded, 2),
+          "Total 2026 Business Miles: " + fmtNum(totalMiles) + " mi",
+          "Total Standard Mileage Deduction: " + fmtUSD(totalDed, 2),
+          "Estimated Tax Savings (" + rate + "%): " + fmtUSD(estSavings, 2),
+          "(Estimate only, not tax or legal advice.)"
+        ].join("\n");
+
+        summaryBoxEl.textContent = latestSummary;
+      }
+
+      [h1Input, h2Input, taxRateInput].forEach((el) => el.addEventListener("input", calculate));
+
+      presetBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          taxRateInput.value = b.dataset.rate;
+          calculate();
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        h1Input.value = "3200";
+        h2Input.value = "3800";
+        taxRateInput.value = "30";
+        calculate();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const done = () => {
+          copyMsg.classList.add("show");
+          setTimeout(() => copyMsg.classList.remove("show"), 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestSummary).then(done).catch(() => {
+            fallbackCopy(latestSummary);
+            done();
+          });
+        } else {
+          fallbackCopy(latestSummary);
+          done();
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      initCta();
+      calculate();
+    })();
+  </script>
+<script src="../cta-track.js" defer></script>
+</body>
+</html>

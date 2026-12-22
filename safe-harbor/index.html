@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Harbor Calculator: Avoid Underpayment Penalty | YooLab</title>
+<meta name="description" content="Behind on quarterly taxes? Enter four numbers to see the smallest payment that avoids the IRS underpayment penalty by Jan 15, 2027. Free, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yoolab-studio.github.io/yoolab-tools/safe-harbor/">
+<meta name="theme-color" content="#14213d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:title" content="Safe Harbor Calculator: Avoid Underpayment Penalty | YooLab">
+<meta property="og:description" content="Behind on quarterly taxes? Enter four numbers to see the smallest payment that avoids the IRS underpayment penalty by Jan 15, 2027. Free, no sign-up.">
+<meta property="og:url" content="https://yoolab-studio.github.io/yoolab-tools/safe-harbor/">
+<meta property="og:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio free freelance calculators: Get Paid, Late Fee, Tax Calculator, and Hourly Rate preview cards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safe Harbor Calculator: Avoid Underpayment Penalty | YooLab">
+<meta name="twitter:description" content="Behind on quarterly taxes? Enter four numbers to see the smallest payment that avoids the IRS underpayment penalty by Jan 15, 2027. Free, no sign-up.">
+<meta name="twitter:image" content="https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314213d'/%3E%3Cpath d='M7 19h18M7 24h18' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 10h11' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much estimated tax do I need to pay by January 15, 2027?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Enough that your 2026 withholding and estimated payments add up to the smaller of 90% of your 2026 tax or 100% of your 2025 tax. If your 2025 adjusted gross income was over $150,000 ($75,000 if married filing separately), use 110% of your 2025 tax instead." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the safe harbor rule for estimated taxes?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It is the amount the IRS treats as enough. Pay at least that much on time and there is no underpayment penalty, even if you owe more when you file. You pay the rest with your return." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still owe tax in April if I meet the safe harbor?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often, yes. The safe harbor only removes the penalty. If your income grew, the difference between what you paid and your actual tax is due with your return by April 15, 2027." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I missed an earlier quarterly payment?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Catching up by January 15 covers the last installment. The penalty is worked out for each installment separately, so one that was late or short can still cost you for the months it went unpaid. Paying sooner keeps that smaller. If most of your income came late in the year, the annualized method on Form 2210 can reduce it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I skip the January 15 payment if I file early?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. If you file your 2026 return by February 1, 2027 and pay the full balance with it, you don't have to make the January 15 payment." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I owed no tax last year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Then no estimated payments are required this year, as long as you were a US citizen or resident for the whole of last year and that return covered 12 months." }
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --ink: #14213d;
+  --ink-2: #47546b;
+  --desk: #e9f0ea;
+  --paper: #ffffff;
+  --rule: #c5d5ca;
+  --rule-soft: #dfe9e2;
+  --line: #7c8f85;
+  --ok: #1b6b57;
+  --late: #b3261e;
+  --hatch: repeating-linear-gradient(135deg, #fff 0 3px, #9aa9b8 3px 4px);
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--sans); }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; padding-top: 22px; }
+.brand { font: 600 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .9375rem; }
+.masthead nav a[aria-current] { text-decoration: none; font-weight: 600; }
+
+.intro { padding: 36px 0 28px; max-width: 42rem; }
+h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif); letter-spacing: -.01em; }
+.intro p { margin: 0; font-size: 1.0625rem; color: var(--ink-2); }
+h2 { margin: 0; font: 600 1.25rem/1.25 var(--serif); }
+
+.sheet { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--ink); }
+.calc { display: grid; }
+.pane { padding: 24px 20px; min-width: 0; }
+.summary { border-top: 1px solid var(--rule); }
+.pane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; min-height: 36px; margin-bottom: 16px; }
+.pane-head div { display: flex; gap: 14px; }
+.linkbtn { white-space: nowrap; background: none; border: 0; padding: 6px 2px; font: inherit; font-size: .9375rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Which payment */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
+.choice { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; font-size: .9375rem; }
+.choice input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); }
+
+/* Amount fields */
+.fields { margin-top: 18px; padding-top: 2px; border-top: 1px solid var(--rule-soft); }
+.field { margin-top: 18px; }
+.field > label:not(.choice) { display: block; margin-bottom: 4px; font-size: .9375rem; font-weight: 600; }
+.field > .choice { margin-top: 8px; }
+.affix { display: flex; align-items: stretch; max-width: 16rem; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+.affix.invalid { border-color: var(--late); }
+.affix > span { display: flex; align-items: center; padding-left: 12px; color: var(--ink-2); }
+.affix input { width: 100%; min-height: 42px; padding: 10px 12px 10px 6px; font: inherit; font-size: 1rem; color: var(--ink); border: 0; background: transparent; }
+.affix input:focus-visible { outline: 0; }
+.affix:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hint { margin: 6px 0 0; font-size: .8125rem; color: var(--ink-2); }
+.err { margin: 6px 0 0; font-size: .8125rem; color: var(--late); }
+
+/* The two tests: the shorter bar is the target */
+.tests { display: grid; gap: 14px; margin: 4px 0 6px; }
+.test { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 12px; font-size: .875rem; color: var(--ink-2); }
+.test .amt { font: 600 1rem/1.2 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.test .track { grid-column: 1 / -1; height: 14px; background: #fff; border: 1px solid var(--ink); }
+.test .track i { display: block; width: 0; height: 100%; background: var(--hatch); }
+.test.win .name { font-weight: 600; color: var(--ink); }
+.test.win .track i { background: var(--ink); }
+
+.ledger { margin: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.row dt { font-size: .9375rem; color: var(--ink-2); }
+.row dd { margin: 0; text-align: right; font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.row dd.sub { grid-column: 1 / -1; text-align: left; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-2); }
+.row dd.sub:empty { display: none; }
+.row.total { grid-template-columns: minmax(0, 1fr); padding: 16px 0 0; border-top: 3px double var(--ink); border-bottom: 0; }
+.row.total dt { font-weight: 600; color: var(--ink); }
+.row.total dd { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1.1; }
+.takeaway { margin: 14px 0 0; font-size: .9375rem; }
+.after { margin: 10px 0 0; font-size: .875rem; color: var(--ink-2); }
+.countdown { margin: 10px 0 0; font-size: .875rem; font-weight: 600; }
+.countdown.past { color: var(--late); }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
+.btn { min-height: 44px; padding: 12px 18px; font: 600 1rem/1.2 var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.btn:hover { background: #0c1630; }
+.copied { font-size: .875rem; color: var(--ok); }
+.fine { margin: 14px 0 0; font-size: .8125rem; color: var(--ink-2); }
+
+/* Product link: hidden by the script if TRACKER_URL is not a YooLab Gumroad link */
+.cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; }
+.cta h2 { color: #fff; }
+.cta p { margin: 6px 0 0; max-width: 38rem; color: #d5dbe7; }
+.cta .offer { color: #fff; font-weight: 600; }
+.cta a { display: inline-block; padding: 13px 18px; font-weight: 600; color: var(--ink); background: #fff; border-radius: 3px; text-decoration: none; }
+.cta a:hover { background: var(--desk); }
+.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.notes { max-width: 44rem; padding: 12px 0 0; }
+.notes h2 { margin: 28px 0 8px; }
+.notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
+.notes p { margin: 0 0 12px; color: var(--ink-2); }
+
+.foot { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
+.foot p { margin: 0 0 6px; }
+
+@media (min-width: 980px) {
+  .calc { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pane { padding: 32px; }
+  .summary { border-top: 0; border-left: 1px solid var(--rule); }
+  .summary-inner { position: sticky; top: 20px; }
+  .cta { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; }
+}
+/* YooLab shared mini navigation */
+.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
+.yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
+.yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a[aria-current="page"]{font-weight:800}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Safe Harbor Calculator: Avoid Underpayment Penalty | YooLab", "url": "https://yoolab-studio.github.io/yoolab-tools/safe-harbor/", "description": "Behind on quarterly taxes? Enter four numbers to see the smallest payment that avoids the IRS underpayment penalty by Jan 15, 2027. Free, no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolab-studio.github.io/yoolab-tools/"}}</script>
+</head>
+<body>
+<div class="yl-nav" role="navigation" aria-label="YooLab free tools">
+  <div class="yl-nav-in">
+    <a class="yl-brand" href="../">YooLab Studio</a>
+    <div class="yl-links">
+      <a href="../">All Tools</a>
+      <a href="../get-paid/">Get Paid</a>
+      <a href="../late-fee/">Late Fee</a>
+      <a href="../tax-calculator/">Tax Calc</a>
+      <a href="../hourly-rate/">Hourly Rate</a>
+      <a href="../1099-checker/">1099 Check</a>
+      <a href="../safe-harbor/" aria-current="page">Safe Harbor</a>
+      <a href="../1099-k-reconciler/">1099-K Recon</a>
+      <a href="../mileage-deduction/">Mileage</a>
+      <a href="../faq/">FAQ</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <a class="brand" href="../">YooLab Studio</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>How much estimated tax do I need to pay?</h1>
+      <p>The last estimated payment for 2026 is due January 15, 2027. You avoid the underpayment penalty by paying the smaller of 90% of this year's tax or 100% of last year's. Enter four numbers to see your target and what is left to pay.</p>
+    </div>
+
+    <noscript><p>Turn on JavaScript to use the calculator. The rules it applies are explained further down this page.</p></noscript>
+
+    <div class="sheet">
+      <div class="calc">
+
+        <form class="pane" id="form" novalidate autocomplete="off">
+          <div class="pane-head">
+            <h2>Your numbers</h2>
+            <div>
+              <button type="button" class="linkbtn" id="example">Use example</button>
+              <button type="button" class="linkbtn" id="clear">Clear</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Which payment are you working out?</legend>
+            <label class="choice"><input type="radio" name="plan" value="y2026" checked><span>Last payment for 2026, due January 15, 2027</span></label>
+            <label class="choice"><input type="radio" name="plan" value="y2027"><span>First payment for 2027, due April 15, 2027</span></label>
+          </fieldset>
+
+          <div class="fields">
+            <div class="field">
+              <label for="prior" id="priorLabel">Total tax on your 2025 return</label>
+              <div class="affix"><span aria-hidden="true">$</span><input type="text" id="prior" inputmode="decimal" placeholder="0.00" aria-describedby="priorHint priorErr"></div>
+              <p class="err" id="priorErr" hidden>Enter a dollar amount, like 8000 or 8,000.00.</p>
+              <p class="hint" id="priorHint">Form 1040, line 24. Leave it blank if you did not file for 2025.</p>
+              <label class="choice"><input type="checkbox" id="high"><span id="highLabel">My 2025 adjusted gross income was over $150,000 ($75,000 if married filing separately)</span></label>
+            </div>
+
+            <div class="field">
+              <label for="cur" id="curLabel">Total tax you expect for 2026</label>
+              <div class="affix"><span aria-hidden="true">$</span><input type="text" id="cur" inputmode="decimal" placeholder="0.00" aria-describedby="curHint curErr"></div>
+              <p class="err" id="curErr" hidden>Enter a dollar amount, like 8000 or 8,000.00.</p>
+              <p class="hint" id="curHint">Income tax plus self-employment tax, before any payments. For a rough figure, use the <a href="../tax-calculator/">tax calculator</a>.</p>
+            </div>
+
+            <div>
+              <div class="field">
+                <label for="withheld" id="withheldLabel">Federal tax withheld in 2026</label>
+                <div class="affix"><span aria-hidden="true">$</span><input type="text" id="withheld" inputmode="decimal" placeholder="0.00" aria-describedby="withheldHint withheldErr"></div>
+                <p class="err" id="withheldErr" hidden>Enter a dollar amount, like 8000 or 8,000.00.</p>
+                <p class="hint" id="withheldHint">From a paycheck or other income. Leave it blank if none.</p>
+              </div>
+              <div class="field">
+                <label for="paid" id="paidLabel">Estimated payments already made for 2026</label>
+                <div class="affix"><span aria-hidden="true">$</span><input type="text" id="paid" inputmode="decimal" placeholder="0.00" aria-describedby="paidHint paidErr"></div>
+                <p class="err" id="paidErr" hidden>Enter a dollar amount, like 8000 or 8,000.00.</p>
+                <p class="hint" id="paidHint">What you sent for April, June and September, plus any 2025 refund you applied.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <section class="pane summary" aria-labelledby="summaryTitle">
+          <div class="summary-inner">
+            <div class="pane-head"><h2 id="summaryTitle">Your safe harbor target</h2></div>
+
+            <div class="tests" id="tests" role="img" aria-label="No amounts entered yet">
+              <div class="test" id="testCur"><span class="name">90% of your 2026 tax</span><span class="amt">—</span><div class="track"><i></i></div></div>
+              <div class="test" id="testPrior"><span class="name">100% of your 2025 tax</span><span class="amt">—</span><div class="track"><i></i></div></div>
+            </div>
+
+            <dl class="ledger" aria-live="polite">
+              <div class="row">
+                <dt>Target for the year</dt>
+                <dd id="targetOut">—</dd>
+                <dd class="sub" id="targetNote">Enter last year's tax or this year's estimate to start.</dd>
+              </div>
+              <div class="row">
+                <dt id="coveredLabel">Already covered</dt>
+                <dd id="coveredOut">—</dd>
+                <dd class="sub" id="coveredNote"></dd>
+              </div>
+              <div class="row total">
+                <dt id="dueLabel">Pay by January 15, 2027</dt>
+                <dd id="dueOut">—</dd>
+              </div>
+            </dl>
+            <p class="takeaway" id="takeaway" hidden></p>
+            <p class="after" id="after" hidden></p>
+            <p class="countdown" id="countdown" hidden></p>
+
+            <div class="copyrow">
+              <button type="button" class="btn" id="copyBtn">Copy summary</button>
+              <span class="copied" id="copyStatus" role="status"></span>
+            </div>
+            <label class="vh" for="summaryText">Summary text</label>
+            <textarea class="vh" id="summaryText" readonly tabindex="-1"></textarea>
+
+            <p class="fine" id="caveat">This covers the January installment. If an earlier 2026 installment was late or short, a penalty can still apply for those months.</p>
+            <p class="fine">Estimate only, not tax or legal advice.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <div>
+        <h2 id="ctaTitle">Have these numbers ready every quarter</h2>
+        <p>The Freelance Income, Expense &amp; Tax Tracker keeps your income and expenses in one place all year, so your next estimated payment starts from real numbers.</p>
+        <p class="offer" id="ctaNote" hidden></p>
+      </div>
+      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=safe_harbor_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="safe-harbor" data-cta-placement="result" data-cta-campaign="safe_harbor_tool">See the tracker on Gumroad</a>
+    </section>
+
+    <section class="notes">
+      <h2>Questions freelancers ask before January 15</h2>
+
+      <h3>How much estimated tax do I need to pay by January 15, 2027?</h3>
+      <p>Enough that your 2026 withholding and estimated payments add up to the smaller of 90% of your 2026 tax or 100% of your 2025 tax. If your 2025 adjusted gross income was over $150,000 ($75,000 if married filing separately), use 110% of your 2025 tax instead.</p>
+
+      <h3>What is the safe harbor rule for estimated taxes?</h3>
+      <p>It is the amount the IRS treats as enough. Pay at least that much on time and there is no underpayment penalty, even if you owe more when you file. You pay the rest with your return.</p>
+
+      <h3>Do I still owe tax in April if I meet the safe harbor?</h3>
+      <p>Often, yes. The safe harbor only removes the penalty. If your income grew, the difference between what you paid and your actual tax is due with your return by April 15, 2027.</p>
+
+      <h3>What if I missed an earlier quarterly payment?</h3>
+      <p>Catching up by January 15 covers the last installment. The penalty is worked out for each installment separately, so one that was late or short can still cost you for the months it went unpaid. Paying sooner keeps that smaller. If most of your income came late in the year, the annualized method on Form 2210 can reduce it.</p>
+
+      <h3>Can I skip the January 15 payment if I file early?</h3>
+      <p>Yes. If you file your 2026 return by February 1, 2027 and pay the full balance with it, you don't have to make the January 15 payment.</p>
+
+      <h3>What if I owed no tax last year?</h3>
+      <p>Then no estimated payments are required this year, as long as you were a US citizen or resident for the whole of last year and that return covered 12 months.</p>
+
+      <h2>What this calculator covers</h2>
+      <p>US federal estimated tax for individuals, using the general rule in Form 1040-ES. It leaves out refundable credits, the separate rules for farmers and fishers, nonresident filers, and state estimated taxes. Estimate only, not tax or legal advice.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>YooLab Studio. Everything stays in this tab, and nothing you type is uploaded.</p>
+  </footer>
+</div>
+
+<script>
+// Product link. The block is hidden unless this is a valid
+// https://yoolabstudio.gumroad.com/l/... URL. A discount link such as
+// .../l/<product>/FIRST10 is accepted too.
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+
+// Added to the link so Gumroad shows which tool sent the visit.
+const TRACKER_UTM = "utm_source=webtool&utm_medium=referral&utm_campaign=safe_harbor_tool&utm_content=result";
+
+// Optional one-line offer shown above the button. Leave empty for none,
+// and empty it again when the offer ends.
+const TRACKER_NOTE = "First 10 buyers: $6.99 (reg. $12) with code FIRST10";
+
+// US federal rules from the 2026 Form 1040-ES. Review these every tax year.
+const CURRENT_YEAR_SHARE = 0.90;      // 90% of this year's tax
+const PRIOR_YEAR_SHARE = 1.00;        // 100% of last year's tax
+const PRIOR_YEAR_SHARE_HIGH = 1.10;   // 110% if last year's AGI was over $150,000 ($75,000 MFS)
+const SMALL_BALANCE = 1000;           // no penalty if under this after withholding
+const PLANS = {
+  // share: the part of the year's target that must be in by this date.
+  y2026: { year: 2026, prior: 2025, due: "January 15, 2027", dueISO: "2027-01-15", share: 1, returnDue: "April 15, 2027" },
+  y2027: { year: 2027, prior: 2026, due: "April 15, 2027", dueISO: "2027-04-15", share: 0.25, later: "June 15 and September 15, 2027, and in mid-January 2028" }
+};
+
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form');
+  var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var FIELDS = ['prior', 'cur', 'withheld', 'paid'];
+
+  // Returns null for an empty field, NaN for something that is not an amount.
+  function parseAmount(value) {
+    var s = String(value == null ? '' : value).replace(/[$,\s]/g, '');
+    if (s === '') return null;
+    if (!/^\d*\.?\d*$/.test(s) || s === '.') return NaN;
+    return parseFloat(s);
+  }
+  function roundCents(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function pct(n) { return Math.round(n * 100) + '%'; }
+
+  function todayUTC() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function isoUTC(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function daysUntil(iso) { return Math.round((isoUTC(iso) - todayUTC()) / 86400000); }
+
+  // Once the January date has passed, start on the next payment instead.
+  function defaultPlan() { return daysUntil(PLANS.y2026.dueISO) < 0 ? 'y2027' : 'y2026'; }
+  function planKey() { return form.querySelector('input[name="plan"]:checked').value; }
+
+  // Field wording that depends on which payment is chosen.
+  function applyPlan() {
+    var key = planKey(), p = PLANS[key], first = key === 'y2027';
+    $('priorLabel').textContent = first ? 'Total tax for ' + p.prior : 'Total tax on your ' + p.prior + ' return';
+    $('priorHint').textContent = first
+      ? 'Form 1040, line 24, or your best estimate if you have not filed yet.'
+      : 'Form 1040, line 24. Leave it blank if you did not file for ' + p.prior + '.';
+    $('highLabel').textContent = 'My ' + p.prior + ' adjusted gross income was over $150,000 ($75,000 if married filing separately)';
+    $('curLabel').textContent = 'Total tax you expect for ' + p.year;
+    $('withheldLabel').textContent = first ? 'Federal tax you expect to have withheld in ' + p.year : 'Federal tax withheld in ' + p.year;
+    $('paidLabel').textContent = first ? 'Already paid toward ' + p.year : 'Estimated payments already made for ' + p.year;
+    $('paidHint').textContent = first
+      ? 'For example, a ' + p.prior + ' refund you applied to ' + p.year + '.'
+      : 'What you sent for April, June and September, plus any ' + p.prior + ' refund you applied.';
+    $('dueLabel').textContent = 'Pay by ' + p.due;
+    $('coveredLabel').textContent = first ? 'Counted toward this payment' : 'Already covered';
+    $('caveat').textContent = first
+      ? 'Four equal installments assume steady income through the year. Rework the numbers if your income changes.'
+      : 'This covers the January installment. If an earlier ' + p.year + ' installment was late or short, a penalty can still apply for those months.';
+  }
+
+  function readInputs() {
+    var v = { high: $('high').checked, bad: {} };
+    FIELDS.forEach(function (id) {
+      var n = parseAmount($(id).value);
+      v.bad[id] = Number.isNaN(n);
+      v[id] = v.bad[id] ? null : n;
+    });
+    return v;
+  }
+
+  // state: empty | pay | covered | small | noPrior
+  function compute(v, p) {
+    var r = { state: 'empty' };
+    var hasCur = v.cur != null, hasPrior = v.prior != null;
+    if (!hasCur && !hasPrior) return r;
+
+    r.priorShare = v.high ? PRIOR_YEAR_SHARE_HIGH : PRIOR_YEAR_SHARE;
+    r.testCur = hasCur ? roundCents(v.cur * CURRENT_YEAR_SHARE) : null;
+    r.testPrior = hasPrior ? roundCents(v.prior * r.priorShare) : null;
+    r.basis = r.testCur == null ? 'prior' : r.testPrior == null ? 'cur' : (r.testPrior <= r.testCur ? 'prior' : 'cur');
+    r.target = r.basis === 'prior' ? r.testPrior : r.testCur;
+    r.both = hasCur && hasPrior;
+
+    r.withheld = v.withheld || 0;
+    r.paid = v.paid || 0;
+    r.coveredWithheld = roundCents(r.withheld * p.share);
+    r.covered = roundCents(r.coveredWithheld + r.paid);
+    r.due = Math.max(0, roundCents(r.target * p.share - r.covered));
+
+    r.state = 'pay';
+    if (hasPrior && v.prior === 0) { r.state = 'noPrior'; r.due = 0; }
+    else if (hasCur && v.cur - r.withheld < SMALL_BALANCE) { r.state = 'small'; r.due = 0; }
+    else if (r.due === 0) { r.state = 'covered'; }
+
+    var open = r.state === 'pay' || r.state === 'covered';
+    // What is left after this payment.
+    r.atFiling = p.share === 1 && hasCur ? Math.max(0, roundCents(v.cur - r.withheld - r.paid - r.due)) : null;
+    r.laterEach = p.share < 1 && open ? Math.max(0, roundCents((r.target - r.withheld - r.paid - r.due) / 3)) : null;
+    return r;
+  }
+
+  function takeawayText(r, p, first) {
+    if (r.state === 'noPrior') {
+      return 'You had no tax for ' + p.prior + ', so no estimated payments are required for ' + p.year +
+        '. This holds if you were a US citizen or resident for all of ' + p.prior + ' and that return covered 12 months.';
+    }
+    if (r.state === 'small') {
+      return 'You expect to owe less than ' + money.format(SMALL_BALANCE).replace('.00', '') +
+        ' after withholding, so the underpayment penalty does not apply. No estimated payment is required.';
+    }
+    if (r.state === 'covered') {
+      return first
+        ? 'You have already covered the first installment. Nothing is due by ' + p.due + '.'
+        : 'You have already reached the target. No payment is needed by ' + p.due + ' to avoid the penalty.';
+    }
+    return first
+      ? 'Pay ' + money.format(r.due) + ' by ' + p.due + '. It is the first of four installments for ' + p.year + '.'
+      : 'Pay ' + money.format(r.due) + ' by ' + p.due + ' to reach your safe harbor target for ' + p.year + '.';
+  }
+
+  function afterText(r, p, first) {
+    if (first) {
+      return r.laterEach > 0 ? 'Then about ' + money.format(r.laterEach) + ' on each of ' + p.later + '.' : '';
+    }
+    if (r.atFiling == null) {
+      return r.state === 'pay' || r.state === 'covered'
+        ? 'Add your expected ' + p.year + ' tax to check whether 90% of it gives a lower target.' : '';
+    }
+    return r.atFiling > 0
+      ? 'Safe harbor stops the penalty, not the bill. About ' + money.format(r.atFiling) +
+        ' would still be due with your ' + p.year + ' return by ' + p.returnDue + '.'
+      : '';
+  }
+
+  function targetNoteText(r, p) {
+    var priorName = pct(r.priorShare) + ' of your ' + p.prior + ' tax';
+    var curName = pct(CURRENT_YEAR_SHARE) + ' of your ' + p.year + ' tax';
+    if (r.both) return (r.basis === 'prior' ? priorName : curName) + ' is the smaller test.';
+    if (r.basis === 'prior') return 'Based on your ' + p.prior + ' tax. No ' + p.year + ' estimate entered.';
+    return 'Based on your ' + p.year + ' estimate. No ' + p.prior + ' tax entered.';
+  }
+
+  function buildSummary(r, p, first) {
+    if (r.state === 'empty') return '';
+    var lines = [p.year + ' estimated tax check', 'Pay by ' + p.due + ': ' + money.format(r.due), ''];
+    lines.push('Target for the year: ' + money.format(r.target));
+    if (r.testCur != null) lines.push('- ' + pct(CURRENT_YEAR_SHARE) + ' of ' + p.year + ' tax: ' + money.format(r.testCur));
+    if (r.testPrior != null) lines.push('- ' + pct(r.priorShare) + ' of ' + p.prior + ' tax: ' + money.format(r.testPrior));
+    lines.push((first ? 'Counted toward this payment: ' : 'Already covered: ') + money.format(r.covered));
+    lines.push('', takeawayText(r, p, first));
+    var after = afterText(r, p, first);
+    if (after) lines.push(after);
+    lines.push('', 'US federal rules. Estimate only, not tax or legal advice.');
+    return lines.join('\n');
+  }
+
+  function setTest(id, name, value, max, win) {
+    var el = $(id);
+    el.classList.toggle('win', win);
+    el.querySelector('.name').textContent = (win ? 'Your target: ' : '') + name;
+    el.querySelector('.amt').textContent = value == null ? '—' : money.format(value);
+    el.querySelector('i').style.width = value == null || max <= 0 ? '0' : Math.max(2, value / max * 100) + '%';
+  }
+
+  function render() {
+    var key = planKey(), p = PLANS[key], first = key === 'y2027';
+    var v = readInputs(), r = compute(v, p);
+
+    FIELDS.forEach(function (id) {
+      $(id).closest('.affix').classList.toggle('invalid', v.bad[id]);
+      $(id).setAttribute('aria-invalid', v.bad[id] ? 'true' : 'false');
+      $(id + 'Err').hidden = !v.bad[id];
+    });
+
+    var priorShare = v.high ? PRIOR_YEAR_SHARE_HIGH : PRIOR_YEAR_SHARE;
+    var curName = pct(CURRENT_YEAR_SHARE) + ' of your ' + p.year + ' tax';
+    var priorName = pct(priorShare) + ' of your ' + p.prior + ' tax';
+    var takeaway = $('takeaway'), after = $('after'), countdown = $('countdown');
+
+    if (r.state === 'empty') {
+      setTest('testCur', curName, null, 0, false);
+      setTest('testPrior', priorName, null, 0, false);
+      $('tests').setAttribute('aria-label', 'No amounts entered yet');
+      $('targetOut').textContent = $('coveredOut').textContent = $('dueOut').textContent = '—';
+      $('targetNote').textContent = "Enter last year's tax or this year's estimate to start.";
+      $('coveredNote').textContent = '';
+      takeaway.hidden = after.hidden = countdown.hidden = true;
+    } else {
+      var max = Math.max(r.testCur || 0, r.testPrior || 0);
+      setTest('testCur', curName, r.testCur, max, r.basis === 'cur');
+      setTest('testPrior', priorName, r.testPrior, max, r.basis === 'prior');
+      $('tests').setAttribute('aria-label',
+        curName + ': ' + (r.testCur == null ? 'not entered' : money.format(r.testCur)) + '. ' +
+        priorName + ': ' + (r.testPrior == null ? 'not entered' : money.format(r.testPrior)) + '. ' +
+        'The target is ' + money.format(r.target) + '.');
+
+      $('targetOut').textContent = money.format(r.target);
+      $('targetNote').textContent = targetNoteText(r, p);
+      $('coveredOut').textContent = money.format(r.covered);
+      $('coveredNote').textContent = first
+        ? 'A quarter of your withholding (' + money.format(r.coveredWithheld) + ') + ' + money.format(r.paid) + ' already paid'
+        : 'Withholding ' + money.format(r.withheld) + ' + estimated payments ' + money.format(r.paid);
+      $('dueOut').textContent = money.format(r.due);
+
+      takeaway.hidden = false;
+      takeaway.textContent = takeawayText(r, p, first);
+      var afterMsg = afterText(r, p, first);
+      after.hidden = !afterMsg;
+      after.textContent = afterMsg;
+
+      var days = daysUntil(p.dueISO);
+      countdown.hidden = r.state !== 'pay';
+      countdown.classList.toggle('past', days < 0);
+      countdown.textContent = days > 1 ? days + ' days left.' : days === 1 ? '1 day left.' : days === 0 ? 'Due today.'
+        : 'This date has passed. Pay as soon as you can. The penalty keeps growing until you do.';
+    }
+
+    $('summaryText').value = buildSummary(r, p, first);
+    $('copyStatus').textContent = '';
+  }
+
+  function reset(example) {
+    form.reset();
+    form.querySelector('input[name="plan"][value="' + (example ? 'y2026' : defaultPlan()) + '"]').checked = true;
+    if (example) FIELDS.forEach(function (id) { $(id).value = example[id] || ''; });
+    applyPlan();
+    render();
+  }
+
+  $('example').addEventListener('click', function () {
+    reset({ prior: '8,000', cur: '12,000', withheld: '', paid: '4,500' });
+  });
+  $('clear').addEventListener('click', function () { reset(); });
+  form.addEventListener('input', render);
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'plan') applyPlan();
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var box = $('summaryText'), status = $('copyStatus');
+    if (!box.value) { status.textContent = 'Enter at least one amount first.'; return; }
+    var done = function (ok) { status.textContent = ok ? 'Copied' : 'Copying is blocked in this browser.'; };
+    var fallback = function () {
+      box.focus(); box.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  // Product link: shown only for a real YooLab Gumroad product URL.
+  function trackerLink(value) {
+    try {
+      var u = new URL(value);
+      var ok = u.protocol === 'https:' && u.hostname === 'yoolabstudio.gumroad.com' &&
+        /^\/l\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?\/?$/.test(u.pathname);
+      if (!ok) return null;
+      if (TRACKER_UTM && !u.searchParams.has('utm_source')) {
+        new URLSearchParams(TRACKER_UTM).forEach(function (val, k) { u.searchParams.set(k, val); });
+      }
+      return u.href;
+    } catch (e) { return null; }
+  }
+  var link = trackerLink(TRACKER_URL);
+  if (link) {
+    $('ctaLink').href = link;
+    if (TRACKER_NOTE) { $('ctaNote').textContent = TRACKER_NOTE; $('ctaNote').hidden = false; }
+  } else {
+    $('cta').hidden = true;
+  }
+
+  reset();
+})();
+</script>
+<script src="../cta-track.js" defer></script>
+</body>
+</html>
