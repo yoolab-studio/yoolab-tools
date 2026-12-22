@@ -15,6 +15,16 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 Everything runs client-side; no data is uploaded. Tools link to the paid Freelance Income & Expense Tax Tracker on Gumroad.
 
+## Canonical product prices (confirmed 2026-12-22)
+
+| Product | Price |
+|---|---|
+| 1호 `2027 Minimal Planner` | `$7.99` |
+| 2호 `Freelance Income, Expense & Tax Set-Aside Tracker` | `$12` (`FIRST10` first 10 buyers: `$6.99`, applied automatically via `/l/hbizts/FIRST10`) |
+| 3호 `2027 Freelancer Kit` (bundle) | `$16` |
+
+All site CTAs point to `/l/hbizts/FIRST10?...` so the `$6.99` FIRST10 price applies automatically. No other price or discount code appears on these pages. `tax-calculator`, `1099-checker`, `faq` and `hourly-rate` carry the `.estimate-notice` banner; `late-fee` states the figures are an estimate, not legal advice.
+
 Published with GitHub Pages from the `main` branch.
 
 ## Meta / social tags (sharing and Search Console)

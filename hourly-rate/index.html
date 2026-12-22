@@ -116,6 +116,8 @@ button:disabled{cursor:default;opacity:.55}
 .cta h2{font-size:19px}
 .cta p{margin:5px 0 0;color:var(--dim);font-size:14px;max-width:60ch}
 .faq-hint{margin:14px 2px 0;font-size:14px;color:var(--dim)}.faq-hint a{color:var(--ink);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.estimate-notice{max-width:46rem;margin:0 0 20px;padding:11px 14px;border-radius:10px;background:#fef3c7;border:1px solid #fde68a;color:#7c3a06;font-size:.8438rem;line-height:1.45}
+.estimate-notice strong{color:#b45309;font-weight:800}
 #offer{display:block;background:var(--blue);color:white;text-align:center;padding:14px 12px;border-radius:11px;margin-top:16px;text-decoration:none;font-weight:620}
 #offer:hover{background:#173ca0}
 .method{border-top:1px solid var(--edge);margin-top:26px;color:var(--dim)}
@@ -174,6 +176,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
   <p>Set your take-home goal and see what to charge for your next freelance project.</p>
   <a href="#results" class="jump"><span id="summaryRate">View estimate</span> <span aria-hidden="true">↓</span></a>
  </div>
+ <p class="estimate-notice" role="note"><strong>Estimate only, not tax advice.</strong> Rate and quote results are planning estimates based on the numbers you enter. They do not calculate your actual tax liability or guarantee take-home pay.</p>
  <noscript>Enable JavaScript to calculate rates on your device.</noscript>
  <div class="layout">
   <form class="card" id="plan" novalidate autocomplete="off">
@@ -370,7 +373,7 @@ async function copy(which) {
 }
 plan.addEventListener('submit',e=>e.preventDefault());
 plan.addEventListener('input',refresh);
-plan.addEventListener('reset',()=>{ $('schedule').open=false;queueMicrotask(refresh); });
+plan.addEventListener('reset',()=>{ $('schedule').open=false;setTimeout(refresh,0); });
 for(const id of ['goal','cost']) {
   $(id).addEventListener('blur',()=>{const n=read(id); if(n!==null) $(id).value=units(n);});
 }
