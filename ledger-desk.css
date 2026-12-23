@@ -1,0 +1,33 @@
+/* YooLab Studio — shared "ledger desk" base for the desk-style calculators (1099-checker, safe-harbor, late-fee) */
+/* Shared rules extracted verbatim from the inline <style> blocks (7R, 2026-12-23, refactor/7r-shared-css).
+   Loaded before each page's remaining page-specific <style>; page :root tokens stay per page. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--sans); }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif); letter-spacing: -.01em; }
+.intro p { margin: 0; font-size: 1.0625rem; color: var(--ink-2); }
+h2 { margin: 0; font: 600 1.25rem/1.25 var(--serif); }
+.calc { display: grid; }
+.pane { padding: 24px 20px; min-width: 0; }
+.pane-head div { display: flex; gap: 14px; }
+.affix.invalid { border-color: var(--late); }
+.affix input:focus-visible { outline: 0; }
+.affix:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ledger { margin: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.row dt { font-size: .9375rem; color: var(--ink-2); }
+.row dd { margin: 0; text-align: right; font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
+.row dd.sub:empty { display: none; }
+.row.total dt { font-weight: 600; color: var(--ink); }
+.row.total dd { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1.1; }
+.btn:hover { background: #0c1630; }
+.copied { font-size: .875rem; color: var(--ok); }
+.cta h2 { color: #fff; }
+.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.notes h2 { margin: 28px 0 8px; }
+.notes p { margin: 0 0 12px; color: var(--ink-2); }
+.foot { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
+.foot p { margin: 0 0 6px; }
