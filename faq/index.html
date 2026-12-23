@@ -100,6 +100,7 @@ h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif);
 .yl-nav a[aria-current="page"]{font-weight:800}
 @media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
 </style>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -113,6 +114,9 @@ h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif);
       <a href="../tax-calculator/">Tax Calc</a>
       <a href="../hourly-rate/">Hourly Rate</a>
       <a href="../1099-checker/">1099 Check</a>
+      <a href="../safe-harbor/">Safe Harbor</a>
+      <a href="../1099-k-reconciler/">1099-K Recon</a>
+      <a href="../mileage-deduction/">Mileage</a>
       <a href="../faq/" aria-current="page">FAQ</a>
     </div>
   </div>
@@ -135,12 +139,12 @@ h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif);
     <article class="qa" id="q2">
       <span class="qnum">Question 2</span>
       <h2>If a client paid me under $2,000 in 2026 and didn’t send a 1099, do I still owe taxes?</h2>
-      <p>Yes. The $2,000 threshold only decides whether a client has to file a form; it has nothing to do with whether the payment is taxable. You report all of your self-employment income on Schedule C from your own records (invoices, bank deposits, payment app statements) even if no 1099 ever arrives, and you generally owe self-employment tax once net earnings reach $400. Payments by card or payment app are reported on Form 1099-K by the payment company instead: card processors report every amount, while payment apps and online marketplaces must report once payments on that platform total more than $20,000 and there are more than 200 transactions in a year. No form does not mean no tax. See what each client’s total means with the free <a href="../1099-checker/">1099-NEC checker</a> and estimate the tax on it with the <a href="../tax-calculator/">tax &amp; take-home calculator</a>.</p>
+      <p>Yes. The $2,000 threshold only decides whether a client has to file a form; it has nothing to do with whether the payment is taxable. You report all of your self-employment income on Schedule C from your own records (invoices, bank deposits, payment app statements) even if no 1099 ever arrives, and you generally owe self-employment tax once net earnings reach $400. Payments by card or payment app are reported on Form 1099-K by the payment company instead: card processors report every amount, while payment apps and online marketplaces must report once payments on that platform total more than $20,000 and there are more than 200 transactions in a year. No form does not mean no tax. See what each client’s total means with the free <a href="../1099-checker/">1099-NEC checker</a> and estimate the tax on it with the <a href="../tax-calculator/">tax &amp; take-home calculator</a>. If a payment app or card processor sent you a Form 1099-K, compare it with your bank deposits using the free <a href="../1099-k-reconciler/">1099-K vs bank deposits reconciler</a>.</p>
     </article>
     <article class="qa" id="q3">
       <span class="qnum">Question 3</span>
       <h2>When is the 2026 Q4 estimated tax payment due in early 2027 (and what about 2027 Q1)?</h2>
-      <p>The 2026 Q4 estimated tax payment (covering September 1 to December 31, 2026) is due Friday, January 15, 2027. The first 2027 estimated payment (covering January 1 to March 31, 2027) is due Thursday, April 15, 2027. If you file your 2026 return and pay the full balance by the filing deadline, you can skip the January 15 payment; the 2026 Form 1040-ES lists February 1, 2027 for that option. When a due date falls on a weekend or legal holiday, it moves to the next business day. You generally need to make estimated payments if you expect to owe $1,000 or more when you file. Work out your quarterly amount with the free <a href="../tax-calculator/">tax &amp; take-home calculator</a>.</p>
+      <p>The 2026 Q4 estimated tax payment (covering September 1 to December 31, 2026) is due Friday, January 15, 2027. The first 2027 estimated payment (covering January 1 to March 31, 2027) is due Thursday, April 15, 2027. If you file your 2026 return and pay the full balance by the filing deadline, you can skip the January 15 payment; the 2026 Form 1040-ES lists February 1, 2027 for that option. When a due date falls on a weekend or legal holiday, it moves to the next business day. You generally need to make estimated payments if you expect to owe $1,000 or more when you file. Work out your quarterly amount with the free <a href="../tax-calculator/">tax &amp; take-home calculator</a> and check the smallest payment that avoids the underpayment penalty with the <a href="../safe-harbor/">safe harbor estimated tax calculator</a>.</p>
     </article>
     <article class="qa" id="q4">
       <span class="qnum">Question 4</span>
@@ -150,7 +154,7 @@ h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif);
     <article class="qa" id="q5">
       <span class="qnum">Question 5</span>
       <h2>How much of each freelance payment should I set aside for taxes in 2027 Q1?</h2>
-      <p>Start with self-employment tax: 15.3% on 92.35% of your net self-employment profit (12.4% Social Security up to the annual wage base plus 2.9% Medicare), then add federal income tax for your bracket and any state or local tax. As a working rule of thumb for US freelancers, set aside about 25% in a lower bracket, 30% at middle incomes, and 35–40% at higher incomes or in high-tax states; the 0.9% additional Medicare tax starts above $200,000 single or $250,000 married filing jointly. A simple habit for 2027 Q1: move the set-aside into a separate savings account the day each payment lands, then recalculate once a quarter from real income and expenses. This is a planning estimate, not tax advice. Estimate your set-aside with the free <a href="../tax-calculator/">tax &amp; take-home calculator</a> and check that your rate covers it with the <a href="../hourly-rate/">hourly rate calculator</a>.</p>
+      <p>Start with self-employment tax: 15.3% on 92.35% of your net self-employment profit (12.4% Social Security up to the annual wage base plus 2.9% Medicare), then add federal income tax for your bracket and any state or local tax. As a working rule of thumb for US freelancers, set aside about 25% in a lower bracket, 30% at middle incomes, and 35–40% at higher incomes or in high-tax states; the 0.9% additional Medicare tax starts above $200,000 single or $250,000 married filing jointly. A simple habit for 2027 Q1: move the set-aside into a separate savings account the day each payment lands, then recalculate once a quarter from real income and expenses. This is a planning estimate, not tax advice. Estimate your set-aside with the free <a href="../tax-calculator/">tax &amp; take-home calculator</a> and check that your rate covers it with the <a href="../hourly-rate/">hourly rate calculator</a>. If you drive for work, total your deduction with the <a href="../mileage-deduction/">2026 mileage deduction calculator</a>.</p>
     </article>
     </section>
 
@@ -166,12 +170,12 @@ h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif);
     <section class="notes">
       <h2>Where these rules come from</h2>
       <p>Figures on this page follow IRS guidance published as of December 2026: the 2026 Instructions for Forms 1099-MISC and 1099-NEC (revised December 2026), Rev. Proc. 2026-35 for the 2027 reporting threshold, the 2026 Form 1040-ES and Publication 505 for estimated tax dates, and the $20,000 / 200-transaction threshold for payment apps and online marketplaces. State late-fee caps and state tax rules are set by each state.</p>
-      <p>Ready to check your own numbers? Start with the <a href="../1099-checker/">1099-NEC checker</a>, <a href="../tax-calculator/">tax &amp; take-home calculator</a> or <a href="../late-fee/">late fee calculator</a>, or see all <a href="../">free freelance tools</a>.</p>
+      <p>Ready to check your own numbers? Start with the <a href="../1099-checker/">1099-NEC checker</a>, <a href="../tax-calculator/">tax &amp; take-home calculator</a> or <a href="../late-fee/">late fee calculator</a>. For 2026 taxes also try the <a href="../safe-harbor/">safe harbor estimated tax calculator</a>, the <a href="../1099-k-reconciler/">1099-K vs bank deposits reconciler</a> and the <a href="../mileage-deduction/">2026 mileage deduction calculator</a> — or see all <a href="../">free freelance tools</a>.</p>
     </section>
   </main>
 
   <footer class="foot">
-    <p>YooLab Studio. Estimate only, not tax or legal advice. Everything stays in this tab, and nothing you type is uploaded.</p>
+    <p>YooLab Studio. Estimate only, not tax or legal advice. The numbers you type stay in this browser.</p>
   </footer>
 </div>
 

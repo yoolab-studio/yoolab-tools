@@ -169,6 +169,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
 @media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab", "url": "https://yoolabstudio.com/late-fee/", "description": "Client didn't pay on time? Find the due date from Net 7/15/30/60 terms, count days overdue, work out the late fee and total, and copy a polite reminder. Free, USD.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -182,6 +183,9 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
       <a href="../tax-calculator/">Tax Calc</a>
       <a href="../hourly-rate/">Hourly Rate</a>
       <a href="../1099-checker/">1099 Check</a>
+      <a href="../safe-harbor/">Safe Harbor</a>
+      <a href="../1099-k-reconciler/">1099-K Recon</a>
+      <a href="../mileage-deduction/">Mileage</a>
       <a href="../faq/">FAQ</a>
     </div>
   </div>
@@ -318,6 +322,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
     </div>
 
     <p class="faq-hint">Not sure what late fee your state allows? <a href="../faq/#q4">Read Q4 of the 2027 Q1 FAQ →</a></p>
+    <p class="faq-hint">Related free tools: <a href="../safe-harbor/">Safe Harbor</a> · <a href="../1099-k-reconciler/">1099-K Recon</a> · <a href="../mileage-deduction/">Mileage</a></p>
     <section class="cta" id="cta" aria-labelledby="ctaTitle">
       <div>
         <h2 id="ctaTitle">Used the free calculator?</h2>
@@ -339,7 +344,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
   </main>
 
   <footer class="foot">
-    <p>YooLab Studio. Calculations stay in this tab, and nothing you type is uploaded.</p>
+    <p>YooLab Studio. The numbers you type stay in this browser.</p>
     <p id="related" hidden></p>
   </footer>
 </div>
@@ -354,7 +359,10 @@ const HUB_URL = '../';
 
 // Other free tools to list in the footer. Leave the list empty to hide it.
 const RELATED_TOOLS = [
-  { label: 'Partial payment calculator and invoice reminder', url: '../get-paid/' }
+  { label: 'Partial payment calculator and invoice reminder', url: '../get-paid/' },
+  { label: 'Safe harbor estimated tax calculator', url: '../safe-harbor/' },
+  { label: '1099-K vs bank deposits reconciler', url: '../1099-k-reconciler/' },
+  { label: '2026 mileage deduction calculator', url: '../mileage-deduction/' }
 ];
 
 (function () {
