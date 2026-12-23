@@ -92,6 +92,9 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .footer-grid a{color:var(--ink-600)}
 .footer-legal{border-top:1px solid var(--line);margin-top:var(--space-10);padding-top:var(--space-6);font-size:var(--text-xs)}
+.footer-featured{margin:var(--space-3) 0 0;font-size:var(--text-xs);color:var(--ink-600)}
+.footer-featured a{color:var(--ink-600);text-decoration:underline;text-underline-offset:.18em}
+.footer-featured a:hover{color:var(--ink-900)}
 
 /* nav CTA contrast: keep white label on sage button (overrides .nav a) */
 .nav a.btn--primary{color:#fff;text-decoration:none}
