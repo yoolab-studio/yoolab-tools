@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Client paid late or only part of an invoice? Free browser calculators for balance due, late fees, tax take-home, and hourly rate. No sign-up, no upload.">
-<meta name="robots" content="index,follow">
-<title>Free Freelance Calculators: Late Fees, Partial Payments, Taxes &amp; Rates | YooLab</title>
+<title>Free Freelance Calculators &amp; Tax Tools | YooLab Studio</title>
+<meta name="description" content="Eight free browser calculators for U.S. freelancers: unpaid invoices, late fees, tax take-home, hourly rate, 1099s and mileage. No sign-up, no upload.">
 <link rel="canonical" href="https://yoolabstudio.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FAF8F5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YooLab Studio">
-<meta property="og:title" content="Free Freelance Calculators: Late Fees, Partial Payments, Taxes &amp; Rates | YooLab">
-<meta property="og:description" content="Client paid late or only part of an invoice? Free browser calculators for balance due, late fees, tax take-home, and hourly rate. No sign-up, no upload.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Freelance Calculators &amp; Tax Tools | YooLab Studio">
+<meta property="og:description" content="Eight free browser calculators for U.S. freelancers: unpaid invoices, late fees, tax take-home, hourly rate, 1099s and mileage. No sign-up, no upload.">
 <meta property="og:url" content="https://yoolabstudio.com/">
 <meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
 <meta property="og:image:type" content="image/png">
@@ -18,103 +20,295 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YooLab Studio free freelance calculators: Get Paid, Late Fee, Tax Calculator, and Hourly Rate preview cards">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Freelance Calculators: Late Fees, Partial Payments, Taxes &amp; Rates | YooLab">
-<meta name="twitter:description" content="Client paid late or only part of an invoice? Free browser calculators for balance due, late fees, tax take-home, and hourly rate. No sign-up, no upload.">
+<meta name="twitter:title" content="Free Freelance Calculators &amp; Tax Tools | YooLab Studio">
+<meta name="twitter:description" content="Eight free browser calculators for U.S. freelancers: unpaid invoices, late fees, tax take-home, hourly rate, 1099s and mileage. No sign-up, no upload.">
 <meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
-<style>
-:root{color-scheme:light;--ink:#153f39;--muted:#526d67;--pale:#f4f3ea;--paper:#fffefa;--line:#d4ded6;--gold:#f7cc78}
-*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-main{width:min(100% - 36px,925px);margin:0 auto;padding:32px 0}
-header,.brand,.tool-head,.go-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{justify-content:flex-start;gap:0;font-weight:760;letter-spacing:-.5px;font-size:19px}
-.mark{background:var(--ink);color:var(--gold);width:35px;height:35px;margin-right:9px;display:grid;place-items:center;border-radius:11px}
-header{padding-bottom:20px;border-bottom:1px solid #c8d3c9}
-.tiny{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.45px}
-h1{font:normal clamp(34px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin:31px 0 8px}
-p{margin:0}p.intro{color:var(--muted);font-size:17px}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:25px 0 16px}
-.tool{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:25px;min-width:0;color:inherit;text-decoration:none}
-a.tool{border-color:#b9cac1;box-shadow:0 1px 0 #c8d3c9}
-a.tool:hover,a.tool:focus-visible{border-color:#478577;text-decoration:none;outline:none;box-shadow:0 0 0 2px #478577}
-a.tool:focus-visible{outline:3px solid #bf782b;outline-offset:3px;box-shadow:none}
-a.tool h2{font:normal clamp(24px,3vw,32px)/1.15 Georgia,serif;letter-spacing:-.9px;margin:10px 0 8px}
-a.tool p{color:var(--muted);max-width:46em;font-size:15px;flex:1}
-.tag{align-self:flex-start;background:#153f39;color:var(--gold);border-radius:20px;font-size:12px;font-weight:700;padding:4px 11px;letter-spacing:.2px}
-.go-row{margin-top:16px;justify-content:flex-start}
-.go{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;border-radius:11px;padding:12px 16px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 14px;color:var(--muted);font-size:13px;border-top:1px solid #c8d3c9;margin-top:22px;padding-top:18px}
-.foot a{color:var(--ink);font-weight:650}
-.foot .primary{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;border-radius:10px;padding:8px 12px;text-decoration:none;margin-bottom:6px}
-.foot .alt{display:block;font-size:12px}
-.faq-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 6px;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;font-size:15px}
-.faq-link a{color:var(--ink);font-weight:700;text-underline-offset:3px}
-@media(max-width:735px){.tools{grid-template-columns:1fr;gap:14px;margin:19px 0 14px}.tool{padding:19px}.tiny{font-size:10px}main{padding:19px 0}header{padding-bottom:15px}h1{margin-top:23px}p.intro{font-size:15px}}
-@media(max-width:380px){header{gap:5px}.brand{font-size:16px}.tool{padding:15px}}
-</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "url": "https://yoolabstudio.com/", "name": "Free Freelance Calculators: Late Fees, Partial Payments, Taxes & Rates | YooLab", "description": "Client paid late or only part of an invoice? Free browser calculators for balance due, late fees, tax take-home, and hourly rate. No sign-up, no upload.", "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 9, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Partial payment & invoice reminder", "url": "https://yoolabstudio.com/get-paid/"}, {"@type": "ListItem", "position": 2, "name": "Late fee & due date calculator", "url": "https://yoolabstudio.com/late-fee/"}, {"@type": "ListItem", "position": 3, "name": "Tax & take-home calculator", "url": "https://yoolabstudio.com/tax-calculator/"}, {"@type": "ListItem", "position": 4, "name": "Hourly rate & quote calculator", "url": "https://yoolabstudio.com/hourly-rate/"}, {"@type": "ListItem", "position": 5, "name": "1099-NEC checker", "url": "https://yoolabstudio.com/1099-checker/"}, {"@type": "ListItem", "position": 6, "name": "Safe harbor estimated tax calculator", "url": "https://yoolabstudio.com/safe-harbor/"}, {"@type": "ListItem", "position": 7, "name": "1099-K vs bank deposits reconciler", "url": "https://yoolabstudio.com/1099-k-reconciler/"}, {"@type": "ListItem", "position": 8, "name": "2026 IRS mileage deduction calculator", "url": "https://yoolabstudio.com/mileage-deduction/"}, {"@type": "ListItem", "position": 9, "name": "2027 Q1 Freelancer Tax & Late Fee FAQ", "url": "https://yoolabstudio.com/faq/"}]}}</script>
+<link rel="stylesheet" href="editorial.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://yoolabstudio.com/#organization",
+      "name": "YooLab Studio",
+      "url": "https://yoolabstudio.com/",
+      "description": "Free browser calculators and practical digital templates for U.S. freelancers.",
+      "sameAs": [
+        "https://yoolabstudio.gumroad.com",
+        "https://github.com/yoolab-studio"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://yoolabstudio.com/#website",
+      "name": "YooLab Studio",
+      "url": "https://yoolabstudio.com/",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://yoolabstudio.com/#organization" }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://yoolabstudio.com/#page",
+      "url": "https://yoolabstudio.com/",
+      "name": "Free Freelance Calculators & Tax Tools | YooLab Studio",
+      "description": "Eight free browser calculators for U.S. freelancers: unpaid invoices, late fees, tax take-home, hourly rate, 1099s and mileage. No sign-up, no upload.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://yoolabstudio.com/#website" },
+      "publisher": { "@id": "https://yoolabstudio.com/#organization" },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 9,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Partial payment & invoice reminder", "url": "https://yoolabstudio.com/get-paid/" },
+          { "@type": "ListItem", "position": 2, "name": "Late fee & due date calculator", "url": "https://yoolabstudio.com/late-fee/" },
+          { "@type": "ListItem", "position": 3, "name": "Tax & take-home calculator", "url": "https://yoolabstudio.com/tax-calculator/" },
+          { "@type": "ListItem", "position": 4, "name": "Hourly rate & quote calculator", "url": "https://yoolabstudio.com/hourly-rate/" },
+          { "@type": "ListItem", "position": 5, "name": "1099-NEC checker", "url": "https://yoolabstudio.com/1099-checker/" },
+          { "@type": "ListItem", "position": 6, "name": "Safe harbor estimated tax calculator", "url": "https://yoolabstudio.com/safe-harbor/" },
+          { "@type": "ListItem", "position": 7, "name": "1099-K vs bank deposits reconciler", "url": "https://yoolabstudio.com/1099-k-reconciler/" },
+          { "@type": "ListItem", "position": 8, "name": "2026 IRS mileage deduction calculator", "url": "https://yoolabstudio.com/mileage-deduction/" },
+          { "@type": "ListItem", "position": 9, "name": "2027 Q1 Freelancer Tax & Late Fee FAQ", "url": "https://yoolabstudio.com/faq/" }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<main>
-<header><div class="brand"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l7 8 7-8M12 13v6"/></svg></span>YooLab Studio</div><span class="tiny">Free tools</span></header>
-<h1>Free tools for freelancers</h1>
-<p class="intro">Simple calculators that run in your browser. No sign-up, no upload — your numbers stay in this tab.</p>
-<div class="tools">
-<a class="tool" href="get-paid/">
-<span class="tag">Free · No sign-up</span>
-<h2>Partial payment &amp; invoice reminder</h2>
-<p>Enter an invoice total and the payments you've received. See the balance still due and copy a polite follow-up email that fits it — whether a client has paid part, paid nothing, or settled in full.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="late-fee/">
-<span class="tag">Free · No sign-up</span>
-<h2>Late fee &amp; due date calculator</h2>
-<p>Add Net 7/15/30/60 payment terms to an invoice date. See the due date, days overdue, the late fee and total due, and copy a polite reminder.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="tax-calculator/">
-<span class="tag">Free · No sign-up</span>
-<h2>Tax &amp; take-home calculator</h2>
-<p>Estimate your net profit, quarterly estimated tax, monthly tax set-aside and the take-home pay you really keep.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="hourly-rate/">
-<span class="tag">Free · No sign-up</span>
-<h2>Hourly rate &amp; quote calculator</h2>
-<p>Work out a minimum hourly rate that covers costs, tax and unpaid time, then turn it into a fixed project quote.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="1099-checker/">
-<span class="tag">Free · No sign-up</span>
-<h2>1099-NEC checker</h2>
-<p>List what each client paid you in 2026 and see who should send a 1099-NEC at the new $2,000 threshold, who won't, and what you still report.</p>
-<div class="go-row"><span class="go">Open the checker →</span></div>
-</a>
-<a class="tool" href="safe-harbor/">
-<span class="tag">Free · No sign-up</span>
-<h2>Safe harbor estimated tax calculator</h2>
-<p>Enter last year's tax, this year's estimate and what you've paid. See the smallest payment that avoids the IRS underpayment penalty by January 15, 2027.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="1099-k-reconciler/">
-<span class="tag">Free · No sign-up</span>
-<h2>1099-K vs bank deposits reconciler</h2>
-<p>Compare a payment processor's 1099-K gross payments with your bank deposits, and see how fees, refunds and year-end payouts explain the gap.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-<a class="tool" href="mileage-deduction/">
-<span class="tag">Free · No sign-up</span>
-<h2>2026 mileage deduction calculator</h2>
-<p>Enter your Jan–Jun and Jul–Dec business miles to get your 2026 IRS standard mileage deduction at the split 72.5¢ and 76¢ rates, and estimate your tax savings.</p>
-<div class="go-row"><span class="go">Open the calculator →</span></div>
-</a>
-</div>
-<p class="faq-link"><span class="tag">2027 Q1 FAQ</span><a href="faq/">1099-NEC deadline, the $2,000 threshold, estimated tax dates &amp; late fees — read the freelancer FAQ →</a></p>
-<div class="foot">
-<span>YooLab Studio · Free tools for freelance work. Nothing you type leaves this browser.</span>
-<span>Tracking several invoices? <a class="primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Get the Freelance Income, Expense &amp; Tax Tracker ($12) →</a><span class="alt first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></span><span class="alt">Need a 2027 planner ($7.99) too? <a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">Get the Full Kit ($16, save 20%) →</a></span></span>
-</div>
-</main>
-<script src="cta-track.js" defer></script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="./">YooLab Studio</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#tools">Free tools</a>
+        <a href="#templates">Templates</a>
+        <a href="#about">About</a>
+        <a href="faq/">FAQ</a>
+        <a class="btn btn--primary" href="#newsletter">Deadline reminders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="hero" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">YooLab Studio · Free tools for freelancers</p>
+          <h1 id="hero-title">The money side of freelancing, made simple.</h1>
+          <p class="lead">Eight free, browser-based calculators for invoices, late fees, taxes, 1099s and rates — plus calm, practical templates when you want it all in one place. No sign-up, no upload.</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="#tools">Browse the free tools</a>
+            <a class="btn btn--ghost" href="#templates">See the templates</a>
+          </div>
+          <ul class="trust-strip">
+            <li>Free</li><li>No sign-up</li><li>No upload</li><li>Built for U.S. freelancers</li>
+          </ul>
+        </div>
+        <aside class="hero__aside" aria-label="What's new for the 2026 tax year">
+          <h2>New for the 2026 tax year</h2>
+          <ul>
+            <li>Split mileage rates: 72.5¢ per mile for Jan–Jun, 76¢ for Jul–Dec</li>
+            <li>1099-NEC threshold: $2,000</li>
+            <li>Q4 2026 estimated tax: due January 15, 2027</li>
+          </ul>
+          <p class="kit-microcopy">Details and calculators below — estimates only, not tax advice.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="tools" aria-labelledby="tools-title">
+      <p class="eyebrow">Free tools</p>
+      <h2 id="tools-title">Eight free calculators for the money side of freelancing</h2>
+      <p class="lead">Open a tool, type your numbers, and get a clear answer — right in this tab. Nothing to install, nothing to sign up for, nothing uploaded.</p>
+      <div class="tools-grid">
+        <a class="tool-card" href="get-paid/">
+          <span class="tool-card__num" aria-hidden="true">01</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>Partial payment &amp; invoice reminder</h3>
+          <p>Enter an invoice total and the payments you've received. See the balance still due and copy a polite follow-up email that fits it — whether a client has paid part, paid nothing, or settled in full.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="late-fee/">
+          <span class="tool-card__num" aria-hidden="true">02</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>Late fee &amp; due date calculator</h3>
+          <p>Add Net 7/15/30/60 payment terms to an invoice date. See the due date, days overdue, the late fee and total due, and copy a polite reminder.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="tax-calculator/">
+          <span class="tool-card__num" aria-hidden="true">03</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>Tax &amp; take-home calculator</h3>
+          <p>Estimate your net profit, quarterly estimated tax, monthly tax set-aside and the take-home pay you really keep.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="hourly-rate/">
+          <span class="tool-card__num" aria-hidden="true">04</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>Hourly rate &amp; quote calculator</h3>
+          <p>Work out a minimum hourly rate that covers costs, tax and unpaid time, then turn it into a fixed project quote.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="1099-checker/">
+          <span class="tool-card__num" aria-hidden="true">05</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>1099-NEC checker</h3>
+          <p>List what each client paid you in 2026 and see who should send a 1099-NEC at the new $2,000 threshold, who won't, and what you still report.</p>
+          <span class="tool-card__cta">Open the checker →</span>
+        </a>
+        <a class="tool-card" href="safe-harbor/">
+          <span class="tool-card__num" aria-hidden="true">06</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>Safe harbor estimated tax calculator</h3>
+          <p>Enter last year's tax, this year's estimate and what you've paid. See the smallest payment that avoids the IRS underpayment penalty by January 15, 2027.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="1099-k-reconciler/">
+          <span class="tool-card__num" aria-hidden="true">07</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>1099-K vs bank deposits reconciler</h3>
+          <p>Compare a payment processor's 1099-K gross payments with your bank deposits, and see how fees, refunds and year-end payouts explain the gap.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card" href="mileage-deduction/">
+          <span class="tool-card__num" aria-hidden="true">08</span>
+          <span class="tool-card__chip">Free · No sign-up</span>
+          <h3>2026 mileage deduction calculator</h3>
+          <p>Enter your Jan–Jun and Jul–Dec business miles to get your 2026 IRS standard mileage deduction at the split 72.5¢ and 76¢ rates, and estimate your tax savings.</p>
+          <span class="tool-card__cta">Open the calculator →</span>
+        </a>
+        <a class="tool-card tool-card--faq" href="faq/">
+          <span class="tool-card__chip">2027 Q1 FAQ</span>
+          <h3>Freelancer tax &amp; late-fee questions for 2027 Q1</h3>
+          <p>1099-NEC deadline, the $2,000 threshold, estimated tax dates &amp; late fees — read the freelancer FAQ</p>
+          <span class="tool-card__cta">Read the FAQ →</span>
+        </a>
+      </div>
+      <p class="kit-microcopy">Calculators provide general estimates only and are not tax, legal, or financial advice.</p>
+    </section>
+
+    <section class="kit-reminder" id="newsletter" aria-labelledby="kit-title">
+      <div class="container">
+        <p class="eyebrow">Deadline reminders</p>
+        <h2 id="kit-title">A heads-up before every major freelancer tax deadline</h2>
+        <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+        <p class="kit-microcopy">Email sign-up is not open yet — it will appear here shortly.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="templates" aria-labelledby="templates-title">
+      <p class="eyebrow">Templates</p>
+      <h2 id="templates-title">When you'd rather have it all in one file</h2>
+      <p class="lead">The calculators are free, always. If you want to keep the whole year in one place, these are the paid templates — made by the same studio, with no subscription.</p>
+      <div class="templates-grid">
+        <article class="price-card">
+          <h3>2027 Minimal Planner &amp; Budget Tracker</h3>
+          <p class="price-card__price">$7.99</p>
+          <p>A 53-page 2027 planner and budget tracker in one PDF — A4, US Letter and A5 — to plan the year and keep spending in view.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=planner_card" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="planner_card" data-cta-campaign="hub_planner">See the planner →</a>
+        </article>
+        <article class="price-card">
+          <h3>Freelance Income, Expense &amp; Tax Set-Aside Tracker</h3>
+          <p class="price-card__price">$12</p>
+          <p class="price-card__tag">First 10 buyers: $6.99 with code FIRST10</p>
+          <p>A U.S. freelancer workbook with 8 working sheets and a 12-month tracker: know what you earned, what you owe, and what to set aside each month.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">See the tracker →</a>
+        </article>
+        <article class="price-card">
+          <h3>2027 Freelancer Kit Bundle</h3>
+          <p class="price-card__price">$16</p>
+          <p class="price-card__tag">Save 20%</p>
+          <p>Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker.</p>
+          <a class="btn btn--accent" href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">Get the 2027 Freelancer Kit →</a>
+        </article>
+      </div>
+      <p class="kit-microcopy">Prices in USD. Checkout, payment and downloads are handled securely by Gumroad.</p>
+      <p><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Browse the full Gumroad store →</a></p>
+      <h3>Free on Gumroad</h3>
+      <p class="kit-microcopy">Not ready to buy? Start with the free ones.</p>
+      <ul>
+        <li><a href="https://yoolabstudio.gumroad.com/l/gjnfb" rel="noopener" target="_blank">Free 7-page guide →</a></li>
+        <li><a href="https://yoolabstudio.gumroad.com/l/get-paid-checklist-for-freelancers" rel="noopener" target="_blank">Get-paid checklist for freelancers →</a></li>
+        <li><a href="https://yoolabstudio.gumroad.com/l/byutkg" rel="noopener" target="_blank">Free sample →</a></li>
+      </ul>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">A small studio making the money side of freelancing simpler</h2>
+      <p>YooLab Studio is an independent digital studio. We build the calculators and templates we wished existed when working solo: clear, fast, and priced the way a freelancer would price them.</p>
+      <p>Every free tool runs entirely in your browser and never asks you to sign up. Every template is made to be opened on Monday and actually used.</p>
+      <ol>
+        <li>Free tools stay free. No trial, no account, no credit card.</li>
+        <li>Your numbers stay in your tab. Nothing you type is uploaded or stored.</li>
+        <li>Plain English, honest math. Estimates only — not tax advice.</li>
+      </ol>
+    </section>
+
+    <section class="section container" id="faq" aria-labelledby="faq-title">
+      <p class="eyebrow">Trust &amp; FAQ</p>
+      <h2 id="faq-title">Answers before you click</h2>
+      <div class="templates-grid">
+        <div class="price-card"><h3>Runs in your browser</h3><p>Every calculator works on your device. Nothing you type leaves this tab.</p></div>
+        <div class="price-card"><h3>No sign-up, ever</h3><p>No account, no password, no email wall. Open a tool and use it.</p></div>
+        <div class="price-card"><h3>Estimates, not advice</h3><p>Our tools give general estimates only. Confirm deadlines and tax figures with the IRS or a tax professional.</p></div>
+      </div>
+      <ul>
+          <li><a href="faq/">When are 2026 1099-NEC forms due in 2027, and what is the new $2,000 threshold?</a></li>
+          <li><a href="faq/">If a client paid me under $2,000 in 2026 and didn't send a 1099, do I still owe tax?</a></li>
+          <li><a href="faq/">When is the 2026 Q4 estimated tax payment due in early 2027 (and what about 2027 Q1)?</a></li>
+          <li><a href="faq/">How do I follow up on an unpaid invoice and calculate a late fee without sounding rude?</a></li>
+          <li><a href="faq/">How much of each freelance payment should I set aside for taxes in 2027 Q1?</a></li>
+      </ul>
+      <p><a class="btn btn--primary" href="faq/">Read the answers in the freelancer FAQ →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Free tools and practical templates for U.S. freelancers.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="get-paid/">Partial payment &amp; invoice reminder</a></li>
+            <li><a href="late-fee/">Late fee &amp; due date calculator</a></li>
+            <li><a href="tax-calculator/">Tax &amp; take-home calculator</a></li>
+            <li><a href="hourly-rate/">Hourly rate &amp; quote calculator</a></li>
+            <li><a href="1099-checker/">1099-NEC checker</a></li>
+            <li><a href="safe-harbor/">Safe harbor estimated tax calculator</a></li>
+            <li><a href="1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
+            <li><a href="mileage-deduction/">2026 mileage deduction calculator</a></li>
+            <li><a href="faq/">2027 Q1 FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_planner" data-cta-campaign="hub_planner">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="faq/">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD</p>
+    </div>
+  </footer>
+  <script src="cta-track.js" defer></script>
 </body>
 </html>
