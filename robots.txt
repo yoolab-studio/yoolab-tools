@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yoolab-studio.github.io/yoolab-tools/sitemap.xml
+Sitemap: https://yoolabstudio.com/sitemap.xml
