@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+  <title>YooLab Studio — Concept B symbol</title>
+  <rect x="0" y="0" width="512" height="512" rx="56" fill="#FAF8F5"/>
+  <path d="M89 81 V425 H411" fill="none" stroke="#2F4238" stroke-width="12"/>
+  <path d="M88.9 81.0 L193.0 244.7 L193.0 425.0 L239.0 381.0 L285.0 425.0 L285.0 244.7 L389.1 81.0 L336.9 81.0 L239.0 235.0 L141.1 81.0 Z" fill="#2F4238"/>
+  <circle cx="411" cy="425" r="18" fill="#B85D3E"/>
+</svg>

@@ -94,6 +94,7 @@
     }
 
     .badge {
+      margin-left: auto;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
@@ -591,23 +592,30 @@
     }
   
 /* YooLab shared mini navigation */
-.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav{background:#FAF8F5;border-bottom:1px solid #E3DCD2;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;display:inline-flex;align-items:center;padding:0;line-height:0;text-decoration:none}
+.yl-nav .yl-brand img{display:block;width:260px;max-width:100%;height:auto}
 .yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
 .yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
 .yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a.yl-brand:hover,.yl-nav a.yl-brand:focus-visible{text-decoration:none}
 .yl-nav a[aria-current="page"]{font-weight:800}
-@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:8px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How Much Should Freelancers Set Aside for Taxes? Free Estimator | YooLab", "url": "https://yoolabstudio.com/tax-calculator/", "description": "Not sure how much to set aside for taxes? Free US freelance estimator for net profit, quarterly estimated tax, monthly savings target, and real take-home pay.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="yl-nav" role="navigation" aria-label="YooLab free tools">
   <div class="yl-nav-in">
-    <a class="yl-brand" href="../">YooLab Studio</a>
+    <a class="yl-brand" href="../"><img src="../assets/brand/yoolab_B_wordmark.svg" alt="YooLab Studio" width="260" height="97"></a>
     <div class="yl-links">
       <a href="../">All Tools</a>
       <a href="../get-paid/">Get Paid</a>
@@ -625,10 +633,6 @@
 
   <div class="wrap">
     <header>
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">Y</span>
-        <span>YooLab Studio</span>
-      </div>
       <span class="badge">Free Tool · 100% Client-Side · USD</span>
     </header>
 

@@ -25,7 +25,7 @@
 :root{color-scheme:light;--ink:#153f39;--muted:#526d67;--pale:#f4f3ea;--paper:#fffefa;--line:#d4ded6;--gold:#f7cc78}
 *{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{width:min(100% - 36px,925px);margin:0 auto;padding:32px 0}
 header,.row,.foot,.amount,button,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.mark{margin-right:9px}#copy svg{margin-right:7px}.brand,#copy{gap:0}.brand{font-weight:760;letter-spacing:-.5px;font-size:19px}.mark{background:var(--ink);color:var(--gold);width:35px;height:35px;display:grid;place-items:center;border-radius:11px}
-header{padding-bottom:20px;border-bottom:1px solid #c8d3c9}.tiny{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.45px}
+header{padding-bottom:20px;border-bottom:1px solid #c8d3c9}header .tiny{margin-left:auto}.tiny{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.45px}
 h1{font:normal clamp(34px,5vw,54px)/1.08 Georgia,serif;letter-spacing:-1.6px;margin:31px 0 8px}p{margin:0}p.intro{color:var(--muted);font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1.13fr;gap:20px;margin:25px 0 16px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:25px;min-width:0;display:flex;flex-direction:column}
@@ -52,23 +52,30 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 @media(max-width:380px){.row{flex-wrap:wrap;gap:5px}.brand{font-size:16px}header{gap:5px}h2{font-size:17px}.panel{padding:15px}}
 
 /* YooLab shared mini navigation */
-.yl-nav{background:#fff;border-bottom:1px solid #dfe5ed;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-.yl-nav .yl-nav-in{max-width:1040px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.yl-nav .yl-brand{margin-right:auto;font-weight:800;font-size:14px;color:#14213d;text-decoration:none;letter-spacing:-.01em}
+.yl-nav{background:#FAF8F5;border-bottom:1px solid #E3DCD2;color:#14213d;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.yl-nav .yl-nav-in{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.yl-nav .yl-brand{margin-right:auto;display:inline-flex;align-items:center;padding:0;line-height:0;text-decoration:none}
+.yl-nav .yl-brand img{display:block;width:260px;max-width:100%;height:auto}
 .yl-nav .yl-links{display:flex;flex-wrap:wrap;gap:2px 15px}
 .yl-nav a{color:#46566d;text-decoration:none;padding:3px 0}
 .yl-nav a:hover,.yl-nav a:focus-visible,.yl-nav a[aria-current="page"]{color:#14213d;text-decoration:underline;text-underline-offset:3px}
+.yl-nav a.yl-brand:hover,.yl-nav a.yl-brand:focus-visible{text-decoration:none}
 .yl-nav a[aria-current="page"]{font-weight:800}
-@media(max-width:520px){.yl-nav .yl-nav-in{padding:9px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
+@media(max-width:520px){.yl-nav .yl-nav-in{padding:8px 16px;gap:4px 12px}.yl-nav .yl-brand{width:100%}.yl-nav .yl-links{gap:2px 12px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Client Only Paid Part of Your Invoice? Calculate Balance Due & Draft a Follow-Up | YooLab", "url": "https://yoolabstudio.com/get-paid/", "description": "Client only paid part of your invoice? Enter the total and the amount paid to see the balance due and copy a polite follow-up email. Free, no sign-up, USD.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="yl-nav" role="navigation" aria-label="YooLab free tools">
   <div class="yl-nav-in">
-    <a class="yl-brand" href="../">YooLab Studio</a>
+    <a class="yl-brand" href="../"><img src="../assets/brand/yoolab_B_wordmark.svg" alt="YooLab Studio" width="260" height="97"></a>
     <div class="yl-links">
       <a href="../">All Tools</a>
       <a href="../get-paid/" aria-current="page">Get Paid</a>
@@ -85,7 +92,7 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 </div>
 
 <main>
-<header><div class="brand"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l7 8 7-8M12 13v6"/></svg></span>YooLab Studio</div><span class="tiny">Freelance tools</span></header>
+<header><span class="tiny">Freelance tools</span></header>
 <h1>How much is still due?</h1>
 <p class="intro">Enter one invoice and the payments received. Copy a follow-up that fits the balance.</p>
 <noscript>Enable JavaScript to calculate your balance and prepare a message.</noscript>

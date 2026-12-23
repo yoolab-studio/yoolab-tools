@@ -16,9 +16,9 @@
   --radius-sm:6px; --radius-md:14px; --radius-pill:999px;
   --shadow-card:0 1px 2px rgba(31,29,26,.06),0 10px 28px rgba(31,29,26,.06);
   --shadow-card-hover:0 2px 4px rgba(31,29,26,.08),0 16px 36px rgba(31,29,26,.10);
-  --header-h:96px; --ease:cubic-bezier(.2,.6,.2,1);
+  --header-h:156px; --ease:cubic-bezier(.2,.6,.2,1);
 }
-@media (min-width:1024px){ :root{ --header-h:64px; } }
+@media (min-width:900px){ :root{ --header-h:108px; } }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important;animation:none!important} }
@@ -46,7 +46,9 @@ a{color:var(--terra-700);text-underline-offset:.18em}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.1) blur(6px)}
 .site-header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-block:.55rem}
 .wordmark{font:600 1.25rem/1 var(--font-display);color:var(--ink-900);text-decoration:none}
-/* Mobile: compact single-row scrollable nav link bar (no logo/favicon) */
+a.wordmark{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none;line-height:0}
+a.wordmark img{display:block;width:260px;max-width:100%;height:auto}
+/* Mobile: compact single-row scrollable nav link bar */
 .nav{display:flex;width:100%;gap:1.1rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding-bottom:.15rem}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:0 0 auto;display:inline-flex;align-items:center;color:var(--ink-900);text-decoration:none;font-weight:500;font-size:.875rem;padding:.4rem .1rem;min-height:36px}
