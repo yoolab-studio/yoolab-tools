@@ -27,6 +27,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/ledger-desk.css">
 <style>
 :root {
   --ink: #153f39;
@@ -44,12 +45,6 @@
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color-scheme: light;
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--sans); }
-[hidden] { display: none !important; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
@@ -60,16 +55,12 @@ body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var
 .masthead nav a[aria-current] { text-decoration: none; font-weight: 600; }
 
 .intro { padding: 36px 0 28px; max-width: 42rem; }
-h1 { margin: 0 0 12px; font: 600 clamp(1.9rem, 5.4vw, 2.75rem)/1.1 var(--serif); letter-spacing: -.01em; }
-.intro p { margin: 0; font-size: 1.0625rem; color: var(--ink-2); }
-h2 { margin: 0; font: 600 1.25rem/1.25 var(--serif); }
 
 .sheet { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--ink); border-radius: 22px; }
-.calc { display: grid; }
-.pane { padding: 24px 20px; min-width: 0; }
+
 .summary { border-top: 1px solid var(--rule); }
 .pane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; min-height: 36px; margin-bottom: 16px; }
-.pane-head div { display: flex; gap: 14px; }
+
 .linkbtn { white-space: nowrap; background: none; border: 0; padding: 6px 2px; font: inherit; font-size: .9375rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* Business type */
@@ -88,11 +79,10 @@ input[type="text"], select {
   background: #fff; border: 1px solid var(--line); border-radius: 3px;
 }
 .affix { display: flex; align-items: stretch; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
-.affix.invalid { border-color: var(--late); }
+
 .affix > span { display: flex; align-items: center; padding-left: 12px; color: var(--ink-2); }
 .affix input { min-height: 42px; padding-left: 6px; border: 0; background: transparent; }
-.affix input:focus-visible { outline: 0; }
-.affix:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+
 .remove { justify-self: start; }
 .status { margin: 0; font-size: .875rem; color: var(--ink-2); }
 .status strong { color: var(--ink); }
@@ -119,38 +109,27 @@ input[type="text"], select {
 .legend .on { --sw: var(--ink); }
 .legend .off { --sw: var(--hatch); }
 
-.ledger { margin: 0; }
-.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
-.row dt { font-size: .9375rem; color: var(--ink-2); }
-.row dd { margin: 0; text-align: right; font: 600 1.25rem/1.2 var(--serif); font-variant-numeric: tabular-nums lining-nums; }
 .row dd.sub { grid-column: 1 / -1; font: 400 .8125rem/1.4 var(--sans); color: var(--ink-2); }
-.row dd.sub:empty { display: none; }
+
 .row.total { padding: 16px 0 0; border-top: 3px double var(--ink); border-bottom: 0; }
-.row.total dt { font-weight: 600; color: var(--ink); }
-.row.total dd { font-size: clamp(2rem, 7vw, 2.5rem); line-height: 1.1; }
+
 .takeaway { margin: 14px 0 0; font-size: .9375rem; }
 .changed { margin: 10px 0 0; font-size: .875rem; color: var(--ink-2); }
 .copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
 .btn { min-height: 44px; padding: 12px 18px; font: 600 1rem/1.2 var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; }
-.btn:hover { background: #0c1630; }
-.copied { font-size: .875rem; color: var(--ok); }
 
 /* Product link: hidden by the script if TRACKER_URL is not a YooLab Gumroad link */
 .cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; border-radius: 22px; }
-.cta h2 { color: #fff; }
+
 .cta p { margin: 6px 0 0; max-width: 38rem; color: #d8e7df; }
 .cta a { display: inline-block; padding: 13px 18px; font-weight: 600; color: var(--ink); background: var(--gold); border-radius: 11px; text-decoration: none; }
 .cta a:hover { background: #fff; }
-.cta a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 .faq-hint { margin: 18px 2px 0; font-size: 14px; color: var(--ink-2); } .faq-hint a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
 
 .notes { max-width: 44rem; padding: 12px 0 0; }
-.notes h2 { margin: 28px 0 8px; }
-.notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
-.notes p { margin: 0 0 12px; color: var(--ink-2); }
 
-.foot { margin-top: 36px; padding: 20px 0 44px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--ink-2); }
-.foot p { margin: 0 0 6px; }
+.notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
 
 @media (min-width: 720px) {
   .client { grid-template-columns: minmax(0, 1fr) 7.5rem 13.75rem auto; column-gap: 12px; align-items: end; }

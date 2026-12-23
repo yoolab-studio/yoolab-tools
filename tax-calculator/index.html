@@ -21,6 +21,7 @@
   <meta name="twitter:title" content="How Much Should Freelancers Set Aside for Taxes? Free Estimator | YooLab" />
   <meta name="twitter:description" content="Not sure how much to set aside for taxes? Free US freelance estimator for net profit, quarterly estimated tax, monthly savings target, and real take-home pay." />
   <meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png" />
+  <link rel="stylesheet" href="/tax-estimator.css">
   <style>
     :root {
       --bg: #f6f8fa;
@@ -39,12 +40,6 @@
       --danger-soft: #fee2e2;
       --radius: 14px;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     body {
@@ -93,17 +88,6 @@
       font-weight: 800;
     }
 
-    .badge {
-      margin-left: auto;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
     .hero {
       margin-bottom: 24px;
     }
@@ -120,27 +104,6 @@
       color: var(--muted);
       font-size: 0.98rem;
       max-width: 680px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 780px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
     }
 
     .card-title {
@@ -160,14 +123,6 @@
       margin-bottom: 10px;
     }
 
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
     label {
       font-size: 0.92rem;
       font-weight: 600;
@@ -177,12 +132,6 @@
     .hint {
       font-size: 0.78rem;
       color: var(--muted);
-    }
-
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
     }
 
     .prefix,
@@ -214,18 +163,6 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
       appearance: textfield;
       -moz-appearance: textfield;
-    }
-
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    input[type="number"]:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12);
     }
 
     .has-prefix {
@@ -505,10 +442,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .cta-box[hidden] {
-      display: none !important;
     }
 
     .faq-hint {
