@@ -37,7 +37,7 @@ Every page (`/`, the eight tools and `/faq/`) carries: `<title>`, `<meta name="d
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`…/yoolab-tools/get-paid/`), matching the `sitemap.xml` entries.
 - `<title>` = `og:title` = `twitter:title`; `<meta name="description">` = `og:description` = `twitter:description`.
-- The share image is `https://yoolab-studio.github.io/yoolab-tools/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all ten pages.
+- The share image is `https://yoolabstudio.com/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all ten pages.
 - External product links keep `rel="noopener"` (no `noreferrer`, no `no-referrer`).
 
 ## Structured data (JSON-LD)
@@ -102,5 +102,5 @@ JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
 ## Sitemap / robots (GSC readiness)
 
 - `sitemap.xml` lists all ten live HTTPS URLs (hub, eight tools and FAQ) with `lastmod` `2026-12-22` for the hub and the three new tools (`2026-12-21` for the other six), no trailing-slash mismatch against canonical URLs, and no extra parameters.
-- `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolab-studio.github.io/yoolab-tools/sitemap.xml`.
+- `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolabstudio.com/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.
