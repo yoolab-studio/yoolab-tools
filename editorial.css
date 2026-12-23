@@ -73,14 +73,17 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .tool-card__cta{margin-top:auto;font-weight:600;color:var(--sage-700)}
 .tool-card--faq{background:var(--terra-100);border-color:transparent}
 .kit-reminder{background:var(--sage-100);padding-block:clamp(3rem,6vw,5rem)}
-.kit-reminder form{display:flex;flex-direction:column;gap:.75rem;margin-top:var(--space-4);max-width:32rem}
-@media (min-width:640px){ .kit-reminder form{flex-direction:row;align-items:stretch} .kit-reminder input[type=email]{flex:1} }
-.kit-reminder label{font-weight:600;font-size:var(--text-sm);display:block;margin-bottom:.25rem}
-.kit-reminder input[type=email]{min-height:44px;padding:.75rem 1rem;font-size:1rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--ivory-0);color:var(--ink-900)}
+.kit-reminder form{display:flex;flex-direction:column;gap:.4rem;margin-top:var(--space-5);max-width:32rem}
+.kit-reminder label{font-weight:600;font-size:var(--text-sm);display:block}
+.kit-form__row{display:flex;flex-direction:column;gap:.75rem}
+.kit-reminder input[type=email]{min-height:44px;width:100%;padding:.75rem 1rem;font-size:1rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--ivory-0);color:var(--ink-900)}
 .kit-reminder input[type=email]::placeholder{color:#6B655B;opacity:1}
 .kit-reminder button{min-height:44px;padding:.75rem 1.25rem;border:0;border-radius:var(--radius-pill);background:var(--sage-700);color:#fff;font-weight:600;cursor:pointer}
 .kit-reminder button:hover{background:var(--sage-600)}
+@media (min-width:640px){ .kit-form__row{flex-direction:row;align-items:stretch} .kit-reminder input[type=email]{flex:1;width:auto} .kit-reminder button{flex:0 0 auto;white-space:nowrap} }
 .kit-microcopy{font-size:var(--text-xs);color:var(--ink-600);margin-top:var(--space-4);max-width:60ch}
+.kit-credit{white-space:nowrap}
+.kit-microcopy a{color:var(--ink-600);text-decoration:underline;text-underline-offset:.18em}
 .kit-reminder[data-qa="1"] button{opacity:.5;cursor:not-allowed}
 .templates-grid{display:grid;grid-template-columns:1fr;gap:var(--space-5);margin-top:var(--space-8)}
 @media (min-width:768px){ .templates-grid{grid-template-columns:repeat(3,1fr)} }
