@@ -1,0 +1,21 @@
+/* YooLab Studio — unified site header for the tool & FAQ pages (same structure as editorial.css header) */
+.site-header{display:block;position:sticky;top:0;z-index:50;background:rgba(250,248,245,.94);border-bottom:1px solid #E3DCD2;-webkit-backdrop-filter:saturate(1.1) blur(6px);backdrop-filter:saturate(1.1) blur(6px);margin:0;padding:0;color:#1F1D1A;font:400 1rem/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+.site-header *{box-sizing:border-box}
+.site-header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;width:min(100% - 2.5rem,70rem);max-width:none;margin:0 auto;padding:.55rem 0}
+.site-header .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;margin:0;padding:0;line-height:0;text-decoration:none;color:#1F1D1A;font-weight:600}
+.site-header .wordmark img{display:block;width:260px;max-width:100%;height:auto}
+.site-header .nav{display:flex;width:100%;gap:1.1rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:0 0 .15rem;margin:0;height:auto;min-height:0;background:none;border:0}
+.site-header .nav::-webkit-scrollbar{display:none}
+.site-header .nav a{flex:0 0 auto;display:inline-flex;align-items:center;color:#1F1D1A;text-decoration:none;font-weight:500;font-size:.875rem;line-height:1.2;padding:.4rem .1rem;margin:0;min-height:36px;background:none;border:0;border-radius:0;white-space:nowrap}
+.site-header .nav a:hover{text-decoration:underline}
+.site-header .nav a[aria-current="page"]{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.site-header .nav a:focus-visible{outline:3px solid #A84A26;outline-offset:2px;border-radius:2px}
+.site-header .nav a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem 1rem;min-height:40px;font-size:.8125rem;line-height:1;font-weight:600;font-family:inherit;border-radius:999px;border:1px solid transparent;text-decoration:none;transition:background .18s cubic-bezier(.2,.6,.2,1)}
+.site-header .nav a.btn--primary{background:#46594A;color:#fff;text-decoration:none}
+.site-header .nav a.btn--primary:hover{background:#55705C;text-decoration:none}
+@media (min-width:900px){
+  .site-header .container{height:108px;flex-wrap:nowrap;gap:1rem;padding:0}
+  .site-header .nav{width:auto;gap:1.5rem;overflow:visible;padding-bottom:0}
+  .site-header .nav a{font-size:1rem;padding:.5rem .25rem;min-height:auto}
+  .site-header .nav a.btn{font-size:.9375rem;padding:.75rem 1.25rem;min-height:44px}
+}
