@@ -89,3 +89,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .footer-grid a{color:var(--ink-600)}
 .footer-legal{border-top:1px solid var(--line);margin-top:var(--space-10);padding-top:var(--space-6);font-size:var(--text-xs)}
+
+/* nav CTA contrast: keep white label on sage button (overrides .nav a) */
+.nav a.btn--primary{color:#fff;text-decoration:none}
+.nav a.btn--primary:hover{background:var(--sage-600);text-decoration:none}
