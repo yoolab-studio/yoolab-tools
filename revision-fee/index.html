@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much should I charge for extra revisions? | YooLab Studio</title>
+<meta name="description" content="Calculate how extra revisions change your hourly earnings on a fixed-price project. Get an add-on fee and a polite approval request you can copy.">
+<link rel="canonical" href="https://yoolabstudio.com/revision-fee/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How much should I charge for extra revisions? | YooLab Studio">
+<meta property="og:description" content="Calculate how extra revisions change your hourly earnings on a fixed-price project. Get an add-on fee and a polite approval request you can copy.">
+<meta property="og:url" content="https://yoolabstudio.com/revision-fee/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio free freelance calculators: Get Paid, Late Fee, Tax Calculator, and Hourly Rate preview cards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much should I charge for extra revisions? | YooLab Studio">
+<meta name="twitter:description" content="Calculate how extra revisions change your hourly earnings on a fixed-price project. Get an add-on fee and a polite approval request you can copy.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="stylesheet" href="../editorial.css">
+<style>
+/* Revision fee calculator — Warm Ivory Editorial */
+[hidden]{display:none!important}
+.rf-top{padding-block:clamp(2.75rem,5vw,4.25rem) var(--space-8)}
+.rf-top h1{max-width:22ch}
+.rf-top .lead{max-width:60ch}
+.rf-top .trust-strip{margin-top:var(--space-4)}
+
+.rf-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:var(--space-6);align-items:start;padding-bottom:var(--space-10)}
+@media (max-width:899px){.rf-grid{grid-template-columns:1fr}}
+
+.rf-panel{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-card);min-width:0;overflow:hidden}
+.rf-entry{padding:var(--space-6)}
+@media (max-width:640px){.rf-entry{padding:var(--space-5)}}
+
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4)}
+.rf-head h2{margin:0;font-size:1.3rem;line-height:1.25}
+.rf-tools{display:flex;gap:.15rem;flex:none}
+.rf-tool{font:600 .82rem/1.2 var(--font-sans);color:var(--sage-700);background:transparent;border:0;border-radius:var(--radius-sm);padding:.5rem .55rem;min-height:36px;cursor:pointer}
+.rf-tool:hover{background:var(--sage-100)}
+.rf-tool[aria-pressed="true"]{background:var(--sage-100)}
+
+.rf-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+@media (max-width:400px){.rf-pair{grid-template-columns:1fr}}
+.rf-field label{display:block;font-weight:600;font-size:.9375rem;line-height:1.35;margin-bottom:.3rem}
+.rf-box{position:relative}
+.rf-box > span{position:absolute;top:50%;transform:translateY(-50%);right:.8rem;color:var(--ink-600);font-size:.82rem;line-height:1;pointer-events:none}
+.rf-box input{width:100%;min-width:0;height:48px;padding:.5rem 3.9rem .5rem .8rem;font:600 1.02rem/1.3 var(--font-sans);color:var(--ink-900);background:#fff;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-variant-numeric:tabular-nums}
+.rf-box input::placeholder{color:#6B655B;font-weight:400}
+.rf-box input:focus{outline:0;border-color:var(--focus);box-shadow:0 0 0 3px var(--terra-100)}
+.rf-box input[aria-invalid="true"]{border-color:#9A2F14;background:#FFF4EF}
+.rf-box--cash > span{left:.8rem;right:auto}
+.rf-box--cash input{padding-left:1.6rem;padding-right:.6rem}
+
+.rf-help{font-size:.875rem;color:var(--ink-600);margin:var(--space-3) 0 0;line-height:1.5}
+.rf-divider{border:0;border-top:1px solid var(--line);margin:var(--space-5) 0}
+.rf-addhead{font-size:1.15rem;margin:0 0 var(--space-3)}
+.rf-draft{margin-top:var(--space-4);padding:var(--space-4) var(--space-5);background:var(--terra-100);border-radius:var(--radius-sm)}
+.rf-draft h3{margin:0;font:600 .78rem/1.2 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--terra-700)}
+.rf-draft p{margin:.4rem 0 0;font-size:.95rem;line-height:1.55;color:var(--ink-900);overflow-wrap:anywhere}
+.rf-warn{margin:var(--space-4) 0 0;font-size:.9rem;color:#9A2F14;line-height:1.45}
+.rf-sample{margin:var(--space-4) 0 0;font-size:.86rem;color:var(--ink-600)}
+.rf-jump{display:none}
+@media (max-width:899px){.rf-jump{display:flex;width:100%;margin-top:var(--space-4)}}
+
+.rf-band{background:var(--sage-700);color:#fff;padding:var(--space-6)}
+@media (max-width:640px){.rf-band{padding:var(--space-5)}}
+.rf-caption{font:500 .95rem/1.35 var(--font-sans);letter-spacing:0;margin:0 0 .2rem;color:#E6ECE4;max-width:none}
+#amount{display:block;font:600 clamp(2.6rem,4.4vw,3.5rem)/1.08 var(--font-display);letter-spacing:-.03em;overflow-wrap:anywhere;margin:.1rem 0 .3rem}
+#amount.wide{font-size:clamp(1.5rem,3.1vw,2.3rem)}
+#explain{color:#E6ECE4;font-size:.95rem;margin:0;max-width:42ch}
+
+.rf-ledger{padding:var(--space-6)}
+@media (max-width:640px){.rf-ledger{padding:var(--space-5)}}
+.rf-ledger__head{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;margin-bottom:.35rem}
+.rf-ledger__head h3{margin:0;font-size:1.1rem}
+.rf-drop{color:var(--terra-700);font-weight:600;font-size:.86rem;text-align:right}
+.rf-bars{display:grid;gap:.65rem;margin:.5rem 0 var(--space-5)}
+.rf-bar__row{display:flex;justify-content:space-between;gap:.75rem;font-size:.9rem;color:var(--ink-600)}
+.rf-bar__row b{color:var(--ink-900);font-weight:600;font-variant-numeric:tabular-nums}
+.rf-meter{height:8px;background:var(--sage-100);border-radius:var(--radius-pill);overflow:hidden;margin-top:.3rem}
+.rf-meter span{display:block;height:100%;width:0;border-radius:var(--radius-pill);background:var(--sage-600);transition:width .3s var(--ease)}
+.rf-meter span.rf-warm{background:var(--terra-500)}
+.rf-lines{margin:0}
+.rf-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.rf-line dt{color:var(--ink-600)}
+.rf-line dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rf-total{border-bottom:0;border-top:2px solid var(--ink-900);margin-top:.2rem;padding-top:.7rem}
+.rf-total dt{color:var(--ink-900);font-weight:600}
+.rf-actions{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:var(--space-5)}
+@media (max-width:420px){.rf-actions{grid-template-columns:1fr}}
+.rf-actions .btn{width:100%}
+.rf-actions .btn:disabled{opacity:.5;cursor:not-allowed}
+.rf-note{font-size:.875rem;color:var(--sage-700);margin:.75rem 0 0;font-weight:600}
+.rf-manual{display:block;width:100%;height:8.5rem;margin-top:.75rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:.6rem .8rem;font:400 .9rem/1.5 var(--font-sans);color:var(--ink-900);background:#fff}
+
+.rf-offer{display:flex;gap:var(--space-6);align-items:center;justify-content:space-between;background:var(--sage-100);border-radius:var(--radius-md);padding:var(--space-6);margin-bottom:var(--space-10)}
+@media (max-width:760px){.rf-offer{flex-direction:column;align-items:stretch}}
+.rf-offer h2{font-size:clamp(1.3rem,1.1rem+.9vw,1.65rem);margin:0 0 .35rem}
+.rf-offer p{margin:0;color:var(--ink-600)}
+.rf-offer__cta{flex:none;text-align:center}
+.rf-offer__cta .btn{white-space:nowrap}
+.rf-offer small{display:block;margin-top:.5rem;color:var(--ink-600);font-size:.8rem}
+
+.rf-faq{padding-bottom:var(--space-10)}
+.rf-faq details{border-bottom:1px solid var(--line);max-width:52rem}
+.rf-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;font-weight:600;font-size:1.02rem;line-height:1.4}
+.rf-faq summary::-webkit-details-marker{display:none}
+.rf-faq summary::after{content:"+";flex:none;color:var(--terra-600);font-size:1.4rem;line-height:1;font-weight:400}
+.rf-faq details[open] summary::after{content:"−"}
+.rf-faq details p{color:var(--ink-600);margin:0 0 1rem;font-size:.97rem}
+
+.rf-templates{padding-block:var(--space-4) var(--space-10)}
+.rf-related{padding-bottom:var(--space-12)}
+.rf-related__list{list-style:none;margin:var(--space-4) 0 var(--space-5);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem var(--space-8)}
+@media (max-width:700px){.rf-related__list{grid-template-columns:1fr}}
+.rf-related__list li{display:flex;flex-direction:column;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.rf-related__list a{font-weight:600}
+.rf-related__list span{font-size:.86rem;color:var(--ink-600)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Freelance Revision Fee Calculator","url":"https://yoolabstudio.com/revision-fee/","description":"Calculate how extra revisions change your hourly earnings on a fixed-price project. Get an add-on fee and a polite approval request you can copy.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="../">YooLab Studio</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../#tools">Free tools</a>
+        <a href="../#templates">Templates</a>
+        <a href="../#about">About</a>
+        <a href="../faq/">FAQ</a>
+        <a class="btn btn--primary" href="../#newsletter">Deadline reminders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container rf-top" aria-labelledby="rf-title">
+      <p class="eyebrow">Free tool · Freelance pricing · Fixed-fee projects</p>
+      <h1 id="rf-title">What should I charge for extra revisions?</h1>
+      <p class="lead">See what unpaid changes cost you and draft a price for work outside the original scope.</p>
+      <ul class="trust-strip">
+        <li>Free</li><li>No sign-up</li><li>No upload</li><li>The numbers you type stay in this browser</li>
+      </ul>
+    </section>
+
+    <div class="container">
+      <noscript><p>This tool needs JavaScript enabled in your browser.</p></noscript>
+      <div class="rf-grid">
+        <section class="rf-panel" aria-label="Calculator inputs">
+          <div class="rf-entry">
+            <div class="rf-head">
+              <h2>Original agreement</h2>
+              <div class="rf-tools">
+                <button class="rf-tool" type="button" id="example" aria-pressed="true">Example</button>
+                <button class="rf-tool" type="button" id="clear">Clear all</button>
+              </div>
+            </div>
+            <div id="inputs">
+              <div class="rf-pair">
+                <div class="rf-field">
+                  <label for="fee">Fixed project fee</label>
+                  <div class="rf-box rf-box--cash"><span aria-hidden="true">$</span><input id="fee" type="text" inputmode="decimal" placeholder="1,200" autocomplete="off" maxlength="18" data-error="Enter the agreed fee from $0.01 to $999,999.99."></div>
+                </div>
+                <div class="rf-field">
+                  <label for="hours">Planned hours</label>
+                  <div class="rf-box"><input id="hours" type="text" inputmode="decimal" placeholder="20" autocomplete="off" maxlength="18" data-error="Enter 0.01 to 10,000 planned hours using up to two decimals."><span aria-hidden="true">hrs</span></div>
+                </div>
+              </div>
+              <p class="rf-help">Include all work and revisions already covered by the fee. Use decimal hours, such as 1.5 for 90 minutes.</p>
+              <hr class="rf-divider">
+              <h2 class="rf-addhead">New client request</h2>
+              <div class="rf-pair">
+                <div class="rf-field">
+                  <label for="rounds">Extra rounds</label>
+                  <div class="rf-box"><input id="rounds" type="text" inputmode="numeric" placeholder="2" autocomplete="off" maxlength="18" data-error="Enter a whole number of extra rounds from 0 to 100."><span aria-hidden="true">total</span></div>
+                </div>
+                <div class="rf-field">
+                  <label for="minutes">Time per round</label>
+                  <div class="rf-box"><input id="minutes" type="text" inputmode="numeric" placeholder="150" autocomplete="off" maxlength="18" data-error="Enter whole minutes per round from 1 to 1,440."><span aria-hidden="true">min</span></div>
+                </div>
+              </div>
+              <p class="rf-help">Count only additional rounds beyond the agreement.</p>
+              <div class="rf-draft">
+                <h3>Client approval request</h3>
+                <p id="draft">Enter your figures to preview the message.</p>
+              </div>
+            </div>
+            <p id="problem" class="rf-warn" role="alert" hidden></p>
+            <p class="rf-sample" id="mode">Example figures. Clear all to enter your own.</p>
+            <button type="button" class="btn btn--primary rf-jump" id="jump">View estimate</button>
+          </div>
+        </section>
+
+        <section class="rf-panel" id="result" tabindex="-1" aria-label="Your estimate">
+          <div class="rf-band" id="band">
+            <h2 id="caption" class="rf-caption">Suggested add-on fee</h2>
+            <div aria-live="polite" aria-atomic="true"><output id="amount">—</output><p id="explain"></p></div>
+          </div>
+          <div class="rf-ledger">
+            <div class="rf-ledger__head"><h3>Effective hourly rate</h3><span class="rf-drop" id="loss"></span></div>
+            <div class="rf-bars">
+              <div><div class="rf-bar__row"><span>Original plan</span><b id="oldrate">—</b></div><div class="rf-meter"><span id="oldbar"></span></div></div>
+              <div><div class="rf-bar__row"><span>If you absorb the work</span><b id="newrate">—</b></div><div class="rf-meter"><span class="rf-warm" id="newbar"></span></div></div>
+            </div>
+            <dl class="rf-lines">
+              <div class="rf-line"><dt>Extra time</dt><dd id="extra">—</dd></div>
+              <div class="rf-line"><dt>Total project time</dt><dd id="time">—</dd></div>
+              <div class="rf-line"><dt>Fee per extra round</dt><dd id="per">—</dd></div>
+              <div class="rf-line rf-total"><dt>Revised project total</dt><dd id="revised">—</dd></div>
+            </dl>
+            <div class="rf-actions">
+              <button type="button" class="btn btn--primary" id="copy">Copy request</button>
+              <button type="button" class="btn btn--ghost" id="csv">Save CSV</button>
+            </div>
+            <p id="notice" role="status" class="rf-note" hidden></p>
+            <textarea id="fallback" class="rf-manual" aria-label="Copy this text" readonly hidden></textarea>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="container rf-offer" id="offer" aria-labelledby="rf-offer-title" hidden>
+      <div>
+        <h2 id="rf-offer-title">Track the extra fee through to payment</h2>
+        <p>Once the client approves, log the payment alongside your other income and expenses in the Freelance Income, Expense &amp; Tax Set-Aside Tracker.</p>
+      </div>
+      <div class="rf-offer__cta">
+        <a class="btn btn--accent" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tool&amp;utm_content=result" target="_blank" rel="noopener noreferrer" data-goatcounter-click="revision-fee-tracker" data-cta-tool="revision-fee" data-cta-placement="result" data-cta-campaign="revision_fee_tool">See the tracker on Gumroad</a>
+        <small id="price">Regular price $12 · Gumroad</small>
+      </div>
+    </aside>
+
+    <section class="container rf-faq" aria-labelledby="rf-faq-title">
+      <p class="eyebrow">Questions</p>
+      <h2 id="rf-faq-title">Extra revisions, answered</h2>
+      <div class="question">
+        <details><summary>Why does a $1,200 project need a $300 add-on?</summary><p>At 20 planned hours, the original rate is $60 per hour. Two additional 150-minute rounds add five hours. Absorbing that work drops the rate to $48. An extra $300 brings the total to $1,500 for 25 hours and restores the original rate.</p></details>
+        <details><summary>What if the client already gets two revisions?</summary><p>Include both agreed rounds in the original hours. If the client asks for three rounds in total, enter one extra round. For uneven rounds, enter one round and the total extra minutes.</p></details>
+        <details><summary>What does this calculation leave out?</summary><p>This is a labor-only estimate. It excludes pass-through expenses, platform fees, tax and rush premiums. The add-on is calculated at the original unrounded hourly rate and rounded to cents once. Displayed per-round amounts may differ by a cent when multiplied. Check the contract and obtain approval before doing or billing additional work.</p></details>
+      </div>
+      <p>More answers about invoices, late fees and taxes are in the <a href="../faq/">2027 Q1 freelancer FAQ</a>.</p>
+    </section>
+
+    <section class="container rf-templates" id="templates" aria-labelledby="templates-title">
+      <p class="eyebrow">Templates</p>
+      <h2 id="templates-title">When you'd rather have it all in one file</h2>
+      <p class="lead">The calculators are free, always. If you want to keep the whole year in one place, these are the paid templates — made by the same studio, with no subscription.</p>
+      <div class="templates-grid">
+        <article class="price-card">
+          <h3>2027 Minimal Planner &amp; Budget Tracker</h3>
+          <p class="price-card__price">$7.99</p>
+          <p>A 53-page 2027 planner and budget tracker in one PDF — A4, US Letter and A5 — to plan the year and keep spending in view.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_planner&amp;utm_content=planner_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="planner_card" data-cta-campaign="revision_fee_planner">See the planner →</a>
+        </article>
+        <article class="price-card">
+          <h3>Freelance Income, Expense &amp; Tax Set-Aside Tracker</h3>
+          <p class="price-card__price">$12</p>
+          <p class="price-card__tag">First 10 buyers: $6.99 with code FIRST10</p>
+          <p>A U.S. freelancer workbook with 8 working sheets and a 12-month tracker: know what you earned, what you owe, and what to set aside each month.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=tracker_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="tracker_card" data-cta-campaign="revision_fee_tracker">See the tracker →</a>
+        </article>
+        <article class="price-card">
+          <h3>2027 Freelancer Kit Bundle</h3>
+          <p class="price-card__price">$16</p>
+          <p class="price-card__tag">$19.99 if bought separately</p>
+          <p>Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker. Regular separate price: $7.99 + $12 = $19.99.</p>
+          <p class="kit-microcopy">Heads-up: during the FIRST10 launch offer the tracker alone is $6.99, so buying the two templates separately costs $14.98 — less than the bundle while that offer lasts.</p>
+          <a class="btn btn--accent" href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_bundle&amp;utm_content=bundle_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="bundle_card" data-cta-campaign="revision_fee_bundle">Get the 2027 Freelancer Kit →</a>
+        </article>
+      </div>
+      <p class="kit-microcopy">Prices in USD. Checkout, payment and downloads are handled securely by Gumroad.</p>
+      <p><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_store" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="store" data-cta-campaign="revision_fee_store">Browse the full Gumroad store →</a></p>
+    </section>
+
+    <section class="container rf-related" aria-labelledby="rf-related-title">
+      <p class="eyebrow">More free tools</p>
+      <h2 id="rf-related-title">Other YooLab calculators</h2>
+      <ul class="rf-related__list">
+        <li><a href="../hourly-rate/">Hourly rate &amp; quote calculator</a><span>Turn a revised project total into a fixed quote.</span></li>
+        <li><a href="../late-fee/">Late fee &amp; due date calculator</a><span>See what a late invoice costs and copy a polite reminder.</span></li>
+        <li><a href="../get-paid/">Partial payment &amp; invoice reminder</a><span>Check the balance still due on an invoice.</span></li>
+        <li><a href="../tax-calculator/">Tax &amp; take-home calculator</a><span>Estimate quarterly tax and what you really keep.</span></li>
+        <li><a href="../1099-checker/">1099-NEC checker</a><span>See who should send a 1099-NEC at the $2,000 threshold.</span></li>
+        <li><a href="../safe-harbor/">Safe harbor estimated tax calculator</a><span>Find the smallest payment that avoids the underpayment penalty.</span></li>
+        <li><a href="../1099-k-reconciler/">1099-K vs bank deposits reconciler</a><span>Explain the gap between a 1099-K and your deposits.</span></li>
+        <li><a href="../mileage-deduction/">2026 mileage deduction calculator</a><span>Use the split 72.5¢ and 76¢ IRS rates.</span></li>
+        <li><a href="../faq/">2027 Q1 freelancer FAQ</a><span>1099-NEC, estimated tax dates and late fees.</span></li>
+      </ul>
+      <p><a class="btn btn--primary" href="../#tools">Browse all free tools →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Free tools and practical templates for U.S. freelancers.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="../get-paid/">Partial payment &amp; invoice reminder</a></li>
+            <li><a href="../late-fee/">Late fee &amp; due date calculator</a></li>
+            <li><a href="../tax-calculator/">Tax &amp; take-home calculator</a></li>
+            <li><a href="../hourly-rate/">Hourly rate &amp; quote calculator</a></li>
+            <li><a href="../1099-checker/">1099-NEC checker</a></li>
+            <li><a href="../safe-harbor/">Safe harbor estimated tax calculator</a></li>
+            <li><a href="../1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
+            <li><a href="../mileage-deduction/">2026 mileage deduction calculator</a></li>
+            <li><a href="../revision-fee/">Revision fee calculator</a></li>
+            <li><a href="../faq/">2027 Q1 FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="../#about">About</a></li>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="../privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+    </div>
+  </footer>
+  <script src="../cta-track.js" defer></script>
+  <script>
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+const CAMPAIGN_LINKS = {}; // Optional exact "utm_source|utm_campaign" -> full, registered Gumroad URL with its query.
+const TOOL = "revision-fee";
+const $=id=>document.getElementById(id);
+const set=(id,text)=>{$(id).textContent=text};
+const priceFmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const numberFmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const usd=n=>priceFmt.format(n/100);
+const fmt=n=>numberFmt.format(n);
+const disclaimer='Estimate only, not tax or legal advice.';
+function parseValue(raw,decimals,max,negative=false){
+ let v=String(raw).trim();
+ if(!v)return null;
+ const sign=negative&&v[0]==='-'?-1:1;
+ if(sign===-1)v=v.slice(1);
+ v=v.replace(/^\$\s*/,'');
+ if(!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(v))return NaN;
+ const [a,b='']=v.replace(/,/g,'').split('.');
+ if(b.length>decimals)return NaN;
+ const m=10**decimals,n=Number(a)*m+Number(b.padEnd(decimals,'0'));
+ return Number.isSafeInteger(n)&&n<=max*m?sign*n:NaN;
+}
+function makeLink(base,kind,search,registered={}){
+ const query=new URLSearchParams(search);
+ if(query.has('qa')||/^(qa|internal|test)$/i.test(query.get('utm_source')||''))return '';
+ if(!base)return '';
+ const clean=k=>{const s=query.get(k)||'';return /^[a-z0-9._~-]{1,80}$/i.test(s)?s:''};
+ const source=clean('utm_source'),campaign=clean('utm_campaign');
+ const key=source+'|'+campaign;
+ const exact=Object.prototype.hasOwnProperty.call(registered,key)&&registered[key];
+ try{
+  const url=new URL(exact||base),h=url.hostname;
+  if(url.protocol!=='https:'||url.username||url.password||url.port)return '';
+  if(h!=='yoolabstudio.gumroad.com'||!/^\/l\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)?\/?$/i.test(url.pathname))return '';
+  if(!exact){
+   const fields={utm_source:source||'webtool',utm_medium:clean('utm_medium')||'referral',utm_campaign:campaign||'revision_fee_tool',utm_content:clean('utm_content')||'result',utm_term:clean('utm_term')};
+   for(const [k,v] of Object.entries(fields))if(v&&!url.searchParams.has(k))url.searchParams.set(k,v);
+  }
+  return url.href;
+ }catch{return ''}
+}
+function loadLinks(){
+ const g=makeLink(TRACKER_URL,'tracker',location.search,CAMPAIGN_LINKS);
+ if(g){
+  $('tracker').href=g;$('offer').hidden=false;
+  if(/\/FIRST10\/?$/i.test(new URL(g).pathname))set('price','First 10 buyers: $6.99 with code FIRST10 · Regular price $12');
+ }
+}
+let sample=true,edited=false,current=null;
+function read(id,dec,max,neg=false,min=0,optional=false){
+ const el=$(id),v=parseValue(el.value,dec,max,neg);
+ if((!Number.isFinite(v)&&!(v===null&&optional))||(v!==null&&v<min)){
+  el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','problem');
+  throw Error(el.dataset.error||'Check the highlighted amount.');
+ }return v;
+}
+function status(msg){set('notice',msg);$('notice').hidden=!msg}
+function render(){
+ document.querySelectorAll('[aria-invalid]').forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')});
+ $('example').setAttribute('aria-pressed',String(sample&&!edited));
+ set('mode',sample?(edited?'Edited example. Clear all before entering your own figures.':'Example figures. Clear all to enter your own.'):'Your numbers stay in this tab. Save a copy before you leave.');
+ $('fallback').hidden=true;$('fallback').value='';status('');
+ let msg='';
+ try{ current=calculate(); }
+ catch(e){current=null;msg=e.message;emptyResults()}
+ const amount=current?usd(current.main):'—';
+ set('amount',amount);$('amount').classList.toggle('wide',amount.length>9);
+ set('problem',msg);$('problem').hidden=!msg;
+ $('copy').disabled=!current||!current.copy;$('csv').disabled=!current;
+}
+function refresh(){edited=true;render()}
+function reset(useExample){
+ sample=useExample;edited=false;fillInputs(useExample);render();
+ if(!useExample){
+  document.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
+  $('problem').hidden=true;document.querySelector('#inputs input').focus();
+ }
+}
+$('example').onclick=()=>reset(true);$('clear').onclick=()=>reset(false);
+$('jump').onclick=()=>{$('result').focus();$('result').scrollIntoView({block:'start'})};
+$('copy').onclick=async()=>{
+ const saved=current;if(!saved||!saved.copy)return;
+ try{await navigator.clipboard.writeText(saved.copy);if(saved===current)status('Copied to clipboard.')}
+ catch{if(saved===current){$('fallback').hidden=false;$('fallback').value=saved.copy;$('fallback').focus();$('fallback').select();status('Select and copy the text below.')}}
+};
+function csvText(rows){
+ return '\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+}
+$('csv').onclick=()=>{
+ if(!current)return;
+ const data=csvText([['Freelance Revision Fee Calculator',sample?'Example':'Worksheet'],...current.rows,['Note',disclaimer]]);
+ const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download=TOOL+(sample?'-example':'')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('CSV prepared. Check your downloads.');
+};
+
+function revision(fee,hours,rounds,minutes){
+ // fee in cents, hours in hundredths. Use the original rate without rounding it first.
+ const extra=rounds*minutes,base=hours*60,expanded=base+extra*100;
+ const add=Math.round(fee*extra*100/base);
+ return {main:add,original:Math.round(fee*100/hours),after:Math.round(fee*6000/expanded),
+  percent:100*extra*100/expanded,extra,totalHours:expanded/6000,total:fee+add,
+  per:Math.round(fee*minutes*100/base),fraction:base/expanded};
+}
+function fillInputs(on){
+ ['fee','hours','rounds','minutes'].forEach((id,i)=>$(id).value=on?['1,200','20','2','150'][i]:'');
+}
+function emptyResults(){
+ set('caption','Suggested add-on fee');set('explain','Enter all four figures for a price estimate.');
+ set('draft','Enter your figures to preview the message.');
+ ['oldrate','newrate','extra','time','per','revised'].forEach(id=>set(id,'—'));
+ set('loss','');$('oldbar').style.width='0';$('newbar').style.width='0';
+}
+function readable(minutes){
+ const h=Math.floor(minutes/60),m=minutes%60;
+ return [h?h+' hr'+(h===1?'':'s'):'',m?m+' min':''].filter(Boolean).join(' ')||'0 min';
+}
+function calculate(){
+ const fee=read('fee',2,999999.99,false,1),hours=read('hours',2,10000,false,1);
+ const rounds=read('rounds',0,100),minutes=read('minutes',0,1440,false,1);
+ const x=revision(fee,hours,rounds,minutes);
+ const request=rounds===1?'one extra revision round':rounds+' extra revision rounds';
+ const message=rounds&&x.main?'Thanks for the feedback! I can include '+request+' for an additional '+usd(x.main)+', bringing the project total to '+usd(x.total)+'. Please confirm the new scope and fee before I start.':'No additional fee to request with these figures.';
+ set('caption','Suggested add-on fee');set('draft',message);
+ set('explain',!rounds?'No extra rounds selected.':'Covers '+readable(x.extra)+' at your original hourly rate.');
+ set('oldrate',usd(x.original)+'/hr');set('newrate',usd(x.after)+'/hr');
+ const loss=Math.round(x.percent*10)/10;
+ set('loss',!rounds?'No change':loss===0?'<0.1% lower':loss===100?'>99.9% lower':fmt(loss)+'% lower');
+ $('oldbar').style.width='100%';$('newbar').style.width=x.fraction*100+'%';
+ set('extra',readable(x.extra));set('time',fmt(x.totalHours)+' hrs');
+ set('per',rounds?usd(x.per):'—');set('revised',usd(x.total));
+ const rows=[['Original fee USD',(fee/100).toFixed(2)],['Planned hours',hours/100],['Extra rounds',rounds],['Minutes per round',minutes],['Extra minutes',x.extra],['Original rate USD per hour',(x.original/100).toFixed(2)],['Rate without add-on USD per hour',(x.after/100).toFixed(2)],['Estimated add-on USD',(x.main/100).toFixed(2)],['Revised total USD',(x.total/100).toFixed(2)]];
+ return {main:x.main,rows,copy:rounds&&x.main?message:''};
+}
+$('inputs').addEventListener('input',refresh);
+
+loadLinks();reset(true);
+  </script>
+</body>
+</html>
