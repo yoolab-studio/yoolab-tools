@@ -13,6 +13,16 @@
 .site-header .nav a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem 1rem;min-height:40px;font-size:.8125rem;line-height:1;font-weight:600;font-family:inherit;border-radius:999px;border:1px solid transparent;text-decoration:none;transition:background .18s cubic-bezier(.2,.6,.2,1)}
 .site-header .nav a.btn--primary{background:#46594A;color:#fff;text-decoration:none}
 .site-header .nav a.btn--primary:hover{background:#55705C;text-decoration:none}
+/* Mobile (<=640px): the nav link bar wraps instead of scrolling sideways, and the
+   Deadline reminders CTA gets its own full-width row so its text and border stay
+   fully inside the viewport at 390px and 375px (7R: mobile header CTA fix). */
+@media (max-width:640px){
+  .site-header .container{gap:.35rem .75rem;padding:.5rem 0 .55rem}
+  .site-header .wordmark img{width:210px}
+  .site-header .nav{flex-wrap:wrap;overflow-x:visible;white-space:normal;gap:.2rem .85rem;padding:0}
+  .site-header .nav a{font-size:.8125rem;padding:.3rem .05rem;min-height:32px}
+  .site-header .nav a.btn{flex:1 1 100%;width:100%;padding:.6rem 1rem;min-height:42px;font-size:.875rem;white-space:nowrap}
+}
 @media (min-width:900px){
   .site-header .container{height:108px;flex-wrap:nowrap;gap:1rem;padding:0}
   .site-header .nav{width:auto;gap:1.5rem;overflow:visible;padding-bottom:0}

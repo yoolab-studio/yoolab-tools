@@ -55,6 +55,16 @@ a.wordmark img{display:block;width:260px;max-width:100%;height:auto}
 .nav a.btn{padding:.55rem 1rem;min-height:40px;font-size:.8125rem}
 .nav a:hover{text-decoration:underline}
 .menu-btn{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;background:none;border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+/* Mobile (<=640px): nav links wrap instead of scrolling sideways and the Deadline
+   reminders CTA moves to its own full-width row, so it is never clipped at 390px/375px
+   (same rule as header.css, 7R mobile header CTA fix). */
+@media (max-width:640px){
+  .site-header .container{gap:.35rem .75rem;padding-block:.5rem .55rem}
+  a.wordmark img{width:210px}
+  .nav{flex-wrap:wrap;overflow-x:visible;white-space:normal;gap:.2rem .85rem;padding-bottom:0}
+  .nav a{font-size:.8125rem;padding:.3rem .05rem;min-height:32px}
+  .nav a.btn{flex:1 1 100%;width:100%;padding:.6rem 1rem;min-height:42px;font-size:.875rem;white-space:nowrap}
+}
 @media (min-width:900px){ .site-header{height:var(--header-h)} .site-header .container{height:100%;flex-wrap:nowrap;gap:1rem;padding-block:0} .nav{display:flex;width:auto;gap:1.5rem;overflow:visible;padding-bottom:0} .nav a{font-size:inherit;padding:.5rem .25rem;min-height:auto} .menu-btn{display:none} }
 section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .section{padding-block:var(--section-y)}
