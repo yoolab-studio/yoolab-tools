@@ -79,8 +79,16 @@
     }
   }
 
+  function isSkipGc() {
+    try {
+      return window.localStorage.getItem('skipgc') === 't';
+    } catch (e) {
+      return false;
+    }
+  }
+
   function track(path, title) {
-    if (isQa || !path) return;
+    if (isQa || isSkipGc() || !path) return;
     var item = { event: true, path: path, title: title || '', referrer: '' };
     if (!deliver(item)) queue.push(item);
   }

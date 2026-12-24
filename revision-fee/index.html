@@ -282,25 +282,32 @@
       <h2 id="templates-title">When you'd rather have it all in one file</h2>
       <p class="lead">The calculators are free, always. If you want to keep the whole year in one place, these are the paid templates — made by the same studio, with no subscription.</p>
       <div class="templates-grid">
-        <article class="price-card">
+        <article class="price-card price-card--media">
+          <img class="price-card__media" src="../assets/mockups/planner-paper-spread-1200.webp" srcset="../assets/mockups/planner-paper-spread-600.webp 600w, ../assets/mockups/planner-paper-spread-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="2027 Minimal Planner and Budget Tracker pages">
           <h3>2027 Minimal Planner &amp; Budget Tracker</h3>
           <p class="price-card__price">$7.99</p>
           <p>A 53-page 2027 planner and budget tracker in one PDF — A4, US Letter and A5 — to plan the year and keep spending in view.</p>
           <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_planner&amp;utm_content=planner_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="planner_card" data-cta-campaign="revision_fee_planner">See the planner →</a>
         </article>
-        <article class="price-card">
+        <article class="price-card price-card--media">
+          <img class="price-card__media" src="../assets/mockups/tracker-dashboard-laptop-1200.webp" srcset="../assets/mockups/tracker-dashboard-laptop-600.webp 600w, ../assets/mockups/tracker-dashboard-laptop-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Freelance income and tax set-aside tracker dashboard">
           <h3>Freelance Income, Expense &amp; Tax Set-Aside Tracker</h3>
           <p class="price-card__price">$12</p>
           <p class="price-card__tag">First 10 buyers: $6.99 with code FIRST10</p>
           <p>A U.S. freelancer workbook with 8 working sheets and a 12-month tracker: know what you earned, what you owe, and what to set aside each month.</p>
           <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=tracker_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="tracker_card" data-cta-campaign="revision_fee_tracker">See the tracker →</a>
         </article>
-        <article class="price-card">
+        <article class="price-card price-card--media">
+          <img class="price-card__media" src="../assets/mockups/bundle-kit-cover-1200.webp" srcset="../assets/mockups/bundle-kit-cover-600.webp 600w, ../assets/mockups/bundle-kit-cover-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="2027 Freelancer Kit Bundle: planner and tracker">
           <h3>2027 Freelancer Kit Bundle</h3>
-          <p class="price-card__price">$16</p>
-          <p>Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker.</p>
-          <p class="kit-microcopy">During the FIRST10 launch, the tracker alone is $6.99 (reg. $12), so the planner and tracker cost $14.98 separately — less than this bundle while that offer lasts.</p>
-          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=bundle_card_tracker" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="bundle_card_tracker" data-cta-campaign="revision_fee_tracker">Get the tracker for $6.99 →</a>
+          <!-- FIRST10 launch pricing (see the single restore note at the end of this card). -->
+          <p class="price-card__bundle-line">$16 bundle · FIRST10 launch: tracker first</p>
+          <p>Planner ($7.99) + tracker ($6.99 with FIRST10) = $14.98 separately right now — so during the launch, start with the tracker.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=bundle_card_tracker" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="bundle_card_tracker" data-cta-campaign="revision_fee_tracker">Get the tracker for <strong class="price-card__cta-price">$6.99</strong> →</a>
+          <!-- FIRST10 RESTORE — one spot. When the FIRST10 code ends, swap this card back to the $16 bundle:
+               1) price line → <p class="price-card__price">$16</p>
+               2) button → label "Get the bundle for $16 →", href = the 2027-freelancer-kit Gumroad link (revision_fee_tracker campaign, utm_content bundle_card_bundle), data-cta-placement bundle_card_bundle, and drop the price-card__cta-price strong
+               3) description → "Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker."; then remove the two FIRST10 helper rules in editorial.css -->
         </article>
       </div>
       <p class="kit-microcopy">Prices in USD. Checkout, payment and downloads are handled securely by Gumroad.</p>
