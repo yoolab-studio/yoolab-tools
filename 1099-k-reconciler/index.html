@@ -62,10 +62,11 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -103,7 +104,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
  <div class="grid">
   <section class="panel form" aria-labelledby="entries">
    <div class="labelrow"><h2 id="entries">Your figures</h2>
-    <div class="right-tools"><button type="button" class="tab" aria-pressed="true" id="sample">Example</button><button type="button" class="tab" id="clear">Clear all</button></div>
+    <div class="right-tools"><button type="button" class="tab" aria-pressed="true" id="sample" data-yl-event="example">Example</button><button type="button" class="tab" id="clear">Clear all</button></div>
    </div>
    <p class="small mode sample" id="mode" aria-live="polite">Sample figures. Clear all to start with your own.</p>
    <div id="main-fields">
@@ -121,7 +122,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
    </details>
    <p id="error" class="err" role="alert" hidden></p>
    <div class="formnote"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span>Enter positive amounts or zero. Leave optional adjustments blank for zero. Count each item once.</span></div>
-   <button class="action jump" type="button" id="jump">View reconciliation</button>
+   <button class="action jump" type="button" id="jump" data-yl-event="calculate">View reconciliation</button>
   </section>
   <section class="panel result" id="result" aria-label="Reconciliation" tabindex="-1">
    <div class="hero" id="hero">
@@ -139,7 +140,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     </dl>
     <div id="next" class="advice" hidden></div>
     <div class="actions">
-     <button type="button" class="action" id="copy"><svg aria-hidden="true" class="icon"><use href="#sheets"/></svg>Copy summary</button>
+     <button type="button" class="action" id="copy" data-yl-event="copy"><svg aria-hidden="true" class="icon"><use href="#sheets"/></svg>Copy summary</button>
      <button type="button" class="action primary" id="csv"><svg aria-hidden="true" class="icon"><use href="#save"/></svg>Save CSV</button>
     </div>
     <p class="footmsg" id="feedback" role="status" hidden></p>
@@ -147,6 +148,21 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
    </div>
   </section>
  </div>
+ <section class="kit-reminder" id="kit-reminder" data-tool="1099-k-reconciler" aria-labelledby="kit-title-1099-k-reconciler">
+   <p class="kit-eyebrow">Deadline reminders</p>
+   <h2 id="kit-title-1099-k-reconciler">A heads-up before every major freelancer tax deadline</h2>
+   <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+   <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+     <label for="kit-email-1099-k-reconciler">Email address</label>
+     <div class="kit-form__row">
+       <input id="kit-email-1099-k-reconciler" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+       <button type="submit">Subscribe</button>
+     </div>
+     <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-k-reconciler" value="">
+     <input type="hidden" name="fields[src]" id="kit-src-1099-k-reconciler" value="">
+   </form>
+   <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+ </section>
  <section class="guide" aria-label="How it works">
   <details><summary>How do I find the $800 difference in the example?</summary><p>Start with $10,000 in gross payments. Subtract $300 in fees and $200 in refunds. Another $300 was still waiting to reach the bank on December 31. That leaves $9,200 in expected deposits. If your bank shows $9,125 instead, you still have $75 to investigate.</p></details>
   <details><summary>What if a December payment arrived in January?</summary><p>Use one processor, one currency and one consistent reporting period. Add the unpaid net balance at the start of 2026. Subtract the net balance that had yet to reach your bank at the end of 2026. Include pending transfers once, even if they have already left the processor. Don’t subtract a bank fee or refund twice. If you have a negative balance, several currencies or unrelated transfers, reconcile the individual transactions separately.</p></details>
@@ -154,7 +170,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
  </section>
  <aside class="promo flex" id="promo" hidden>
   <div><h2>Keep next month’s payments organized</h2><p>Track client income, expenses and tax savings in one Excel or Google Sheets workbook.</p></div>
-  <div class="buy"><a class="action primary" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_k_reconciler_tool&amp;utm_content=reconciler_footer" target="_blank" rel="noopener" data-cta-tool="1099-k-reconciler" data-cta-placement="result" data-cta-campaign="1099_k_reconciler_tool">See the tracker on Gumroad</a><small id="offer">Regular price $12 · Gumroad</small></div>
+  <div class="buy"><a class="action primary" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_k_reconciler_tool&amp;utm_content=reconciler_footer" target="_blank" rel="noopener" data-cta-tool="1099-k-reconciler" data-cta-placement="result" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">See the tracker on Gumroad</a><small id="offer">Regular price $12 · Gumroad</small></div>
  </aside>
 </main>
   <footer class="site-footer">
@@ -365,6 +381,7 @@ if(dst){
 }
 recalc();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="../cta-track.js" defer></script>
 </body>
 </html>

@@ -57,10 +57,11 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -84,7 +85,7 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <noscript>Enable JavaScript to calculate your balance and prepare a message.</noscript>
 <div class="grid">
 <section class="panel" aria-labelledby="amounts">
-<div class="row"><h2 id="amounts">Invoice calculator</h2><button id="reset" type="button">Use example</button></div>
+<div class="row"><h2 id="amounts">Invoice calculator</h2><button id="reset" type="button" data-yl-event="example" data-yl-event-title="Use example">Use example</button></div>
 <label for="total">Invoice total (USD)</label><div class="amount"><span>$</span><input inputmode="decimal" id="total" maxlength="16" autocomplete="off" value="1000.00" spellcheck="false"></div>
 <label for="paid">Total received so far (USD)</label><div class="amount"><span>$</span><input inputmode="decimal" id="paid" maxlength="16" autocomplete="off" value="400.00" spellcheck="false"></div>
 <p id="note" role="alert"></p>
@@ -92,14 +93,29 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 </section>
 <section class="panel" aria-labelledby="msg"><div class="row"><h2 id="msg">Your email draft</h2><span id="type"></span></div>
 <textarea id="draft" aria-label="Email draft" readonly></textarea>
-<button id="copy" type="button" disabled><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1"/></svg>Copy email</button>
+<button id="copy" type="button" disabled data-yl-event="copy"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h1"/></svg>Copy email</button>
 <p id="status" role="status"></p></section>
 </div>
+<section class="kit-reminder" id="kit-reminder" data-tool="get-paid" aria-labelledby="kit-title-get-paid">
+  <p class="kit-eyebrow">Deadline reminders</p>
+  <h2 id="kit-title-get-paid">A heads-up before every major freelancer tax deadline</h2>
+  <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+  <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+    <label for="kit-email-get-paid">Email address</label>
+    <div class="kit-form__row">
+      <input id="kit-email-get-paid" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+    <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-get-paid" value="">
+    <input type="hidden" name="fields[src]" id="kit-src-get-paid" value="">
+  </form>
+  <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+</section>
 <p class="faq-hint">Chasing a late invoice? <a href="../faq/#q4">Read Q4 of the 2027 Q1 FAQ →</a></p>
 <p class="faq-hint">Related free tools: <a href="../safe-harbor/">Safe Harbor</a> · <a href="../1099-k-reconciler/">1099-K Recon</a> · <a href="../mileage-deduction/">Mileage</a></p>
 <div id="cta">
 <h2 id="ctaTitle">Used the free calculator?</h2>
-<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool">See the freelance tracker in action →</a></p>
+<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool" data-yl-event="tracker">See the freelance tracker in action →</a></p>
 <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
 </div>
 </main>
@@ -207,5 +223,6 @@ byId('copy').onclick=async()=>{
 };
 render();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="../cta-track.js" defer></script>
 </body></html>

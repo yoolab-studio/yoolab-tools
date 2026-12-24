@@ -147,10 +147,11 @@ input[type="text"], select {
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Do I Need a 1099-NEC or 1099-K for 2026? Free Checker | YooLab", "url": "https://yoolabstudio.com/1099-checker/", "description": "Paid under $2,000 by a client, or through PayPal or a card? See which clients should send a 1099-NEC for 2026, which won't, and how much income you still report. Free, no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -185,7 +186,7 @@ input[type="text"], select {
           <div class="pane-head">
             <h2>Clients who paid you in 2026</h2>
             <div>
-              <button type="button" class="linkbtn" id="example">Use example</button>
+              <button type="button" class="linkbtn" id="example" data-yl-event="example" data-yl-event-title="Use example">Use example</button>
               <button type="button" class="linkbtn" id="clear">Clear</button>
             </div>
           </div>
@@ -228,7 +229,7 @@ input[type="text"], select {
             <p class="changed" id="changed" hidden></p>
 
             <div class="copyrow">
-              <button type="button" class="btn" id="copyBtn">Copy checklist</button>
+              <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy checklist</button>
               <span class="copied" id="copyStatus" role="status"></span>
             </div>
             <label class="vh" for="checklist">Checklist text</label>
@@ -238,6 +239,22 @@ input[type="text"], select {
       </div>
     </div>
 
+    <section class="kit-reminder" id="kit-reminder" data-tool="1099-checker" aria-labelledby="kit-title-1099-checker">
+      <p class="kit-eyebrow">Deadline reminders</p>
+      <h2 id="kit-title-1099-checker">A heads-up before every major freelancer tax deadline</h2>
+      <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+      <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+        <label for="kit-email-1099-checker">Email address</label>
+        <div class="kit-form__row">
+          <input id="kit-email-1099-checker" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-checker" value="">
+        <input type="hidden" name="fields[src]" id="kit-src-1099-checker" value="">
+      </form>
+      <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+    </section>
+
     <p class="faq-hint">1099-NEC deadline and the new $2,000 threshold: <a href="../faq/#q1">Read Q1 of the 2027 Q1 FAQ →</a></p>
     <p class="faq-hint">Related free tools: <a href="../1099-k-reconciler/">1099-K Recon</a> · <a href="../safe-harbor/">Safe Harbor</a> · <a href="../mileage-deduction/">Mileage</a></p>
     <section class="cta" id="cta" aria-labelledby="ctaTitle">
@@ -246,7 +263,7 @@ input[type="text"], select {
         <p>The Freelance Income, Expense &amp; Tax Tracker keeps your income by client all year, so the total is ready whether a 1099 turns up or not.</p>
         <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
       </div>
-      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=cta&amp;utm_campaign=1099_checker_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool">See the tracker on Gumroad</a>
+      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=cta&amp;utm_campaign=1099_checker_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">See the tracker on Gumroad</a>
     </section>
 
     <section class="notes">
@@ -556,6 +573,7 @@ const FORMS_DUE = "February 1, 2027";
   reset();
 })();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="../cta-track.js" defer></script>
 </body>
 </html>

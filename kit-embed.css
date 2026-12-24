@@ -1,0 +1,28 @@
+/* YooLab Studio — shared Kit deadline-reminder signup block for the tool pages.
+   Same form (Kit 10373460, uid cd9286e942) and Warm Ivory colours as the home
+   #newsletter block. Scoped under .kit-reminder so page-specific element rules
+   (button, input, label, form, p, h2) do not leak in or out. */
+.kit-reminder{box-sizing:border-box;display:block;width:100%;max-width:none;margin:2.5rem 0 0;padding:clamp(1.5rem,4vw,2.5rem);background:#E7EDE7;border:1px solid #CFDCCF;border-radius:14px;color:#1F1D1A;font:400 1rem/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:normal;letter-spacing:normal;text-align:left;-webkit-font-smoothing:antialiased}
+.kit-reminder *,.kit-reminder *::before,.kit-reminder *::after{box-sizing:border-box}
+.kit-reminder .kit-eyebrow{display:block;margin:0 0 .5rem;font:600 .75rem/1.2 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8E3F1F;max-width:none}
+.kit-reminder h2{display:block;margin:0 0 .75rem;padding:0;font-family:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.4rem,1.1rem+1.4vw,1.9rem);line-height:1.18;letter-spacing:-.01em;color:#1F1D1A;max-width:38ch}
+.kit-reminder p{display:block;margin:0 0 .75rem;padding:0;max-width:64ch;font-size:.9375rem;line-height:1.6;color:#3C3833}
+.kit-reminder form{display:flex;flex-direction:column;gap:.4rem;align-items:stretch;width:100%;max-width:32rem;margin:1.25rem 0 0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.kit-reminder label{display:block;margin:0;padding:0;font-weight:600;font-size:.875rem;line-height:1.4;color:#1F1D1A}
+.kit-reminder .kit-form__row{display:flex;flex-direction:column;gap:.75rem;align-items:stretch;min-width:0}
+.kit-reminder input[type=email]{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:.75rem 1rem;font:inherit;font-size:1rem;line-height:1.4;text-align:left;color:#1F1D1A;background:#FFFDF9;border:1px solid #8A8378;border-radius:6px;box-shadow:none}
+.kit-reminder input[type=email]::placeholder{color:#6B655B;opacity:1}
+.kit-reminder input[type=email]:focus-visible{outline:3px solid #A84A26;outline-offset:2px}
+.kit-reminder button[type=submit]{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:auto;min-height:44px;margin:0;padding:.75rem 1.25rem;border:0;border-radius:999px;background:#46594A;color:#fff;font:inherit;font-weight:600;font-size:.9375rem;line-height:1.1;letter-spacing:normal;text-decoration:none;cursor:pointer;white-space:nowrap}
+.kit-reminder button[type=submit]:hover{background:#55705C}
+.kit-reminder button[type=submit]:focus-visible{outline:3px solid #A84A26;outline-offset:2px}
+.kit-reminder button[type=submit]:disabled{cursor:not-allowed;opacity:.5}
+.kit-reminder .kit-microcopy{display:block;margin:1rem 0 0;font-size:.75rem;line-height:1.55;color:#5B564E;max-width:60ch}
+.kit-reminder .kit-microcopy a{color:#5B564E;font-weight:400;text-decoration:underline;text-underline-offset:.18em}
+.kit-reminder .kit-credit{white-space:nowrap}
+.kit-reminder[data-qa="1"] button[type=submit]{opacity:.5;cursor:not-allowed}
+@media (min-width:640px){
+  .kit-reminder .kit-form__row{flex-direction:row;align-items:stretch}
+  .kit-reminder input[type=email]{flex:1 1 auto;width:auto}
+  .kit-reminder button[type=submit]{flex:0 0 auto}
+}
