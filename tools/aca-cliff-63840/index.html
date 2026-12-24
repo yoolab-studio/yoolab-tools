@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACA Subsidy Cliff 2027: $63,840 Line for One Person | YooLab Studio</title>
+<meta name="description" content="For 2027 coverage, a one-person household loses the ACA premium tax credit above $63,840 (400% FPL). Check your household’s line and how pre-tax moves lower MAGI.">
+<link rel="canonical" href="https://yoolabstudio.com/tools/aca-cliff-63840/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ACA Subsidy Cliff 2027: $63,840 Line for One Person | YooLab Studio">
+<meta property="og:description" content="For 2027 coverage, a one-person household loses the ACA premium tax credit above $63,840 (400% FPL). Check your household’s line and how pre-tax moves lower MAGI.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/aca-cliff-63840/">
+<meta property="og:image" content="https://yoolabstudio.com/og-aca-cliff-63840.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio — the ACA subsidy cliff is back at $63,840 for one person (2027 coverage)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACA Subsidy Cliff 2027: $63,840 Line for One Person | YooLab Studio">
+<meta name="twitter:description" content="For 2027 coverage, a one-person household loses the ACA premium tax credit above $63,840 (400% FPL). Check your household’s line and how pre-tax moves lower MAGI.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-aca-cliff-63840.png">
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
+<style>
+/* ACA $63,840 cliff simulator — Warm Ivory Editorial (same tokens as editorial.css) */
+[hidden]{display:none!important}
+.ac-top{padding-block:clamp(2.75rem,5vw,4.25rem) var(--space-8)}
+.ac-top h1{max-width:24ch}
+.ac-top .lead{max-width:64ch}
+.ac-notice{border:1px solid var(--line);border-left:3px solid var(--terra-500);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--ivory-0);padding:.875rem 1rem;font-size:.9rem;color:var(--ink-600);max-width:none;margin:0 0 var(--space-6);line-height:1.55}
+.ac-notice strong{color:var(--ink-900)}
+.ac-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:var(--space-6);align-items:start;padding-bottom:var(--space-8)}
+@media (max-width:899px){.ac-grid{grid-template-columns:1fr}}
+.ac-panel{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-card);min-width:0;overflow:hidden}
+.ac-entry{padding:clamp(1.25rem,3vw,2rem)}
+.ac-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:var(--space-3)}
+.ac-head h2{font-size:1.375rem;margin:0}
+.ac-tools{display:flex;gap:.9rem}
+.ac-tool{background:none;border:0;padding:.25rem .1rem;font:600 .8125rem/1.2 var(--font-sans);color:var(--terra-700);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;min-height:36px}
+.ac-tool:hover{color:var(--ink-900)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.ac-legend{font-weight:600;font-size:.875rem;padding:0;margin:var(--space-3) 0 .35rem}
+.ac-pills{display:flex;gap:.5rem;margin-top:.2rem}
+.ac-pills>*{flex:1;min-width:0;position:relative}
+.ac-pills span{display:grid;place-items:center;background:#fff;border:1px solid var(--line-strong);min-height:48px;text-align:center;color:var(--ink-900);font-size:.8125rem;font-weight:600;padding:.4rem .3rem;cursor:pointer;border-radius:10px;line-height:1.25}
+.ac-pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ac-pills input:checked+span{background:var(--sage-100);border-color:var(--sage-700);box-shadow:inset 0 0 0 .5px var(--sage-700)}
+.ac-pills input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.ac-pills span:hover{border-color:var(--sage-700)}
+@media (max-width:480px){.ac-pills{gap:.4rem}.ac-pills span{font-size:.75rem;padding:.35rem .2rem}}
+.ac-inputs{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:var(--space-3) 0 .35rem}
+@media (max-width:560px){.ac-inputs{grid-template-columns:1fr}}
+.ac-inputs>*{min-width:0}
+.ac-field{display:block;min-width:0}
+.ac-label{display:block;font-weight:600;font-size:.875rem;margin-bottom:.35rem}
+.ac-box{display:flex;align-items:center;gap:.25rem;border:1px solid var(--line-strong);padding:0 .85rem;border-radius:10px;background:#fff;color:var(--ink-600);height:50px;min-width:0}
+.ac-box:focus-within{outline:2px solid var(--sage-700);outline-offset:1px}
+.ac-box input,.ac-box select{border:0;background:none;outline:none;width:100%;min-width:0;font:600 1.0625rem/1.3 var(--font-sans);color:var(--ink-900);padding:.4rem 0}
+.ac-box select{cursor:pointer}
+.ac-box input::placeholder{color:#7a837c;font-weight:400}
+.ac-box:has(input[aria-invalid=true]){border-color:var(--terra-600)}
+.ac-help{display:block;color:var(--ink-600);font-size:.8125rem;line-height:1.5;margin:.4rem 0 0;max-width:60ch}
+.ac-rule{border:0;border-top:1px solid var(--line);margin:var(--space-5) 0}
+.ac-jump{display:none}
+@media (max-width:899px){.ac-jump{display:inline-flex;width:100%;margin-top:var(--space-4)}}
+.ac-band{background:var(--sage-700);color:#fffdf5;padding:clamp(1.1rem,3vw,1.6rem) clamp(1.25rem,3vw,2rem)}
+.ac-bandhead{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.ac-band h2{font-size:.95rem;font-weight:500;color:#e2ebdc;margin:0;font-family:var(--font-sans);letter-spacing:0}
+.ac-badge{border-radius:999px;background:#ffffff12;border:1px solid #ffffff36;color:#ffead6;font-weight:600;font-size:.75rem;padding:.3rem .7rem;white-space:nowrap;font-family:var(--font-sans)}
+.ac-figure{display:block;font:normal clamp(1.9rem,3.6vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere;margin:.55rem 0 .4rem;color:#fffdf5}
+.ac-band p{font-size:.875rem;color:#e2ebdc;margin:0;max-width:52ch}
+.ac-result{padding:clamp(1.25rem,3vw,2rem)}
+.ac-verdict{display:block;font:600 clamp(1.15rem,1.9vw,1.45rem)/1.25 var(--font-display);margin:0 0 .3rem;color:var(--ink-900);overflow-wrap:anywhere}
+.ac-ledger{margin:var(--space-4) 0 0}
+.ac-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.ac-row:first-child{padding-top:0}
+.ac-row:last-child{border-bottom:0}
+.ac-row dt{color:var(--ink-600)}
+.ac-row dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ac-row dd.warn{color:var(--terra-700)}
+.ac-row dd.ok{color:var(--sage-700)}
+.ac-takeaway{background:var(--sage-100);border-radius:12px;padding:.85rem 1rem;font-size:.875rem;margin:var(--space-4) 0 0;line-height:1.55;max-width:none}
+.ac-takeaway.warn{background:var(--terra-100);color:#78371f}
+.ac-takeaway b{display:block;margin-bottom:.2rem}
+.ac-actions{display:flex;gap:.75rem;margin-top:var(--space-4);flex-wrap:wrap}
+.ac-status{color:var(--sage-700);font-size:.85rem;margin:.6rem 0 0;font-weight:600}
+.ac-status:empty{display:none}
+.ac-manual{display:block;width:100%;min-height:120px;font:400 .875rem/1.5 var(--font-sans);padding:.5rem .7rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);margin-top:.6rem;background:#fff;color:var(--ink-900)}
+.ac-fine{font-size:.78rem;color:var(--ink-600);margin:.75rem 0 0;max-width:60ch}
+
+.ac-sec{margin-top:var(--space-10)}
+.ac-sec > h2{max-width:24ch}
+.ac-sec > .lead{margin-bottom:0}
+.ac-tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--ivory-0);margin-top:var(--space-5)}
+.ac-table{border-collapse:collapse;width:100%;min-width:680px;font-size:.875rem}
+.ac-table th,.ac-table td{padding:.7rem .85rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.ac-table thead th{background:var(--sage-100);color:var(--sage-700);font-size:.78rem}
+.ac-table tbody th{font-weight:600;color:var(--sage-700);width:16%}
+.ac-table td strong{color:var(--terra-700)}
+.ac-table tbody tr:last-child th,.ac-table tbody tr:last-child td{border-bottom:0}
+
+.ac-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-5)}
+@media (max-width:760px){.ac-cards{grid-template-columns:1fr}}
+.ac-card{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5)}
+.ac-card b{display:block;font-size:1rem;margin-bottom:.3rem}
+.ac-card p{font-size:.9rem;color:var(--ink-600);margin:0;max-width:none;line-height:1.55}
+
+.ac-oep{background:var(--sage-100);border:1px solid #CFDCCF;border-radius:var(--radius-md);padding:var(--space-6);margin-top:var(--space-10)}
+.ac-oep h2{font-size:clamp(1.3rem,1.1rem+.9vw,1.7rem);margin:0 0 .5rem}
+.ac-oep p{font-size:.94rem;color:var(--ink-900);margin:0 0 .5rem;line-height:1.55}
+.ac-oep ul{margin:.5rem 0 0;padding-left:1.2rem;font-size:.9rem;color:var(--ink-600);line-height:1.6}
+
+.ac-steps{list-style:none;padding:0;margin:var(--space-5) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+@media (max-width:900px){.ac-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ac-steps{grid-template-columns:1fr}}
+.ac-steps li{background:var(--ivory-0);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.ac-steps .n{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--sage-700);color:#fff;font:700 12px/1 var(--font-sans);margin-bottom:.45rem}
+.ac-steps b{display:block;font-size:.9rem;margin-bottom:.2rem}
+.ac-steps span.ac-step-text{font-size:.82rem;color:var(--ink-600);line-height:1.45;display:block}
+
+.ac-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);margin-top:var(--space-5)}
+@media (max-width:820px){.ac-ex{grid-template-columns:1fr}}
+.ac-ex__card{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5)}
+.ac-ex__card .eyebrow{margin-bottom:.25rem}
+.ac-ex__card h3{font-size:1.2rem;margin-bottom:.35rem}
+.ac-ex__inputs{font-size:.82rem;color:var(--ink-600);margin:0 0 .6rem;line-height:1.5;max-width:none}
+.ac-ex__verdict{font:600 1.2rem/1.25 var(--font-display);margin:.35rem 0 .15rem;color:var(--ink-900)}
+.ac-ex__sub{font-size:.9rem;color:var(--ink-600);margin:0 0 .5rem;max-width:none}
+.ac-ex__list{list-style:none;padding:0;margin:.5rem 0 0;font-size:.86rem}
+.ac-ex__list li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.ac-ex__list li:last-child{border-bottom:0}
+.ac-ex__list span{color:var(--ink-600)}
+.ac-ex__list b{text-align:right;font-weight:600}
+.ac-ex__note{font-size:.82rem;color:var(--ink-600);margin:.65rem 0 0;line-height:1.55;max-width:none}
+
+.ac-faq details{border-bottom:1px solid var(--line);max-width:52rem}
+.ac-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;font-weight:600;font-size:1.02rem;line-height:1.4}
+.ac-faq summary::-webkit-details-marker{display:none}
+.ac-faq summary::after{content:"+";flex:none;color:var(--terra-600);font-size:1.4rem;line-height:1;font-weight:400}
+.ac-faq details[open] summary::after{content:"−"}
+.ac-faq details p{color:var(--ink-600);margin:0 0 1rem;font-size:.97rem}
+.ac-faq > p.ac-help{max-width:52rem;margin-top:.9rem}
+
+.ac-choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);margin-top:var(--space-5)}
+@media (max-width:760px){.ac-choose{grid-template-columns:1fr}}
+.ac-choose > div{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5)}
+.ac-choose h3{font-size:1.1rem;margin-bottom:.35rem}
+.ac-choose p{font-size:.9rem;color:var(--ink-600);margin:0;max-width:none}
+
+.ac-sources{font-size:.82rem;color:var(--ink-600);margin:var(--space-4) 0 0;line-height:1.8;max-width:64rem}
+.ac-sources a{display:inline-block;margin-right:1rem}
+
+.ac-offer{display:flex;gap:var(--space-6);align-items:center;justify-content:space-between;background:var(--sage-100);border-radius:var(--radius-md);padding:var(--space-6);margin-top:var(--space-10)}
+@media (max-width:760px){.ac-offer{flex-direction:column;align-items:stretch}}
+.ac-offer h2{font-size:clamp(1.3rem,1.1rem+.9vw,1.65rem);margin:0 0 .35rem}
+.ac-offer p{margin:0 0 .35rem;color:var(--ink-600)}
+.ac-offer p.ac-first10{color:var(--ink-900);font-size:.9rem;margin-top:.5rem}
+.ac-offer__cta{flex:none;text-align:center}
+.ac-offer__cta .btn{white-space:nowrap}
+.ac-offer__cta small{display:block;margin-top:.5rem;color:var(--ink-600);font-size:.8rem}
+
+.ac-related{padding-bottom:var(--space-12)}
+.ac-related__list{list-style:none;margin:var(--space-4) 0 var(--space-5);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem var(--space-8)}
+@media (max-width:700px){.ac-related__list{grid-template-columns:1fr}}
+.ac-related__list li{display:flex;flex-direction:column;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.ac-related__list a{font-weight:600}
+.ac-related__list span{font-size:.86rem;color:var(--ink-600)}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 400% FPL subsidy cliff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the Affordable Care Act, households with income between 100% and 400% of the federal poverty level can qualify for the premium tax credit. Above 400%, the credit is $0 — even one dollar over the line. The enhanced credits that removed the cap for 2021–2025 expired after 2025, so the cliff is back for 2026 and 2027 coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the line $63,840 for one person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 2027 coverage, the Marketplace uses the 2026 HHS poverty guidelines: $15,960 for one person × 4 = $63,840 (Federal Register 91 FR 1797, January 15, 2026). For 2026 coverage, the line was $62,600, based on the 2025 guideline of $15,650. For households over 8, add $22,720 per extra person (2027 coverage). Alaska ($79,800 for one person) and Hawaii ($73,440) are higher."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which income counts for the ACA subsidy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Marketplace MAGI: adjusted gross income plus tax-exempt interest, nontaxable Social Security, the foreign earned income exclusion and similar items. Pre-tax 401(k) and HSA contributions, a deductible traditional IRA, half of self-employment tax, self-employed health insurance and student loan interest lower it. It is not the same as your taxable income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I lower MAGI before the cliff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pre-tax 401(k) / Solo 401(k) deferrals (2027 limit $25,500; catch-up $8,500 at 50+, $11,750 at ages 60–63), employer or profit-sharing contributions (Solo 401(k) total $75,000), HSA contributions ($4,500 self-only / $9,000 family, +$1,000 at 55+), a deductible traditional IRA ($7,500; +$1,100 at 50+ — income limits apply if you have a workplace plan), half of self-employment tax, self-employed health insurance, and student loan interest. Some moves must be made during the year, so plan early."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does 2027 open enrollment end?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HealthCare.gov open enrollment for 2027 coverage runs November 1, 2026 – January 31, 2027. CMS extended the deadline from January 15 to January 31, 2027 (5 a.m. Eastern on February 1, 2027) for coverage that starts February 1, 2027. After January 31, 2027 you need a Special Enrollment Period. States that run their own marketplace set their own dates."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ACA Subsidy Cliff Simulator ($63,840, 2027 coverage)", "url": "https://yoolabstudio.com/tools/aca-cliff-63840/", "description": "For 2027 coverage, a one-person household loses the ACA premium tax credit above $63,840 (400% FPL). Check your household’s line and how pre-tax moves lower MAGI.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "inLanguage": "en-US", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#tools">Free tools</a>
+        <a href="/#templates">Templates</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container ac-top" aria-labelledby="ac-title">
+      <p class="eyebrow">Free tool · U.S. health coverage · ACA premium tax credit</p>
+      <h1 id="ac-title">The ACA subsidy cliff is back at $63,840</h1>
+      <p class="lead">For 2027 coverage, a one-person household loses the premium tax credit one dollar above $63,840 — 400% of the 2026 federal poverty guideline ($15,960 × 4). Check your household’s line, your room to the cliff, and how much Solo 401(k), HSA or traditional IRA moves could lower your MAGI.</p>
+      <ul class="trust-strip">
+        <li>Free</li><li>No sign-up</li><li>No upload</li><li>Your numbers stay in this browser</li>
+      </ul>
+    </section>
+
+    <div class="container">
+      <p class="ac-notice" role="note"><strong>Estimate only, not tax or health insurance advice.</strong> Uses the 2026 HHS poverty guidelines for 2027 coverage (48 states + DC) and the 2025 guidelines for 2026 coverage. Alaska, Hawaii, state-run marketplaces and special household rules differ — confirm on HealthCare.gov before enrolling. This tool shows the 400% FPL line and MAGI moves — it does not calculate your premium or the exact credit.</p>
+      <noscript><p>Turn on JavaScript to use this simulator. The rules it applies are explained further down this page.</p></noscript>
+
+      <div class="ac-grid">
+        <section class="ac-panel" id="controls" aria-labelledby="pick">
+          <div class="ac-entry">
+            <div class="ac-head">
+              <h2 id="pick">Your household</h2>
+              <div class="ac-tools">
+                <button type="button" class="ac-tool" id="example" data-yl-event="example">Use example</button>
+                <button type="button" class="ac-tool" id="clear">Clear</button>
+              </div>
+            </div>
+            <fieldset>
+              <legend class="ac-legend">Coverage year</legend>
+              <div class="ac-pills" id="yearPills">
+                <label><input type="radio" name="year" value="2026"><span>2026 coverage<br>$62,600 line</span></label>
+                <label><input type="radio" name="year" value="2027" checked><span>2027 coverage<br>$63,840 line</span></label>
+              </div>
+            </fieldset>
+            <div class="ac-inputs">
+              <label class="ac-field" for="size"><span class="ac-label">Household size</span><span class="ac-box"><select id="size" aria-label="Household size"><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option></select></span></label>
+              <label class="ac-field" for="income"><span class="ac-label">Expected household income (MAGI)</span><span class="ac-box">$<input id="income" aria-label="Expected household income for the coverage year in US dollars" type="text" value="70,000" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="70,000"></span></label>
+            </div>
+            <p class="ac-help" id="sizeHelp">For households over 8, add $22,720 per extra person for 2027 coverage (2026 guidelines: $15,960 for one person, +$5,680 each).</p>
+            <hr class="ac-rule">
+            <fieldset>
+              <legend class="ac-legend">Pre-tax moves that lower MAGI</legend>
+              <p class="ac-help" style="margin-top:0">Enter what you plan to put in during the coverage year. Leave blank for none.</p>
+              <div class="ac-inputs">
+                <label class="ac-field" for="def"><span class="ac-label">401(k) / Solo 401(k) deferral</span><span class="ac-box">$<input id="def" aria-label="Pre-tax 401k or Solo 401k employee deferral" type="text" value="0" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"></span></label>
+                <label class="ac-field" for="emp"><span class="ac-label">Solo 401(k) employer / SEP-IRA</span><span class="ac-box">$<input id="emp" aria-label="Solo 401k employer or SEP IRA contribution" type="text" value="0" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"></span></label>
+                <label class="ac-field" for="hsa"><span class="ac-label">HSA contribution</span><span class="ac-box">$<input id="hsa" aria-label="HSA contribution" type="text" value="0" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"></span></label>
+                <label class="ac-field" for="hsaType"><span class="ac-label">HSA coverage</span><span class="ac-box"><select id="hsaType" aria-label="HSA coverage type"><option value="self" selected>Self-only</option><option value="family">Family</option></select></span></label>
+                <label class="ac-field" for="ira"><span class="ac-label">Deductible traditional IRA</span><span class="ac-box">$<input id="ira" aria-label="Deductible traditional IRA contribution" type="text" value="0" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"></span></label>
+                <label class="ac-field" for="other"><span class="ac-label">Other above-the-line deductions</span><span class="ac-box">$<input id="other" aria-label="Other above-the-line deductions" type="text" value="0" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"></span></label>
+              </div>
+              <p class="ac-help" id="limitHelp">2027 limits: 401(k)/Solo deferral $25,500 (+$8,500 age 50+; $11,750 age 60–63) · Solo 401(k) total $75,000 · HSA $4,500 self-only / $9,000 family (+$1,000 age 55+) · IRA $7,500 (+$1,100 age 50+).</p>
+              <p class="ac-help">Other above-the-line deductions include half of self-employment tax, self-employed health insurance premiums, and student loan interest (up to $2,500).</p>
+            </fieldset>
+            <p class="ac-help">Your numbers stay in this browser — nothing is uploaded or stored.</p>
+            <button class="btn btn--primary ac-jump" type="button" id="jump" data-yl-event="calculate">View result ↓</button>
+          </div>
+        </section>
+
+        <section class="ac-panel" id="result" aria-label="ACA cliff result" tabindex="-1">
+          <div class="ac-band" aria-live="polite" aria-atomic="true">
+            <div class="ac-bandhead"><h2>400% FPL cliff</h2><span class="ac-badge" id="yearBadge">2027 coverage · 1 person</span></div>
+            <output class="ac-figure" id="oLine">$63,840</output>
+            <p id="oLineSub">400% of the 2026 HHS poverty guideline ($15,960 × 4) for a 1-person household.</p>
+          </div>
+          <div class="ac-result">
+            <output class="ac-verdict" id="verdict">Enter your income</output>
+            <p class="ac-help" id="verdictSub">Enter your expected household income to see where you sit.</p>
+            <dl class="ac-ledger">
+              <div class="ac-row"><dt>Expected income (MAGI) before moves</dt><dd id="oBefore">—</dd></div>
+              <div class="ac-row"><dt>Moves entered</dt><dd id="oMoves">—</dd></div>
+              <div class="ac-row"><dt>MAGI after moves</dt><dd id="oAfter">—</dd></div>
+              <div class="ac-row"><dt>Share of federal poverty level</dt><dd id="oPct">—</dd></div>
+              <div class="ac-row"><dt id="oGapLabel">Room to the cliff</dt><dd id="oGap">—</dd></div>
+              <div class="ac-row"><dt>Basic cap room left (401(k) · HSA · IRA)</dt><dd id="oCap">—</dd></div>
+            </dl>
+            <p class="ac-takeaway" id="takeaway" hidden></p>
+            <div class="ac-actions">
+              <button class="btn btn--primary" type="button" id="copy" data-yl-event="copy">Copy summary</button>
+            </div>
+            <p class="ac-status" id="status" role="status"></p>
+            <textarea class="ac-manual" id="manual" readonly hidden aria-label="ACA cliff summary"></textarea>
+            <p class="ac-fine">Estimate only, not tax or health insurance advice. This tool shows the 400% FPL line and MAGI moves — it does not calculate your premium or the exact credit. Confirm on HealthCare.gov or with a tax professional before enrolling.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="container ac-sec" aria-labelledby="fplTitle">
+      <h2 id="fplTitle">400% FPL by household size</h2>
+      <div class="ac-tablewrap">
+        <table class="ac-table">
+          <thead><tr><th scope="col">Household size</th><th scope="col">2027 coverage — 2026 HHS guidelines (used for 2027 open enrollment)</th><th scope="col">2026 coverage — 2025 HHS guidelines</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td><strong>$63,840</strong></td><td>$62,600</td></tr>
+            <tr><th scope="row">2</th><td><strong>$86,560</strong></td><td>$84,600</td></tr>
+            <tr><th scope="row">3</th><td><strong>$109,280</strong></td><td>$106,600</td></tr>
+            <tr><th scope="row">4</th><td><strong>$132,000</strong></td><td>$128,600</td></tr>
+            <tr><th scope="row">5</th><td><strong>$154,720</strong></td><td>$150,600</td></tr>
+            <tr><th scope="row">6</th><td><strong>$177,440</strong></td><td>$172,800</td></tr>
+            <tr><th scope="row">7</th><td><strong>$200,160</strong></td><td>$195,000</td></tr>
+            <tr><th scope="row">8</th><td><strong>$222,880</strong></td><td>$217,200</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ac-help">48 contiguous states and DC. Over 8 people: add $22,720 per extra person for 2027 coverage ($22,000 for 2026 coverage). Alaska and Hawaii use higher guidelines (for 2027 coverage, 400% is $79,800 for one person in Alaska and $73,440 in Hawaii). 2026 guidelines: $15,960 for one person, +$5,680 per additional person (HHS, Federal Register 91 FR 1797, Jan 15, 2026). 2025 guidelines: $15,650 for one person, +$5,500 per additional person.</p>
+    </section>
+
+    <section class="container ac-sec" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">Why the cliff is back — and how MAGI moves work</h2>
+      <div class="ac-cards">
+        <div class="ac-card"><b>Enhanced credits ended after 2025</b><p>The American Rescue Plan and Inflation Reduction Act rules that removed the 400% cap applied through 2025 only. For 2026 and 2027 coverage, the premium tax credit again ends at 400% of the federal poverty level: one dollar over and the credit is $0 for the year.</p></div>
+        <div class="ac-card"><b>The guideline year follows the coverage year</b><p>Marketplace savings for a coverage year use the poverty guidelines in effect when that year’s open enrollment begins. So 2027 coverage uses the 2026 guidelines ($15,960 for one person → $63,840 at 400%) — often called the 2026 ACA line. 2026 coverage used the 2025 guideline ($15,650 → $62,600).</p></div>
+        <div class="ac-card"><b>What MAGI includes</b><p>Marketplace MAGI is adjusted gross income plus tax-exempt interest, nontaxable Social Security benefits, the foreign earned income exclusion and similar items. It is not the same as taxable income — above-the-line deductions reduce it before it is measured.</p></div>
+        <div class="ac-card"><b>What lowers it</b><p>Pre-tax 401(k) / Solo 401(k) deferrals, employer or profit-sharing contributions (Solo 401(k), SEP-IRA), HSA contributions, a deductible traditional IRA, half of self-employment tax, self-employed health insurance, and student loan interest. Roth conversions, realized gains and extra income raise it.</p></div>
+      </div>
+    </section>
+
+    <section class="container ac-oep" aria-labelledby="oepTitle">
+      <h2 id="oepTitle">2027 open enrollment: HealthCare.gov extended to January 31, 2027</h2>
+      <p>HealthCare.gov open enrollment for 2027 coverage runs <strong>November 1, 2026 – January 31, 2027</strong>. CMS extended the deadline from January 15 to <strong>January 31, 2027</strong> (5 a.m. Eastern on February 1, 2027) for coverage that starts February 1, 2027.</p>
+      <ul>
+        <li><strong>January 1, 2027 start:</strong> select and enroll on or before December 22, 2026 (5 a.m. Eastern on December 23, 2026).</li>
+        <li><strong>February 1, 2027 start:</strong> select and enroll on or before January 31, 2027 (5 a.m. Eastern on February 1, 2027).</li>
+        <li><strong>January 15, 2027</strong> is no longer the end of open enrollment — it was the original deadline for February 1 coverage before the extension.</li>
+        <li>After January 31, 2027 you need a Special Enrollment Period. States that run their own marketplace set their own dates.</li>
+      </ul>
+    </section>
+
+    <section class="container ac-sec" id="how-to-use" aria-labelledby="howTitle">
+      <h2 id="howTitle">How to use this simulator</h2>
+      <ol class="ac-steps">
+        <li><span class="n">1</span><b>Pick the coverage year</b><span class="ac-step-text">2027 coverage uses the 2026 HHS poverty guidelines ($15,960 × 4 = $63,840 for one person). 2026 coverage used the 2025 guidelines ($15,650 → $62,600). The guideline year follows the coverage year, not the tax year.</span></li>
+        <li><span class="n">2</span><b>Enter household size and expected MAGI</b><span class="ac-step-text">Choose 1 to 8 people (over 8: add $22,720 per extra person for 2027 coverage) and enter expected household income (MAGI) for the coverage year — adjusted gross income plus tax-exempt interest, nontaxable Social Security and similar items.</span></li>
+        <li><span class="n">3</span><b>Add the pre-tax moves you plan</b><span class="ac-step-text">Enter a 401(k) / Solo 401(k) deferral, employer or SEP-IRA contribution, HSA, deductible traditional IRA or other above-the-line deductions for the coverage year. Leave blank for none.</span></li>
+        <li><span class="n">4</span><b>Read and copy the result</b><span class="ac-step-text">See your household’s 400% FPL line, your room to the cliff (or how far over), your share of FPL and the basic cap room left. Copy summary saves a plain-text note.</span></li>
+      </ol>
+    </section>
+
+    <section class="container ac-sec" id="examples" aria-labelledby="exTitle">
+      <h2 id="exTitle">Worked examples</h2>
+      <p class="lead">Try both in the simulator above — pick 2027 coverage and 1 person. The figures below match the result exactly.</p>
+      <div class="ac-ex">
+        <article class="ac-ex__card">
+          <p class="eyebrow">Example 1 · 2027 coverage · under the line</p>
+          <h3>One person: $74,000 income, $10,500 in pre-tax moves</h3>
+          <p class="ac-ex__inputs">Inputs: Coverage year 2027 · 1 person · Expected household income (MAGI) $74,000 · Solo 401(k) deferral $6,000 · HSA contribution $4,500 (self-only) · other moves $0.</p>
+          <p class="ac-ex__verdict">Under the line — $340 of room</p>
+          <p class="ac-ex__sub">At $63,500 MAGI you are at 398% of FPL. A qualifying household at or below 400% FPL can receive the premium tax credit (other rules apply).</p>
+          <ul class="ac-ex__list">
+            <li><span>400% FPL line</span><b>$63,840 · 2026 HHS guidelines</b></li>
+            <li><span>Expected income (MAGI) before moves</span><b>$74,000</b></li>
+            <li><span>Moves entered</span><b>$10,500</b></li>
+            <li><span>MAGI after moves</span><b>$63,500</b></li>
+            <li><span>Share of federal poverty level</span><b>398% FPL</b></li>
+            <li><span>Room to the cliff</span><b>$340 under the line</b></li>
+            <li><span>Basic cap room left (401(k) · HSA · IRA)</span><b>$19,500 · $0 · $7,500</b></li>
+          </ul>
+          <p class="ac-ex__note">At the line itself, the expected contribution for 2027 coverage tops out at 10.22% of household income (300–400% band). Every dollar you lower MAGI below $63,840 keeps you on the credit side of the cliff. This is the same result as the Use example button. Some moves must be made during the year, so plan early — and confirm other rules (minimum essential coverage, household rules) on HealthCare.gov.</p>
+        </article>
+        <article class="ac-ex__card">
+          <p class="eyebrow">Example 2 · 2027 coverage · over the line</p>
+          <h3>One person: $70,000 income, no pre-tax moves</h3>
+          <p class="ac-ex__inputs">Inputs: Coverage year 2027 · 1 person · Expected household income (MAGI) $70,000 · all pre-tax moves $0.</p>
+          <p class="ac-ex__verdict">Over the line by $6,160 — no premium tax credit</p>
+          <p class="ac-ex__sub">At $70,000 MAGI you are at 439% of FPL. The cliff is back: one dollar above $63,840 and the 2027 premium tax credit is $0.</p>
+          <ul class="ac-ex__list">
+            <li><span>400% FPL line</span><b>$63,840 · 2026 HHS guidelines</b></li>
+            <li><span>Expected income (MAGI) before moves</span><b>$70,000</b></li>
+            <li><span>Moves entered</span><b>$0</b></li>
+            <li><span>MAGI after moves</span><b>$70,000</b></li>
+            <li><span>Share of federal poverty level</span><b>439% FPL</b></li>
+            <li><span>Over the cliff by</span><b>$6,160 over the line</b></li>
+            <li><span>Basic cap room left (401(k) · HSA · IRA)</span><b>$25,500 · $4,500 · $7,500</b></li>
+          </ul>
+          <p class="ac-ex__note">To get under the line you would need to lower MAGI by $6,160 more. Your moves entered so far total $0. Above the cliff you can still buy a Marketplace plan at full price — ACA plans still cover pre-existing conditions. Lowering MAGI by $6,160 (for example through a Solo 401(k) deferral or HSA contribution) would bring you to $63,840 — right on the line, so leave a buffer. For 2026 coverage, the same $70,000 would be over the $62,600 line by $7,400.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container ac-sec" aria-labelledby="nextTitle">
+      <h2 id="nextTitle">What to do with the answer</h2>
+      <ol class="ac-steps">
+        <li><span class="n">1</span><b>Estimate this year’s MAGI</b><span class="ac-step-text">Add up expected income for the coverage year, then subtract the pre-tax moves you can still make during the year.</span></li>
+        <li><span class="n">2</span><b>Leave a buffer below the line</b><span class="ac-step-text">400% FPL is included, but one extra dollar above $63,840 (2027 coverage, one person) drops the premium tax credit to $0 for the year. Interest, dividends or a raise can push you over.</span></li>
+        <li><span class="n">3</span><b>Check the deadline</b><span class="ac-step-text">HealthCare.gov open enrollment for 2027 coverage runs through January 31, 2027 (extended from January 15). After that you need a Special Enrollment Period.</span></li>
+        <li><span class="n">4</span><b>Confirm before you enroll</b><span class="ac-step-text">This simulator does not calculate your premium or the exact credit. Confirm on HealthCare.gov or with a tax professional — and check whether lowering income further could put you under 100% FPL.</span></li>
+      </ol>
+    </section>
+
+    <section class="container ac-sec ac-faq" id="faq" aria-labelledby="faqTitle">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faqTitle">ACA subsidy cliff questions</h2>
+      <details><summary>What is the 400% FPL subsidy cliff?</summary><p>Under the Affordable Care Act, households with income between 100% and 400% of the federal poverty level can qualify for the premium tax credit. Above 400%, the credit is $0 — even one dollar over the line. The enhanced credits that removed the cap for 2021–2025 expired after 2025, so the cliff is back for 2026 and 2027 coverage.</p></details>
+      <details><summary>Why is the line $63,840 for one person?</summary><p>For 2027 coverage, the Marketplace uses the 2026 HHS poverty guidelines: $15,960 for one person × 4 = $63,840 (Federal Register 91 FR 1797, January 15, 2026). For 2026 coverage, the line was $62,600, based on the 2025 guideline of $15,650. For households over 8, add $22,720 per extra person (2027 coverage). Alaska ($79,800 for one person) and Hawaii ($73,440) are higher.</p></details>
+      <details><summary>Which income counts for the ACA subsidy?</summary><p>Marketplace MAGI: adjusted gross income plus tax-exempt interest, nontaxable Social Security, the foreign earned income exclusion and similar items. Pre-tax 401(k) and HSA contributions, a deductible traditional IRA, half of self-employment tax, self-employed health insurance and student loan interest lower it. It is not the same as your taxable income.</p></details>
+      <details><summary>How can I lower MAGI before the cliff?</summary><p>Pre-tax 401(k) / Solo 401(k) deferrals (2027 limit $25,500; catch-up $8,500 at 50+, $11,750 at ages 60–63), employer or profit-sharing contributions (Solo 401(k) total $75,000), HSA contributions ($4,500 self-only / $9,000 family, +$1,000 at 55+), a deductible traditional IRA ($7,500; +$1,100 at 50+ — income limits apply if you have a workplace plan), half of self-employment tax, self-employed health insurance, and student loan interest. Some moves must be made during the year, so plan early.</p></details>
+      <details><summary>When does 2027 open enrollment end?</summary><p>HealthCare.gov open enrollment for 2027 coverage runs November 1, 2026 – January 31, 2027. CMS extended the deadline from January 15 to January 31, 2027 (5 a.m. Eastern on February 1, 2027) for coverage that starts February 1, 2027. After January 31, 2027 you need a Special Enrollment Period. States that run their own marketplace set their own dates.</p></details>
+      <p class="ac-help">What this simulator leaves out: it shows the 400% FPL line, room to the cliff and MAGI moves — it does not use your benchmark Silver plan premium or the IRS applicable percentage table, and it does not cover Alaska or Hawaii tables or state-run marketplaces. If you received advance premium tax credits during the year and your final MAGI is above 400% FPL, you may have to repay some or all of the credit when you file your return. Below 100% FPL ($15,960 for one person in the 2026 guidelines) you may qualify for Medicaid in states that expanded it, but in states that did not expand Medicaid you could fall into the coverage gap. Estimate only, not tax or health insurance advice — confirm on HealthCare.gov or with a tax professional.</p>
+    </section>
+
+    <section class="container ac-sec" aria-labelledby="whichTitle">
+      <h2 id="whichTitle">This page vs. the Safe Harbor calculator</h2>
+      <div class="ac-choose">
+        <div>
+          <h3>This page — the ACA 400% FPL cliff</h3>
+          <p>The 2027 coverage line ($63,840 for one person, from the 2026 HHS guidelines), the 2026 coverage line ($62,600), room to the cliff by household size, and how Solo 401(k), HSA or traditional IRA moves lower MAGI.</p>
+        </div>
+        <div>
+          <h3><a href="/safe-harbor/">Open the Safe Harbor estimated tax calculator →</a></h3>
+          <p>Estimate whether your 2026 withholding and estimated tax payments meet the 90% / 100% / 110% safe harbor tests before the January 15, 2027 deadline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container ac-offer" id="offer" aria-labelledby="offerTitle">
+      <div>
+        <p class="eyebrow">Template</p>
+        <h2 id="offerTitle">Keep your income and pre-tax numbers in one place</h2>
+        <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker keeps your income and expenses in one place all year, so your income total is ready when you estimate MAGI for coverage.</p>
+        <p class="ac-first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
+      </div>
+      <div class="ac-offer__cta">
+        <a class="btn btn--accent" id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=aca_cliff_63840_tool&amp;utm_content=result" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="aca-cliff-63840" data-cta-placement="result" data-cta-campaign="aca_cliff_63840_tool">See the tracker on Gumroad</a>
+        <small>Regular price $12 · Gumroad</small>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="kit-reminder" id="kit-reminder" data-tool="aca-cliff-63840" aria-labelledby="kit-title-aca-cliff-63840">
+        <p class="kit-eyebrow">Deadline reminders</p>
+        <h2 id="kit-title-aca-cliff-63840">A heads-up before every major freelancer tax deadline</h2>
+        <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+        <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+          <label for="kit-email-aca-cliff-63840">Email address</label>
+          <div class="kit-form__row">
+            <input id="kit-email-aca-cliff-63840" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-aca-cliff-63840" value="aca-cliff-63840">
+          <input type="hidden" name="fields[src]" id="kit-src-aca-cliff-63840" value="tool-aca-cliff-63840">
+        </form>
+        <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+      </section>
+    </div>
+
+    <section class="container ac-sec ac-related" aria-labelledby="relTitle">
+      <p class="eyebrow">More free tools</p>
+      <h2 id="relTitle">Other YooLab calculators</h2>
+      <ul class="ac-related__list">
+        <li><a href="/safe-harbor/">Safe harbor estimated tax calculator</a><span>Estimate your remaining 2026 safe harbor payment for January 15, 2027.</span></li>
+        <li><a href="/tax-calculator/">Tax &amp; take-home calculator</a><span>Estimate net profit, quarterly tax and what you really keep.</span></li>
+        <li><a href="/1099-checker/">1099-NEC checker</a><span>List every 2026 client and see who should send a 1099-NEC.</span></li>
+        <li><a href="/tools/1099-nec-2000/">1099-NEC threshold 2026 ($600 → $2,000)</a><span>What changed for 2026 payments and a one-recipient check.</span></li>
+        <li><a href="/tools/">All free tools</a><span>Browse every YooLab tool in one place.</span></li>
+        <li><a href="/faq/">2027 Q1 freelancer FAQ</a><span>1099-NEC deadline, estimated tax dates and late fees.</span></li>
+      </ul>
+      <p class="ac-sources"><strong>Sources checked December 24, 2026:</strong>
+        <a href="https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines" rel="noopener" target="_blank">HHS 2026 Poverty Guidelines (91 FR 1797, Jan 15, 2026)</a>
+        <a href="https://www.healthcare.gov/quick-guide/dates-and-deadlines/" rel="noopener" target="_blank">HealthCare.gov dates and deadlines</a>
+        <a href="https://content.govdelivery.com/accounts/USCMSHIM/bulletins/4367295" rel="noopener" target="_blank">CMS alert: extension to enroll in 2027 coverage (Dec 15, 2026)</a>
+        <a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener" target="_blank">IRS Notice 2026-66 (2027 limits)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/get-paid/">Partial payment &amp; invoice reminder</a></li>
+            <li><a href="/late-fee/">Late fee &amp; due date calculator</a></li>
+            <li><a href="/tax-calculator/">Tax &amp; take-home calculator</a></li>
+            <li><a href="/hourly-rate/">Hourly rate &amp; quote calculator</a></li>
+            <li><a href="/1099-checker/">1099-NEC checker</a></li>
+            <li><a href="/tools/1099-nec-2000/">1099-NEC threshold 2026 ($600 → $2,000)</a></li>
+            <li><a href="/tools/aca-cliff-63840/">ACA subsidy cliff 2027 ($63,840)</a></li>
+            <li><a href="/safe-harbor/">Safe harbor estimated tax calculator</a></li>
+            <li><a href="/1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
+            <li><a href="/mileage-deduction/">2026 mileage deduction calculator</a></li>
+            <li><a href="/revision-fee/">Revision fee calculator</a></li>
+            <li><a href="/faq/">2027 Q1 FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_planner" data-cta-campaign="hub_planner">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// 2026 HHS poverty guidelines (Federal Register 91 FR 1797, Jan 15, 2026) are used for 2027 coverage.
+// 2025 HHS poverty guidelines are used for 2026 coverage.
+const YEARS = {
+  '2027': {
+    label: '2027 coverage', badge: '2027 coverage',
+    guidelinesYear: 2026, guidelines: [15960, 21640, 27320, 33000, 38680, 44360, 50040, 55720], step: 5680,
+    limits: { deferral: 25500, deferralCatch: 8500, deferralLate: 11750, dc: 75000, hsaSelf: 4500, hsaFamily: 9000, hsaCatch: 1000, ira: 7500, iraCatch: 1100 },
+    limitHelp: '2027 limits: 401(k)/Solo deferral $25,500 (+$8,500 age 50+; $11,750 age 60–63) · Solo 401(k) total $75,000 · HSA $4,500 self-only / $9,000 family (+$1,000 age 55+) · IRA $7,500 (+$1,100 age 50+).',
+    sizeHelp: 'For households over 8, add $22,720 per extra person for 2027 coverage (2026 guidelines: $15,960 for one person, +$5,680 each).'
+  },
+  '2026': {
+    label: '2026 coverage', badge: '2026 coverage',
+    guidelinesYear: 2025, guidelines: [15650, 21150, 26650, 32150, 37650, 43200, 48750, 54300], step: 5500,
+    limits: { deferral: 24500, deferralCatch: 8000, deferralLate: 11250, dc: 72000, hsaSelf: 4400, hsaFamily: 8750, hsaCatch: 1000, ira: 7500, iraCatch: 1100 },
+    limitHelp: '2026 limits: 401(k)/Solo deferral $24,500 (+$8,000 age 50+; $11,250 age 60–63) · Solo 401(k) total $72,000 · HSA $4,400 self-only / $8,750 family (+$1,000 age 55+) · IRA $7,500 (+$1,100 age 50+).',
+    sizeHelp: 'For households over 8, add $22,000 per extra person for 2026 coverage (2025 guidelines: $15,650 for one person, +$5,500 each).'
+  }
+};
+
+// ---- money parsing / formatting (cents) ----
+function parseMoney(raw) {
+  let v = String(raw || '').trim().replace(/^\$\s*/, '');
+  if (!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(v)) return null;
+  const parts = v.replace(/,/g, '').split('.');
+  const n = Number(parts[0]) * 100 + Number((parts[1] || '').padEnd(2, '0'));
+  return Number.isSafeInteger(n) && n >= 0 && n <= 99999999999 ? n : null;
+}
+function money(c) { return (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }); }
+function money0(c) {
+  return Number.isInteger(c / 100)
+    ? (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+    : money(c);
+}
+
+function selectedYear() {
+  const el = document.querySelector('input[name="year"]:checked');
+  return el ? el.value : '2027';
+}
+function lineFor(y, size) {
+  // 400% of the guideline for the household size (size 1..8 from the table; >8 adds the step)
+  const g = size <= 8 ? y.guidelines[size - 1] : y.guidelines[7] + y.step * (size - 8);
+  return g * 4;
+}
+
+let lastSummary = '';
+
+function update() {
+  const yearKey = selectedYear();
+  const y = YEARS[yearKey];
+  const size = Number($('size').value);
+  const lineC = lineFor(y, size) * 100;         // cents
+  const fpl100C = (lineC / 4);                   // 100% FPL in cents
+  const guidelinesYear = y.guidelinesYear;
+
+  $('yearBadge').textContent = y.badge + ' · ' + size + (size === 1 ? ' person' : ' people');
+  $('oLine').textContent = money0(lineC);
+  $('oLineSub').textContent = '400% of the ' + guidelinesYear + ' HHS poverty guideline (' + money0(fpl100C) + ' × 4) for a ' + size + '-person household.';
+  $('limitHelp').textContent = y.limitHelp;
+  $('sizeHelp').textContent = y.sizeHelp;
+
+  const fields = ['income', 'def', 'emp', 'hsa', 'ira', 'other'];
+  let values = {}, invalid = false, anyFilled = false;
+  fields.forEach(function (k) {
+    const raw = $(k).value.trim();
+    if (raw !== '') anyFilled = true;
+    const v = raw === '' ? 0 : parseMoney(raw);
+    if (raw !== '' && v === null) { invalid = true; $(k).setAttribute('aria-invalid', 'true'); }
+    else { $(k).setAttribute('aria-invalid', 'false'); }
+    values[k] = v === null ? 0 : v;
+  });
+
+  const take = $('takeaway');
+  take.hidden = true; take.className = 'ac-takeaway';
+  take.textContent = '';
+  lastSummary = '';
+
+  if (invalid) {
+    $('verdict').textContent = 'Check the amounts';
+    $('verdictSub').textContent = 'Enter dollars and cents only — for example 70,000 or 4,500.';
+    ['oBefore', 'oMoves', 'oAfter', 'oPct', 'oGap', 'oCap'].forEach(function (id) { $(id).textContent = '—'; $(id).className = ''; });
+    $('copy').disabled = true;
+    return;
+  }
+  if (!anyFilled || $('income').value.trim() === '') {
+    $('verdict').textContent = 'Enter your income';
+    $('verdictSub').textContent = 'Enter your expected household income to see where you sit.';
+    ['oBefore', 'oMoves', 'oAfter', 'oPct', 'oGap', 'oCap'].forEach(function (id) { $(id).textContent = '—'; $(id).className = ''; });
+    $('copy').disabled = true;
+    return;
+  }
+  $('copy').disabled = false;
+
+  const before = values.income;
+  const moves = values.def + values.emp + values.hsa + values.ira + values.other;
+  const after = Math.max(0, before - moves);
+  const pct = fpl100C > 0 ? (after / fpl100C) * 100 : 0;
+
+  $('oBefore').textContent = money0(before);
+  $('oMoves').textContent = money0(moves);
+  $('oAfter').textContent = money0(after);
+  $('oPct').textContent = pct.toFixed(pct >= 100 ? 0 : 1) + '% FPL';
+
+  const gap = lineC - after; // positive = room to the cliff, negative = over
+  let verdict, sub, note, noteWarn = false;
+  if (gap > 0) {
+    verdict = 'Under the line — ' + money0(gap) + ' of room';
+    sub = 'At ' + money0(after) + ' MAGI you are at ' + pct.toFixed(pct >= 100 ? 0 : 1) + '% of FPL. A qualifying household at or below 400% FPL can receive the premium tax credit (other rules apply).';
+    $('oGapLabel').textContent = 'Room to the cliff';
+    $('oGap').textContent = money0(gap) + ' under the line';
+    $('oGap').className = 'ok';
+    note = 'At the line itself, the expected contribution for ' + yearKey + ' coverage tops out at ' + (yearKey === '2027' ? '10.22%' : '9.96%') + ' of household income (300–400% band). Every dollar you lower MAGI below ' + money0(lineC) + ' keeps you on the credit side of the cliff.';
+  } else if (gap === 0) {
+    verdict = 'Right at the line — no room left';
+    sub = 'At ' + money0(after) + ' MAGI you are at 400% of FPL, the top of the band. One dollar more and the ' + yearKey + ' premium tax credit is $0.';
+    $('oGapLabel').textContent = 'Room to the cliff';
+    $('oGap').textContent = '$0 — right on the line';
+    $('oGap').className = '';
+    note = '400% FPL is included in the credit range (at or below the line), so staying exactly here works on paper — but any extra dollar of MAGI drops the credit to $0. Leave a buffer for interest, dividends or a raise. At the line itself, the expected contribution for ' + yearKey + ' coverage tops out at ' + (yearKey === '2027' ? '10.22%' : '9.96%') + ' of household income.';
+  } else {
+    verdict = 'Over the line by ' + money0(-gap) + ' — no premium tax credit';
+    sub = 'At ' + money0(after) + ' MAGI you are at ' + pct.toFixed(pct >= 100 ? 0 : 1) + '% of FPL. The cliff is back: one dollar above ' + money0(lineC) + ' and the ' + yearKey + ' premium tax credit is $0.';
+    $('oGapLabel').textContent = 'Over the cliff by';
+    $('oGap').textContent = money0(-gap) + ' over the line';
+    $('oGap').className = 'warn';
+    note = 'To get under the line you would need to lower MAGI by ' + money0(-gap) + ' more. Your moves entered so far total ' + money0(moves) + '. Above the cliff you can still buy a Marketplace plan at full price — ACA plans still cover pre-existing conditions.';
+    noteWarn = true;
+  }
+
+  if (after < fpl100C) {
+    noteWarn = true;
+    note += ' Your MAGI is below 100% FPL (' + money0(fpl100C) + '): in states that did not expand Medicaid you could fall into the coverage gap — check your state before lowering income further.';
+  }
+  if (moves > before) {
+    note += ' The moves you entered exceed your expected income — deductions can only offset income you actually earn, so the real MAGI may not go to $0.';
+  }
+
+  // basic cap room left (no catch-up)
+  const l = y.limits;
+  const hsaCap = $('hsaType').value === 'family' ? l.hsaFamily : l.hsaSelf;
+  const defLeft = Math.max(0, l.deferral * 100 - values.def);
+  const hsaLeft = Math.max(0, hsaCap * 100 - values.hsa);
+  const iraLeft = Math.max(0, l.ira * 100 - values.ira);
+  $('oCap').textContent = money0(defLeft) + ' · ' + money0(hsaLeft) + ' · ' + money0(iraLeft);
+
+  $('verdict').textContent = verdict;
+  $('verdictSub').textContent = sub;
+  take.hidden = false;
+  take.className = 'ac-takeaway' + (noteWarn ? ' warn' : '');
+  const b = document.createElement('b');
+  b.textContent = 'What this means';
+  take.appendChild(b);
+  take.appendChild(document.createTextNode(note));
+
+  lastSummary = 'YooLab ACA cliff check (' + y.label + ', ' + size + (size === 1 ? ' person' : ' people') + ')\n'
+    + '400% FPL line: ' + money0(lineC) + ' (' + guidelinesYear + ' HHS guidelines)\n'
+    + 'Expected MAGI before moves: ' + money0(before) + '\n'
+    + 'Moves entered: ' + money0(moves) + '\n'
+    + 'MAGI after moves: ' + money0(after) + ' (' + pct.toFixed(pct >= 100 ? 0 : 1) + '% FPL)\n'
+    + 'Result: ' + verdict + '\n'
+    + 'Basic cap room left (401k · HSA · IRA): ' + $('oCap').textContent + '\n'
+    + 'Estimate only, not tax or health insurance advice.';
+}
+
+function copySummary() {
+  if (!lastSummary) return;
+  const done = () => { $('status').textContent = 'Copied.'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastSummary).then(done).catch(fallback);
+  } else { fallback(); }
+  function fallback() {
+    $('manual').hidden = false; $('manual').value = lastSummary; $('manual').focus(); $('manual').select();
+    $('status').textContent = 'Select and copy this text.';
+  }
+}
+
+$('controls').addEventListener('input', update);
+$('controls').addEventListener('change', update);
+$('example').onclick = function () {
+  document.querySelector('input[name="year"][value="2027"]').checked = true;
+  $('size').value = '1';
+  $('hsaType').value = 'self';
+  $('income').value = '74,000';
+  $('def').value = '6,000';
+  $('emp').value = '0';
+  $('hsa').value = '4,500';
+  $('ira').value = '0';
+  $('other').value = '0';
+  update();
+};
+$('clear').onclick = function () {
+  ['def', 'emp', 'hsa', 'ira', 'other'].forEach(function (k) { $(k).value = '0'; });
+  $('income').value = '';
+  update(); $('income').focus();
+};
+$('copy').onclick = copySummary;
+$('jump').onclick = function () { $('result').scrollIntoView({ block: 'start' }); $('result').focus({ preventScroll: true }); };
+window.addEventListener('pageshow', update);
+update();
+</script>
+</body>
+</html>
