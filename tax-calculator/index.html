@@ -530,10 +530,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -663,7 +664,7 @@
         </div>
 
         <div class="actions">
-          <button type="button" id="copyBtn" class="btn-secondary">Copy Summary</button>
+          <button type="button" id="copyBtn" class="btn-secondary" data-yl-event="copy">Copy Summary</button>
           <span id="copyStatus" class="copy-status">Copied to clipboard</span>
         </div>
 
@@ -676,10 +677,26 @@
             <span>Get the 2027 Freelance Finance Tracker (Excel + Google Sheets, no macros).</span>
             <span class="first10">First 10 buyers: $6.99 (reg. $12) with code FIRST10</span>
           </div>
-          <a id="gumroadLink" class="btn-cta" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=tax_calc_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="tax-calculator" data-cta-placement="result" data-cta-campaign="tax_calc_tool">Open Tracker →</a>
+          <a id="gumroadLink" class="btn-cta" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=tax_calc_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="tax-calculator" data-cta-placement="result" data-cta-campaign="tax_calc_tool" data-yl-event="tracker">Open Tracker →</a>
         </div>
       </section>
     </main>
+
+    <section class="kit-reminder" id="kit-reminder" data-tool="tax-calculator" aria-labelledby="kit-title-tax-calculator">
+      <p class="kit-eyebrow">Deadline reminders</p>
+      <h2 id="kit-title-tax-calculator">A heads-up before every major freelancer tax deadline</h2>
+      <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+      <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+        <label for="kit-email-tax-calculator">Email address</label>
+        <div class="kit-form__row">
+          <input id="kit-email-tax-calculator" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-tax-calculator" value="">
+        <input type="hidden" name="fields[src]" id="kit-src-tax-calculator" value="">
+      </form>
+      <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+    </section>
 
   </div>
 
@@ -918,6 +935,7 @@
       calculate();
     })();
   </script>
-  <script src="../cta-track.js" defer></script>
+  <script src="/tool-engage.js" defer></script>
+<script src="../cta-track.js" defer></script>
 </body>
 </html>

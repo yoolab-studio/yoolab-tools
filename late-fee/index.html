@@ -140,10 +140,11 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab", "url": "https://yoolabstudio.com/late-fee/", "description": "Client didn't pay on time? Find the due date from Net 7/15/30/60 terms, count days overdue, work out the late fee and total, and copy a polite reminder. Free, USD.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -181,7 +182,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
           <div class="pane-head">
             <h2>Invoice</h2>
             <div>
-              <button type="button" class="linkbtn" id="example">Use example</button>
+              <button type="button" class="linkbtn" id="example" data-yl-event="example" data-yl-event-title="Use example">Use example</button>
               <button type="button" class="linkbtn" id="clear">Clear</button>
             </div>
           </div>
@@ -281,13 +282,29 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
             <label class="vh" for="reminderText">Reminder text</label>
             <textarea id="reminderText" rows="7" placeholder="Enter an invoice date and the reminder is drafted here. You can edit it before copying."></textarea>
             <div class="copyrow">
-              <button type="button" class="btn" id="copyBtn">Copy reminder</button>
+              <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy reminder</button>
               <span class="copied" id="copyStatus" role="status"></span>
             </div>
           </div>
         </div>
       </section>
     </div>
+
+    <section class="kit-reminder" id="kit-reminder" data-tool="late-fee" aria-labelledby="kit-title-late-fee">
+      <p class="kit-eyebrow">Deadline reminders</p>
+      <h2 id="kit-title-late-fee">A heads-up before every major freelancer tax deadline</h2>
+      <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+      <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+        <label for="kit-email-late-fee">Email address</label>
+        <div class="kit-form__row">
+          <input id="kit-email-late-fee" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-late-fee" value="">
+        <input type="hidden" name="fields[src]" id="kit-src-late-fee" value="">
+      </form>
+      <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+    </section>
 
     <p class="faq-hint">Not sure what late fee your state allows? <a href="../faq/#q4">Read Q4 of the 2027 Q1 FAQ →</a></p>
     <p class="faq-hint">Related free tools: <a href="../safe-harbor/">Safe Harbor</a> · <a href="../1099-k-reconciler/">1099-K Recon</a> · <a href="../mileage-deduction/">Mileage</a></p>
@@ -297,7 +314,7 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
         <p>The Freelance Income, Expense &amp; Tax Tracker keeps every invoice, payment and tax set-aside in one spreadsheet.</p>
         <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
       </div>
-      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=late_fee_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="late-fee" data-cta-placement="result" data-cta-campaign="late_fee_tool">See the tracker on Gumroad</a>
+      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=late_fee_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="late-fee" data-cta-placement="result" data-cta-campaign="late_fee_tool" data-yl-event="tracker">See the tracker on Gumroad</a>
     </section>
 
     <section class="notes">
@@ -655,6 +672,7 @@ const RELATED_TOOLS = [
   reset();
 })();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="../cta-track.js" defer></script>
 </body>
 </html>

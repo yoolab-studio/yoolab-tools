@@ -144,10 +144,11 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 </head>
 <body>
   <header class="site-header">
@@ -179,7 +180,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
   <form class="card" id="plan" novalidate autocomplete="off">
    <div class="row">
     <h2 class="inline"><svg class="icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>Your finances</h2>
-    <button type="reset" class="action" title="Restore example values"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5"/></svg>Reset</button>
+    <button type="reset" class="action" title="Restore example values" data-yl-event="example" data-yl-event-title="Restore example values"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5"/></svg>Reset</button>
    </div>
    <div class="fields">
     <label class="field" for="goal">Annual income goal<span class="control"><span>$</span><input id="goal" inputmode="decimal" value="72,000" aria-describedby="goalHint"></span><span class="help" id="goalHint">Take-home after tax</span></label>
@@ -211,13 +212,13 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
     </svg>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="copyMark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5v-.5A1.5 1.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A1.5 1.5 0 0 0 4.5 15H5"/></symbol></svg>
     <h2 class="overline">Minimum hourly rate</h2>
-    <div class="row rate"><div><output class="number" id="rate">—</output> <span class="unit">/hr</span></div><button class="mini" id="copyRate" aria-label="Copy hourly rate" title="Copy hourly rate" disabled><svg width="18" height="18" aria-hidden="true"><use href="#copyMark"/></svg></button></div>
+    <div class="row rate"><div><output class="number" id="rate">—</output> <span class="unit">/hr</span></div><button class="mini" id="copyRate" aria-label="Copy hourly rate" title="Copy hourly rate" disabled data-yl-event="copy"><svg width="18" height="18" aria-hidden="true"><use href="#copyMark"/></svg></button></div>
     <p class="sub" id="workload"></p>
     <div class="rule"></div>
     <h2 class="overline">Fixed project quote</h2>
     <div><output class="quote" id="quote" style="display:block">—</output></div>
     <p class="sub" id="scope"></p>
-    <button class="copy" id="copyQuote" disabled><svg width="19" height="19" aria-hidden="true"><use href="#copyMark"/></svg>Copy quote</button>
+    <button class="copy" id="copyQuote" disabled data-yl-event="copy"><svg width="19" height="19" aria-hidden="true"><use href="#copyMark"/></svg>Copy quote</button>
     <div id="notice" role="status"></div>
     <textarea id="manual" readonly hidden rows="4" aria-label="Copy this estimate manually"></textarea>
    </section>
@@ -236,10 +237,25 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:
     <h2 id="ctaTitle">Used the free calculator?</h2>
     <p>The 2027 Freelance Finance Tracker keeps every invoice, payment and tax set-aside in one spreadsheet.</p>
     <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
-    <a id="offer" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hourly_rate_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="hourly-rate" data-cta-placement="result" data-cta-campaign="hourly_rate_tool">Track income and expenses on Gumroad ↗</a>
+    <a id="offer" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hourly_rate_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="hourly-rate" data-cta-placement="result" data-cta-campaign="hourly_rate_tool" data-yl-event="tracker">Track income and expenses on Gumroad ↗</a>
    </section>
   </div>
  </div>
+ <section class="kit-reminder" id="kit-reminder" data-tool="hourly-rate" aria-labelledby="kit-title-hourly-rate">
+   <p class="kit-eyebrow">Deadline reminders</p>
+   <h2 id="kit-title-hourly-rate">A heads-up before every major freelancer tax deadline</h2>
+   <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+   <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+     <label for="kit-email-hourly-rate">Email address</label>
+     <div class="kit-form__row">
+       <input id="kit-email-hourly-rate" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+       <button type="submit">Subscribe</button>
+     </div>
+     <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-hourly-rate" value="">
+     <input type="hidden" name="fields[src]" id="kit-src-hourly-rate" value="">
+   </form>
+   <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+ </section>
  <details class="method">
   <summary>How the estimate works <svg class="arrow" width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary>
   <p>Divide your take-home goal by one minus your estimated tax rate, then add 12 months of business costs. This uses a single effective rate on profit. It’s a planning estimate and does not calculate your actual tax liability.</p>
@@ -427,6 +443,7 @@ $('copyRate').addEventListener('click',()=>copy('rate'));
 window.addEventListener('pageshow',refresh);
 refresh();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="../cta-track.js" defer></script>
 </body>
 </html>

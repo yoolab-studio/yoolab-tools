@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
 <link rel="stylesheet" href="../editorial.css">
 <link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/kit-embed.css">
 <style>
 /* Revision fee calculator — Warm Ivory Editorial */
 [hidden]{display:none!important}
@@ -131,7 +132,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/brand/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -168,7 +169,7 @@
             <div class="rf-head">
               <h2>Original agreement</h2>
               <div class="rf-tools">
-                <button class="rf-tool" type="button" id="example" aria-pressed="true">Example</button>
+                <button class="rf-tool" type="button" id="example" aria-pressed="true" data-yl-event="example">Example</button>
                 <button class="rf-tool" type="button" id="clear">Clear all</button>
               </div>
             </div>
@@ -204,7 +205,7 @@
             </div>
             <p id="problem" class="rf-warn" role="alert" hidden></p>
             <p class="rf-sample" id="mode">Example figures. Clear all to enter your own.</p>
-            <button type="button" class="btn btn--primary rf-jump" id="jump">View estimate</button>
+            <button type="button" class="btn btn--primary rf-jump" id="jump" data-yl-event="calculate">View estimate</button>
           </div>
         </section>
 
@@ -226,7 +227,7 @@
               <div class="rf-line rf-total"><dt>Revised project total</dt><dd id="revised">—</dd></div>
             </dl>
             <div class="rf-actions">
-              <button type="button" class="btn btn--primary" id="copy">Copy request</button>
+              <button type="button" class="btn btn--primary" id="copy" data-yl-event="copy">Copy request</button>
               <button type="button" class="btn btn--ghost" id="csv">Save CSV</button>
             </div>
             <p id="notice" role="status" class="rf-note" hidden></p>
@@ -236,13 +237,31 @@
       </div>
     </div>
 
+    <div class="container">
+      <section class="kit-reminder" id="kit-reminder" data-tool="revision-fee" aria-labelledby="kit-title-revision-fee">
+        <p class="kit-eyebrow">Deadline reminders</p>
+        <h2 id="kit-title-revision-fee">A heads-up before every major freelancer tax deadline</h2>
+        <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+        <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+          <label for="kit-email-revision-fee">Email address</label>
+          <div class="kit-form__row">
+            <input id="kit-email-revision-fee" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-revision-fee" value="">
+          <input type="hidden" name="fields[src]" id="kit-src-revision-fee" value="">
+        </form>
+        <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+      </section>
+    </div>
+
     <aside class="container rf-offer" id="offer" aria-labelledby="rf-offer-title" hidden>
       <div>
         <h2 id="rf-offer-title">Track the extra fee through to payment</h2>
         <p>Once the client approves, log the payment alongside your other income and expenses in the Freelance Income, Expense &amp; Tax Set-Aside Tracker.</p>
       </div>
       <div class="rf-offer__cta">
-        <a class="btn btn--accent" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tool&amp;utm_content=result" target="_blank" rel="noopener noreferrer" data-goatcounter-click="revision-fee-tracker" data-cta-tool="revision-fee" data-cta-placement="result" data-cta-campaign="revision_fee_tool">See the tracker on Gumroad</a>
+        <a class="btn btn--accent" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tool&amp;utm_content=result" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-yl-event-path="revision-fee-tracker" data-cta-tool="revision-fee" data-cta-placement="result" data-cta-campaign="revision_fee_tool">See the tracker on Gumroad</a>
         <small id="price">Regular price $12 · Gumroad</small>
       </div>
     </aside>
@@ -279,10 +298,9 @@
         <article class="price-card">
           <h3>2027 Freelancer Kit Bundle</h3>
           <p class="price-card__price">$16</p>
-          <p class="price-card__tag">$19.99 if bought separately</p>
-          <p>Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker. Regular separate price: $7.99 + $12 = $19.99.</p>
-          <p class="kit-microcopy">Heads-up: during the FIRST10 launch offer the tracker alone is $6.99, so buying the two templates separately costs $14.98 — less than the bundle while that offer lasts.</p>
-          <a class="btn btn--accent" href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_bundle&amp;utm_content=bundle_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="bundle_card" data-cta-campaign="revision_fee_bundle">Get the 2027 Freelancer Kit →</a>
+          <p>Both templates in one bundle — the 2027 planner and budget tracker, plus the freelance income, expense and tax set-aside tracker.</p>
+          <p class="kit-microcopy">During the FIRST10 launch, the tracker alone is $6.99 (reg. $12), so the planner and tracker cost $14.98 separately — less than this bundle while that offer lasts.</p>
+          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=bundle_card_tracker" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="bundle_card_tracker" data-cta-campaign="revision_fee_tracker">Get the tracker for $6.99 →</a>
         </article>
       </div>
       <p class="kit-microcopy">Prices in USD. Checkout, payment and downloads are handled securely by Gumroad.</p>
@@ -298,7 +316,7 @@
         <li><a href="../get-paid/">Partial payment &amp; invoice reminder</a><span>Check the balance still due on an invoice.</span></li>
         <li><a href="../tax-calculator/">Tax &amp; take-home calculator</a><span>Estimate quarterly tax and what you really keep.</span></li>
         <li><a href="../1099-checker/">1099-NEC checker</a><span>See who should send a 1099-NEC at the $2,000 threshold.</span></li>
-        <li><a href="../safe-harbor/">Safe harbor estimated tax calculator</a><span>Find the smallest payment that avoids the underpayment penalty.</span></li>
+        <li><a href="../safe-harbor/">Safe harbor estimated tax calculator</a><span>Estimate your remaining 2026 safe harbor payment for January 15.</span></li>
         <li><a href="../1099-k-reconciler/">1099-K vs bank deposits reconciler</a><span>Explain the gap between a 1099-K and your deposits.</span></li>
         <li><a href="../mileage-deduction/">2026 mileage deduction calculator</a><span>Use the split 72.5¢ and 76¢ IRS rates.</span></li>
         <li><a href="../faq/">2027 Q1 freelancer FAQ</a><span>1099-NEC, estimated tax dates and late fees.</span></li>
@@ -355,7 +373,8 @@
       </div>
     </div>
   </footer>
-  <script src="../cta-track.js" defer></script>
+  <script src="/tool-engage.js" defer></script>
+<script src="../cta-track.js" defer></script>
   <script>
 const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
 const CAMPAIGN_LINKS = {}; // Optional exact "utm_source|utm_campaign" -> full, registered Gumroad URL with its query.
