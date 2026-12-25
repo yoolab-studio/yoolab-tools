@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How much can I save by cooking at home instead of ordering takeout? | YooLab Studio</title>
+<meta name="description" content="Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How much can I save by cooking at home instead of ordering takeout?">
+<meta property="og:description" content="Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.">
+<link rel="canonical" href="https://yoolabstudio.com/tools/meals/takeout-savings/">
+<meta property="og:url" content="https://yoolabstudio.com/tools/meals/takeout-savings/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Takeout vs. Cooking at Home Calculator","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.","url":"https://yoolabstudio.com/tools/meals/takeout-savings/","isAccessibleForFree":true,"inLanguage":"en-US"}</script>
+<style>
+:root{--paper:#FAF8F5;--pine:#2F4238;--rust:#B85D3E;--ink:#21372c;--leaf:#436c56;--muted:#59695e;--edge:#dedfd5;--pale:#edf2e9;--cream:#fffefa;--peach:#f5e6dc;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}h1,h2,h3,p,ul,dl,dd,fieldset{margin:0}h1,h2,h3{line-height:1.13}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=checkbox],input[type=radio],input[type=range]{cursor:pointer}button{border:0;border-radius:10px;background:transparent;font-weight:650;padding:0;transition:background .16s}a{color:inherit;text-underline-offset:.16em}button:disabled{opacity:.48;cursor:default}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #c17144;outline-offset:3px}a:hover{color:#894127}.wrap{width:min(1090px,92%);margin-inline:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:18px;height:18px;flex-shrink:0}.inline{display:inline-flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;text-decoration:none;color:var(--pine);gap:11px}.mark{width:34px;height:34px}.privacy{font-size:13px;color:var(--muted)}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:34px 0 27px}.label{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d}.label:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:28px;background:var(--rust);margin-right:11px}.hero h1{font:normal clamp(34px,4.1vw,54px)/1.09 var(--serif);letter-spacing:-1.95px;margin:10px 0 12px;max-width:835px}.hero p{font-size:17px;max-width:710px;color:var(--muted)}.art{width:173px;height:136px;flex-shrink:0;margin-right:16px}
+.layout{display:grid;grid-template-columns: .91fr 1.09fr;gap:23px;align-items:start}.layout>*{min-width:0}.card{background:var(--cream);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 22px #2F423806;overflow:hidden}.pad{padding:25px}.kicker{font-size:19px;letter-spacing:-.45px;font-weight:650}.textbtn{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 3px;color:#84412b;min-height:36px}.textbtn:hover{background:var(--peach)}.rule{border:0;border-top:1px solid var(--edge);margin:19px 0}.help{display:block;color:var(--muted);font-size:13px;line-height:1.48;margin-top:5px}fieldset{min-width:0;border:0;padding:0}legend,.field{font-weight:650;font-size:15px;padding:0}.pills{display:flex;gap:7px;margin-top:10px}.pills>*{flex:1;min-width:0;position:relative}.pills span,.pills button{display:grid;place-items:center;background:#fff;border:1px solid #ced3ca;min-height:44px;text-align:center;color:var(--pine);font-size:14px;font-weight:600;padding:6px 3px;cursor:pointer;border-radius:10px}.pills input{position:absolute;opacity:0}.pills input:checked+span,.pills button[aria-pressed=true]{background:var(--pale);border:1px solid var(--leaf);box-shadow:inset 0 0 0 .5px var(--leaf)}.pills input:focus-visible+span{outline:3px solid #c17144;outline-offset:2px}.pills button:hover,.pills span:hover{border-color:var(--leaf)}
+.dark{background:var(--pine);color:#fffdf5;padding:25px 26px;position:relative}.dark h2{font-size:15px;font-weight:550;color:#e2ebdc}.figure{font:normal clamp(38px,4vw,52px)/1.13 var(--serif);letter-spacing:-1.7px;overflow-wrap:anywhere;display:block;margin:8px 0}.dark p{font-size:14px;color:#e2ebdc}.badge{border-radius:20px;background:#ffffff12;border:1px solid #ffffff36;color:#ffead6;font-weight:600;font-size:12px;padding:5px 11px;white-space:nowrap}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;background:#fff;border:1px solid #c5cec3;min-height:47px;padding:11px 16px}.btn:hover:not(:disabled){background:var(--pale)}.actions .btn:first-child{flex:1}.btn.main{color:#fff;background:var(--pine);border-color:var(--pine)}.btn.main:hover:not(:disabled){background:#1b3529}.status:empty{display:none}.status{color:#3c5f4d;font-size:14px;margin-top:11px}.manual{display:block;width:100%;min-height:116px;font:15px/1.45 Arial;padding:8px;border:1px solid var(--edge);border-radius:6px;margin-top:10px}
+.faq{margin:24px 0}.faq details{border-bottom:1px solid var(--edge);padding:0 2px}.faq summary{font-weight:600;min-height:54px;display:flex;gap:1em;align-items:center;justify-content:space-between}.faq summary:after{content:'+';font-size:22px;font-weight:400;color:var(--rust)}.faq details[open] summary:after{content:'−'}.faq summary::-webkit-details-marker{display:none}.faq p{max-width:890px;color:var(--muted);font-size:15px;margin:0 0 15px}
+.signup{background:#eaf0e7;border:1px solid #dce4d7;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:25px;border-radius:18px;padding:26px 28px;margin-top:23px}.signup h2{font:normal 27px/1.1 var(--serif);letter-spacing:-.6px;margin:0 0 8px}.signup p{font-size:14px;color:#485f50}.kitrow{display:flex;gap:8px}.kitrow input{width:100%;min-width:0;background:var(--cream);border:1px solid #bac6b8;border-radius:10px;padding:10px 12px}.kitrow button{flex-shrink:0}.signup .help{font-size:12px}.signup label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.err{padding:12px 13px;border-radius:10px;background:#fff0e9;color:#852e19;font-size:14px;margin-top:13px}.jump{display:none}footer{border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:18px 0 28px;margin-top:21px}
+@media(max-width:920px){.art{width:130px;margin-right:0}.layout{grid-template-columns:1fr 1.12fr;gap:14px}.pad,.dark{padding:19px}.signup{grid-template-columns:1fr;gap:12px;padding:21px}.btn{padding-inline:12px}.hero p{font-size:16px}.hero h1{letter-spacing:-1.3px}}
+@media(max-width:760px){.wrap{width:min(94%,560px)}.layout{grid-template-columns:minmax(0,1fr);gap:16px}.hero{margin:23px 2px 19px;display:block}.hero h1{max-width:95%}.art{display:none}.jump{display:flex;width:100%;margin-top:17px}.card,.signup{border-radius:15px}header{min-height:63px}.brand{font-size:17px;gap:7px}.mark{width:28px;height:28px}.privacy{font-size:12px;gap:4px}.label{font-size:10px;letter-spacing:1.25px}.btn{font-size:14px}.actions .btn{flex:auto}.faq{margin:16px 0}.faq summary{font-size:15px;padding:11px 0}.kitrow{flex-wrap:wrap}.kitrow input{flex:1 0 160px;height:46px}.kitrow button{flex-grow:1}.signup{padding:18px}.signup h2{font-size:25px}.textbtn{font-size:13px}footer{margin-top:15px}.privacy .opt{display:none}}
+@media(max-width:374px){.pad,.dark{padding:15px}.badge{font-size:11px;padding:4px 8px}.pills span,.pills button{font-size:12px}.actions .btn{width:100%}.hero h1{font-size:31px}.kicker{font-size:17px}.figure{font-size:35px}.dark h2{font-size:14px}.hero p{font-size:15px}}
+@media print{.signup,.actions,.jump,.textbtn,.privacy,.art,.faq,.status,.manual{display:none}.wrap{width:100%}.dark,.dark h2,.dark p,.badge{color:var(--ink);background:#fff}.layout{display:block}.card{break-inside:avoid;box-shadow:none}.hero{margin:15px 0}.hero h1{font-size:32px}}
+ 
+.layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.hero{margin:25px 0}.hero h1{max-width:830px}.hero p{max-width:720px}.hero .art{width:185px;height:auto;margin-right:10px}.label{letter-spacing:1.5px}.card{box-shadow:0 5px 18px #384c3806}.guide{margin-top:24px;display:grid;gap:25px;grid-template-columns:1fr 1.35fr;padding:24px 0 0;border-top:1px solid var(--edge)}.guide h2,.faq>h2{font:normal 25px/1.15 var(--serif);letter-spacing:-.3px}.guide ol{padding-left:21px;margin:12px 0;font-size:15px}.guide li{padding:2px 0 3px 5px}.guide li::marker{color:#92442c;font-weight:700}.examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.example{color:#233d2d;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--edge);border-radius:14px;padding:14px;background:var(--cream);min-width:0}.example:hover{background:#f2efe7}.example small{font-size:13px;font-weight:400;line-height:1.4;color:var(--muted)}.example i{font-style:normal;color:#914027;font-size:13px;font-weight:bold}.faq{margin:19px 0}.faq h2{margin-bottom:9px}.sale{border-radius:18px;background:#f2e6da;padding:23px 26px;gap:18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between}.sale h2{font:normal 25px/1.18 var(--serif)}.sale p{color:#514f41;font-size:14px;margin-top:5px}.sale a{text-decoration:none;flex-shrink:0}.kitwrap{border:1px solid var(--edge);border-radius:15px;background:#fffcf7;margin:25px 0 10px}.kitwrap summary{padding:14px 20px;font-size:15px;font-weight:650}.signup{margin:0;border-top-left-radius:0;border-top-right-radius:0}.run{margin-top:19px;width:100%}.hint{font-size:13px;color:var(--muted);margin-top:13px}.field{display:block;margin:13px 0 5px}.sub{margin-top:4px;font-size:14px;color:var(--muted)}.dark .figure{font-size:clamp(36px,4.3vw,49px);font-variant-numeric:lining-nums}.fine{font-size:13px;color:var(--muted);margin-top:12px}.actions .btn{flex:1;padding:11px}.actions .btn:first-child{flex:1.25}.sidenote{font-size:13px;color:#654531;margin-top:15px;padding:12px 15px;background:#f7ede5;border-radius:10px}.muted{color:var(--muted)}.secondary{font:600 14px/1.25 Arial;display:flex;align-items:center;gap:7px}.secondary input{height:18px;width:18px;accent-color:var(--pine);margin:0}.result:focus{outline:0}.result{scroll-margin-top:16px}.error{margin-top:12px;font-size:14px;color:#933513}.error:empty{display:none}.pills button{padding:5px 7px}.actionnote{font-size:12px;color:#5c6b60;margin-top:9px;text-align:center}
+@media(max-width:900px){.guide{gap:15px;grid-template-columns:1fr 1.35fr}.hero .art{width:155px}.examples{gap:7px}.example{padding:12px}.sale{padding:17px}.actions .btn{min-width:130px}}
+@media(max-width:760px){.layout,.guide{grid-template-columns:minmax(0,1fr)}.hero{margin:22px 2px}.hero h1{max-width:100%}.guide{margin-top:20px}.guide ol{margin-bottom:4px}.sale{display:block}.sale .btn{margin-top:14px}.signup{margin:0}.kitwrap summary{padding:14px 15px}.faq{margin-top:25px}.example{font-size:14px}.hero .label{font-size:10px}.dark .figure{font-size:38px}}
+@media(max-width:365px){.examples{grid-template-columns:1fr}.hero .label{letter-spacing:.8px}.actions{gap:6px}.actions .btn{padding:10px 5px;min-width:110px}.sale .btn{width:100%}}
+@media print{.kitwrap,.guide,.sale,.signup,.run,.hint,.actionnote{display:none}.card{break-inside:auto}.layout{display:block}.dark h2,.dark p,.dark .badge{color:var(--pine)}}
+.costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:10px}.money{display:flex;align-items:center;gap:8px;padding:0 12px;height:50px;border-radius:10px;border:1px solid #c7cfc4;background:#fff;color:var(--muted)}.money input{background:none;border:0;width:100%;min-width:0;color:var(--ink);font:600 19px/1.25 Arial;padding:10px 0;outline:none}.money:focus-within{box-shadow:0 0 0 2px #54725a}.money:has([aria-invalid=true]){border-color:#a63524}.money input::placeholder{font-size:16px;font-weight:400}.currency{border:1px solid #c7cfc4;background:var(--cream);border-radius:9px;padding:8px 7px;font-size:14px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}.days button{display:grid;place-items:center;gap:4px;background:#fff;border:1px solid var(--edge);min-height:62px;font-size:13px;font-weight:550;padding:7px 0;color:var(--muted)}.days button[aria-pressed=true]{background:var(--pale);color:var(--pine);border-color:var(--leaf)}.days button:after{content:"";width:13px;height:13px;border-radius:50%;background:#f1f0e9;box-shadow:inset 0 0 0 1px var(--edge)}.days button[aria-pressed=true]:after{content:"✓";font-size:11px;line-height:16px;color:#fff;background:var(--pine);width:16px;height:16px;box-shadow:none}.costbars{margin-top:12px}.barHead{display:flex;justify-content:space-between;gap:8px;margin:9px 0 6px;font-size:14px}.barHead b{overflow-wrap:anywhere;text-align:right}.bar{height:11px;border-radius:9px;background:#edece4}.bar i{display:block;height:100%;border-radius:inherit;background:var(--rust)}.bar i.home{background:#57765e}.metric{margin-top:21px;display:flex;gap:22px;padding-top:16px;border-top:1px solid var(--edge)}.metric div{min-width:0;flex:1}.metric dt{font-size:13px;color:var(--muted)}.metric dd{font:normal 25px/1.3 var(--serif);overflow-wrap:anywhere}.daysLabel{margin-top:15px}.stale{font-size:15px;padding:9px 0;color:#724130}.dark .figure{font-size:clamp(31px,4vw,49px)}.kicker{font-size:18px}
+@media(max-width:420px){.days{gap:3px}.days button{font-size:12px;border-radius:8px}.costs{gap:9px}.field{font-size:14px}.metric{gap:8px}.metric dd{font-size:21px}.money{padding-inline:8px}.money input{font-size:16px}.currency{padding:8px 3px}.kicker{font-size:17px}}
+</style>
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4c-1 0-2-1-2-2V5c0-1 1-2 2-2h10c1 0 2 1 2 2v1"/></symbol>
+</svg>
+<header class="wrap row">
+<a class="brand inline" href="https://yoolabstudio.com/"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#2F4238"/><path d="M7 8h6l8 12v8h-6v-8z" fill="#fff8ea"/><path d="M23 8h6l-7 10-3-5z" fill="#efa788"/></svg>YooLab Studio</a>
+<span class="privacy inline"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#lock"/></svg><span>Runs locally<span class="opt"> · No sign-up</span></span></span>
+</header>
+<main class="wrap">
+<section class="hero"><div><div class="label">Meal planning &nbsp; / &nbsp; Household budget</div><h1>What could you save by skipping takeout?</h1><p>Pick the nights you want to swap. Compare the full cost of ordering dinner with the groceries you’d use at home.</p></div><svg class="art" viewBox="0 0 192 142" aria-hidden="true">
+<ellipse cx="94" cy="126" rx="83" ry="8" fill="#ebe5da"/>
+<g stroke="#2F4238" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8,66,67)"><path d="M23 50 41 23h47l25 27" fill="#f6e4c6"/><path d="M24 50l9 69h63l15-69Z" fill="#fffaf1"/><path d="M27 52 63 83l45-30" fill="#e5cbac"/><path d="M26 50l24-9h42l19 9" fill="#faf1e0"/><path d="M48 10l26 34M61 7l19 36" fill="none" stroke-width="4" stroke="#9c5438"/><circle cx="64" cy="86" r="15" fill="#B85D3E"/><path d="M59 86h10M64 81v10" stroke="#fff8e8"/></g>
+<path d="M82 88 Q81 69 100 68 Q104 49 122 63 Q136 44 154 68 Q174 63 176 89" fill="#9bb28b"/><circle cx="109" cy="83" r="11" fill="#e8885b"/><path d="m136 84 6-18 17 19" fill="#f2d68b"/>
+<path d="M77 86h104Q178 114 148 122h-36Q86 115 77 86Z" fill="#41614d"/><path d="M81 95h96M117 75l6-7m5 15 6-7" fill="none" stroke="#f9e6bc"/><path d="M149 18v19m-9-9h18m12 11v9m-5-5h10" stroke="#b85d3e"/>
+</g></svg></section>
+<noscript>Turn on JavaScript to use this tool. Your browser handles the calculations.</noscript>
+<div class="layout"><form class="card pad" id="controls" tabindex="-1" novalidate>
+<div class="row"><h2 class="kicker">One dinner, two prices</h2><select id="cur" class="currency" aria-label="Currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option><option>AUD</option></select></div>
+<div class="costs">
+<label><span class="field">Takeout total</span><span class="money"><span class="sym">$</span><input id="takeout" inputmode="decimal" value="22" maxlength="14" autocomplete="off" aria-label="Takeout cost per dinner"></span><small class="help">Include tax, tip and fees.</small></label>
+<label><span class="field">Groceries used</span><span class="money"><span class="sym">$</span><input id="home" inputmode="decimal" value="8" maxlength="14" autocomplete="off" aria-label="Grocery cost per dinner"></span><small class="help">For the same people.</small></label>
+</div>
+<hr class="rule">
+<div class="row"><h3 class="kicker">Nights to swap</h3><button id="clear" type="button" class="textbtn">Clear days</button></div>
+<p class="sub">Choose days you’d usually order in.</p>
+<div class="days" role="group" aria-label="Nights to replace takeout" id="days"></div>
+<p class="fine" id="mode">Example · Two dinners for one. Edit the amounts to try yours.</p>
+<p role="alert" class="error" id="problem"></p>
+<button class="btn main run" type="submit">Calculate the difference →</button>
+<p class="actionnote">Prices stay in this browser tab.</p>
+</form>
+<section class="card result" id="result" tabindex="-1" aria-label="Budget comparison">
+<div class="dark" aria-live="polite" aria-atomic="true"><div class="row"><h2 id="headline">Estimated monthly savings</h2><span class="badge" id="count">2 nights</span></div>
+<output class="figure" id="monthly">—</output><p id="caption"></p></div>
+<div class="pad">
+<p class="stale" hidden id="stale">Select Calculate to update your comparison.</p>
+<div id="details">
+<h3 class="kicker">Weekly dinner costs</h3>
+<div class="costbars">
+<div class="barHead"><span>Ordering in</span><b id="before"></b></div><div class="bar"><i id="awayBar"></i></div>
+<div class="barHead"><span>Cooking at home</span><b id="after"></b></div><div class="bar"><i class="home" id="homeBar"></i></div></div>
+<dl class="metric"><div><dt id="perlabel">Saved per swap</dt><dd id="per"></dd></div><div><dt id="yearlabel">Saved in 52 weeks</dt><dd id="year"></dd></div></dl>
+<p class="sidenote" id="plan"></p>
+<div class="actions"><button id="copy" type="button" class="btn"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg>Copy plan</button><button id="csv" type="button" class="btn"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg>Save CSV</button></div>
+<p role="status" id="status" class="status"></p><textarea id="manual" class="manual" aria-label="Copy this plan" readonly hidden></textarea>
+</div></div></section></div>
+<aside id="offer" class="sale" hidden><div><h2>Turn your dinner budget into a weekly plan</h2><p>Use YooLab’s paid Notion template to plan dinners, organize groceries and revisit your week.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer">View the Notion template ↗</a></aside>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Use the full price of a typical takeout order, including delivery.</li><li>Price the ingredients you’d use for the same number of people.</li><li>Pick your swap nights and calculate. Copy the plan or download it as a CSV.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="solo"><b>Two solo dinners</b><small>$22 out vs. $8 at home on Tuesday and Thursday. Save $28 a week.</small><i>Try this example →</i></button>
+<button type="button" class="example" id="family"><b>Three family dinners</b><small>$46 out vs. $19 at home on Monday, Wednesday and Friday. Save $81 a week.</small><i>Try this example →</i></button></div></div></section>
+<section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Do I enter the full grocery receipt?</summary><p>Only if you use it all for one dinner. For a $6 bag of rice that covers six dinners, count $1 for the rice. Add the other ingredients used that night.</p></details>
+<details><summary>Why is a month more than four weeks?</summary><p>The monthly figure is the weekly difference multiplied by 52 and divided by 12. The annual figure assumes the same swaps for 52 weeks. It excludes your time, utilities and one-time equipment purchases.</p></details>
+<details><summary>What if home cooking costs more?</summary><p>You’ll see the extra cost instead of savings. Try a different home dinner or change how often you order. Switching currency changes the unit only. It does not convert prices.</p></details></section>
+<details class="kitwrap"><summary>Also freelance in the U.S.? Get tax deadline reminders</summary>
+<section class="signup" id="deadline-reminders" aria-labelledby="notifyhead">
+<div><h2 id="notifyhead">Get U.S. tax deadline reminders</h2><p>One short email before each major federal deadline. About 4–5 emails a year. No meal updates or sales emails.</p></div>
+<form id="kit" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
+<label for="email">Email address</label>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit">Remind me</button></div>
+<input type="hidden" name="fields[utm]" id="utm"><input type="hidden" name="fields[src]" id="src">
+<small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
+<p class="status" id="kitstatus" role="status"></p>
+</form>
+</section>
+</details>
+<footer><span>Planning estimates only. No medical or nutrition advice.</span><span>© YooLab Studio &nbsp; · &nbsp; <a href="https://yoolabstudio.com/">More free tools</a></span></footer>
+</main>
+<script>
+'use strict';
+// Set the verified Notion product sales page here. Leave blank to hide the paid CTA.
+// Use the existing Kit form only for the tax reminders described on the form.
+const TRACKER_URL = "";
+const TOOL='takeout-savings';
+const KIT_FORM_ID='10373460';
+// GoatCounter loader is included in <head> (yoolab-tools.goatcounter.com, same QA/skipgc guard as the existing tool pages).
+// Custom Kit fields must already exist as utm and src. Verify their names against the live Kit embed.
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
+const QA_RE=/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i;
+// GoatCounter opt-out (localStorage skipgc='t') — same guard as tool-engage.js / cta-track.js.
+function skipGc(){try{return localStorage.getItem('skipgc')==='t'}catch{return false}}
+// GoatCounter events are queued until count.js has defined window.goatcounter.count.
+const gcQueue=[];
+let gcTimer=null;
+function deliverGc(item){
+ try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'){gc.count(item);return true}}catch{}
+ return false
+}
+function flushGc(){
+ if(qa||skipGc()){gcQueue.length=0;return}
+ while(gcQueue.length){if(!deliverGc(gcQueue[0]))return;gcQueue.shift()}
+}
+function scheduleGcFlush(){
+ if(gcTimer)return;let tries=0;
+ gcTimer=setInterval(()=>{flushGc();if(!gcQueue.length||++tries>=40){clearInterval(gcTimer);gcTimer=null}},250)
+}
+window.addEventListener('load',flushGc);
+if(document.readyState==='complete')setTimeout(flushGc,0);
+// Extra safety on QA: once count.js defines goatcounter.count, neutralise it so
+// neither the pageview nor any event can reach the GoatCounter /count endpoint.
+if(qa||QA_RE.test(location.search)){
+ const neuter=()=>{try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'&&!gc.__ylQaGuard){gc.count=function(){};gc.__ylQaGuard=true}}catch{}};
+ document.addEventListener('DOMContentLoaded',neuter);window.addEventListener('load',neuter);
+ if(document.readyState!=='loading')neuter();
+}
+// Only intentional actions. Deduplicate each event per page view. A form attempt is not a subscription.
+const seen=new Set();
+function eventHook(name){
+ if(qa||skipGc()||seen.has(name))return;
+ seen.add(name);
+ const item={path:name,title:TOOL+' / '+name,event:true,referrer:''};
+ if(!deliverGc(item)){gcQueue.push(item);scheduleGcFlush()}
+}
+function tags(params){
+ const clean=k=>{const v=params.get(k)||'';return /^[a-zA-Z0-9._~-]{1,60}$/.test(v)?v:''};
+ const origin=clean('utm_source')||clean('src')||'direct';
+ return {utm:[origin,clean('utm_medium'),clean('utm_campaign'),clean('utm_content')].map(v=>v||'-').join('|'),src:TOOL};
+}
+function saleLink(raw,params){
+ try{
+  const u=new URL(raw);
+  const domains=['yoolabstudio.com','www.yoolabstudio.com','yoolabstudio.gumroad.com','gumroad.com','www.notion.com','notion.com','kmong.com','www.latpeed.com','latpeed.com'];
+  if(u.protocol!=='https:'||u.username||u.password||u.port||!domains.includes(u.hostname)||u.pathname.length<2)return '';
+  for(const [field,def] of [['utm_source','yoolab'],['utm_medium','webtool'],['utm_campaign','meal_planner'],['utm_content',TOOL]]){
+   const x=params.get(field)||'';
+   if(!u.searchParams.has(field))u.searchParams.set(field,/^[a-z0-9._~-]{1,60}$/i.test(x)?x:def)
+  }
+  return u.href
+ }catch{return ''}
+}
+const paid=saleLink(TRACKER_URL,qs);
+if(paid&&!qa){
+ $('offer').hidden=false;$('tracker').href=paid;
+ $('tracker').addEventListener('click',()=>eventHook('cta_template_click'));
+}
+const info=tags(qs);
+$('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
+$('utm').value=info.utm;$('src').value=info.src;
+if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
+$('kit').addEventListener('submit',e=>{
+ if(qa){e.preventDefault();return}
+ eventHook('kit_submit_attempt');
+ $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
+});
+function say(t){$('status').textContent=t}
+function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
+async function copyText(value){
+ if(!value)return;
+ try{await navigator.clipboard.writeText(value);say('Copied.');eventHook('tool_copy')}
+ catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
+}
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ say('Download requested. Check your downloads.');eventHook('tool_download');
+}
+function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
+function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
+const notify=()=>eventHook('tool_calculate');
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function cents(raw){
+ const s=String(raw).trim();
+ if(!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(s))return null;
+ const [a,b='']=s.replace(/,/g,'').split('.');
+ const c=Number(a)*100+Number(b.padEnd(2,'0'));
+ return Number.isSafeInteger(c)&&c<=99999999?c:null
+}
+function totals(away,home,n){
+ if(![away,home].every(v=>Number.isInteger(v)&&v>=0&&v<=99999999)||!Number.isInteger(n)||n<1||n>7)return null;
+ const each=away-home,week=n*each,year=52*week;
+ return {each,week,year,month:Math.sign(year)*Math.floor((Math.abs(year)+6)/12),away:n*away,home:n*home}
+}
+let current=null;
+function amt(c){return (c/100).toLocaleString('en-US',{style:'currency',currency:$('cur').value,currencyDisplay:'narrowSymbol'})}
+function put(k,v){$(k).textContent=v}
+function active(){return [...$('days').children].map((node,i)=>node.getAttribute('aria-pressed')==='true'?DAYS[i]:'').filter(Boolean)}
+function invalidate(){
+ current=null;clearNotice();put('problem','');
+ $('home').removeAttribute('aria-invalid');$('takeout').removeAttribute('aria-invalid');
+ $('details').hidden=true;$('stale').hidden=false;
+ put('headline','Monthly comparison');put('monthly','—');put('caption','Calculate your new plan.');put('count',active().length+' selected');
+ put('mode','Compare a typical week. The monthly estimate uses 52 weeks ÷ 12.');
+ for(const sym of document.querySelectorAll('.sym'))sym.textContent=amt(0).replace(/[0-9.,\s]/g,'');
+}
+for(const [i,d] of DAYS.entries()){
+ const btn=document.createElement('button');btn.textContent=d;btn.type='button';btn.setAttribute('aria-label',FULL[i]);btn.setAttribute('aria-pressed','false');
+ btn.onclick=()=>{btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));invalidate()};$('days').append(btn)
+}
+function selectDays(indices){[...$('days').children].forEach((node,i)=>node.setAttribute('aria-pressed',String(indices.includes(i))))}
+function calculate(user){
+ const away=cents($('takeout').value),home=cents($('home').value),days=active(),n=days.length;
+ const out=totals(away,home,n);
+ if(!out){
+  invalidate();const invalid=away===null?'takeout':home===null?'home':null;
+  put('problem',invalid?'Enter both amounts from 0 to 999,999.99 using up to two decimal places.':'Choose at least one night to swap.');
+  if(invalid){$(invalid).setAttribute('aria-invalid','true');$(invalid).focus()}else $('days').firstChild.focus();return
+ }
+ clearNotice();put('problem','');$('details').hidden=false;$('stale').hidden=true;
+ const extra=out.week<0,equal=out.week===0;
+ put('headline',extra?'Estimated extra cost per month':equal?'Monthly difference':'Estimated monthly savings');
+ put('monthly',amt(Math.abs(out.month)));
+ put('caption',equal?'Both options cost the same.':amt(Math.abs(out.week))+(extra?' more per week at home.':' saved each week.'));
+ put('count',n+(n===1?' night':' nights')+' · '+$('cur').value);
+ put('before',amt(out.away));put('after',amt(out.home));
+ const peak=Math.max(out.away,out.home,1);
+ $('awayBar').style.width=100*out.away/peak+'%';$('homeBar').style.width=100*out.home/peak+'%';
+ put('perlabel',extra?'Extra per swap':equal?'Per swap':'Saved per swap');put('per',amt(Math.abs(out.each)));
+ put('yearlabel',extra?'Extra in 52 weeks':equal?'Over 52 weeks':'Saved in 52 weeks');put('year',amt(Math.abs(out.year)));
+ const memo=days.join(' · ')+' — budget '+amt(out.home)+' for these home dinners each week.';
+ put('plan',memo);current={out,days,text:memo+'\nTakeout for the same nights: '+amt(out.away)+'\nWeekly '+(extra?'extra cost':'savings')+': '+amt(Math.abs(out.week))+'\nAverage monthly '+(extra?'extra cost':'savings')+': '+amt(Math.abs(out.month))+' '+$('cur').value};
+ if(user){notify();showResult()}
+}
+function example(family,scroll){
+ $('cur').value='USD';$('takeout').value=family?'46':'22';$('home').value=family?'19':'8';
+ selectDays(family?[0,2,4]:[1,3]);invalidate();put('mode',family?'Example · Three family dinners in USD.':'Example · Two solo dinners in USD. Edit the prices to try yours.');
+ calculate(false);if(scroll)exampleView()
+}
+$('controls').onsubmit=e=>{e.preventDefault();calculate(true)};
+$('cur').onchange=invalidate;$('home').oninput=invalidate;$('takeout').oninput=invalidate;
+$('clear').onclick=()=>{selectDays([]);invalidate()};
+$('solo').onclick=()=>example(false,true);$('family').onclick=()=>example(true,true);
+$('copy').onclick=()=>{if(current)copyText(current.text)};
+$('csv').onclick=()=>{if(!current)return;const {out,days}=current;
+ const lines=['Currency,Days,Takeout per week,Groceries per week,Weekly savings,Monthly savings,Annual savings',[$('cur').value,days.join(' '),...[out.away,out.home,out.week,out.month,out.year].map(c=>(c/100).toFixed(2))].join(',')];
+ download('takeout-savings.csv',lines.join('\r\n')+'\r\n','text/csv;charset=utf-8')};
+example(false,false);
+</script>
+</body>
+</html>
