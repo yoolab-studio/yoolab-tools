@@ -110,11 +110,28 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .sh-card b{display:block;font-size:1rem;margin-bottom:.3rem}
 .sh-card p{font-size:.9rem;color:var(--ink-600);margin:0;max-width:none;line-height:1.55}
 
-
+.sh-steps{list-style:none;padding:0;margin:var(--space-5) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
 @media (max-width:900px){.sh-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.sh-steps{grid-template-columns:1fr}}
+.sh-steps li{background:var(--ivory-0);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.sh-steps .n{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--sage-700);color:#fff;font:700 12px/1 var(--font-sans);margin-bottom:.45rem}
+.sh-steps b{display:block;font-size:.9rem;margin-bottom:.2rem}
+.sh-steps span.sh-step-text{font-size:.82rem;color:var(--ink-600);line-height:1.45;display:block}
 
+.sh-ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);margin-top:var(--space-5)}
 @media (max-width:820px){.sh-ex{grid-template-columns:1fr}}
+.sh-ex__card{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5)}
+.sh-ex__card .eyebrow{margin-bottom:.25rem}
+.sh-ex__card h3{font-size:1.2rem;margin-bottom:.35rem}
+.sh-ex__inputs{font-size:.82rem;color:var(--ink-600);margin:0 0 .6rem;line-height:1.5;max-width:none}
+.sh-ex__verdict{font:600 1.2rem/1.25 var(--font-display);margin:.35rem 0 .15rem;color:var(--ink-900)}
+.sh-ex__sub{font-size:.9rem;color:var(--ink-600);margin:0 0 .5rem;max-width:none}
+.sh-ex__list{list-style:none;padding:0;margin:.5rem 0 0;font-size:.86rem}
+.sh-ex__list li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.sh-ex__list li:last-child{border-bottom:0}
+.sh-ex__list span{color:var(--ink-600)}
+.sh-ex__list b{text-align:right;font-weight:600}
+.sh-ex__note{font-size:.82rem;color:var(--ink-600);margin:.65rem 0 0;line-height:1.55;max-width:none}
 
 .sh-faq details{border-bottom:1px solid var(--line);max-width:52rem}
 .sh-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;font-weight:600;font-size:1.02rem;line-height:1.4}
@@ -432,6 +449,62 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 </tbody></table></div>
 <p class="sh-help" style="margin-top:8px">48 contiguous states and DC. Over 8 people: add $22,000 per extra person (2026 coverage) or $22,720 (2027 coverage). The premium tax credit on a tax return follows the coverage year: the 2026 return uses the 2025 guidelines ($15,650 × 4 = $62,600 for one person); the 2027 return uses the 2026 guidelines ($15,960 × 4 = $63,840). The enhanced credits ended after 2025, so the credit again stops at 400% of FPL.</p>
 </section>
+
+    <section class="container sh-sec" id="how-to-use" aria-labelledby="howTitle">
+      <h2 id="howTitle">How to use this calculator</h2>
+      <ol class="sh-steps">
+        <li><span class="n">1</span><b>Pick the tax year and enter your premium</b><span class="sh-step-text">Choose 2026 or 2027 (the return you file) and enter the monthly health insurance premium you pay for medical, dental, vision or Medicare. The calculator multiplies it by 12.</span></li>
+        <li><span class="n">2</span><b>Enter net profit and answer the employer-plan question</b><span class="sh-step-text">Enter your net profit from Schedule C, line 31, and say whether you or your spouse were eligible for a subsidized employer plan — no, part of the year (choose the months), or all 12 months. Premiums for those months are excluded.</span></li>
+        <li><span class="n">3</span><b>Add the optional figures</b><span class="sh-step-text">Enter any retirement contribution for this business (SEP, SIMPLE, Solo 401(k)), the premium tax credit received or expected, other household income, your household size and your federal marginal tax rate. Leave the rest at $0.</span></li>
+        <li><span class="n">4</span><b>Read and copy the result</b><span class="sh-step-text">Check your Form 7206 line 14 deduction, the earned income limit (line 13) and how far your household MAGI lands from the 400% FPL line. Copy summary saves a plain-text note.</span></li>
+      </ol>
+    </section>
+
+    <section class="container sh-sec" id="examples" aria-labelledby="exTitle">
+      <h2 id="exTitle">Worked examples</h2>
+      <p class="lead">Try both in the calculator above — Example 1 is the Use example button preset. The figures below match the result exactly.</p>
+      <div class="sh-ex">
+        <article class="sh-ex__card">
+          <p class="eyebrow">Example 1 · 2026 tax year · full deduction</p>
+          <h3>Solo filer: $650/month premium, $70,000 net profit</h3>
+          <p class="sh-ex__inputs">Inputs: Tax year 2026 · Monthly premium $650 · Net profit $70,000 · Employer plan: No — neither of us · Retirement $0 · Premium tax credit $0 · Other income $0 · Household of 1 · 22% federal rate.</p>
+          <p class="sh-ex__verdict">Full eligible premium is deductible — $7,800</p>
+          <p class="sh-ex__sub">Your eligible premiums ($7,800) are within your earned income limit ($65,054.65), so the whole amount goes on Schedule 1, line 17.</p>
+          <ul class="sh-ex__list">
+            <li><span>Premiums paid this year (12 × $650)</span><b>$7,800</b></li>
+            <li><span>Eligible premiums (Form 7206 line 1)</span><b>$7,800</b></li>
+            <li><span>Less: deductible part of SE tax (line 8)</span><b>$4,945.35</b></li>
+            <li><span>Earned income limit (Form 7206 line 13)</span><b>$65,054.65</b></li>
+            <li><span>Deduction — Form 7206 line 14</span><b>$7,800</b></li>
+            <li><span>Estimated federal tax savings (22%)</span><b>$1,716</b></li>
+            <li><span>Household MAGI before → after</span><b>$65,054.65 → $57,254.65</b></li>
+            <li><span>400% FPL line (2026 coverage, 1 person)</span><b>$62,600</b></li>
+            <li><span>Room to the 400% FPL line</span><b>$5,345.35 under the line</b></li>
+          </ul>
+          <p class="sh-ex__note">This is the same result as the Use example button. The deduction lowers federal income tax but not self-employment tax — Schedule SE doesn’t subtract it. At a 22% bracket the $7,800 deduction saves about $1,716 in federal income tax (state tax not included). It also drops household MAGI from $65,054.65 to $57,254.65 — $5,345.35 under the $62,600 400% FPL line for 2026 coverage, so the household can qualify for the premium tax credit (other rules apply).</p>
+        </article>
+        <article class="sh-ex__card">
+          <p class="eyebrow">Example 2 · 2026 tax year · part-year employer plan</p>
+          <h3>6 months of employer-plan eligibility: $800/month, $40,000 net profit</h3>
+          <p class="sh-ex__inputs">Inputs: Tax year 2026 · Monthly premium $800 · Net profit $40,000 · Employer plan: Yes — part of the year · 6 months eligible · Retirement $0 · Premium tax credit $0 · Other income $0 · Household of 1 · 22% federal rate.</p>
+          <p class="sh-ex__verdict">Full eligible premium is deductible — $4,800</p>
+          <p class="sh-ex__sub">$9,600 paid, but premiums for the 6 months an employer plan was available ($4,800) don’t qualify. Your eligible premiums ($4,800) are within your earned income limit ($37,174.09), so the whole eligible amount goes on Schedule 1, line 17.</p>
+          <ul class="sh-ex__list">
+            <li><span>Premiums paid this year (12 × $800)</span><b>$9,600</b></li>
+            <li><span>Excluded — 6 employer-plan months</span><b>$4,800</b></li>
+            <li><span>Eligible premiums (Form 7206 line 1)</span><b>$4,800</b></li>
+            <li><span>Less: deductible part of SE tax (line 8)</span><b>$2,825.91</b></li>
+            <li><span>Earned income limit (Form 7206 line 13)</span><b>$37,174.09</b></li>
+            <li><span>Deduction — Form 7206 line 14</span><b>$4,800</b></li>
+            <li><span>Estimated federal tax savings (22%)</span><b>$1,056</b></li>
+            <li><span>Household MAGI before → after</span><b>$37,174.09 → $32,374.09</b></li>
+            <li><span>400% FPL line (2026 coverage, 1 person)</span><b>$62,600</b></li>
+            <li><span>Room to the 400% FPL line</span><b>$30,225.91 under the line</b></li>
+          </ul>
+          <p class="sh-ex__note">Eligibility counts, not enrollment: premiums for any month you or your spouse could have joined a subsidized employer plan don’t qualify even if you didn’t enroll — one month at a new job excludes that month’s premium. The deduction stops at the smaller of eligible premiums or the earned income limit; here the $4,800 eligible premium is below the $37,174.09 limit. Household MAGI lands at $32,374.09 — $30,225.91 under the $62,600 400% FPL line for 2026 coverage.</p>
+        </article>
+      </div>
+    </section>
 
     <section class="container sh-sec sh-faq" id="faq" aria-labelledby="faqTitle">
       <p class="eyebrow">Questions</p>
