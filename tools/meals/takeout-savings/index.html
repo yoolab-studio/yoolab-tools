@@ -78,7 +78,7 @@ header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px
 <div class="days" role="group" aria-label="Nights to replace takeout" id="days"></div>
 <p class="fine" id="mode">Example · Two dinners for one. Edit the amounts to try yours.</p>
 <p role="alert" class="error" id="problem"></p>
-<button class="btn main run" type="submit">Calculate the difference →</button>
+<button class="btn main run" type="submit" data-yl-event="calculate">Calculate the difference →</button>
 <p class="actionnote">Prices stay in this browser tab.</p>
 </form>
 <section class="card result" id="result" tabindex="-1" aria-label="Budget comparison">
@@ -93,21 +93,21 @@ header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px
 <div class="barHead"><span>Cooking at home</span><b id="after"></b></div><div class="bar"><i class="home" id="homeBar"></i></div></div>
 <dl class="metric"><div><dt id="perlabel">Saved per swap</dt><dd id="per"></dd></div><div><dt id="yearlabel">Saved in 52 weeks</dt><dd id="year"></dd></div></dl>
 <p class="sidenote" id="plan"></p>
-<div class="actions"><button id="copy" type="button" class="btn"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg>Copy plan</button><button id="csv" type="button" class="btn"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg>Save CSV</button></div>
+<div class="actions"><button id="copy" type="button" class="btn" data-yl-event="copy"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg>Copy plan</button><button id="csv" type="button" class="btn" data-yl-event="copy" data-yl-event-path="takeout-savings-download"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg>Save CSV</button></div>
 <p role="status" id="status" class="status"></p><textarea id="manual" class="manual" aria-label="Copy this plan" readonly hidden></textarea>
 </div></div></section></div>
-<aside id="offer" class="sale" hidden><div><h2>Turn your dinner budget into a weekly plan</h2><p>Use YooLab’s paid Notion template to plan dinners, organize groceries and revisit your week.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer">View the Notion template ↗</a></aside>
-<section class="guide"><div><h2>How to use this tool</h2><ol><li>Use the full price of a typical takeout order, including delivery.</li><li>Price the ingredients you’d use for the same number of people.</li><li>Pick your swap nights and calculate. Copy the plan or download it as a CSV.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="solo"><b>Two solo dinners</b><small>$22 out vs. $8 at home on Tuesday and Thursday. Save $28 a week.</small><i>Try this example →</i></button>
-<button type="button" class="example" id="family"><b>Three family dinners</b><small>$46 out vs. $19 at home on Monday, Wednesday and Friday. Save $81 a week.</small><i>Try this example →</i></button></div></div></section>
+<aside id="offer" class="sale" hidden><div><h2>Turn your dinner budget into a weekly plan</h2><p>Use YooLab’s paid Notion template to plan dinners, organize groceries and revisit your week.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="takeout-savings" data-cta-placement="result" data-cta-campaign="meal_planner">View the Notion template ↗</a></aside>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Use the full price of a typical takeout order, including delivery.</li><li>Price the ingredients you’d use for the same number of people.</li><li>Pick your swap nights and calculate. Copy the plan or download it as a CSV.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="solo" data-yl-event="example"><b>Two solo dinners</b><small>$22 out vs. $8 at home on Tuesday and Thursday. Save $28 a week.</small><i>Try this example →</i></button>
+<button type="button" class="example" id="family" data-yl-event="example"><b>Three family dinners</b><small>$46 out vs. $19 at home on Monday, Wednesday and Friday. Save $81 a week.</small><i>Try this example →</i></button></div></div></section>
 <section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Do I enter the full grocery receipt?</summary><p>Only if you use it all for one dinner. For a $6 bag of rice that covers six dinners, count $1 for the rice. Add the other ingredients used that night.</p></details>
 <details><summary>Why is a month more than four weeks?</summary><p>The monthly figure is the weekly difference multiplied by 52 and divided by 12. The annual figure assumes the same swaps for 52 weeks. It excludes your time, utilities and one-time equipment purchases.</p></details>
 <details><summary>What if home cooking costs more?</summary><p>You’ll see the extra cost instead of savings. Try a different home dinner or change how often you order. Switching currency changes the unit only. It does not convert prices.</p></details></section>
 <details class="kitwrap"><summary>Also freelance in the U.S.? Get tax deadline reminders</summary>
-<section class="signup" id="deadline-reminders" aria-labelledby="notifyhead">
+<section class="signup kit-reminder" id="deadline-reminders" aria-labelledby="notifyhead">
 <div><h2 id="notifyhead">Get U.S. tax deadline reminders</h2><p>One short email before each major federal deadline. About 4–5 emails a year. No meal updates or sales emails.</p></div>
 <form id="kit" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
 <label for="email">Email address</label>
-<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit">Remind me</button></div>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit" data-yl-event="kit-submit">Remind me</button></div>
 <input type="hidden" name="fields[utm]" id="utm"><input type="hidden" name="fields[src]" id="src">
 <small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
 <p class="status" id="kitstatus" role="status"></p>
@@ -128,41 +128,7 @@ const KIT_FORM_ID='10373460';
 const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);
 const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
-const QA_RE=/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i;
-// GoatCounter opt-out (localStorage skipgc='t') — same guard as tool-engage.js / cta-track.js.
-function skipGc(){try{return localStorage.getItem('skipgc')==='t'}catch{return false}}
-// GoatCounter events are queued until count.js has defined window.goatcounter.count.
-const gcQueue=[];
-let gcTimer=null;
-function deliverGc(item){
- try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'){gc.count(item);return true}}catch{}
- return false
-}
-function flushGc(){
- if(qa||skipGc()){gcQueue.length=0;return}
- while(gcQueue.length){if(!deliverGc(gcQueue[0]))return;gcQueue.shift()}
-}
-function scheduleGcFlush(){
- if(gcTimer)return;let tries=0;
- gcTimer=setInterval(()=>{flushGc();if(!gcQueue.length||++tries>=40){clearInterval(gcTimer);gcTimer=null}},250)
-}
-window.addEventListener('load',flushGc);
-if(document.readyState==='complete')setTimeout(flushGc,0);
-// Extra safety on QA: once count.js defines goatcounter.count, neutralise it so
-// neither the pageview nor any event can reach the GoatCounter /count endpoint.
-if(qa||QA_RE.test(location.search)){
- const neuter=()=>{try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'&&!gc.__ylQaGuard){gc.count=function(){};gc.__ylQaGuard=true}}catch{}};
- document.addEventListener('DOMContentLoaded',neuter);window.addEventListener('load',neuter);
- if(document.readyState!=='loading')neuter();
-}
-// Only intentional actions. Deduplicate each event per page view. A form attempt is not a subscription.
-const seen=new Set();
-function eventHook(name){
- if(qa||skipGc()||seen.has(name))return;
- seen.add(name);
- const item={path:name,title:TOOL+' / '+name,event:true,referrer:''};
- if(!deliverGc(item)){gcQueue.push(item);scheduleGcFlush()}
-}
+// Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
 function tags(params){
  const clean=k=>{const v=params.get(k)||'';return /^[a-zA-Z0-9._~-]{1,60}$/.test(v)?v:''};
  const origin=clean('utm_source')||clean('src')||'direct';
@@ -183,7 +149,6 @@ function saleLink(raw,params){
 const paid=saleLink(TRACKER_URL,qs);
 if(paid&&!qa){
  $('offer').hidden=false;$('tracker').href=paid;
- $('tracker').addEventListener('click',()=>eventHook('cta_template_click'));
 }
 const info=tags(qs);
 $('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
@@ -191,24 +156,22 @@ $('utm').value=info.utm;$('src').value=info.src;
 if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
 $('kit').addEventListener('submit',e=>{
  if(qa){e.preventDefault();return}
- eventHook('kit_submit_attempt');
  $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
 });
 function say(t){$('status').textContent=t}
 function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
 async function copyText(value){
  if(!value)return;
- try{await navigator.clipboard.writeText(value);say('Copied.');eventHook('tool_copy')}
+ try{await navigator.clipboard.writeText(value);say('Copied.')}
  catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
 }
 function download(name,content,type){
  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
- say('Download requested. Check your downloads.');eventHook('tool_download');
+ say('Download requested. Check your downloads.');
 }
 function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
 function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
-const notify=()=>eventHook('tool_calculate');
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function cents(raw){
@@ -261,7 +224,7 @@ function calculate(user){
  put('yearlabel',extra?'Extra in 52 weeks':equal?'Over 52 weeks':'Saved in 52 weeks');put('year',amt(Math.abs(out.year)));
  const memo=days.join(' · ')+' — budget '+amt(out.home)+' for these home dinners each week.';
  put('plan',memo);current={out,days,text:memo+'\nTakeout for the same nights: '+amt(out.away)+'\nWeekly '+(extra?'extra cost':'savings')+': '+amt(Math.abs(out.week))+'\nAverage monthly '+(extra?'extra cost':'savings')+': '+amt(Math.abs(out.month))+' '+$('cur').value};
- if(user){notify();showResult()}
+ if(user){showResult()}
 }
 function example(family,scroll){
  $('cur').value='USD';$('takeout').value=family?'46':'22';$('home').value=family?'19':'8';
@@ -278,5 +241,7 @@ $('csv').onclick=()=>{if(!current)return;const {out,days}=current;
  download('takeout-savings.csv',lines.join('\r\n')+'\r\n','text/csv;charset=utf-8')};
 example(false,false);
 </script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
 </body>
 </html>
