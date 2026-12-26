@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Waste Cost Calculator: Weekly and Yearly Total | YooLab</title>
+<meta name="description" content="Log the food you threw out this week and what it cost. See your weekly total, your yearly pace and how you compare with EPA's $56-a-week family average.">
+<link rel="canonical" href="https://yoolabstudio.com/tools/meals/food-waste-cost/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Food Waste Cost Calculator: Weekly and Yearly Total">
+<meta property="og:description" content="Log the food you threw out this week and what it cost. See your weekly total, your yearly pace and how you compare with EPA&#x27;s $56-a-week family average.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/meals/food-waste-cost/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Food Waste Cost Calculator", "url": "https://yoolabstudio.com/tools/meals/food-waste-cost/", "description": "Log the food you threw out this week and what it cost. See your weekly total, your yearly pace and how you compare with EPA's $56-a-week family average.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much food does the average household waste?", "acceptedAnswer": {"@type": "Answer", "text": "EPA's 2025 estimate is $728 per person a year, about $14 a week. For a household of four that is $2,913 a year, or $56 a week."}}, {"@type": "Question", "name": "How is my yearly number worked out?", "acceptedAnswer": {"@type": "Answer", "text": "It is your average logged week times 52. With one week logged, it is that week times 52. If you log only part of a week, the yearly number will come out low."}}, {"@type": "Question", "name": "Is food unsafe after the date on the package?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the date is about quality. USDA says \"Best if Used By\", \"Sell-By\" and \"Use-By\" dates are not safety dates, except on infant formula. Food with an off smell, taste or texture should not be eaten."}}, {"@type": "Question", "name": "Where is my log saved?", "acceptedAnswer": {"@type": "Answer", "text": "In this browser on this device, and nowhere else. Nothing is uploaded. \"Clear my log\" deletes it, and so does clearing your browser data."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://yoolabstudio.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "Meals & groceries", "item": "https://yoolabstudio.com/tools/meals/"}, {"@type": "ListItem", "position": 3, "name": "Food Waste Cost Calculator", "item": "https://yoolabstudio.com/tools/meals/food-waste-cost/"}]}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+/* YooLab Studio tokens (same values as the site's editorial.css) */
+:root{
+  --ivory-50:#FAF8F5; --ivory-0:#FFFDF9; --ink-900:#1F1D1A; --ink-600:#5B564E;
+  --deep:#2F4238; --sage-700:#46594A; --sage-600:#55705C; --sage-100:#E7EDE7;
+  --terra:#B85D3E; --terra-600:#A84A26; --terra-700:#8E3F1F; --terra-100:#F6E4D9;
+  --line:#E3DCD2; --line-strong:#8A8378; --bad:#9A2F14;
+  --display:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --hatch:repeating-linear-gradient(135deg,var(--terra-100) 0 3px,var(--terra) 3px 4.5px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ivory-50);color:var(--ink-900);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.1rem);line-height:1.08;max-width:20ch}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem);line-height:1.18}
+a{color:var(--terra-700);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--terra-600);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;left:1rem;top:-3rem;background:var(--ink-900);color:#fff;padding:.5rem .75rem;z-index:100}
+.skip-link:focus{top:.75rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(100% - 2*clamp(1.25rem,4vw,2.5rem),70rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.75rem 1.35rem;border:1px solid transparent;border-radius:999px;font:600 .9375rem/1.1 var(--sans);text-decoration:none;text-align:center;cursor:pointer}
+.btn-deep{background:var(--deep);color:#fff}.btn-deep:hover{background:var(--sage-700)}
+.btn-terra{background:var(--terra-600);color:#fff}.btn-terra:hover{background:var(--terra-700)}
+
+.top{padding:clamp(2.5rem,5vw,4rem) 0 1.75rem}
+.crumb{margin:0 0 .9rem;font-size:.875rem;color:var(--ink-600)}
+.crumb a{color:var(--ink-600)}
+.top .lead{margin:1rem 0 0;max-width:58ch;font-size:1.125rem;line-height:1.55;color:var(--ink-600)}
+
+.tool{display:grid;gap:1.5rem;align-items:start}
+.panel{min-width:0;background:var(--ivory-0);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pad{padding:1.25rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem;margin-bottom:1rem}
+.head h2{font-size:1.3rem}
+.head div{display:flex;flex-wrap:wrap;gap:.1rem .9rem}
+.link{background:none;border:0;padding:.45rem 0;font:600 .875rem/1.2 var(--sans);color:var(--sage-700);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.field{margin-top:1.1rem}
+.head + .field,.pair > .field{margin-top:0}
+.pair{display:grid;gap:1.1rem 1rem;margin-top:1.1rem}
+.field > label,legend{display:block;margin:0 0 .3rem;padding:0;font-weight:600;font-size:.9375rem;line-height:1.35}
+fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
+.box{display:flex;align-items:center;background:#fff;border:1px solid var(--line-strong);border-radius:6px}
+.box span{padding:0 .8rem;color:var(--ink-600);font-size:.9375rem;white-space:nowrap}
+.box input,.pick{width:100%;min-width:0;height:46px;padding:.5rem .8rem;border:0;background:transparent;color:var(--ink-900);font:600 1rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.box span:first-child:not([hidden]) + input{padding-left:0}
+.box input::placeholder{color:#6B655B;font-weight:400}
+.box input:focus,.pick:focus{outline:0}
+.box:focus-within{outline:3px solid var(--terra-600);outline-offset:1px}
+.box.bad{border-color:var(--bad);background:#FFF4EF}
+.help{margin:.35rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-600)}
+.err{margin:.35rem 0 0;font-size:.8125rem;color:var(--bad)}
+.check{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.1rem;font-size:.9375rem}
+.check input{flex:none;width:18px;height:18px;margin:.2rem 0 0;accent-color:var(--deep)}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;min-height:42px;padding:.5rem .95rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.9375rem;cursor:pointer}
+.seg input:checked + label{background:var(--deep);border-color:var(--deep);color:#fff}
+.seg input:focus-visible + label{outline:3px solid var(--terra-600);outline-offset:2px}
+
+.band{background:var(--deep);color:#fff;padding:1.25rem}
+.band .cap{margin:0;font-size:.9375rem;color:#DDE5DE}
+.band .big{display:block;margin:.15rem 0 .35rem;font:600 clamp(2.5rem,8vw,3.4rem)/1.06 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.band .why{margin:0;max-width:46ch;font-size:.9375rem;color:#E6ECE4}
+.lines{margin:0}
+.lines div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.lines dt{color:var(--ink-600)}
+.lines dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.lines .sum{border-bottom:0;border-top:2px solid var(--ink-900)}
+.lines .sum dt{color:var(--ink-900);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.1rem}
+.note{font-size:.875rem;font-weight:600;color:var(--sage-700)}
+.fine{margin:1rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-600)}
+
+.kitwrap{margin-top:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--sage-100);overflow:hidden}
+.kitwrap summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;font:600 1rem/1.35 var(--sans);cursor:pointer;list-style:none}
+.kitwrap summary::-webkit-details-marker{display:none}
+.kitwrap summary::after{content:"+";font:400 1.4rem/1 var(--sans);color:var(--sage-700)}
+.kitwrap[open] summary::after{content:"\2212"}
+.kitwrap.meal summary{font:600 clamp(1.25rem,1.1rem + .7vw,1.5rem)/1.2 var(--display);cursor:default;pointer-events:none;padding-bottom:.25rem}
+.kitwrap.meal summary::after{content:none}
+.kit{padding:0 1.25rem 1.25rem}
+.kit p{margin:0;color:var(--ink-600);font-size:.9375rem;max-width:56ch}
+.kit form{margin-top:.9rem}
+.kit label{display:block;margin-bottom:.3rem;font-weight:600;font-size:.875rem}
+.kit .row{display:flex;flex-direction:column;gap:.6rem;max-width:34rem}
+.kit input[type=email]{width:100%;min-height:46px;padding:.65rem .9rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--ivory-0);color:var(--ink-900);font:400 1rem/1.3 var(--sans)}
+.kit .small{margin-top:.6rem;font-size:.8125rem}
+.kit button:disabled{opacity:.5;cursor:default}
+.offer{display:grid;gap:1.1rem;align-items:center;margin-top:1.5rem;padding:1.5rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--ivory-0)}
+.offer h2{font-size:clamp(1.25rem,1.1rem + .7vw,1.5rem)}
+.offer p{margin:.4rem 0 0;color:var(--ink-600);font-size:.9375rem;max-width:56ch}
+.offer .deal{color:var(--terra-700);font-weight:600}
+
+.qa{padding:2.75rem 0 1rem;max-width:46rem}
+.qa h3{margin:1.6rem 0 .35rem;font:600 1.0625rem/1.35 var(--sans);letter-spacing:0}
+.qa p{margin:0;color:var(--ink-600)}
+.qa h2 + p{margin-top:.6rem}
+.qa h2:not(:first-child){margin-top:2.25rem}
+.more{padding:1.25rem 0 3rem;color:var(--ink-600)}
+
+.guide{padding-top:2.75rem}
+.guide h2:not(:first-child){margin-top:2.25rem}
+.steps{margin:1rem 0 0;padding-left:1.25rem;max-width:46rem;color:var(--ink-600)}
+.steps li{margin:.45rem 0;padding-left:.25rem}
+.steps b{color:var(--ink-900)}
+.examples{display:grid;gap:1rem;margin-top:1rem}
+.examples article{padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--ivory-0)}
+.examples h3{font-size:1.2rem}
+.examples p{margin:.45rem 0 0;font-size:.9375rem;color:var(--ink-600)}
+.examples .link{margin-top:.4rem}
+
+@media (min-width:560px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.kit .row{flex-direction:row}.kit .row .btn{flex:none}}
+@media (min-width:900px){
+  .examples{grid-template-columns:1fr 1fr}
+  .tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pad,.band{padding:1.6rem}
+  .kitwrap summary{padding:1.1rem 2rem}.kit{padding:0 2rem 1.6rem}
+  .offer{grid-template-columns:minmax(0,1fr) auto;padding:1.6rem 2rem}
+}
+/* YooLab Studio — unified site header for the tool & FAQ pages (same structure as editorial.css header) */
+.site-header{display:block;position:sticky;top:0;z-index:50;background:rgba(250,248,245,.94);border-bottom:1px solid #E3DCD2;-webkit-backdrop-filter:saturate(1.1) blur(6px);backdrop-filter:saturate(1.1) blur(6px);margin:0;padding:0;color:#1F1D1A;font:400 1rem/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+.site-header *{box-sizing:border-box}
+.site-header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;width:min(100% - 2.5rem,70rem);max-width:none;margin:0 auto;padding:.55rem 0}
+.site-header .wordmark{display:inline-flex;align-items:center;flex:0 0 auto;margin:0;padding:0;line-height:0;text-decoration:none;color:#1F1D1A;font-weight:600}
+.site-header .wordmark img{display:block;width:260px;max-width:100%;height:auto}
+.site-header .nav{display:flex;width:100%;gap:1.1rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding:0 0 .15rem;margin:0;height:auto;min-height:0;background:none;border:0}
+.site-header .nav::-webkit-scrollbar{display:none}
+.site-header .nav a{flex:0 0 auto;display:inline-flex;align-items:center;color:#1F1D1A;text-decoration:none;font-weight:500;font-size:.875rem;line-height:1.2;padding:.4rem .1rem;margin:0;min-height:36px;background:none;border:0;border-radius:0;white-space:nowrap}
+.site-header .nav a:hover{text-decoration:underline}
+.site-header .nav a[aria-current="page"]{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.site-header .nav a:focus-visible{outline:3px solid #A84A26;outline-offset:2px;border-radius:2px}
+.site-header .nav a.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.55rem 1rem;min-height:40px;font-size:.8125rem;line-height:1;font-weight:600;font-family:inherit;border-radius:999px;border:1px solid transparent;text-decoration:none;transition:background .18s cubic-bezier(.2,.6,.2,1)}
+.site-header .nav a.btn--primary{background:#46594A;color:#fff;text-decoration:none}
+.site-header .nav a.btn--primary:hover{background:#55705C;text-decoration:none}
+/* Mobile (<=640px): the nav link bar wraps instead of scrolling sideways, and the
+   Deadline reminders CTA gets its own full-width row so its text and border stay
+   fully inside the viewport at 390px and 375px (7R: mobile header CTA fix). */
+@media (max-width:640px){
+  .site-header .container{gap:.35rem .75rem;padding:.5rem 0 .55rem}
+  .site-header .wordmark img{width:210px}
+  .site-header .nav{flex-wrap:wrap;overflow-x:visible;white-space:normal;gap:.2rem .85rem;padding:0}
+  .site-header .nav a{font-size:.8125rem;padding:.3rem .05rem;min-height:32px}
+  .site-header .nav a.btn{flex:1 1 100%;width:100%;padding:.6rem 1rem;min-height:42px;font-size:.875rem;white-space:nowrap}
+}
+@media (min-width:900px){
+  .site-header .container{height:108px;flex-wrap:nowrap;gap:1rem;padding:0}
+  .site-header .nav{width:auto;gap:1.5rem;overflow:visible;padding-bottom:0}
+  .site-header .nav a{font-size:1rem;padding:.5rem .25rem;min-height:auto}
+  .site-header .nav a.btn{font-size:.9375rem;padding:.75rem 1.25rem;min-height:44px}
+}
+/* YooLab Studio — shared site footer for all 13 pages (same structure and look as the Warm Ivory editorial footer) */
+.site-footer{display:block;margin:0;padding:3rem 0 2rem;border-top:1px solid #E3DCD2;background:#FAF8F5;color:#5B564E;font:400 1rem/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:normal;letter-spacing:normal;text-align:left;-webkit-font-smoothing:antialiased;gap:normal;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch}
+.site-footer *{box-sizing:border-box}
+.site-footer .container{display:block;width:min(calc(100% - 2 * clamp(1.25rem,4vw,2.5rem)),70rem);max-width:none;margin:0 auto;padding:0}
+.site-footer p{margin:0 0 1rem;max-width:64ch}
+.site-footer .wordmark{font:600 1.25rem/1 "Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;color:#1F1D1A;text-decoration:none;letter-spacing:normal;margin:0 0 1rem;max-width:64ch}
+.site-footer h3{font-family:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;font-weight:600;font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;margin:0 0 1rem;color:inherit;max-width:none}
+.site-footer .footer-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media (min-width:640px){.site-footer .footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.site-footer .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.site-footer .footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.site-footer .footer-grid li{margin:0;padding:0}
+.site-footer a{display:inline;margin:0;padding:0;border:0;background:none;color:#5B564E;font-weight:400;font-size:inherit;line-height:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:.18em;white-space:normal}
+.site-footer a:hover{color:#1F1D1A}
+.site-footer .footer-bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;border-top:1px solid #E3DCD2;margin-top:2.5rem;padding-top:1.5rem}
+.site-footer .footer-legal{flex:1 1 30rem;margin:0;padding:0;border:0;font-size:.75rem;line-height:1.65;color:#5B564E;max-width:64ch}
+.site-footer .footer-featured{flex:0 0 auto;margin:0;padding:0;font-size:.75rem;line-height:1.65;color:#5B564E;max-width:none;white-space:nowrap}
+.site-footer .footer-featured a{color:#5B564E;text-decoration:underline;text-underline-offset:.18em}
+.site-footer .footer-featured a:hover{color:#1F1D1A}
+.site-footer :focus-visible{outline:3px solid #A84A26;outline-offset:2px;border-radius:2px}
+
+.seg label{min-height:44px}
+.tossed{list-style:none;margin:0;padding:0}
+.tossed li{display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.tossed span{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.tossed small{display:block;font-weight:400;font-size:.8125rem;color:var(--ink-600)}
+.tossed b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.tossed button{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--ink-600);font:400 1.3rem/1 var(--sans);cursor:pointer}
+.tossed button:hover{background:var(--sage-100);color:var(--ink-900)}
+.sec{margin:1.5rem 0 .35rem;font:600 1.0625rem/1.3 var(--sans);letter-spacing:0}
+.sec:first-child{margin-top:0}
+.tip{margin:1rem 0 0;padding:.8rem 1rem;border-radius:10px;background:var(--sage-100);font-size:.9375rem}
+.mode{margin:0 0 1rem;padding:.8rem 1rem;border-radius:10px;background:var(--terra-100);font-size:.9375rem}
+.mode .link{padding:0;color:var(--terra-700)}
+.weeks{list-style:none;margin:0;padding:0}
+.weeks li{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 4.5rem;align-items:center;gap:.75rem;padding:.3rem 0;font-size:.875rem;font-variant-numeric:tabular-nums}
+.weeks i{display:block;height:10px;border-radius:3px;background:#9DB0A1}
+.weeks .now i{background:var(--deep)}
+.weeks b{text-align:right;font-weight:600}
+.sure{display:inline-flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.875rem}
+.manual{width:100%;min-height:8rem;margin-top:.8rem;padding:.7rem;font:400 .875rem/1.5 var(--sans);border:1px solid var(--line-strong);border-radius:6px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#tools">Free tools</a>
+        <a href="/#templates">Templates</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="top">
+      <p class="crumb"><a href="/tools/">Tools</a> / <a href="/tools/meals/">Meals &amp; groceries</a></p>
+      <h1>The average family of four throws out $56 of food a week. What about you?</h1>
+      <p class="lead">Add what you tossed this week and what you paid for it. You'll see your weekly total, what it adds up to in a year, and the reason that costs you most.</p>
+    </section>
+
+    <noscript><p>Turn on JavaScript to use this log.</p></noscript>
+
+    <div class="tool">
+      <form class="panel pad" id="form" novalidate autocomplete="off">
+        <div class="head">
+          <h2>What did you throw out?</h2>
+          <div><button type="button" class="link" data-example="0" data-yl-event="example">See an example</button></div>
+        </div>
+        <div class="field">
+          <label for="name">Food</label>
+          <div class="box"><input id="name" type="text" maxlength="40" placeholder="Bagged salad"></div>
+        </div>
+        <div class="field">
+          <label for="paid">What you paid for it</label>
+          <div class="box"><span>$</span><input id="paid" type="text" inputmode="decimal" placeholder="3.99" aria-describedby="paidErr"></div>
+          <p class="err" id="paidErr" hidden>Enter what you paid, like 3.99.</p>
+        </div>
+        <fieldset>
+          <legend>How much of it was tossed</legend>
+          <div class="seg">
+            <input type="radio" name="part" id="part1" value="1" checked><label for="part1">All of it</label>
+            <input type="radio" name="part" id="part2" value="0.5"><label for="part2">About half</label>
+            <input type="radio" name="part" id="part3" value="0.25"><label for="part3">About a quarter</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="why">Why</label>
+          <div class="box"><select class="pick" id="why">
+            <option value="forgot">Forgot it was there</option>
+            <option value="bought">Bought too much</option>
+            <option value="cooked">Cooked too much</option>
+            <option value="early">Went bad sooner than expected</option>
+            <option value="taste">Nobody liked it</option>
+            <option value="other">Something else</option>
+          </select></div>
+        </div>
+        <div class="acts">
+          <button type="submit" class="btn btn-deep" id="addBtn" data-yl-event="calculate">Add to this week</button>
+        </div>
+        <div class="field" style="margin-top:1.6rem">
+          <label for="people">People in your household</label>
+          <div class="box" style="max-width:9rem"><input id="people" type="text" inputmode="numeric" value="2" aria-describedby="peopleErr"></div>
+          <p class="err" id="peopleErr" hidden>Enter a whole number from 1 to 12.</p>
+          <p class="help">Used only to compare your week with EPA's average.</p>
+        </div>
+        <p class="help">Your log is saved in this browser only. Nothing is uploaded.</p>
+      </form>
+
+      <section class="panel" aria-label="Your food waste cost">
+        <div class="band" aria-live="polite">
+          <p class="cap" id="cap">Tossed this week</p>
+          <strong class="big" id="big">$0.00</strong>
+          <p class="why" id="whyLine"></p>
+        </div>
+        <div class="pad">
+          <p class="mode" id="mode" hidden>This is an example week. <button type="button" class="link" id="mine">Back to my own log</button></p>
+          <div id="result" hidden>
+            <h3 class="sec" id="listTitle">This week</h3>
+            <ul class="tossed" id="list"></ul>
+            <dl class="lines" style="margin-top:1rem">
+              <div><dt>At this pace, in a year</dt><dd id="oYear"></dd></div>
+              <div><dt id="epaLabel"></dt><dd id="oEpa"></dd></div>
+              <div><dt>Your week next to that average</dt><dd id="oGap"></dd></div>
+              <div id="topRow"><dt>Costs you most</dt><dd id="oTop"></dd></div>
+            </dl>
+            <p class="tip" id="tip" hidden></p>
+            <div id="history" hidden>
+              <h3 class="sec">Week by week</h3>
+              <ol class="weeks" id="weeks"></ol>
+            </div>
+            <div class="acts">
+              <button type="button" class="btn btn-deep" id="copyBtn" data-yl-event="copy">Copy summary</button>
+              <span class="note" id="copyStatus" role="status"></span>
+            </div>
+            <textarea class="manual" id="text" readonly hidden aria-label="Summary as text"></textarea>
+            <p class="acts" id="clearRow"><button type="button" class="link" id="clear">Clear my log</button>
+              <span class="sure" id="sure" hidden>Delete every week you've logged? <button type="button" class="link" id="yes">Yes, delete</button> <button type="button" class="link" id="no">Keep it</button></span></p>
+          </div>
+          <p class="fine">EPA average: $728 per person a year, about $14 a week (2025 report). An estimate for budgeting, not food safety or nutrition advice.</p>
+        </div>
+      </section>
+    </div>
+
+      <aside class="offer" id="template" aria-labelledby="templateTitle" hidden>
+        <div>
+          <h2 id="templateTitle">Plan the week so less ends up in the bin</h2>
+          <p>Plan dinners, organize groceries and revisit your week with YooLab’s paid Notion template.</p>
+          <p class="deal" id="templateNote" hidden></p>
+        </div>
+        <a class="btn btn-terra" id="templateLink" href="https://yoolabstudio.com/" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="food-waste-cost" data-cta-placement="result" data-cta-campaign="meal_planner">View the Notion template</a>
+      </aside>
+
+      <details class="kitwrap" id="kitWrap">
+        <summary id="kitTitle">Also freelance in the U.S.? Get tax deadline reminders</summary>
+        <section class="kit kit-reminder" id="kit" data-tool="food-waste-cost" aria-labelledby="kitTitle">
+          <p id="kitText">One short email before each major federal tax deadline, about 4 or 5 a year. No meal emails and no sales emails.</p>
+          <form class="kit-form" id="kitForm" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener">
+            <label for="kitEmail">Email address</label>
+            <div class="row">
+              <input type="email" id="kitEmail" name="email_address" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+              <button type="submit" class="btn btn-deep" id="kitBtn">Remind me</button>
+            </div>
+            <input type="hidden" name="fields[utm_campaign]" value="food-waste-cost">
+            <input type="hidden" name="fields[src]" value="tool-food-waste-cost">
+            <p class="small">Kit stores your email, not what you type in the tool. See the <a href="/privacy/">privacy note</a>.</p>
+            <p class="small note" id="kitStatus" role="status"></p>
+          </form>
+        </section>
+      </details>
+
+    <section class="guide">
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li><b>Add each food you throw out.</b> Type what you paid for the whole pack, then pick how much of it went in the bin.</li>
+        <li><b>Pick the reason.</b> After a few items you'll see which habit costs the most.</li>
+        <li><b>Come back next week.</b> The log stays in this browser and starts a new week every Monday, so you can see if the number is going down.</li>
+      </ol>
+
+      <h2>Two examples</h2>
+      <div class="examples">
+        <article>
+          <h3>Two people, an ordinary week: $7.24</h3>
+          <p>A $3.99 bagged salad nobody opened, half a $3.50 loaf and a quarter of a $6.00 pot of chili. That pace is $376 a year. EPA's average for two people is $28 a week.</p>
+          <button type="button" class="link" data-example="0" data-yl-event="example">Load this example</button>
+        </article>
+        <article>
+          <h3>Family of four, a busy week: $21.45</h3>
+          <p>Strawberries, a forgotten pack of chicken, half a jug of milk, some yogurt cups and leftover pasta. That pace is $1,115 a year, and the forgotten chicken is the biggest part.</p>
+          <button type="button" class="link" data-example="1" data-yl-event="example">Load this example</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="qa" style="padding-top:2.25rem">
+      <h2>Food waste questions</h2>
+      
+      <h3>How much food does the average household waste?</h3>
+      <p>EPA's 2025 estimate is $728 per person a year, about $14 a week. For a household of four that is $2,913 a year, or $56 a week.</p>
+
+      <h3>How is my yearly number worked out?</h3>
+      <p>It is your average logged week times 52. With one week logged, it is that week times 52. If you log only part of a week, the yearly number will come out low.</p>
+
+      <h3>Is food unsafe after the date on the package?</h3>
+      <p>Usually the date is about quality. USDA says "Best if Used By", "Sell-By" and "Use-By" dates are not safety dates, except on infant formula. Food with an off smell, taste or texture should not be eaten.</p>
+
+      <h3>Where is my log saved?</h3>
+      <p>In this browser on this device, and nowhere else. Nothing is uploaded. "Clear my log" deletes it, and so does clearing your browser data.</p>
+      
+
+      <h2>Where the numbers come from</h2>
+      <p>The average comes from EPA's report <a href="https://www.epa.gov/land-research/estimating-cost-food-waste-american-consumers" rel="noopener" target="_blank">Estimating the Cost of Food Waste to American Consumers</a> (April 2025). The date-label answer follows USDA's <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating" rel="noopener" target="_blank">food product dating</a> page. A log like this one counts only what you notice and write down, so it can come in under a national average.</p>
+    </section>
+
+    <p class="more">More meal tools: <a href="/tools/meals/takeout-savings/">takeout vs. cooking at home</a>, <a href="/tools/meals/no-cook-planner/">no-cook dinner planner</a> and <a href="/tools/meals/unit-price/">unit price calculator</a>. See <a href="/tools/meals/">all meal &amp; grocery tools</a> or <a href="/tools/">all free tools</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/get-paid/">Partial payment &amp; invoice reminder</a></li>
+            <li><a href="/late-fee/">Late fee &amp; due date calculator</a></li>
+            <li><a href="/tax-calculator/">Tax &amp; take-home calculator</a></li>
+            <li><a href="/hourly-rate/">Hourly rate &amp; quote calculator</a></li>
+            <li><a href="/1099-checker/">1099-NEC checker</a></li>
+            <li><a href="/tools/1099-nec-2000/">1099-NEC threshold 2026 ($600 → $2,000)</a></li>
+            <li><a href="/tools/aca-cliff-63840/">ACA subsidy cliff 2027 ($63,840)</a></li>
+            <li><a href="/tools/se-health-deduction/">Self-employed health insurance deduction (Form 7206)</a></li>
+            <li><a href="/safe-harbor/">Safe harbor estimated tax calculator</a></li>
+            <li><a href="/1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
+            <li><a href="/mileage-deduction/">2026 mileage deduction calculator</a></li>
+            <li><a href="/revision-fee/">Revision fee calculator</a></li>
+            <li><a href="/faq/">2027 Q1 FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_planner" data-cta-campaign="hub_planner">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+const TOOL = "food-waste-cost";
+const PAGE_URL = "https://yoolabstudio.com/tools/meals/food-waste-cost/";
+const STORE_KEY = "yoolab_food_waste_cost_v1";   // localStorage key for this tool
+
+// Paid template. While this is empty the template card stays hidden.
+// Paste the product page here when it is live, like "https://yoolabstudio.gumroad.com/l/xxxxx".
+const TRACKER_URL = "";
+const TRACKER_UTM = "utm_source=yoolab&utm_medium=webtool&utm_campaign=meal_planner&utm_content=food-waste-cost";
+const TRACKER_NOTE = "";   // optional price line, like "$9 on Gumroad"
+
+// Kit. 10373460 is the tax deadline list, so the form stays folded with tax wording.
+// For a meal list, make a second Kit form and put its number in MEAL_KIT_FORM_ID.
+const KIT_FORM_ID = "10373460";
+const MEAL_KIT_FORM_ID = "";
+
+// EPA, Estimating the Cost of Food Waste to American Consumers (April 2025): $728 per person a year.
+const EPA_PER_PERSON_WEEK = 728 / 52;
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var WHY = { forgot: 'Forgot it was there', bought: 'Bought too much', cooked: 'Cooked too much', early: 'Went bad sooner than expected', taste: 'Nobody liked it', other: 'Something else' };
+  var TIPS = {
+    forgot: 'Keep one shelf at eye level for food that needs eating first.',
+    bought: 'Check the fridge before you shop, and buy loose produce by count.',
+    cooked: 'Halve the recipe, or freeze a portion the day you cook it.',
+    early: 'Buy smaller amounts more often, or buy frozen for food you use slowly.',
+    taste: 'Buy the smallest size the first time you try something.'
+  };
+  var PART = { '1': 'all of it', '0.5': 'about half', '0.25': 'about a quarter' };
+  var EXAMPLES = [
+    { people: 2, items: [['Bagged salad', 399, 1, 'forgot'], ['Bread', 350, 0.5, 'early'], ['Leftover chili', 600, 0.25, 'cooked']] },
+    { people: 4, items: [['Strawberries', 499, 1, 'early'], ['Chicken thighs', 849, 1, 'forgot'], ['Milk', 420, 0.5, 'bought'], ['Yogurt cups', 548, 0.25, 'taste'], ['Leftover pasta', 900, 0.5, 'cooked']] }
+  ];
+  var KEEP_WEEKS = 26;
+  var mine = { people: 2, items: [] }, example = null;
+
+  // ---- Shared: saved data, copy, template link, email form ----
+  // GoatCounter events are sent by the site's /tool-engage.js and /cta-track.js through the
+  // data-yl-event and data-cta-* attributes in the HTML. Nothing is sent from this script.
+  var isQa = /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search);
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); return v && typeof v === 'object' ? v : null; }
+    catch (e) { return null; }
+  }
+  function save(data) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); return true; }
+    catch (e) { return false; }
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+  function wireCopy(btn, box, status, emptyText) {
+    btn.addEventListener('click', function () {
+      if (!box.value) { status.textContent = emptyText; return; }
+      var done = function (ok) { status.textContent = ok ? 'Copied' : 'Copying is blocked in this browser.'; };
+      var fallback = function () {
+        box.hidden = false; box.focus(); box.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) box.hidden = true;
+        done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+      else fallback();
+    });
+  }
+  (function () {
+    // Template card: shown only when TRACKER_URL is an https link to one of the stores below.
+    try {
+      var u = new URL(TRACKER_URL), stores = ['yoolabstudio.gumroad.com', 'gumroad.com', 'yoolabstudio.com', 'www.notion.com', 'notion.com', 'www.notion.so', 'kmong.com', 'www.latpeed.com', 'latpeed.com'];
+      if (u.protocol !== 'https:' || stores.indexOf(u.hostname) < 0 || u.pathname.length < 2) throw 0;
+      new URLSearchParams(TRACKER_UTM).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      $('templateLink').href = u.href;
+      $('templateNote').textContent = TRACKER_NOTE; $('templateNote').hidden = !TRACKER_NOTE;
+      $('template').hidden = false;
+    } catch (e) { $('template').hidden = true; }
+
+    // Email form. Form 10373460 is the tax deadline list, so it stays folded with tax wording.
+    // With MEAL_KIT_FORM_ID set, the block opens with meal wording and posts to that form.
+    var meal = /^\d+$/.test(MEAL_KIT_FORM_ID), id = meal ? MEAL_KIT_FORM_ID : KIT_FORM_ID;
+    if (!/^\d+$/.test(id)) { $('kitWrap').hidden = true; return; }
+    $('kitForm').action = 'https://app.kit.com/forms/' + id + '/subscriptions';
+    if (meal) {
+      $('kitWrap').open = true; $('kitWrap').classList.add('meal');
+      $('kitTitle').textContent = 'Get new meal and grocery tools by email';
+      $('kitText').textContent = 'One short email when we add a tool or template. Unsubscribe anytime.';
+      $('kitBtn').textContent = 'Email me';
+    }
+    $('kitForm').addEventListener('submit', function () {
+      if (!isQa) $('kitStatus').textContent = 'Check your inbox and confirm to finish.';
+    });
+    if (isQa) $('kitStatus').textContent = 'Test mode: the form is off.';
+  })();
+
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var usd0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  function money(c) { return usd.format(c / 100); }
+  function cost(it) { return Math.round(it.paid * it.part); }
+  // The Monday that starts the week of a time, as YYYY-MM-DD in local time.
+  function weekOf(ms) {
+    var d = new Date(ms); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function label(week) { var p = week.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  function now() { return Date.now(); }
+
+  function persist() { return save(mine); }
+  function restore() {
+    var d = load(); if (!d) return;
+    if (d.people >= 1 && d.people <= 12 && d.people % 1 === 0) mine.people = d.people;
+    var oldest = weekOf(now() - KEEP_WEEKS * 7 * 864e5);
+    if (Array.isArray(d.items)) mine.items = d.items.filter(function (x) {
+      return x && x.paid > 0 && x.paid <= 999999 && PART[String(x.part)] && WHY[x.why] && x.ts > 0 && weekOf(x.ts) >= oldest;
+    }).slice(-500).map(function (x) { return { name: String(x.name || 'Food').slice(0, 40), paid: Math.round(x.paid), part: +x.part, why: x.why, ts: +x.ts }; });
+  }
+
+  function render() {
+    var data = example || mine, thisWeek = weekOf(now()), n = data.people;
+    var weeks = {}, order = [];
+    data.items.forEach(function (it) {
+      var w = example ? thisWeek : weekOf(it.ts);
+      if (!(w in weeks)) { weeks[w] = 0; order.push(w); }
+      weeks[w] += cost(it);
+    });
+    order.sort();
+    var current = data.items.filter(function (it) { return example || weekOf(it.ts) === thisWeek; });
+    var total = weeks[thisWeek] || 0, logged = order.length;
+    var average = logged ? order.reduce(function (t, w) { return t + weeks[w]; }, 0) / logged : 0;
+    var epa = Math.round(EPA_PER_PERSON_WEEK * n * 100), year = average * 52 / 100;
+
+    $('mode').hidden = !example;
+    $('cap').textContent = example ? 'Tossed in the example week' : 'Tossed this week';
+    $('big').textContent = money(total);
+    $('whyLine').textContent = !logged ? 'Nothing logged yet. Add the first thing you threw out this week.'
+      : 'At this pace, about ' + usd0.format(year) + ' a year. EPA\'s average for ' + n + (n === 1 ? ' person' : ' people') + ' is ' + usd0.format(epa / 100) + ' a week.';
+    $('result').hidden = !logged;
+    $('clearRow').hidden = !!example;
+    $('text').value = '';
+    if (!logged) return;
+
+    $('listTitle').textContent = example ? 'Example week' : 'This week';
+    $('list').innerHTML = current.length ? current.map(function (it) {
+      return '<li><span>' + esc(it.name) + '<small>' + money(it.paid) + ', ' + PART[String(it.part)] + '. ' + WHY[it.why] + '.</small></span><b>' + money(cost(it)) + '</b>' +
+        (example ? '' : '<button type="button" data-remove="' + data.items.indexOf(it) + '" aria-label="Remove ' + esc(it.name) + '">×</button>') + '</li>';
+    }).join('') : '<li><span style="font-weight:400">Nothing logged this week yet.</span></li>';
+
+    $('oYear').textContent = usd0.format(year);
+    $('epaLabel').textContent = 'EPA average for ' + n + (n === 1 ? ' person' : ' people');
+    $('oEpa').textContent = money(epa) + ' a week';
+    var gap = total - epa;
+    $('oGap').textContent = gap === 0 ? 'The same' : money(Math.abs(gap)) + (gap < 0 ? ' less' : ' more');
+
+    var by = {}, sum = 0;
+    current.forEach(function (it) { by[it.why] = (by[it.why] || 0) + cost(it); sum += cost(it); });
+    var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; })[0];
+    $('topRow').hidden = !top;
+    if (top) $('oTop').textContent = WHY[top] + ': ' + money(by[top]) + ' (' + Math.round(by[top] / sum * 100) + '%)';
+    $('tip').hidden = !(top && TIPS[top]);
+    if (top && TIPS[top]) $('tip').textContent = 'One thing to try: ' + TIPS[top];
+
+    var shown = order.slice(-8), peak = Math.max.apply(null, shown.map(function (w) { return weeks[w]; }));
+    $('history').hidden = shown.length < 2;
+    $('weeks').innerHTML = shown.map(function (w) {
+      return '<li' + (w === thisWeek ? ' class="now"' : '') + '><span>' + (w === thisWeek ? 'This week' : label(w)) + '</span><i style="width:' + Math.max(2, weeks[w] / peak * 100) + '%"></i><b>' + money(weeks[w]) + '</b></li>';
+    }).join('');
+
+    $('text').value = 'Food I threw out ' + (example ? '(example week)' : 'this week') + ': ' + money(total) + '\n' +
+      current.map(function (it) { return '- ' + it.name + ': ' + money(cost(it)) + ' (' + PART[String(it.part)] + ', ' + WHY[it.why].toLowerCase() + ')'; }).join('\n') +
+      '\nAt this pace: about ' + usd0.format(year) + ' a year' +
+      '\nEPA average for ' + n + (n === 1 ? ' person' : ' people') + ': ' + usd0.format(epa / 100) + ' a week\n' + PAGE_URL;
+    $('copyStatus').textContent = '';
+  }
+
+  function number(value) {
+    var s = String(value).replace(/[$,\s]/g, '');
+    if (s === '') return null;
+    return /^(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function flag(id, bad) {
+    $(id + 'Err').hidden = !bad; $(id).parentNode.classList.toggle('bad', bad);
+    $(id).setAttribute('aria-invalid', String(bad));
+    return bad;
+  }
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var paid = number($('paid').value);
+    if (flag('paid', !(paid > 0 && paid <= 9999.99))) { $('paid').focus(); return; }
+    example = null;
+    mine.items.push({ name: $('name').value.trim() || 'Food', paid: Math.round(paid * 100), part: +document.querySelector('input[name=part]:checked').value, why: $('why').value, ts: now() });
+    $('name').value = ''; $('paid').value = ''; $('part1').checked = true;
+    $('people').value = mine.people; flag('people', false);
+    persist(); render(); $('name').focus();
+  });
+  $('paid').addEventListener('input', function () { flag('paid', false); });
+  $('people').addEventListener('input', function () {
+    var p = number($('people').value);
+    if (flag('people', !(p >= 1 && p <= 12 && p % 1 === 0))) return;
+    (example || mine).people = p;
+    if (!example) persist();
+    render();
+  });
+  $('list').addEventListener('click', function (e) {
+    var r = e.target.dataset.remove; if (r === undefined) return;
+    mine.items.splice(+r, 1); persist(); render();
+  });
+  document.addEventListener('click', function (e) {
+    var i = e.target.dataset && e.target.dataset.example;
+    if (i === undefined) return;
+    var x = EXAMPLES[i];
+    example = { people: x.people, items: x.items.map(function (r) { return { name: r[0], paid: r[1], part: r[2], why: r[3], ts: now() }; }) };
+    $('people').value = x.people; flag('people', false); render();
+    if (e.target.closest('.examples')) $('form').scrollIntoView();
+  });
+  $('mine').addEventListener('click', function () { example = null; $('people').value = mine.people; render(); });
+  $('clear').addEventListener('click', function () { $('sure').hidden = false; $('clear').hidden = true; $('yes').focus(); });
+  $('no').addEventListener('click', function () { $('sure').hidden = true; $('clear').hidden = false; $('clear').focus(); });
+  $('yes').addEventListener('click', function () {
+    mine.items = []; persist(); $('sure').hidden = true; $('clear').hidden = false; render(); $('name').focus();
+  });
+
+  wireCopy($('copyBtn'), $('text'), $('copyStatus'), 'Nothing to copy yet.');
+  restore(); $('people').value = mine.people; render();
+})();
+</script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+</body>
+</html>
