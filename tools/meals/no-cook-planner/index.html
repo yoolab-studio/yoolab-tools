@@ -76,7 +76,7 @@ header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px
 </g></svg></section>
 <noscript>Turn on JavaScript to use this tool. Your browser handles the calculations.</noscript>
 <div class="layout"><form class="card pad" id="controls" tabindex="-1">
-<div class="row"><h2 class="kicker">Plan a few nights</h2><button id="reset" class="textbtn" type="button">Reset</button></div>
+<div class="row"><h2 class="kicker">Plan a few nights</h2><button id="reset" class="textbtn" type="button" data-yl-event="example">Reset</button></div>
 <hr class="rule">
 <fieldset><legend>How many dinners?</legend><div class="pills">
 <label><input type="radio" name="size" value="1"><span>1 night</span></label>
@@ -95,7 +95,7 @@ header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px
 <label><input type="radio" name="style" value="veg"><span><b>Vegetarian</b><small>Eggs and dairy are fine.</small></span></label>
 <label><input type="radio" name="style" value="plant"><span><b>Plant-based</b><small>Choose plant-based versions of packaged items.</small></span></label>
 </div></fieldset>
-<button class="btn main run" type="submit">Build my dinner plan →</button>
+<button class="btn main run" type="submit" data-yl-event="calculate">Build my dinner plan →</button>
 <p class="dinerule">Use ready-to-eat ingredients. Check labels for allergens and follow package instructions. Times are estimates.</p>
 </form>
 <section class="card result" id="result" tabindex="-1" aria-label="Dinner ideas and grocery list">
@@ -112,23 +112,23 @@ header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px
 <p class="fine">Check off items you have. Counts show how many dinners use each item.</p>
 <div class="shopping" id="shopping"></div>
 </details>
-<div class="actions"><button id="copy" class="btn" type="button"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg>Copy plan &amp; list</button><button id="txt" type="button" class="btn"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg>Save plan</button></div>
+<div class="actions"><button id="copy" class="btn" type="button" data-yl-event="copy"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg>Copy plan &amp; list</button><button id="txt" type="button" class="btn" data-yl-event="copy" data-yl-event-path="no-cook-planner-download"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg>Save plan</button></div>
 <p class="status" id="status" role="status"></p><textarea class="manual" id="manual" aria-label="Dinner plan text" readonly hidden></textarea>
 </div>
 </div>
 </section></div>
-<aside id="offer" class="sale" hidden><div><h2>Keep your fallback dinners in one place</h2><p>Save your favorite meals, organize groceries and plan busy weeks with YooLab’s paid Notion template.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer">View the Notion template ↗</a></aside>
-<section class="guide"><div><h2>How to use this tool</h2><ol><li>Choose the number of dinners, available time and meal style.</li><li>Build your plan. Use Swap on a single dinner to see another idea.</li><li>Check off groceries you already have. Copy or download the plan with the items left to buy.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="fast"><b>Three tired evenings</b><small>Plant-based, five minutes each. Start with a hummus wrap and build a short grocery list.</small><i>Try three nights →</i></button>
-<button type="button" class="example" id="busy"><b>A busy workweek</b><small>Five dinners in up to ten minutes each, with a mix of protein options.</small><i>Try five nights →</i></button></div></div></section>
+<aside id="offer" class="sale" hidden><div><h2>Keep your fallback dinners in one place</h2><p>Save your favorite meals, organize groceries and plan busy weeks with YooLab’s paid Notion template.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="no-cook-planner" data-cta-placement="result" data-cta-campaign="meal_planner">View the Notion template ↗</a></aside>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Choose the number of dinners, available time and meal style.</li><li>Build your plan. Use Swap on a single dinner to see another idea.</li><li>Check off groceries you already have. Copy or download the plan with the items left to buy.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="fast" data-yl-event="example"><b>Three tired evenings</b><small>Plant-based, five minutes each. Start with a hummus wrap and build a short grocery list.</small><i>Try three nights →</i></button>
+<button type="button" class="example" id="busy" data-yl-event="example"><b>A busy workweek</b><small>Five dinners in up to ten minutes each, with a mix of protein options.</small><i>Try five nights →</i></button></div></div></section>
 <section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Does “no-cook” mean no prep?</summary><p>You may still need to wash, slice, drain, mix or assemble ingredients. These ideas use food sold ready to eat. Select cooked, ready-to-eat versions where specified, and follow storage and serving directions on the package.</p></details>
 <details><summary>Are these plans suitable for allergies or a medical diet?</summary><p>This planner offers meal ideas only. It does not screen for allergies or provide medical or nutritional guidance. Check ingredients and product labels yourself. Choose vegetarian or plant-based versions as needed.</p></details>
 <details><summary>How much should I buy and what gets saved?</summary><p>The checklist shows how often an item appears. Adjust quantities for your household and appetite. Your choices stay in the current tab. Copy or save the plan before leaving. The file includes all dinner ideas and only the unchecked groceries.</p></details></section>
 <details class="kitwrap"><summary>Also freelance in the U.S.? Get tax deadline reminders</summary>
-<section class="signup" id="deadline-reminders" aria-labelledby="notifyhead">
+<section class="signup kit-reminder" id="deadline-reminders" aria-labelledby="notifyhead">
 <div><h2 id="notifyhead">Get U.S. tax deadline reminders</h2><p>One short email before each major federal deadline. About 4–5 emails a year. No meal updates or sales emails.</p></div>
 <form id="kit" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
 <label for="email">Email address</label>
-<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit">Remind me</button></div>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit" data-yl-event="kit-submit">Remind me</button></div>
 <input type="hidden" name="fields[utm]" id="utm"><input type="hidden" name="fields[src]" id="src">
 <small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
 <p class="status" id="kitstatus" role="status"></p>
@@ -149,41 +149,7 @@ const KIT_FORM_ID='10373460';
 const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);
 const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
-const QA_RE=/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i;
-// GoatCounter opt-out (localStorage skipgc='t') — same guard as tool-engage.js / cta-track.js.
-function skipGc(){try{return localStorage.getItem('skipgc')==='t'}catch{return false}}
-// GoatCounter events are queued until count.js has defined window.goatcounter.count.
-const gcQueue=[];
-let gcTimer=null;
-function deliverGc(item){
- try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'){gc.count(item);return true}}catch{}
- return false
-}
-function flushGc(){
- if(qa||skipGc()){gcQueue.length=0;return}
- while(gcQueue.length){if(!deliverGc(gcQueue[0]))return;gcQueue.shift()}
-}
-function scheduleGcFlush(){
- if(gcTimer)return;let tries=0;
- gcTimer=setInterval(()=>{flushGc();if(!gcQueue.length||++tries>=40){clearInterval(gcTimer);gcTimer=null}},250)
-}
-window.addEventListener('load',flushGc);
-if(document.readyState==='complete')setTimeout(flushGc,0);
-// Extra safety on QA: once count.js defines goatcounter.count, neutralise it so
-// neither the pageview nor any event can reach the GoatCounter /count endpoint.
-if(qa||QA_RE.test(location.search)){
- const neuter=()=>{try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function'&&!gc.__ylQaGuard){gc.count=function(){};gc.__ylQaGuard=true}}catch{}};
- document.addEventListener('DOMContentLoaded',neuter);window.addEventListener('load',neuter);
- if(document.readyState!=='loading')neuter();
-}
-// Only intentional actions. Deduplicate each event per page view. A form attempt is not a subscription.
-const seen=new Set();
-function eventHook(name){
- if(qa||skipGc()||seen.has(name))return;
- seen.add(name);
- const item={path:name,title:TOOL+' / '+name,event:true,referrer:''};
- if(!deliverGc(item)){gcQueue.push(item);scheduleGcFlush()}
-}
+// Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
 function tags(params){
  const clean=k=>{const v=params.get(k)||'';return /^[a-zA-Z0-9._~-]{1,60}$/.test(v)?v:''};
  const origin=clean('utm_source')||clean('src')||'direct';
@@ -204,7 +170,6 @@ function saleLink(raw,params){
 const paid=saleLink(TRACKER_URL,qs);
 if(paid&&!qa){
  $('offer').hidden=false;$('tracker').href=paid;
- $('tracker').addEventListener('click',()=>eventHook('cta_template_click'));
 }
 const info=tags(qs);
 $('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
@@ -212,24 +177,22 @@ $('utm').value=info.utm;$('src').value=info.src;
 if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
 $('kit').addEventListener('submit',e=>{
  if(qa){e.preventDefault();return}
- eventHook('kit_submit_attempt');
  $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
 });
 function say(t){$('status').textContent=t}
 function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
 async function copyText(value){
  if(!value)return;
- try{await navigator.clipboard.writeText(value);say('Copied.');eventHook('tool_copy')}
+ try{await navigator.clipboard.writeText(value);say('Copied.')}
  catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
 }
 function download(name,content,type){
  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
- say('Download requested. Check your downloads.');eventHook('tool_download');
+ say('Download requested. Check your downloads.');
 }
 function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
 function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
-const notify=()=>eventHook('tool_calculate');
 // name, time in minutes, style, ingredients, assembly
 const dishes=[
  ['Hummus crunch wrap',5,'plant','Tortillas|Hummus|Cucumber|Baby spinach','Spread hummus on a tortilla, add cucumber slices and spinach, then roll.'],
@@ -291,9 +254,9 @@ function draw(){
  $('meals').replaceChildren();
  for(const [i,d] of menu.entries()){
   const section=document.createElement('div');section.className='meal';
-  section.innerHTML='<span class="ordinal">0'+(i+1)+'</span><div><h3>'+d.name+'</h3><p>'+d.how+'</p><span class="min">'+d.time+' min</span></div><button class="swap" type="button" aria-label="Swap dinner '+(i+1)+'">Swap</button>';
+  section.innerHTML='<span class="ordinal">0'+(i+1)+'</span><div><h3>'+d.name+'</h3><p>'+d.how+'</p><span class="min">'+d.time+' min</span></div><button class="swap" type="button" aria-label="Swap dinner '+(i+1)+'" data-yl-event="calculate">Swap</button>';
   section.querySelector('button').onclick=()=>{
-   menu[i]=replacement(menu,i,eligible);$('title').textContent='Your dinner plan';draw();document.querySelectorAll('.swap')[i].focus({preventScroll:true});say('Night '+(i+1)+' is now '+menu[i].name+'.');notify()
+   menu[i]=replacement(menu,i,eligible);$('title').textContent='Your dinner plan';draw();document.querySelectorAll('.swap')[i].focus({preventScroll:true});say('Night '+(i+1)+' is now '+menu[i].name+'.')
   };
   $('meals').append(section)
  }
@@ -315,7 +278,7 @@ function plan(user,first=0){
  config={style,time,size};
  eligible=pool(style,time);menu=build(style,time,size,position);
  $('title').textContent=user?'Your dinner plan':'Example plan';draw();
- if(user){showResult();notify()}
+ if(user){showResult()}
 }
 function setExample(size,time,style,scroll){
  for(const [k,v] of Object.entries({size,time,style}))document.querySelector('input[name="'+k+'"][value="'+v+'"]').checked=true;
@@ -330,5 +293,7 @@ $('copy').onclick=()=>copyText(summaryText(menu,checks));
 $('txt').onclick=()=>download('no-cook-dinners.txt',summaryText(menu,checks),'text/plain;charset=utf-8');
 setExample(3,5,'any',false);
 </script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
 </body>
 </html>
