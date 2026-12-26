@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Grocery Cart Calculator – Stay Under a $75 Budget | YooLab</title>
+<meta name="description" content="Add grocery prices and quantities to see your running total and money left before checkout. Set any dollar budget, adjust items and save a list on this device.">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grocery Cart Calculator – Stay Under a $75 Budget | YooLab">
+<meta name="twitter:title" content="Grocery Cart Calculator – Stay Under a $75 Budget | YooLab">
+<meta property="og:description" content="Add grocery prices and quantities to see your running total and money left before checkout. Set any dollar budget, adjust items and save a list on this device.">
+<!-- Adjust the production paths and pin metadata together if changing the slugs. -->
+<meta property="og:image" content="https://yoolabstudio.com/tools/meals/grocery-cart/pin.png">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1500">
+<meta property="og:image:alt" content="A $75 grocery run. Know your total before checkout with a free grocery cart calculator.">
+<link rel="canonical" href="https://yoolabstudio.com/tools/meals/grocery-cart/">
+<meta property="og:url" content="https://yoolabstudio.com/tools/meals/grocery-cart/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Grocery Cart Budget Calculator","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Add grocery prices and quantities to see your running total and money left before checkout. Set any dollar budget, adjust items and save a list on this device."}</script>
+<style>
+:root{--paper:#FAF8F5;--pine:#2F4238;--rust:#B85D3E;--ink:#21372c;--leaf:#436c56;--muted:#59695e;--edge:#dedfd5;--pale:#edf2e9;--cream:#fffefa;--peach:#f5e6dc;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}h1,h2,h3,p,ul,dl,dd,fieldset{margin:0}h1,h2,h3{line-height:1.13}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=checkbox],input[type=radio],input[type=range]{cursor:pointer}button{border:0;border-radius:10px;background:transparent;font-weight:650;padding:0;transition:background .16s}a{color:inherit;text-underline-offset:.16em}button:disabled{opacity:.48;cursor:default}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #c17144;outline-offset:3px}a:hover{color:#894127}.wrap{width:min(1090px,92%);margin-inline:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:18px;height:18px;flex-shrink:0}.inline{display:inline-flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;text-decoration:none;color:var(--pine);gap:11px}.mark{width:34px;height:34px}.privacy{font-size:13px;color:var(--muted)}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:34px 0 27px}.label{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d}.label:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:28px;background:var(--rust);margin-right:11px}.hero h1{font:normal clamp(34px,4.1vw,54px)/1.09 var(--serif);letter-spacing:-1.95px;margin:10px 0 12px;max-width:835px}.hero p{font-size:17px;max-width:710px;color:var(--muted)}.art{width:173px;height:136px;flex-shrink:0;margin-right:16px}
+.layout{display:grid;grid-template-columns: .91fr 1.09fr;gap:23px;align-items:start}.layout>*{min-width:0}.card{background:var(--cream);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 22px #2F423806;overflow:hidden}.pad{padding:25px}.kicker{font-size:19px;letter-spacing:-.45px;font-weight:650}.textbtn{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 3px;color:#84412b;min-height:36px}.textbtn:hover{background:var(--peach)}.rule{border:0;border-top:1px solid var(--edge);margin:19px 0}.help{display:block;color:var(--muted);font-size:13px;line-height:1.48;margin-top:5px}fieldset{min-width:0;border:0;padding:0}legend,.field{font-weight:650;font-size:15px;padding:0}.pills{display:flex;gap:7px;margin-top:10px}.pills>*{flex:1;min-width:0;position:relative}.pills span,.pills button{display:grid;place-items:center;background:#fff;border:1px solid #ced3ca;min-height:44px;text-align:center;color:var(--pine);font-size:14px;font-weight:600;padding:6px 3px;cursor:pointer;border-radius:10px}.pills input{position:absolute;opacity:0}.pills input:checked+span,.pills button[aria-pressed=true]{background:var(--pale);border:1px solid var(--leaf);box-shadow:inset 0 0 0 .5px var(--leaf)}.pills input:focus-visible+span{outline:3px solid #c17144;outline-offset:2px}.pills button:hover,.pills span:hover{border-color:var(--leaf)}
+.dark{background:var(--pine);color:#fffdf5;padding:25px 26px;position:relative}.dark h2{font-size:15px;font-weight:550;color:#e2ebdc}.figure{font:normal clamp(38px,4vw,52px)/1.13 var(--serif);letter-spacing:-1.7px;overflow-wrap:anywhere;display:block;margin:8px 0}.dark p{font-size:14px;color:#e2ebdc}.badge{border-radius:20px;background:#ffffff12;border:1px solid #ffffff36;color:#ffead6;font-weight:600;font-size:12px;padding:5px 11px;white-space:nowrap}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;background:#fff;border:1px solid #c5cec3;min-height:47px;padding:11px 16px}.btn:hover:not(:disabled){background:var(--pale)}.actions .btn:first-child{flex:1}.btn.main{color:#fff;background:var(--pine);border-color:var(--pine)}.btn.main:hover:not(:disabled){background:#1b3529}.status:empty{display:none}.status{color:#3c5f4d;font-size:14px;margin-top:11px}.manual{display:block;width:100%;min-height:116px;font:15px/1.45 Arial;padding:8px;border:1px solid var(--edge);border-radius:6px;margin-top:10px}
+.faq{margin:24px 0}.faq details{border-bottom:1px solid var(--edge);padding:0 2px}.faq summary{font-weight:600;min-height:54px;display:flex;gap:1em;align-items:center;justify-content:space-between}.faq summary:after{content:'+';font-size:22px;font-weight:400;color:var(--rust)}.faq details[open] summary:after{content:'−'}.faq summary::-webkit-details-marker{display:none}.faq p{max-width:890px;color:var(--muted);font-size:15px;margin:0 0 15px}
+.signup{background:#eaf0e7;border:1px solid #dce4d7;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:25px;border-radius:18px;padding:26px 28px;margin-top:23px}.signup h2{font:normal 27px/1.1 var(--serif);letter-spacing:-.6px;margin:0 0 8px}.signup p{font-size:14px;color:#485f50}.kitrow{display:flex;gap:8px}.kitrow input{width:100%;min-width:0;background:var(--cream);border:1px solid #bac6b8;border-radius:10px;padding:10px 12px}.kitrow button{flex-shrink:0}.signup .help{font-size:12px}.signup label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.err{padding:12px 13px;border-radius:10px;background:#fff0e9;color:#852e19;font-size:14px;margin-top:13px}.jump{display:none}footer{border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:18px 0 28px;margin-top:21px}
+@media(max-width:920px){.art{width:130px;margin-right:0}.layout{grid-template-columns:1fr 1.12fr;gap:14px}.pad,.dark{padding:19px}.signup{grid-template-columns:1fr;gap:12px;padding:21px}.btn{padding-inline:12px}.hero p{font-size:16px}.hero h1{letter-spacing:-1.3px}}
+@media(max-width:760px){.wrap{width:min(94%,560px)}.layout{grid-template-columns:minmax(0,1fr);gap:16px}.hero{margin:23px 2px 19px;display:block}.hero h1{max-width:95%}.art{display:none}.jump{display:flex;width:100%;margin-top:17px}.card,.signup{border-radius:15px}header{min-height:63px}.brand{font-size:17px;gap:7px}.mark{width:28px;height:28px}.privacy{font-size:12px;gap:4px}.label{font-size:10px;letter-spacing:1.25px}.btn{font-size:14px}.actions .btn{flex:auto}.faq{margin:16px 0}.faq summary{font-size:15px;padding:11px 0}.kitrow{flex-wrap:wrap}.kitrow input{flex:1 0 160px;height:46px}.kitrow button{flex-grow:1}.signup{padding:18px}.signup h2{font-size:25px}.textbtn{font-size:13px}footer{margin-top:15px}.privacy .opt{display:none}}
+@media(max-width:374px){.pad,.dark{padding:15px}.badge{font-size:11px;padding:4px 8px}.pills span,.pills button{font-size:12px}.actions .btn{width:100%}.hero h1{font-size:31px}.kicker{font-size:17px}.figure{font-size:35px}.dark h2{font-size:14px}.hero p{font-size:15px}}
+@media print{.signup,.actions,.jump,.textbtn,.privacy,.art,.faq,.status,.manual{display:none}.wrap{width:100%}.dark,.dark h2,.dark p,.badge{color:var(--ink);background:#fff}.layout{display:block}.card{break-inside:avoid;box-shadow:none}.hero{margin:15px 0}.hero h1{font-size:32px}}
+ 
+.layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.hero{margin:25px 0}.hero h1{max-width:830px}.hero p{max-width:720px}.hero .art{width:185px;height:auto;margin-right:10px}.label{letter-spacing:1.5px}.card{box-shadow:0 5px 18px #384c3806}.guide{margin-top:24px;display:grid;gap:25px;grid-template-columns:1fr 1.35fr;padding:24px 0 0;border-top:1px solid var(--edge)}.guide h2,.faq>h2{font:normal 25px/1.15 var(--serif);letter-spacing:-.3px}.guide ol{padding-left:21px;margin:12px 0;font-size:15px}.guide li{padding:2px 0 3px 5px}.guide li::marker{color:#92442c;font-weight:700}.examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.example{color:#233d2d;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--edge);border-radius:14px;padding:14px;background:var(--cream);min-width:0}.example:hover{background:#f2efe7}.example small{font-size:13px;font-weight:400;line-height:1.4;color:var(--muted)}.example i{font-style:normal;color:#914027;font-size:13px;font-weight:bold}.faq{margin:19px 0}.faq h2{margin-bottom:9px}.sale{border-radius:18px;background:#f2e6da;padding:23px 26px;gap:18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between}.sale h2{font:normal 25px/1.18 var(--serif)}.sale p{color:#514f41;font-size:14px;margin-top:5px}.sale a{text-decoration:none;flex-shrink:0}.kitwrap{border:1px solid var(--edge);border-radius:15px;background:#fffcf7;margin:25px 0 10px}.kitwrap summary{padding:14px 20px;font-size:15px;font-weight:650}.signup{margin:0;border-top-left-radius:0;border-top-right-radius:0}.run{margin-top:19px;width:100%}.hint{font-size:13px;color:var(--muted);margin-top:13px}.field{display:block;margin:13px 0 5px}.sub{margin-top:4px;font-size:14px;color:var(--muted)}.dark .figure{font-size:clamp(36px,4.3vw,49px);font-variant-numeric:lining-nums}.fine{font-size:13px;color:var(--muted);margin-top:12px}.actions .btn{flex:1;padding:11px}.actions .btn:first-child{flex:1.25}.sidenote{font-size:13px;color:#654531;margin-top:15px;padding:12px 15px;background:#f7ede5;border-radius:10px}.muted{color:var(--muted)}.secondary{font:600 14px/1.25 Arial;display:flex;align-items:center;gap:7px}.secondary input{height:18px;width:18px;accent-color:var(--pine);margin:0}.result:focus{outline:0}.result{scroll-margin-top:16px}.error{margin-top:12px;font-size:14px;color:#933513}.error:empty{display:none}.pills button{padding:5px 7px}.actionnote{font-size:12px;color:#5c6b60;margin-top:9px;text-align:center}
+@media(max-width:900px){.guide{gap:15px;grid-template-columns:1fr 1.35fr}.hero .art{width:155px}.examples{gap:7px}.example{padding:12px}.sale{padding:17px}.actions .btn{min-width:130px}}
+@media(max-width:760px){.layout,.guide{grid-template-columns:minmax(0,1fr)}.hero{margin:22px 2px}.hero h1{max-width:100%}.guide{margin-top:20px}.guide ol{margin-bottom:4px}.sale{display:block}.sale .btn{margin-top:14px}.signup{margin:0}.kitwrap summary{padding:14px 15px}.faq{margin-top:25px}.example{font-size:14px}.hero .label{font-size:10px}.dark .figure{font-size:38px}}
+@media(max-width:365px){.examples{grid-template-columns:1fr}.hero .label{letter-spacing:.8px}.actions{gap:6px}.actions .btn{padding:10px 5px;min-width:110px}.sale .btn{width:100%}}
+@media print{.kitwrap,.guide,.sale,.signup,.run,.hint,.actionnote{display:none}.card{break-inside:auto}.layout{display:block}.dark h2,.dark p,.dark .badge{color:var(--pine)}}
+
+.input{height:46px;border:1px solid #c9d1c6;background:#fff;border-radius:10px;color:#21372c;min-width:0;width:100%;padding:9px 11px;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+select.input{appearance:auto;cursor:pointer}.field{font-size:14px}
+.input[aria-invalid=true]{border-color:#a84c30;box-shadow:0 0 0 1px #a84c30}
+.half{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}.half label,.half>*{min-width:0}
+.slim{background:#edf2e9;color:var(--ink);padding:6px 10px;border-radius:8px;font-weight:650;font-size:13px;min-height:37px}
+.slim:hover{background:#d8e6d5}.dark .figure{font-size:clamp(32px,4vw,48px);line-height:1.14}
+.dbar{height:11px;border-radius:10px;overflow:hidden;background:#eeefe8;margin:7px 0 16px}.dbar>div{background:#51735c;height:100%;border-radius:10px}
+.row{gap:10px;flex-wrap:wrap}.line{font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.storage{font-size:13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--muted)}
+.storage button{font-size:13px;padding:0;min-height:32px}.storage small{font-size:13px}.storage .textbtn:disabled{display:none}
+.next{border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 5px;padding:18px 0 0;flex-wrap:wrap;font-size:15px}
+.next a{color:#85432d;text-underline-offset:3px}.chip{font-size:12px;font-weight:650;color:#74402b;background:var(--peach);padding:5px 10px;border-radius:20px}
+.example{min-height:128px}.guide a{color:var(--pine)}.sidenote{font-size:14px}.sale .btn{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:390px){.half{gap:9px}.input{padding:9px 6px}.pad,.dark{padding:15px}.btn{min-width:0}.hero h1{font-size:32px}.kicker{font-size:17px}.line{font-size:14px}.sale a{font-size:14px;flex-shrink:1}}
+@media print{.sale,.storage,.next,.kitwrap,.guide,.actions,.noPrint{display:none}}
+.budgetbox{display:flex;align-items:center;justify-content:space-between;background:#f1f3e9;border-radius:14px;gap:10px;padding:14px}.budgetbox .field{margin:0;font-size:16px}.budgetbox input{width:44%;max-width:168px}.budgetbox small{display:block;font-size:12px;font-weight:400;color:#56675d}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.quick button{padding:6px 15px;min-height:36px;font-size:14px;background:#fff;border:1px solid var(--edge);border-radius:24px}.quick button[aria-pressed=true]{border-color:var(--pine);color:#fff;background:var(--pine)}
+.dark .dbar{height:8px;background:#ffffff2e;margin:16px 0 10px}.dark .dbar>div{background:#eead83}.dark .row{gap:6px}
+.listrow{padding:12px 0;border-bottom:1px solid var(--edge);display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.listrow .thing{font-size:15px;overflow-wrap:anywhere;font-weight:650}.listrow .value{font-weight:650;overflow-wrap:anywhere;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}.listrow .textbtn{font-size:13px;padding:4px 0;min-height:34px}.buttons{display:flex;gap:16px;justify-content:flex-end}
+#empty{font-size:15px;padding:20px 0;border-bottom:1px solid var(--edge)}#empty button{text-align:left;padding-left:0}
+#totalrow{padding:17px 0 0}#total{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:430px){.listrow{grid-template-columns:minmax(0,1fr)}.listrow .value{text-align:left}.buttons{justify-content:flex-start}.listrow .help{margin:0}}
+</style>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4c-1 0-2-1-2-2V5c0-1 1-2 2-2h10c1 0 2 1 2 2v1"/></symbol>
+</svg>
+<header class="wrap row">
+<a class="brand inline" href="https://yoolabstudio.com/"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#2F4238"/><path d="M7 8h6l8 12v8h-6v-8z" fill="#fff8ea"/><path d="M23 8h6l-7 10-3-5z" fill="#efa788"/></svg>YooLab Studio</a>
+<span class="privacy inline"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#lock"/></svg><span>Runs locally<span class="opt"> · No sign-up</span></span></span>
+</header>
+<main class="wrap">
+<section class="hero"><div><div class="label">Meals &amp; Groceries &nbsp; / &nbsp; In the store</div><h1>Can you keep your grocery cart under $75?</h1><p>Set your own budget and add items as you shop. See what’s left before you reach the register.</p></div><svg class="art" viewBox="0 0 190 142" aria-hidden="true">
+<ellipse cx="99" cy="131" rx="74" ry="6" fill="#e9e3d8"/>
+<g stroke="#2f4238" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+<rect x="48" y="9" width="23" height="81" rx="12" transform="rotate(-18 60 50)" fill="#edbb72"/><path d="m43 25 12-9m-8 21 13-10m-9 21 13-9" stroke="#fff7df" stroke-width="4"/>
+<path d="M80 63 73 28 89 15 103 27 110 62Z" fill="#fff6df"/><path d="M74 28h29l-2 15H78Z" fill="#e7a176"/>
+<path d="M139 69q-23-30-14-48 11-12 15 25 4-38 24-30 9 7-15 33 21-19 25-6 1 13-35 26Z" fill="#9ab381"/>
+<circle cx="118" cy="53" r="17" fill="#dc6d42"/><path d="m116 38 3-10m-2 11-10-6" fill="none"/>
+<path d="M12 26H31L50 99Q52 108 66 108H157" stroke-width="4" fill="none"/>
+<path d="M37 54H168L153 94H48Z" fill="#d6e5d3" /><path d="M43 73H160M61 54 68 94M83 54 87 94M110 54V94M137 54 133 94" fill="none"/>
+<circle cx="65" cy="120" r="9" fill="#4a6a55"/><circle cx="144" cy="120" r="9" fill="#4a6a55"/><path d="M16 65v14m-7-7h14m152 25v-9m-5 4h10" stroke="#b85d3e"/></g></svg></section>
+<noscript>Turn on JavaScript to use this tool. Your browser handles the calculations.</noscript>
+<div class="layout"><form class="card pad" id="controls" tabindex="-1" novalidate>
+<div class="budgetbox">
+<label for="budget" class="field">Trip budget ($)<small>Change this anytime.</small></label>
+<input class="input" id="budget" maxlength="8" inputmode="decimal" value="75.00" autocomplete="off"></div>
+<div class="quick" aria-label="Budget presets"><button type="button" data-preset="40" data-yl-event="calculate">$40</button><button type="button" data-preset="75" data-yl-event="calculate">$75</button><button type="button" data-preset="100" data-yl-event="calculate">$100</button><button type="button" data-preset="150" data-yl-event="calculate">$150</button></div>
+<hr class="rule">
+<div class="row"><h2 class="kicker" id="entry">Add groceries</h2><button class="textbtn" id="cancel" type="button" hidden>Cancel edit</button></div>
+<label><span class="field">Item name (optional)</span><input id="name" class="input" placeholder="e.g. Apples" maxlength="48" autocomplete="off"></label>
+<div class="half"><label><span class="field">Price per unit ($)</span><input class="input" id="price" inputmode="decimal" placeholder="3.49" maxlength="8" autocomplete="off"></label><label><span class="field">Quantity or weight</span><input class="input" id="qty" value="1" inputmode="decimal" maxlength="7" autocomplete="off"></label></div>
+<p class="help">For 1.5 lb at $2 per lb, enter 2 and 1.5.</p>
+<button class="btn main run" id="run" type="submit" data-yl-event="calculate">Add to cart +</button>
+<p class="error" id="problem" role="alert"></p>
+<p class="hint">Prices in USD. Include discounts and applicable tax in the prices, or add a separate fee line.</p>
+</form>
+<section class="card result" id="result" tabindex="-1" aria-label="Shopping list">
+<div id="cap" class="dark" aria-live="polite"><div class="row"><h2 id="headline">Left to spend</h2><span class="badge" id="mode">Your trip</span></div>
+<strong class="figure" id="amount">—</strong><div class="dbar"><div id="level"></div></div><p id="caption"></p></div>
+<div class="pad">
+<div class="row"><h2 class="kicker" id="count">Your cart</h2><button class="textbtn" id="restart" type="button">New cart</button></div>
+<div id="items"></div>
+<div id="empty"><p>Start with your first item or explore an example.</p><button class="textbtn" id="sample" type="button" data-yl-event="example">Load a sample $38 cart →</button></div>
+<div class="row" id="totalrow"><b>Estimated total</b><span id="total">$0.00</span></div>
+<div class="actions"><button class="btn" id="save" type="button" data-yl-event="copy" data-yl-event-path="grocery-cart-save">Save cart</button><button class="btn" id="copy" type="button" data-yl-event="copy"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg> Copy list</button></div>
+<div class="storage"><small>Save one cart in this browser.</small><button id="forget" type="button" class="textbtn">Forget saved data</button></div>
+<p id="status" class="status" role="status"></p><textarea id="manual" class="manual" aria-label="Text to copy" hidden readonly></textarea>
+</div></section></div>
+<aside id="offer" class="sale" hidden><div><h2>Make this week’s list easier to repeat</h2><p>Organize meals and grocery lists for future trips in our paid Notion template.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="grocery-cart" data-cta-placement="result" data-cta-campaign="meal_planner">View the Notion template ↗</a></aside>
+<nav class="next" aria-label="Related tool"><b>Two sizes on the shelf?</b><a id="sibling" href="https://yoolabstudio.com/tools/meals/unit-price/">Compare the price per unit →</a></nav>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Set the most you want to spend for this shopping trip.</li><li>Add the price and quantity for each item. Use Edit to change a line or Remove to take it out.</li><li>Check your remaining budget. Save the cart before closing the tab or copy the list to your notes.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button class="example" type="button" id="week" data-yl-event="example"><b>A $75 trip</b><small>Three bags of rice, two bags of coffee and a box of fruit cost $38. You have $37 left.</small><i>Try this cart →</i></button>
+<button class="example" type="button" id="topup" data-yl-event="example"><b>A $20 top-up</b><small>A $12.50 basket and three $3 jars total $21.50. Remove one jar by changing the quantity to 2.</small><i>Fix a $1.50 overspend →</i></button></div></div></section>
+<section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Does the total include tax or coupons?</summary><p>The tool uses only the prices you enter. Enter the effective price after coupons or add a separate line for a known fee. No tax rate is assumed. Compare the result with your receipt.</p></details>
+<details><summary>Can I use fractional quantities?</summary><p>Yes. Use up to three decimal places for quantity. Match the unit to the price on the shelf. Each line rounds to the nearest cent before it is added to the cart.</p></details>
+<details><summary>What happens when I go over budget?</summary><p>The result shows the amount over your limit. Edit a quantity or remove an item and the total updates right away. You can also change the budget to test a different spending limit.</p></details>
+<details><summary>Will I lose my cart when I leave?</summary><p>Choose Save cart to store the current list and budget on this device. Save again after changes. New cart clears the screen. Forget saved data removes the stored version. Examples do not overwrite saved data unless you save them. In private browsing or when storage is blocked, copy your list before leaving.</p></details></section>
+<details class="kitwrap"><summary>Also freelance in the U.S.? Get tax deadline reminders</summary>
+<section class="signup kit-reminder" id="deadline-reminders" aria-labelledby="notifyhead">
+<div><h2 id="notifyhead">Get U.S. tax deadline reminders</h2><p>About 4–5 emails a year for U.S. freelancers. Tax reminders only. No grocery promotions.</p></div>
+<form id="kit" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8">
+<label for="email">Email address</label>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit" data-yl-event="kit-submit">Remind me</button></div>
+<input type="hidden" name="fields[utm]" id="utm"><input type="hidden" name="fields[src]" id="src">
+<small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
+<p class="status" id="kitstatus" role="status"></p>
+</form>
+</section>
+</details>
+<footer><span>Estimates only. Check final prices at the store.</span><span>© YooLab Studio &nbsp; · &nbsp; <a href="https://yoolabstudio.com/">More free tools</a></span></footer>
+</main>
+<script>
+'use strict';
+// Set the verified Notion product sales page here. Leave blank to hide the paid CTA.
+// Use the existing Kit form only for the tax reminders described on the form.
+const TRACKER_URL = "";
+const TOOL='grocery-cart';
+const KIT_FORM_ID='10373460';
+// GoatCounter loader is included in <head> (yoolab-tools.goatcounter.com, same QA/skipgc guard as the existing tool pages).
+// Custom Kit fields must already exist as utm and src. Verify their names against the live Kit embed.
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
+// Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
+function tags(params){
+ const clean=k=>{const v=params.get(k)||'';return /^[a-zA-Z0-9._~-]{1,60}$/.test(v)?v:''};
+ const origin=clean('utm_source')||clean('src')||'direct';
+ return {utm:[origin,clean('utm_medium'),clean('utm_campaign'),clean('utm_content')].map(v=>v||'-').join('|'),src:TOOL};
+}
+function saleLink(raw,params){
+ try{
+  const u=new URL(raw);
+  const domains=['yoolabstudio.com','www.yoolabstudio.com','yoolabstudio.gumroad.com','gumroad.com','www.notion.com','notion.com','kmong.com','www.latpeed.com','latpeed.com'];
+  if(u.protocol!=='https:'||u.username||u.password||u.port||!domains.includes(u.hostname)||u.pathname.length<2)return '';
+  for(const [field,def] of [['utm_source','yoolab'],['utm_medium','webtool'],['utm_campaign','meal_planner'],['utm_content',TOOL]]){
+   const x=params.get(field)||'';
+   if(!u.searchParams.has(field))u.searchParams.set(field,/^[a-z0-9._~-]{1,60}$/i.test(x)?x:def)
+  }
+  return u.href
+ }catch{return ''}
+}
+const paid=saleLink(TRACKER_URL,qs);
+if(paid&&!qa){
+ $('offer').hidden=false;$('tracker').href=paid;
+}
+const info=tags(qs);
+$('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
+$('utm').value=info.utm;$('src').value=info.src;
+if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
+$('kit').addEventListener('submit',e=>{
+ if(qa){e.preventDefault();return}
+ $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
+});
+function say(t){$('status').textContent=t}
+function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
+async function copyText(value){
+ if(!value)return;
+ try{await navigator.clipboard.writeText(value);say('Copied.')}
+ catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
+}
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ say('Download requested. Check your downloads.');
+}
+function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
+function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
+
+const KEY='yoolab:'+TOOL+':v1'+(qa?':qa':'');
+function restore(){
+ try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):null}catch{return null}
+}
+function persist(value){
+ try{
+  const data=JSON.stringify(value);localStorage.setItem(KEY,data);
+  if(localStorage.getItem(KEY)!==data)throw Error('storage');
+  $('forget').disabled=false;say('Saved on this device. This version will open next time.')
+ }catch{say('Storage is unavailable. Copy your results before leaving.')}
+}
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(KEY);$('forget').disabled=true;say('Saved data removed. This page still shows your current work.')}
+ catch{say('Your browser blocked access to storage.')}
+};
+$('forget').disabled=!restore();
+function cents(value){
+ const raw=String(value).trim();
+ if(!/^(?:[0-9]{1,5}(?:\.[0-9]{0,2})?|\.[0-9]{1,2})$/.test(raw))return null;
+ const [a,b='']=raw.split('.');return Number(a)*100+Number(b.padEnd(2,'0'))
+}
+const usd=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
+function put(id,t){$(id).textContent=t}
+function problem(id,text){
+ put('problem',text);
+ if(id){$(id).setAttribute('aria-invalid','true');$(id).focus()}
+}
+function valid(){
+ put('problem','');document.querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'));clearNotice()
+}
+const sibling=$('sibling');
+if(qa)sibling.search='?qa=1';
+else {
+ const query=new URLSearchParams();
+ for(const k of ['utm_source','utm_medium','utm_campaign','utm_content']){
+  const v=qs.get(k);if(v&&/^[a-z0-9._~-]{1,60}$/i.test(v))query.set(k,v)
+ }
+ sibling.search=query.toString();
+}
+function lineCost(price,qty){
+ if(!Number.isInteger(price)||price<0||price>9999999||!Number.isInteger(qty)||qty<1||qty>999999)return null;
+ return Math.floor((price*qty+500)/1000);
+}
+function quantity(raw){
+ const s=String(raw).trim();
+ if(!/^(?:\d{1,3}(?:\.\d{0,3})?|\.\d{1,3})$/.test(s))return null;
+ const [a,b='']=s.split('.'),q=Number(a)*1000+Number(b.padEnd(3,'0'));
+ return q>0?q:null
+}
+function summarize(budget,items){
+ if(!Number.isInteger(budget)||budget<1||budget>9999999||!Array.isArray(items)||items.length>200)return null;
+ let total=0;
+ for(const x of items){
+  if(!x||typeof x.name!=='string'||x.name.length>48)return null;
+  const n=lineCost(x.price,x.qty);if(n===null)return null;
+  total+=n
+ }
+ return {total,left:budget-total,progress:Math.min(100,total*100/budget)}
+}
+const presets=[
+ {budget:7500,items:[{name:'Rice',price:450,qty:3000},{name:'Coffee',price:625,qty:2000},{name:'Fruit box',price:1200,qty:1000}]},
+ {budget:2000,items:[{name:'Basket',price:1250,qty:1000},{name:'Jars',price:300,qty:3000}]}
+];
+let items=[],editing=-1,origin='Your trip',last=null;
+function budget(){return cents($('budget').value)}
+function lineString(x){return (x.qty/1000)+' × '+usd(x.price)}
+function clearEntry(){
+ editing=-1;put('entry','Add groceries');put('run','Add to cart +');$('cancel').hidden=true;
+ $('name').value=$('price').value='';$('qty').value='1';valid()
+}
+function update(){
+ clearNotice();
+ const b=budget(),calc=summarize(b,items);
+ for(const btn of document.querySelectorAll('[data-preset]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.preset)*100===b));
+ put('count',items.length?'Your cart · '+items.length+(items.length===1?' line':' lines'):'Your cart');put('mode',origin);
+ $('empty').hidden=items.length>0;$('restart').disabled=items.length===0;
+ $('save').disabled=$('copy').disabled=!calc||editing!==-1||!items.length;
+ if(!calc){
+  put('amount','—');put('headline','Check your budget');put('caption','Enter a budget from $0.01 to $99,999.99.');
+  $('cap').style.background='';$('level').style.width='0%';put('total',usd(items.reduce((sum,x)=>sum+lineCost(x.price,x.qty),0)));return
+ }
+ put('headline',calc.left<0?'Over budget':calc.left===0?'Right on budget':'Left to spend');
+ put('amount',usd(Math.abs(calc.left)));put('total',usd(calc.total));
+ put('caption',usd(calc.total)+' of '+usd(b)+(calc.left<0?' · Reduce the cart by '+usd(-calc.left):' budgeted'));
+ $('level').style.width=calc.progress+'%';$('cap').style.background=calc.left<0?'#873e29':'';
+}
+function button(txt,i,handler){
+ const b=document.createElement('button');b.type='button';b.className='textbtn';b.textContent=txt;b.setAttribute('aria-label',txt+' line '+(i+1));b.onclick=handler;return b
+}
+function backup(){last={items:items.slice(),budget:$('budget').value,origin}}
+function undo(){
+ if(!last)return;
+ items=last.items;origin=last.origin;$('budget').value=last.budget;last=null;clearEntry();draw()
+}
+function draw(){
+ $('items').replaceChildren();update();
+ for(const [i,x] of items.entries()){
+  const r=document.createElement('div');r.className='listrow';
+  const name=document.createElement('div');name.className='thing';name.textContent=x.name||'Item '+(i+1);
+  const value=document.createElement('div');value.className='value';value.textContent=usd(lineCost(x.price,x.qty));
+  const detail=document.createElement('p');detail.className='help';detail.textContent=lineString(x);
+  const actions=document.createElement('div');actions.className='buttons';
+  const edit=button('Edit',i,()=>{
+   editing=i;valid();put('entry','Edit line '+(i+1));put('run','Update item');$('cancel').hidden=false;
+   $('name').value=x.name;$('price').value=(x.price/100).toFixed(2);$('qty').value=String(x.qty/1000);draw();$('price').focus();$('price').select()
+  });
+  const remove=button('Remove',i,()=>{backup();items.splice(i,1);origin='Your trip';clearEntry();draw();notice('Item removed.')});
+  edit.disabled=remove.disabled=editing!==-1;actions.append(edit,remove);r.append(name,value,detail,actions);$('items').append(r)
+ }
+}
+function notice(t){
+ say(t+' ');
+ const b=document.createElement('button');b.type='button';b.className='textbtn';b.textContent='Undo';b.onclick=undo;$('status').append(b)
+}
+function apply(data,mode){
+ clearEntry();items=data.items.map(x=>({name:x.name,price:x.price,qty:x.qty}));$('budget').value=(data.budget/100).toFixed(2);origin=mode;draw()
+}
+function sample(i){backup();apply(presets[i],'Example');notice('Example loaded.');exampleView()}
+$('budget').oninput=()=>{valid();origin='Your trip';update()};
+for(const btn of document.querySelectorAll('[data-preset]'))btn.onclick=()=>{$('budget').value=btn.dataset.preset+'.00';$('budget').oninput()};
+$('controls').onsubmit=e=>{
+ e.preventDefault();valid();
+ const price=cents($('price').value),qty=quantity($('qty').value);
+ if(!budget())return problem('budget','Enter a budget from $0.01 to $99,999.99.');
+ if(price===null)return problem('price','Enter a price from $0 to $99,999.99 with up to two decimals.');
+ if(qty===null)return problem('qty','Use a quantity from 0.001 to 999.999 with up to three decimals.');
+ if(items.length>=200&&editing===-1)return problem('price','This cart holds 200 lines. Save or copy the list before starting a new cart.');
+ const x={name:$('name').value.trim(),price,qty};
+ if(editing===-1)items.push(x);else items[editing]=x;
+ origin='Your trip';clearEntry();draw();
+ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})}
+ else $('name').focus()
+};
+$('cancel').onclick=()=>{clearEntry();draw()};
+$('restart').onclick=()=>{backup();apply({budget:budget()||7500,items:[]},'Your trip');notice('Cart cleared.')};
+$('week').onclick=$('sample').onclick=()=>sample(0);$('topup').onclick=()=>sample(1);
+$('save').onclick=()=>persist({budget:budget(),items});
+$('copy').onclick=()=>{
+ const b=budget(),calc=summarize(b,items);if(!calc)return;
+ const lines=items.map((x,i)=>(x.name||'Item '+(i+1))+' • '+lineString(x)+' = '+usd(lineCost(x.price,x.qty)));
+ copyText(['My grocery cart','Budget '+usd(b),...lines,'Total '+usd(calc.total),(calc.left<0?'Over by ':'Left ')+usd(Math.abs(calc.left))].join('\n'))
+};
+const saved=restore();
+if(saved&&summarize(saved.budget,saved.items))apply(saved,'Saved');
+else apply({budget:7500,items:[]},'Your trip');
+</script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+</body>
+</html>
