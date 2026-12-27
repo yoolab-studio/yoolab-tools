@@ -3,14 +3,14 @@
 Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 - `/` — Free tools hub
-- `/get-paid/` — Partial Payment Calculator & Invoice Reminder
-- `/late-fee/` — Late Fee & Due Date Calculator
-- `/tax-calculator/` — Freelance Tax & Take-Home Pay Calculator (USD)
-- `/hourly-rate/` — Hourly Rate & Project Quote Calculator
-- `/1099-checker/` — 1099-NEC Checker for 2026 payments (US federal, $2,000 threshold)
-- `/safe-harbor/` — 2026 Estimated Tax Safe Harbor Calculator (90% / 100% / 110% tests, Jan 15, 2027 deadline)
-- `/1099-k-reconciler/` — 1099-K vs Bank Deposits Reconciler (Box 1a gross payments vs bank deposits, fees, refunds, year-end payouts)
-- `/mileage-deduction/` — 2026 IRS Split Mileage Deduction Calculator (72.5¢ Jan–Jun / 76¢ Jul–Dec, Schedule C)
+- `/tools/freelance/get-paid/` — Partial Payment Calculator & Invoice Reminder
+- `/tools/freelance/late-fee/` — Late Fee & Due Date Calculator
+- `/tools/freelance/tax-calculator/` — Freelance Tax & Take-Home Pay Calculator (USD)
+- `/tools/freelance/hourly-rate/` — Hourly Rate & Project Quote Calculator
+- `/tools/freelance/1099-checker/` — 1099-NEC Checker for 2026 payments (US federal, $2,000 threshold)
+- `/tools/freelance/safe-harbor/` — 2026 Estimated Tax Safe Harbor Calculator (90% / 100% / 110% tests, Jan 15, 2027 deadline)
+- `/tools/freelance/1099-k-reconciler/` — 1099-K vs Bank Deposits Reconciler (Box 1a gross payments vs bank deposits, fees, refunds, year-end payouts)
+- `/tools/freelance/mileage-deduction/` — 2026 IRS Split Mileage Deduction Calculator (72.5¢ Jan–Jun / 76¢ Jul–Dec, Schedule C)
 - `/faq/` — 2027 Q1 Freelancer Tax & Late Fee FAQ (5 questions, FAQPage JSON-LD, links to the tools)
 - `/sitemap.xml`, `/robots.txt` — Search engine index files
 - `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all ten pages
@@ -47,8 +47,8 @@ Each page carries its own `<script type="application/ld+json">` block(s), genera
 | Page | `@type` | Key fields |
 |---|---|---|
 | `/` | `CollectionPage` | `url`, `name`, `description`, `mainEntity` = `ItemList` (`numberOfItems: 9`) listing the eight tools and `/faq/` with positions 1–9 |
-| `/get-paid/`, `/late-fee/`, `/tax-calculator/`, `/hourly-rate/`, `/1099-checker/`, `/safe-harbor/`, `/1099-k-reconciler/`, `/mileage-deduction/` | `WebApplication` | `name` = title, `url` = canonical, `description` = meta description, `applicationCategory: "BusinessApplication"`, `operatingSystem: "Any"`, `isAccessibleForFree: true`, `offers: {"@type": "Offer", "price": "0", "priceCurrency": "USD"}`, `inLanguage: "en-US"`, `publisher` Organization YooLab Studio |
-| `/safe-harbor/`, `/mileage-deduction/` (also carry `FAQPage`) | `FAQPage` | 6 and 3 `Question` / `acceptedAnswer` pairs (kept from the original tool source) |
+| `/tools/freelance/get-paid/`, `/tools/freelance/late-fee/`, `/tools/freelance/tax-calculator/`, `/tools/freelance/hourly-rate/`, `/tools/freelance/1099-checker/`, `/tools/freelance/safe-harbor/`, `/tools/freelance/1099-k-reconciler/`, `/tools/freelance/mileage-deduction/` | `WebApplication` | `name` = title, `url` = canonical, `description` = meta description, `applicationCategory: "BusinessApplication"`, `operatingSystem: "Any"`, `isAccessibleForFree: true`, `offers: {"@type": "Offer", "price": "0", "priceCurrency": "USD"}`, `inLanguage: "en-US"`, `publisher` Organization YooLab Studio |
+| `/tools/freelance/safe-harbor/`, `/tools/freelance/mileage-deduction/` (also carry `FAQPage`) | `FAQPage` | 6 and 3 `Question` / `acceptedAnswer` pairs (kept from the original tool source) |
 | `/faq/` | `FAQPage` | `url`, `name`, 5 `Question` / `acceptedAnswer` pairs |
 
 ## CTA click separation — what works now (client-side only)
@@ -59,17 +59,17 @@ Every Gumroad CTA carries `data-cta-tool`, `data-cta-placement` and `data-cta-ca
 |---|---|---|---|---|
 | `/` tracker link | `hub` | `footer_tracker` | `hub_tracker` | `footer_tracker` |
 | `/` bundle link | `hub` | `footer_bundle` | `hub_bundle` | `footer_bundle` |
-| `/get-paid/` | `get-paid` | `result` | `get_paid_tool` | `result` |
-| `/late-fee/` | `late-fee` | `result` | `late_fee_tool` | `result` |
-| `/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `result` |
-| `/hourly-rate/` | `hourly-rate` | `result` | `hourly_rate_tool` | `result` |
-| `/1099-checker/` | `1099-checker` | `result` | `1099_checker_tool` | `result` |
-| `/safe-harbor/` | `safe-harbor` | `result` | `safe_harbor_tool` | `result` |
-| `/1099-k-reconciler/` | `1099-k-reconciler` | `result` | `1099_k_reconciler_tool` | `reconciler_footer` |
-| `/mileage-deduction/` | `mileage-deduction` | `result` | `mileage_deduction_tool` | `result` |
+| `/tools/freelance/get-paid/` | `get-paid` | `result` | `get_paid_tool` | `result` |
+| `/tools/freelance/late-fee/` | `late-fee` | `result` | `late_fee_tool` | `result` |
+| `/tools/freelance/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `result` |
+| `/tools/freelance/hourly-rate/` | `hourly-rate` | `result` | `hourly_rate_tool` | `result` |
+| `/tools/freelance/1099-checker/` | `1099-checker` | `result` | `1099_checker_tool` | `result` |
+| `/tools/freelance/safe-harbor/` | `safe-harbor` | `result` | `safe_harbor_tool` | `result` |
+| `/tools/freelance/1099-k-reconciler/` | `1099-k-reconciler` | `result` | `1099_k_reconciler_tool` | `reconciler_footer` |
+| `/tools/freelance/mileage-deduction/` | `mileage-deduction` | `result` | `mileage_deduction_tool` | `result` |
 | `/faq/` | `faq_2027q1` | `footer` | `faq_2027q1` | `faq_cta` |
 
-`utm_source=webtool` on every CTA; `utm_medium=referral` on the hub and the calculators, `utm_medium=cta` on `/1099-checker/` and `/faq/`. On `/1099-k-reconciler/` only, a Pinterest visit with `utm_campaign=1099_k_gap800` (or the legacy `gap800`) keeps `utm_source=pinterest&utm_medium=pin&utm_campaign=1099_k_gap800` on the CTA instead of falling back to the tool campaign; `?qa=1` no longer hides that CTA and its clicks are separated by `cta-track.js` (`is_qa: true`, `yoolab_cta_qa_counts_v1`). Every Gumroad CTA is a real `href` in the static HTML (with `target="_blank" rel="noopener"`), so the buttons work even before any script runs; the page scripts only re-validate the URL and unhide elements.
+`utm_source=webtool` on every CTA; `utm_medium=referral` on the hub and the calculators, `utm_medium=cta` on `/tools/freelance/1099-checker/` and `/faq/`. On `/tools/freelance/1099-k-reconciler/` only, a Pinterest visit with `utm_campaign=1099_k_gap800` (or the legacy `gap800`) keeps `utm_source=pinterest&utm_medium=pin&utm_campaign=1099_k_gap800` on the CTA instead of falling back to the tool campaign; `?qa=1` no longer hides that CTA and its clicks are separated by `cta-track.js` (`is_qa: true`, `yoolab_cta_qa_counts_v1`). Every Gumroad CTA is a real `href` in the static HTML (with `target="_blank" rel="noopener"`), so the buttons work even before any script runs; the page scripts only re-validate the URL and unhide elements.
 
 `cta-track.js` (plain vanilla JS, loaded locally by every page with `defer`) listens for clicks in the capture phase and, when a CTA link is clicked:
 
