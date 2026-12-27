@@ -35,7 +35,7 @@ Published with GitHub Pages from the `main` branch.
 Every page (`/`, the eight tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<meta name="robots" content="index,follow">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
 
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
-- Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`…/yoolab-tools/get-paid/`), matching the `sitemap.xml` entries.
+- Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`https://yoolabstudio.com/tools/freelance/get-paid/`), matching the `sitemap.xml` entries.
 - `<title>` = `og:title` = `twitter:title`; `<meta name="description">` = `og:description` = `twitter:description`.
 - The share image is `https://yoolabstudio.com/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all ten pages.
 - External product links keep `rel="noopener"` (no `noreferrer`, no `no-referrer`).
