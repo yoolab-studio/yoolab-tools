@@ -7,10 +7,10 @@ request and finishes in about a second.
 
   1. canonical     Every non-stub page has exactly one <link rel="canonical">
                    pointing at its own absolute https://yoolabstudio.com/ URL.
-  2. stub-links    Every internal href/src and JSON-LD URL, resolved with
-                   urllib.parse.urljoin against the page's own URL, must not
-                   land on one of the redirect stub paths (the relative-link
-                   regression that PR #21 fixed).
+  2. stub-links    Every internal href/src, og:url and JSON-LD URL, resolved
+                   with urllib.parse.urljoin against the page's own URL, plus
+                   every RSS <link>, must not land on one of the redirect stub
+                   paths (the relative-link regression that PR #21 fixed).
   3. broken-links  Every resolved internal link must exist as a file (or
                    {dir}/index.html) in the repository.
   4. silo-links    Freelance pages must not link to meal tools and meal pages
@@ -22,7 +22,8 @@ request and finishes in about a second.
                    missing.
   6. stubs         Every redirect stub has robots noindex, a canonical, a
                    meta refresh and a location.replace() script that all point
-                   at the same existing non-stub destination URL.
+                   at the same existing non-stub destination URL, and the
+                   script preserves location.search and location.hash.
 
 Exit code 0 when every check passes, 1 when any check fails. Failures print
 the file, line and reason for each violation.
@@ -68,6 +69,7 @@ class PageParser(HTMLParser):
         self.html_seen = False
         self.links: list[dict] = []       # href/src attributes
         self.canonicals: list[dict] = []  # <link rel="canonical">
+        self.meta_urls: list[dict] = []   # <meta property="og:url">
         self.metas: list[dict] = []       # <meta>
         self.jsonld_blocks: list[dict] = []
         self._stack: list[str] = []
@@ -130,6 +132,13 @@ class PageParser(HTMLParser):
                 "content": amap.get("content", ""),
                 "line": line,
             })
+            if amap.get("property", "").strip().lower() == "og:url" and amap.get("content", "").strip():
+                self.meta_urls.append({
+                    "attr": "og:url",
+                    "value": amap.get("content", "").strip(),
+                    "line": line,
+                    "in_global": in_global,
+                })
 
         if tag == "script" and not self_closing and amap.get("type", "").strip().lower() == "application/ld+json":
             self._jsonld = {"line": line, "parts": []}
@@ -311,6 +320,14 @@ def evaluate_links(page: dict, file_set: set[str], stub_files: set[str]) -> list
             "line": link["line"],
             "in_global": link["in_global"],
         })
+    for item in page["parser"].meta_urls:
+        entries.append({
+            "source": "meta",
+            "attr": item["attr"],
+            "raw": item["value"],
+            "line": item["line"],
+            "in_global": item["in_global"],
+        })
     for item in page["jsonld_urls"]:
         entries.append({
             "source": "json-ld",
@@ -436,6 +453,47 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
                     f"{rec['attr']}=\"{rec['raw']}\" -> {rec['joined']} (outside global site-header/site-footer)",
                 ))
 
+    # -- RSS/Atom feed <link> values (part of check 2 and check 3) -----------
+    rss_link_count = 0
+    rss_files = sorted(f for f in file_set if f.lower().endswith(".xml") and f != "sitemap.xml")
+    for rel in rss_files:
+        text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        try:
+            xml_root = ET.fromstring(text)
+        except ET.ParseError:
+            continue
+        for element in xml_root.iter():
+            local = element.tag.rsplit("}", 1)[-1]
+            raw = None
+            if local == "link" and (element.text or "").strip():
+                raw = element.text.strip()
+            elif local == "link" and element.attrib.get("href"):
+                raw = element.attrib["href"].strip()
+            if not raw:
+                continue
+            resolved = resolve_internal(SITE + "/", raw)
+            if resolved is None:
+                continue
+            joined, parsed = resolved
+            rss_link_count += 1
+            candidates = candidates_for_path(parsed.path or "/")
+            existing = [c for c in candidates if c in file_set]
+            stub_hit = next((c for c in candidates if c in stub_files), None)
+            idx = text.find(raw)
+            line = text[:idx].count("\n") + 1 if idx >= 0 else None
+            if stub_hit is not None:
+                stub_link_violations += 1
+                violations.append(violation(
+                    "2", rel, line, "RSS link targets redirect stub",
+                    f"<link>{raw}</link> -> {joined} (stub: {stub_hit})",
+                ))
+            if not existing:
+                broken_link_violations += 1
+                violations.append(violation(
+                    "3", rel, line, "broken internal link in RSS feed",
+                    f"<link>{raw}</link> -> {joined} (tried: {', '.join(candidates)})",
+                ))
+
     # -- 5. sitemap.xml -----------------------------------------------------
     sitemap_rel = "sitemap.xml"
     sitemap_path = root / sitemap_rel
@@ -514,6 +572,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     # -- 6. redirect stub integrity ----------------------------------------
     refresh_re = re.compile(r"^\s*\d+\s*;\s*url\s*=\s*(.+?)\s*$", re.I)
     replace_re = re.compile(r"location\.replace\s*\(\s*(?:\"([^\"]+)\"|'([^']+)')")
+    replace_call_re = re.compile(r"location\.replace\s*\(([^)]*)\)")
     stub_violations = 0
 
     for page in stubs:
@@ -580,6 +639,12 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
             if any(r.strip() != replace_url for r in replaces[1:]):
                 add_stub_violation(replace_line, "stub location.replace mismatch",
                                    f"multiple location.replace targets: {replaces}")
+            calls = replace_call_re.findall(text)
+            if not calls or any("location.search" not in call or "location.hash" not in call for call in calls):
+                add_stub_violation(
+                    replace_line, "stub location.replace does not preserve search/hash",
+                    "location.replace() must append location.search + location.hash",
+                )
 
         # destinations must agree with each other
         targets = {
@@ -638,11 +703,12 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     violations.sort(key=lambda v: (order.get(v["check"], 9), v["file"], v["line"] or 0, v["message"]))
 
     failing = {v["check"] for v in violations}
+    total_link_checks = total_internal_links + rss_link_count
     checks = [
         {"id": "1", "name": "canonical self-URL", "scope": f"{len(real_pages)} pages", "pass": "1" not in failing},
-        {"id": "2", "name": "internal links/JSON-LD -> stub path", "scope": f"{total_internal_links} links", "pass": "2" not in failing},
-        {"id": "3", "name": "broken internal links", "scope": f"{total_internal_links} links", "pass": "3" not in failing},
-        {"id": "4", "name": "silo cross-links (freelance<->meals body)", "scope": f"{silo_pages_checked} pages / {silo_body_links_checked} body links", "pass": "4" not in failing},
+        {"id": "2", "name": "links/og:url/JSON-LD/RSS -> stub path", "scope": f"{total_link_checks} links", "pass": "2" not in failing},
+        {"id": "3", "name": "broken internal links", "scope": f"{total_link_checks} links", "pass": "3" not in failing},
+        {"id": "4", "name": "silo cross-links (freelance<->meals non-global)", "scope": f"{silo_pages_checked} pages / {silo_body_links_checked} links", "pass": "4" not in failing},
         {"id": "5", "name": "sitemap.xml consistency", "scope": f"{len(sitemap_locs)} locs", "pass": "5" not in failing},
         {"id": "6", "name": "redirect stub integrity", "scope": f"{len(stubs)} stubs", "pass": "6" not in failing},
     ]
@@ -662,6 +728,8 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         "sitemap_violations": sitemap_violations,
         "stub_violations": stub_violations,
         "total_internal_links": total_internal_links,
+        "rss_link_count": rss_link_count,
+        "total_link_checks": total_link_checks,
         "silo_pages_checked": silo_pages_checked,
         "silo_body_links_checked": silo_body_links_checked,
     }
