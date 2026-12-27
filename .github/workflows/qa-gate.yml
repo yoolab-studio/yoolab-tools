@@ -1,0 +1,40 @@
+name: QA Gate
+
+# Static QA gate for the yoolab-tools site.
+# Runs on every PR to main, every push to main, and on manual dispatch.
+# The gate is deliberately local and deterministic (Python 3 stdlib only, no
+# network calls, ~1s): it checks the checked-out files directly so it cannot
+# flake right after a GitHub Pages deploy. Any optional live HTTP check should
+# live in its own manual workflow/job, not here.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: qa-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa-gate:
+    name: Static QA gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run QA gate (canonical, stub links, broken links, silo links, sitemap, stubs)
+        run: python3 scripts/qa_check.py
