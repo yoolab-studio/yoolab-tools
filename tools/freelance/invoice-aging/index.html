@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Which Invoices Are 30, 60 or 90 Days Overdue? | YooLab Studio</title>
+<meta name="description" content="Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which Invoices Are 30, 60 or 90 Days Overdue? | YooLab Studio">
+<meta property="og:description" content="Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Invoice aging report — 30, 60, 90 days. Which invoice needs a follow-up?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which Invoices Are 30, 60 or 90 Days Overdue? | YooLab Studio">
+<meta name="twitter:description" content="Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="canonical" href="https://yoolabstudio.com/tools/freelance/invoice-aging/">
+<meta property="og:url" content="https://yoolabstudio.com/tools/freelance/invoice-aging/">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Aging Calculator","url":"https://yoolabstudio.com/tools/freelance/invoice-aging/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an invoice due today overdue?","acceptedAnswer":{"@type":"Answer","text":"No. The day after its due date is day one. The tool compares calendar dates, including weekends. Adjust your input if the agreement extends a due date."}},{"@type":"Question","name":"What happens at 30, 60 and 90 days?","acceptedAnswer":{"@type":"Answer","text":"Each band includes its last day. A 30-day balance stays in 1–30, and a 31-day balance enters 31–60. A 91-day balance goes in 91+."}},{"@type":"Question","name":"How do I handle partial payments?","acceptedAnswer":{"@type":"Answer","text":"If $300 of a $500 invoice was paid by the report date, enter $200. Exclude settled invoices and credits. The report does not apply late fees."}},{"@type":"Question","name":"How is the first follow-up picked?","acceptedAnswer":{"@type":"Answer","text":"The oldest past-due invoice comes first. Larger balances break a tie. Check disputes and payment records before contacting anyone. This tool sends no messages."}},{"@type":"Question","name":"Does this upload my invoices?","acceptedAnswer":{"@type":"Answer","text":"No. Up to 25 rows are processed locally. Save locally stores one snapshot in this browser. The CSV stays on your device. Row numbers change if you delete entries."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Invoice aging report (30, 60, 90 days overdue)","item":"https://yoolabstudio.com/tools/freelance/invoice-aging/"}]}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--paper:#FAF8F5;--pine:#2F4238;--rust:#B85D3E;--ink:#21372c;--leaf:#436c56;--muted:#59695e;--edge:#dedfd5;--pale:#edf2e9;--cream:#fffefa;--peach:#f5e6dc;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}h1,h2,h3,p,ul,dl,dd,fieldset{margin:0}h1,h2,h3{line-height:1.13}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=checkbox],input[type=radio],input[type=range]{cursor:pointer}button{border:0;border-radius:10px;background:transparent;font-weight:650;padding:0;transition:background .16s}a{color:inherit;text-underline-offset:.16em}button:disabled{opacity:.48;cursor:default}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #c17144;outline-offset:3px}a:hover{color:#894127}.wrap{width:min(1090px,92%);margin-inline:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:18px;height:18px;flex-shrink:0}.inline{display:inline-flex;align-items:center;gap:8px}
+header{border-bottom:1px solid var(--edge);min-height:76px}.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;text-decoration:none;color:var(--pine);gap:11px}.mark{width:34px;height:34px}.privacy{font-size:13px;color:var(--muted)}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:34px 0 27px}.label{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d}.label:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:28px;background:var(--rust);margin-right:11px}.hero h1{font:normal clamp(34px,4.1vw,54px)/1.09 var(--serif);letter-spacing:-1.95px;margin:10px 0 12px;max-width:835px}.hero p{font-size:17px;max-width:710px;color:var(--muted)}.art{width:173px;height:136px;flex-shrink:0;margin-right:16px}
+.layout{display:grid;grid-template-columns: .91fr 1.09fr;gap:23px;align-items:start}.layout>*{min-width:0}.card{background:var(--cream);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 22px #2F423806;overflow:hidden}.pad{padding:25px}.kicker{font-size:19px;letter-spacing:-.45px;font-weight:650}.textbtn{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 3px;color:#84412b;min-height:36px}.textbtn:hover{background:var(--peach)}.rule{border:0;border-top:1px solid var(--edge);margin:19px 0}.help{display:block;color:var(--muted);font-size:13px;line-height:1.48;margin-top:5px}fieldset{min-width:0;border:0;padding:0}legend,.field{font-weight:650;font-size:15px;padding:0}.pills{display:flex;gap:7px;margin-top:10px}.pills>*{flex:1;min-width:0;position:relative}.pills span,.pills button{display:grid;place-items:center;background:#fff;border:1px solid #ced3ca;min-height:44px;text-align:center;color:var(--pine);font-size:14px;font-weight:600;padding:6px 3px;cursor:pointer;border-radius:10px}.pills input{position:absolute;opacity:0}.pills input:checked+span,.pills button[aria-pressed=true]{background:var(--pale);border:1px solid var(--leaf);box-shadow:inset 0 0 0 .5px var(--leaf)}.pills input:focus-visible+span{outline:3px solid #c17144;outline-offset:2px}.pills button:hover,.pills span:hover{border-color:var(--leaf)}
+.dark{background:var(--pine);color:#fffdf5;padding:25px 26px;position:relative}.dark h2{font-size:15px;font-weight:550;color:#e2ebdc}.figure{font:normal clamp(38px,4vw,52px)/1.13 var(--serif);letter-spacing:-1.7px;overflow-wrap:anywhere;display:block;margin:8px 0}.dark p{font-size:14px;color:#e2ebdc}.badge{border-radius:20px;background:#ffffff12;border:1px solid #ffffff36;color:#ffead6;font-weight:600;font-size:12px;padding:5px 11px;white-space:nowrap}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;background:#fff;border:1px solid #c5cec3;min-height:47px;padding:11px 16px}.btn:hover:not(:disabled){background:var(--pale)}.actions .btn:first-child{flex:1}.btn.main{color:#fff;background:var(--pine);border-color:var(--pine)}.btn.main:hover:not(:disabled){background:#1b3529}.status:empty{display:none}.status{color:#3c5f4d;font-size:14px;margin-top:11px}.manual{display:block;width:100%;min-height:116px;font:15px/1.45 Arial;padding:8px;border:1px solid var(--edge);border-radius:6px;margin-top:10px}
+.faq{margin:24px 0}.faq details{border-bottom:1px solid var(--edge);padding:0 2px}.faq summary{font-weight:600;min-height:54px;display:flex;gap:1em;align-items:center;justify-content:space-between}.faq summary:after{content:'+';font-size:22px;font-weight:400;color:var(--rust)}.faq details[open] summary:after{content:'−'}.faq summary::-webkit-details-marker{display:none}.faq p{max-width:890px;color:var(--muted);font-size:15px;margin:0 0 15px}
+.signup{background:#eaf0e7;border:1px solid #dce4d7;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:25px;border-radius:18px;padding:26px 28px;margin-top:23px}.signup h2{font:normal 27px/1.1 var(--serif);letter-spacing:-.6px;margin:0 0 8px}.signup p{font-size:14px;color:#485f50}.kitrow{display:flex;gap:8px}.kitrow input{width:100%;min-width:0;background:var(--cream);border:1px solid #bac6b8;border-radius:10px;padding:10px 12px}.kitrow button{flex-shrink:0}.signup .help{font-size:12px}.signup label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.err{padding:12px 13px;border-radius:10px;background:#fff0e9;color:#852e19;font-size:14px;margin-top:13px}.jump{display:none}footer{border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:18px 0 28px;margin-top:21px}
+@media(max-width:920px){.art{width:130px;margin-right:0}.layout{grid-template-columns:1fr 1.12fr;gap:14px}.pad,.dark{padding:19px}.signup{grid-template-columns:1fr;gap:12px;padding:21px}.btn{padding-inline:12px}.hero p{font-size:16px}.hero h1{letter-spacing:-1.3px}}
+@media(max-width:760px){.wrap{width:min(94%,560px)}.layout{grid-template-columns:minmax(0,1fr);gap:16px}.hero{margin:23px 2px 19px;display:block}.hero h1{max-width:95%}.art{display:none}.jump{display:flex;width:100%;margin-top:17px}.card,.signup{border-radius:15px}header{min-height:63px}.brand{font-size:17px;gap:7px}.mark{width:28px;height:28px}.privacy{font-size:12px;gap:4px}.label{font-size:10px;letter-spacing:1.25px}.btn{font-size:14px}.actions .btn{flex:auto}.faq{margin:16px 0}.faq summary{font-size:15px;padding:11px 0}.kitrow{flex-wrap:wrap}.kitrow input{flex:1 0 160px;height:46px}.kitrow button{flex-grow:1}.signup{padding:18px}.signup h2{font-size:25px}.textbtn{font-size:13px}footer{margin-top:15px}.privacy .opt{display:none}}
+@media(max-width:374px){.pad,.dark{padding:15px}.badge{font-size:11px;padding:4px 8px}.pills span,.pills button{font-size:12px}.actions .btn{width:100%}.hero h1{font-size:31px}.kicker{font-size:17px}.figure{font-size:35px}.dark h2{font-size:14px}.hero p{font-size:15px}}
+@media print{.signup,.actions,.jump,.textbtn,.privacy,.art,.faq,.status,.manual{display:none}.wrap{width:100%}.dark,.dark h2,.dark p,.badge{color:var(--ink);background:#fff}.layout{display:block}.card{break-inside:avoid;box-shadow:none}.hero{margin:15px 0}.hero h1{font-size:32px}}
+ 
+.layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.hero{margin:25px 0}.hero h1{max-width:830px}.hero p{max-width:720px}.hero .art{width:185px;height:auto;margin-right:10px}.label{letter-spacing:1.5px}.card{box-shadow:0 5px 18px #384c3806}.guide{margin-top:24px;display:grid;gap:25px;grid-template-columns:1fr 1.35fr;padding:24px 0 0;border-top:1px solid var(--edge)}.guide h2,.faq>h2{font:normal 25px/1.15 var(--serif);letter-spacing:-.3px}.guide ol{padding-left:21px;margin:12px 0;font-size:15px}.guide li{padding:2px 0 3px 5px}.guide li::marker{color:#92442c;font-weight:700}.examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.example{color:#233d2d;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--edge);border-radius:14px;padding:14px;background:var(--cream);min-width:0}.example:hover{background:#f2efe7}.example small{font-size:13px;font-weight:400;line-height:1.4;color:var(--muted)}.example i{font-style:normal;color:#914027;font-size:13px;font-weight:bold}.faq{margin:19px 0}.faq h2{margin-bottom:9px}.sale{border-radius:18px;background:#f2e6da;padding:23px 26px;gap:18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between}.sale h2{font:normal 25px/1.18 var(--serif)}.sale p{color:#514f41;font-size:14px;margin-top:5px}.sale a{text-decoration:none;flex-shrink:0}.kitwrap{border:1px solid var(--edge);border-radius:15px;background:#fffcf7;margin:25px 0 10px}.kitwrap summary{padding:14px 20px;font-size:15px;font-weight:650}.signup{margin:0;border-top-left-radius:0;border-top-right-radius:0}.run{margin-top:19px;width:100%}.hint{font-size:13px;color:var(--muted);margin-top:13px}.field{display:block;margin:13px 0 5px}.sub{margin-top:4px;font-size:14px;color:var(--muted)}.dark .figure{font-size:clamp(36px,4.3vw,49px);font-variant-numeric:lining-nums}.fine{font-size:13px;color:var(--muted);margin-top:12px}.actions .btn{flex:1;padding:11px}.actions .btn:first-child{flex:1.25}.sidenote{font-size:13px;color:#654531;margin-top:15px;padding:12px 15px;background:#f7ede5;border-radius:10px}.muted{color:var(--muted)}.secondary{font:600 14px/1.25 Arial;display:flex;align-items:center;gap:7px}.secondary input{height:18px;width:18px;accent-color:var(--pine);margin:0}.result:focus{outline:0}.result{scroll-margin-top:16px}.error{margin-top:12px;font-size:14px;color:#933513}.error:empty{display:none}.pills button{padding:5px 7px}.actionnote{font-size:12px;color:#5c6b60;margin-top:9px;text-align:center}
+@media(max-width:900px){.guide{gap:15px;grid-template-columns:1fr 1.35fr}.hero .art{width:155px}.examples{gap:7px}.example{padding:12px}.sale{padding:17px}.actions .btn{min-width:130px}}
+@media(max-width:760px){.layout,.guide{grid-template-columns:minmax(0,1fr)}.hero{margin:22px 2px}.hero h1{max-width:100%}.guide{margin-top:20px}.guide ol{margin-bottom:4px}.sale{display:block}.sale .btn{margin-top:14px}.signup{margin:0}.kitwrap summary{padding:14px 15px}.faq{margin-top:25px}.example{font-size:14px}.hero .label{font-size:10px}.dark .figure{font-size:38px}}
+@media(max-width:365px){.examples{grid-template-columns:1fr}.hero .label{letter-spacing:.8px}.actions{gap:6px}.actions .btn{padding:10px 5px;min-width:110px}.sale .btn{width:100%}}
+@media print{.kitwrap,.guide,.sale,.signup,.run,.hint,.actionnote{display:none}.card{break-inside:auto}.layout{display:block}.dark h2,.dark p,.dark .badge{color:var(--pine)}}
+
+.input{height:46px;border:1px solid #c9d1c6;background:#fff;border-radius:10px;color:#21372c;min-width:0;width:100%;padding:9px 11px;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+select.input{appearance:auto;cursor:pointer}.field{font-size:14px}
+.input[aria-invalid=true]{border-color:#a84c30;box-shadow:0 0 0 1px #a84c30}
+.half{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}.half label,.half>*{min-width:0}
+.slim{background:#edf2e9;color:var(--ink);padding:6px 10px;border-radius:8px;font-weight:650;font-size:13px;min-height:37px}
+.slim:hover{background:#d8e6d5}.dark .figure{font-size:clamp(32px,4vw,48px);line-height:1.14}
+.dbar{height:11px;border-radius:10px;overflow:hidden;background:#eeefe8;margin:7px 0 16px}.dbar>div{background:#51735c;height:100%;border-radius:10px}
+.row{gap:10px;flex-wrap:wrap}.line{font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.storage{font-size:13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--muted)}
+.storage button{font-size:13px;padding:0;min-height:32px}.storage small{font-size:13px}.storage .textbtn:disabled{display:none}
+.next{border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 5px;padding:18px 0 0;flex-wrap:wrap;font-size:15px}
+.next a{color:#85432d;text-underline-offset:3px}.chip{font-size:12px;font-weight:650;color:#74402b;background:var(--peach);padding:5px 10px;border-radius:20px}
+.example{min-height:128px}.guide a{color:var(--pine)}.sidenote{font-size:14px}.sale .btn{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:390px){.half{gap:9px}.input{padding:9px 6px}.pad,.dark{padding:15px}.btn{min-width:0}.hero h1{font-size:32px}.kicker{font-size:17px}.line{font-size:14px}.sale a{font-size:14px;flex-shrink:1}}
+@media print{.sale,.storage,.next,.kitwrap,.guide,.actions,.noPrint{display:none}}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:9px 0;font-size:15px;font-variant-numeric:tabular-nums;flex-wrap:wrap}.stat strong{font-weight:650}.stat:first-child{margin-top:0}.actions .btn{min-width:105px}.kitwrap{margin-top:12px}.signup{border-radius:14px}.dirty .figure,.dirty #details{opacity:.55}.hero i{color:#a44a2d}.line small{color:#536858}.signup input{max-width:100%}.actions .btn:disabled{opacity:.55}.example{display:flex;flex-direction:column;gap:5px;justify-content:space-between}.example small{font-size:14px;color:var(--muted)}@media(max-width:460px){.stat{font-size:14px;gap:5px}.actions .btn{padding-inline:8px}} 
+.invoice{display:grid;align-items:center;gap:7px;grid-template-columns:19px 1.38fr 1fr 32px;margin-top:9px}.invoice>*{min-width:0}.invoice button{min-height:40px;font-size:21px;color:#8d402c}.invoice button:hover{background:var(--peach)}.invoice input{padding:6px 5px}.invoice b{font-size:13px}.headline{margin:19px 0 0;font-size:13px;font-weight:bold}#add{margin-top:10px}#summary{margin-top:17px}.meter{height:6px;margin:4px 0 9px;border-radius:5px;background:#eeeee8}.meter div{height:100%;background:#bf7651;border-radius:6px}.bin:first-child .meter div{background:#789783}.bin .stat{margin:4px 0;font-size:14px}.priority{background:var(--peach);border-radius:10px;padding:12px 14px;margin-bottom:16px;color:#7c3b22;font-size:14px}.priority strong{display:block;margin-bottom:3px}.invoice input[type=date]{appearance:none;min-height:46px;background:#fff}.invoice input::-webkit-date-and-time-value{text-align:left}.stat{gap:4px}#rows{max-height:370px;overflow-y:auto;padding:3px}#csv{display:block;margin-top:9px;width:100%}
+@media(max-width:900px){.invoice{gap:5px;grid-template-columns:16px minmax(144px,1.4fr) minmax(72px,1fr) 26px}}
+@media(max-width:370px){.invoice{gap:3px;grid-template-columns:15px minmax(140px,1.4fr) minmax(65px,1fr) 25px}.invoice input{padding:5px 2px}.headline span{font-size:12px}}
+@media print{#rows{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4c-1 0-2-1-2-2V5c0-1 1-2 2-2h10c1 0 2 1 2 2v1"/></symbol>
+</svg>
+<header class="wrap row">
+<a class="brand inline" href="https://yoolabstudio.com/"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#2F4238"/><path d="M7 8h6l8 12v8h-6v-8z" fill="#fff8ea"/><path d="M23 8h6l-7 10-3-5z" fill="#efa788"/></svg>YooLab Studio</a>
+<span class="privacy inline"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#lock"/></svg><span>Runs locally<span class="opt"> · No sign-up</span></span></span>
+</header>
+<main class="wrap">
+<section class="hero"><div><div class="label">Freelance / Accounts receivable</div><h1><i>30, 60, 90 days.</i> Who needs a reminder?</h1><p>Sort unpaid invoices by due date. See how much is overdue and which invoice to follow up on first. No client names needed.</p></div><svg class="art" viewBox="0 0 190 142" aria-hidden="true"><circle cx="92" cy="71" r="67" fill="#e8e8d9"/><path d="M18 42Q18 35 26 35H66L79 47H152V118H18Z" fill="#2f4238"/><g transform="rotate(5 98 65)"><rect x="42" y="11" width="97" height="95" rx="6" fill="#cf7349"/><rect x="36" y="25" width="90" height="79" rx="5" fill="#fffdf6"/><path d="M49 39h42M49 52h62M49 64h38" stroke="#707e64" stroke-width="4"/></g><path d="M12 65H65L78 55H157L148 112Q147 120 139 120H31Q23 120 22 112Z" fill="#667f60"/><circle cx="136" cy="93" r="39" fill="#b85d3e"/><circle cx="136" cy="93" r="32" fill="#fffaf0"/><path d="M136 68v5M136 113v5M111 93h5m40 0h5" stroke="#b85d3e" stroke-width="3"/><path d="M122 83l14 10 11-15" stroke="#2f4238" stroke-linecap="round" stroke-width="5" fill="none"/></svg></section>
+<noscript>Turn on JavaScript to use this tool. Your browser handles the calculations.</noscript>
+<div class="layout"><form class="card pad" id="controls" tabindex="-1" novalidate>
+<div class="row"><h2 class="kicker">Open invoices</h2><button class="textbtn" type="button" id="clear">Start fresh</button></div>
+<label><span class="field">Report date</span><input id="asof" class="input" type="date" min="1900-01-01" max="9999-12-31" required></label>
+<p class="hint">Use the remaining balance on that date, after partial payments. Leave paid invoices out.</p>
+<div class="invoice headline" aria-hidden="true"><span>#</span><span>Due date</span><span>Due (USD)</span></div>
+<div id="rows"></div>
+<button id="add" type="button" class="slim">+ Add invoice</button>
+<p id="problem" class="error" role="alert"></p><button id="calculate" class="btn main run" data-yl-event="calculate">Sort unpaid invoices</button>
+</form>
+<section class="card result" id="result" tabindex="-1"><div class="dark" aria-live="polite"><div class="row"><h2>Overdue balance</h2><span id="mode" class="badge"></span></div><div id="amount" class="figure">—</div><p id="caption"></p></div>
+<div class="pad"><div id="details"><div class="priority"><strong id="focusTitle">First follow-up</strong><span id="priority"></span></div><div id="bins"></div>
+<div class="stat" id="summary"><span>Total outstanding</span><strong id="total"></strong></div></div>
+<button class="btn noPrint" id="csv"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#down"/></svg> Export aging report (.csv)</button>
+<div class="actions"><button class="btn" id="copy" data-yl-event="copy"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg> Copy result</button><button class="btn" id="save">Save locally</button></div>
+<div class="storage"><small>Saved only when you choose.</small><button id="forget" class="textbtn">Delete saved data</button></div>
+<p id="status" class="status" role="status"></p><textarea aria-label="Text to copy" class="manual" id="manual" readonly hidden></textarea>
+</div></section>
+</div>
+<aside id="offer" class="sale" hidden><div><h2>Which invoices are still open next week?</h2><p>Use the Freelance Income, Expense &amp; Tax Set-Aside Tracker to record payments, expenses and unpaid balances as you go — the same tracker that feeds your Schedule C totals.</p><p style="color:#7c3b22;font-weight:650">First 10 buyers: $6.99 (reg. $12) with code FIRST10</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="invoice-aging" data-cta-placement="result" data-cta-campaign="invoice_aging_tool">See the tracker on Gumroad ↗</a></aside>
+<div class="kitwrap">
+<section class="signup kit-reminder" id="deadline-reminders" data-tool="invoice-aging" aria-labelledby="notifyhead">
+<div><h2 id="notifyhead">Get U.S. tax deadline reminders</h2><p>Join the YooLab list for U.S. freelance tax reminders and new free tools. Your invoice details stay on this device.</p></div>
+<form id="kit" class="kit-form" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+<label for="email">Email address</label>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit">Remind me</button></div>
+<input type="hidden" name="fields[utm_campaign]" id="utmCampaign" value="invoice-aging"><input type="hidden" name="fields[src]" id="src" value="freelance_invoice-aging">
+<small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
+<p class="status" id="kitstatus" role="status"></p>
+</form>
+</section></div>
+<nav class="next" aria-label="Related tools"><b>More freelance tools</b><span><a href="/tools/underpayment-penalty/">Estimated tax underpayment penalty (2026)</a> &nbsp;·&nbsp; <a href="/get-paid/">Partial payment &amp; invoice reminder</a> &nbsp;·&nbsp; <a href="/late-fee/">Late fee &amp; due date calculator</a> &nbsp;·&nbsp; <a href="/tools/1099-nec-2000/">1099-NEC threshold 2026</a> &nbsp;·&nbsp; <a href="/tools/">All free tools</a></span></nav>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Choose the date you want to report on.</li><li>Enter the due date and positive unpaid balance for each invoice. Keep the row numbers for reference.</li><li>Sort by overdue days, then copy your next step or export the full report.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button id="mixed" class="example" data-yl-event="example"><b>Three invoices</b><small>$400 due today, $600 late by 12 days and $250 late by 46 days.</small><i>$850 overdue →</i></button><button id="boundary" class="example" data-yl-event="example"><b>At the cutoffs</b><small>$100 each at 30, 60, 90 and 91 days overdue.</small><i>$400 overdue →</i></button></div></div></section>
+<section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Is an invoice due today overdue?</summary><p>No. The day after its due date is day one. The tool compares calendar dates, including weekends. Adjust your input if the agreement extends a due date.</p></details>
+<details><summary>What happens at 30, 60 and 90 days?</summary><p>Each band includes its last day. A 30-day balance stays in 1–30, and a 31-day balance enters 31–60. A 91-day balance goes in 91+.</p></details>
+<details><summary>How do I handle partial payments?</summary><p>If $300 of a $500 invoice was paid by the report date, enter $200. Exclude settled invoices and credits. The report does not apply late fees.</p></details>
+<details><summary>How is the first follow-up picked?</summary><p>The oldest past-due invoice comes first. Larger balances break a tie. Check disputes and payment records before contacting anyone. This tool sends no messages.</p></details>
+<details><summary>Does this upload my invoices?</summary><p>No. Up to 25 rows are processed locally. Save locally stores one snapshot in this browser. The CSV stays on your device. Row numbers change if you delete entries.</p></details></section>
+<footer><span>Estimates only. Not tax, legal or financial advice.</span><span>© YooLab Studio &nbsp; · &nbsp; <a href="/get-paid/">Partial payment reminder</a> &nbsp; · &nbsp; <a href="/late-fee/">Late fee calculator</a> &nbsp; · &nbsp; <a href="/tools/underpayment-penalty/">Underpayment penalty calculator</a> &nbsp; · &nbsp; <a href="/tools/">All free tools</a></span></footer>
+</main>
+<script>
+'use strict';
+// Verified tracker sales page (FIRST10 $6.99 offer). Leave blank to hide the paid CTA.
+// Use the existing Kit form only for the tax reminders described on the form.
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+const TOOL='invoice-aging';
+const KIT_FORM_ID='10373460';
+// GoatCounter loader is included in <head> (yoolab-tools.goatcounter.com, same QA/skipgc guard as the existing tool pages).
+// Kit hidden fields: fields[utm_campaign] and fields[src] (the same custom fields as the other tool pages).
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
+// Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
+function eventHook(name){}
+function saleLink(raw,params){
+ try{
+  const u=new URL(raw);
+  const domains=['yoolabstudio.gumroad.com','gumroad.com'];
+  if(u.protocol!=='https:'||u.username||u.password||u.port||!domains.includes(u.hostname)||u.pathname.length<2)return '';
+  for(const [field,def] of [['utm_source','webtool'],['utm_medium','referral'],['utm_campaign','invoice_aging_tool'],['utm_content','result']]){
+   const x=params.get(field)||'';
+   if(!u.searchParams.has(field))u.searchParams.set(field,/^[a-z0-9._~-]{1,60}$/i.test(x)?x:def)
+  }
+  return u.href
+ }catch{return ''}
+}
+const paid=saleLink(TRACKER_URL,qs);
+if(paid){
+ $('offer').hidden=false;$('tracker').href=paid;
+}
+$('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
+if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
+$('kit').addEventListener('submit',e=>{
+ if(qa){e.preventDefault();return}
+ eventHook('kit_submit_attempt');
+ $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
+});
+function say(t){$('status').textContent=t}
+function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
+async function copyText(value){
+ if(!value)return;
+ try{await navigator.clipboard.writeText(value);say('Copied.');eventHook('tool_copy')}
+ catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
+}
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ say('Download requested. Check your downloads.');eventHook('tool_download');
+}
+function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
+function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
+const notify=()=>eventHook('tool_calculate');
+
+const KEY='yoolab:'+TOOL+':v1'+(qa?':qa':'');
+function restore(){
+ try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):null}catch{return null}
+}
+function persist(value){
+ try{
+  const data=JSON.stringify(value);localStorage.setItem(KEY,data);
+  if(localStorage.getItem(KEY)!==data)throw Error('storage');
+  $('forget').disabled=false;say('Saved on this device. This version will open next time.');eventHook('tool_save')
+ }catch{say('Storage is unavailable. Copy your results before leaving.')}
+}
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(KEY);$('forget').disabled=true;say('Saved data removed. This page still shows your current work.')}
+ catch{say('Your browser blocked access to storage.')}
+};
+$('forget').disabled=!restore();
+function cents(value){
+ const raw=String(value).trim();
+ if(!/^(?:[0-9]{1,5}(?:\.[0-9]{0,2})?|\.[0-9]{1,2})$/.test(raw))return null;
+ const [a,b='']=raw.split('.');return Number(a)*100+Number(b.padEnd(2,'0'))
+}
+const usd=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
+function put(id,t){$(id).textContent=t}
+function problem(id,text){
+ put('problem',text);
+ if(id){$(id).setAttribute('aria-invalid','true');$(id).focus()}
+}
+function valid(){
+ put('problem','');document.querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'));clearNotice()
+}
+function day(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01')return null;
+ const t=Date.parse(s+'T00:00:00Z');
+ return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t/86400000:null
+}
+function age(asof,rows){
+ const bins=[0,0,0,0,0],ref=day(asof);
+ const lines=rows.map(([date,value],i)=>{
+  const diff=ref-day(date),cash=cents(value),bucket=diff<=0?0:diff<=30?1:diff<=60?2:diff<=90?3:4;
+  bins[bucket]+=cash;return {id:i+1,date,cash,days:Math.max(0,diff),bucket}
+ }).sort((a,b)=>a.date.localeCompare(b.date)||b.cash-a.cash||a.id-b.id);
+ const total=bins.reduce((a,b)=>a+b,0);
+ return {bins,lines,total,late:total-bins[0]}
+}
+const groups=['Current (includes today)','1–30 days','31–60 days','61–90 days','91+ days'];
+const rows=$('rows');let report='',csv='';
+const iso=d=>new Date(d*86400000).toISOString().slice(0,10);
+function today(){const t=new Date();return iso(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/86400000)}
+const readRows=()=>Array.from(rows.children,r=>Array.from(r.querySelectorAll('input'),n=>n.value));
+const snapshot=()=>({asof:$('asof').value,rows:readRows()});
+function draw(list){
+ rows.replaceChildren();
+ list.forEach(([date,value],i)=>{
+  const line=document.createElement('div');line.className='invoice';
+  const n=i+1;line.innerHTML='<b>'+n+'</b><input class="input" id="date'+i+'" type="date" min="1900-01-01" max="9999-12-31" aria-label="Due date '+n+'" required><input class="input" id="due'+i+'" placeholder="0.00" inputmode="decimal" maxlength="8" aria-label="Balance '+n+' in dollars" required><button type="button" aria-label="Remove invoice '+n+'">×</button>';
+  line.children[1].value=date;line.children[2].value=value;
+  line.lastElementChild.onclick=()=>{const rest=readRows();rest.splice(i,1);draw(rest.length?rest:[['','']]);pending();$('date'+Math.max(0,i-1)).focus()};
+  rows.append(line)
+ });$('add').disabled=list.length>=25
+}
+function calculate(label){
+ pending();valid();const data=snapshot();
+ if(day(data.asof)===null)return problem('asof','Choose a valid report date from 1900 onward.');
+ for(const [i,[date,value]] of data.rows.entries()){
+  if(day(date)===null)return problem('date'+i,'Choose a valid due date for invoice '+(i+1)+'.');
+  if(!cents(value))return problem('due'+i,'Invoice '+(i+1)+' needs a balance from $0.01 to $99,999.99. Remove settled invoices.')
+ }
+ const {bins,lines,total,late}=age(data.asof,data.rows),first=lines[0];
+ put('amount',usd(late));put('total',usd(total));put('caption',lines.filter(l=>l.days>0).length+' of '+lines.length+' overdue as of '+data.asof);
+ const action=late?'Invoice #'+first.id+' · '+usd(first.cash)+' · '+first.days+' days past due (due '+first.date+')':'Nothing overdue. Next due date is '+first.date+'.';
+ put('priority',action);put('focusTitle',late?'First follow-up':'All current');
+ $('bins').replaceChildren();
+ bins.forEach((n,i)=>{const el=document.createElement('div');el.className='bin';el.innerHTML='<div class="stat"><span>'+groups[i]+'</span><strong>'+usd(n)+'</strong></div><div class="meter"><div style="width:'+n*100/total+'%"></div></div>';$('bins').append(el)});
+ report=['Invoice aging as of '+data.asof,'Overdue '+usd(late)+' of '+usd(total),action,...bins.map((n,i)=>groups[i]+'  '+usd(n))].join('\n');
+ csv=['Report date,Invoice row,Due date,Open USD,Days overdue,Aging band',...lines.map(l=>[data.asof,l.id,l.date,(l.cash/100).toFixed(2),l.days,groups[l.bucket]].join(','))].join('\r\n');
+ $('details').hidden=false;ready(label);return true
+}
+function fill(d,label){$('asof').value=d.asof;draw(d.rows);return calculate(label)}
+function pending(){
+ $('result').classList.add('dirty');put('mode','Recalculate');$('copy').disabled=$('save').disabled=true;
+ if($('csv'))$('csv').disabled=true;clearNotice();put('problem','')
+}
+function ready(label){
+ $('result').classList.remove('dirty');put('mode',label);$('copy').disabled=$('save').disabled=false;
+ if($('csv'))$('csv').disabled=false
+}
+$('controls').addEventListener('input',pending);
+$('controls').onsubmit=e=>{e.preventDefault();if(calculate('Your result')){notify();showResult()}};
+$('copy').onclick=()=>copyText(report);
+$('save').onclick=()=>persist(snapshot());
+
+function sample(list){const base=today();fill({asof:base,rows:list.map(([n,v])=>[iso(day(base)-n),String(v)])},'Example')}
+const mixed=[[0,400],[12,600],[46,250]];
+$('mixed').onclick=()=>{sample(mixed);exampleView()};
+$('boundary').onclick=()=>{sample([30,60,90,91].map(n=>[n,100]));exampleView()};
+$('add').onclick=()=>{const a=readRows();if(a.length>=25)return;draw([...a,['','']]);pending();$('date'+a.length).focus()};
+$('clear').onclick=()=>{$('asof').value=today();draw([['','']]);pending();put('mode','Ready');put('amount','—');put('caption','Enter your invoices.');$('details').hidden=true;$('date0').focus()};
+$('csv').onclick=()=>download('invoice-aging-'+$('asof').value+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');
+const saved=restore();
+if(!(saved&&typeof saved.asof==='string'&&Array.isArray(saved.rows)&&saved.rows.length>0&&saved.rows.length<=25&&saved.rows.every(r=>Array.isArray(r)&&r.length===2&&r.every(v=>typeof v==='string'))&&fill(saved,'Saved')))sample(mixed);
+</script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+</body>
+</html>
