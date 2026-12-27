@@ -1,0 +1,735 @@
+#!/usr/bin/env python3
+"""Static QA gate for the yoolab-tools site (Python 3 standard library only).
+
+Runs six local, deterministic checks against the repository's HTML files and
+sitemap.xml. It never touches the network, so it is safe to run on every pull
+request and finishes in about a second.
+
+  1. canonical     Every non-stub page has exactly one <link rel="canonical">
+                   pointing at its own absolute https://yoolabstudio.com/ URL.
+  2. stub-links    Every internal href/src and JSON-LD URL, resolved with
+                   urllib.parse.urljoin against the page's own URL, must not
+                   land on one of the redirect stub paths (the relative-link
+                   regression that PR #21 fixed).
+  3. broken-links  Every resolved internal link must exist as a file (or
+                   {dir}/index.html) in the repository.
+  4. silo-links    Freelance pages must not link to meal tools and meal pages
+                   must not link to freelance tools in their body / Related
+                   Tools areas (the global site-header and site-footer are
+                   excluded).
+  5. sitemap       Every <loc> in sitemap.xml matches a real non-stub page,
+                   no redirect stub URL is listed, and no non-stub page is
+                   missing.
+  6. stubs         Every redirect stub has robots noindex, a canonical, a
+                   meta refresh and a location.replace() script that all point
+                   at the same existing non-stub destination URL.
+
+Exit code 0 when every check passes, 1 when any check fails. Failures print
+the file, line and reason for each violation.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import posixpath
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlparse
+
+SITE = "https://yoolabstudio.com"
+INTERNAL_HOSTS = {"yoolabstudio.com", "www.yoolabstudio.com"}
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+    "meta", "param", "source", "track", "wbr",
+}
+SKIP_URI_SCHEMES = ("mailto:", "tel:", "javascript:", "data:", "sms:", "blob:", "about:")
+SILOS = ("freelance", "meals")
+
+
+# ---------------------------------------------------------------------------
+# HTML parsing helpers
+# ---------------------------------------------------------------------------
+
+class PageParser(HTMLParser):
+    """Collect links, meta/link tags, canonical links and JSON-LD blocks.
+
+    Each link records whether it appears inside a global chrome region
+    (<header class="site-header">, <footer class="site-footer"> or the primary
+    navigation <nav class="nav" aria-label="Primary">), which check 4 excludes.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.html_seen = False
+        self.links: list[dict] = []       # href/src attributes
+        self.canonicals: list[dict] = []  # <link rel="canonical">
+        self.metas: list[dict] = []       # <meta>
+        self.jsonld_blocks: list[dict] = []
+        self._stack: list[str] = []
+        self._skip_depth: int | None = None
+        self._jsonld: dict | None = None
+
+    # -- tag handlers -------------------------------------------------------
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._start(tag, attrs, self_closing=False)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._start(tag, attrs, self_closing=True)
+
+    def _start(self, tag: str, attrs: list[tuple[str, str | None]], self_closing: bool) -> None:
+        tag = tag.lower()
+        line = self.getpos()[0]
+        amap: dict[str, str] = {}
+        for key, value in attrs:
+            amap[key.lower()] = value if value is not None else ""
+        classes = amap.get("class", "").split()
+
+        if tag == "html":
+            self.html_seen = True
+
+        is_global_region = (
+            (tag == "header" and "site-header" in classes)
+            or (tag == "footer" and "site-footer" in classes)
+            or (
+                tag == "nav"
+                and "nav" in classes
+                and amap.get("aria-label", "").strip().lower() == "primary"
+            )
+        )
+
+        if not self_closing and tag not in VOID_TAGS:
+            self._stack.append(tag)
+            if is_global_region and self._skip_depth is None:
+                self._skip_depth = len(self._stack)
+
+        in_global = self._skip_depth is not None
+
+        for attr in ("href", "src"):
+            if attr in amap:
+                self.links.append({
+                    "attr": attr,
+                    "value": amap[attr],
+                    "line": line,
+                    "in_global": in_global,
+                })
+
+        if tag == "link":
+            rel = amap.get("rel", "").lower().split()
+            if "canonical" in rel:
+                self.canonicals.append({"href": amap.get("href", ""), "line": line})
+
+        if tag == "meta":
+            self.metas.append({
+                "name": amap.get("name", "").strip().lower(),
+                "http-equiv": amap.get("http-equiv", "").strip().lower(),
+                "content": amap.get("content", ""),
+                "line": line,
+            })
+
+        if tag == "script" and not self_closing and amap.get("type", "").strip().lower() == "application/ld+json":
+            self._jsonld = {"line": line, "parts": []}
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "script" and self._jsonld is not None:
+            self.jsonld_blocks.append({
+                "line": self._jsonld["line"],
+                "raw": "".join(self._jsonld["parts"]),
+            })
+            self._jsonld = None
+        if tag in VOID_TAGS:
+            return
+        if tag in self._stack:
+            while self._stack:
+                if self._stack.pop() == tag:
+                    break
+        if self._skip_depth is not None and len(self._stack) < self._skip_depth:
+            self._skip_depth = None
+
+    def handle_data(self, data: str) -> None:
+        if self._jsonld is not None:
+            self._jsonld["parts"].append(data)
+
+
+# ---------------------------------------------------------------------------
+# Path / URL helpers
+# ---------------------------------------------------------------------------
+
+def page_url(rel: str) -> str:
+    """Canonical absolute URL for a repository-relative HTML file."""
+    directory = posixpath.dirname(rel)
+    base = posixpath.basename(rel)
+    if base == "index.html":
+        return f"{SITE}/{directory}/" if directory else f"{SITE}/"
+    return f"{SITE}/{rel}"
+
+
+def candidates_for_path(path: str) -> list[str]:
+    """Repository-relative files a URL path could resolve to."""
+    rel = unquote(path or "/").lstrip("/")
+    if rel == "":
+        return ["index.html"]
+    if rel.endswith("/"):
+        return [rel + "index.html"]
+    out = [rel]
+    if not rel.lower().endswith(".html"):
+        out.append(rel + "/index.html")
+    return out
+
+
+def resolve_internal(base_url: str, raw_value: str):
+    """Return (joined_url, parsed) for an internal link, or None to skip.
+
+    Uses urljoin against the page's own URL so relative links are normalised
+    exactly as a browser on that page would resolve them.
+    """
+    value = raw_value.strip()
+    if not value:
+        return None
+    if value.lower().startswith(SKIP_URI_SCHEMES):
+        return None
+    joined = urljoin(base_url, value)
+    parsed = urlparse(joined)
+    if parsed.scheme not in ("http", "https"):
+        return None
+    if (parsed.hostname or "").lower() not in INTERNAL_HOSTS:
+        return None
+    return joined, parsed
+
+
+def is_url_like(value: str) -> bool:
+    """Heuristic for URL strings inside JSON-LD values."""
+    if not value or any(ch.isspace() for ch in value):
+        return False
+    if value.startswith(("http://", "https://", "//", "/", "./", "../")):
+        return True
+    if "/" in value and re.fullmatch(r"[A-Za-z0-9._~%!$&'()*+,;=:@/?#-]+", value):
+        return True
+    if re.search(r"\.(?:html?|xml|php)(?:[?#].*)?$", value, re.I):
+        return True
+    return False
+
+
+def jsonld_urls(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Extract URL-like strings (with 1-based line numbers) from JSON-LD blocks.
+
+    Returns (urls, errors). Each URL dict: {"value", "line"}.
+    """
+    urls: list[dict] = []
+    errors: list[dict] = []
+
+    def walk(node) -> None:
+        if isinstance(node, dict):
+            for child in node.values():
+                walk(child)
+        elif isinstance(node, list):
+            for child in node:
+                walk(child)
+        elif isinstance(node, str) and is_url_like(node):
+            urls.append({"value": node})
+
+    for block in blocks:
+        raw = block["raw"].strip()
+        if not raw:
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            errors.append({"line": block["line"], "message": f"invalid JSON-LD: {exc}"})
+            continue
+        before = len(urls)
+        walk(data)
+        raw_text = block["raw"]
+        for entry in urls[before:]:
+            idx = raw_text.find(entry["value"])
+            entry["line"] = block["line"] + (raw_text[:idx].count("\n") if idx >= 0 else 0)
+
+    return urls, errors
+
+
+# ---------------------------------------------------------------------------
+# Repository scan
+# ---------------------------------------------------------------------------
+
+def list_files(root: Path) -> set[str]:
+    files: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d != ".git")
+        for name in sorted(filenames):
+            files.add(Path(dirpath, name).relative_to(root).as_posix())
+    return files
+
+
+def parse_pages(root: Path) -> list[dict]:
+    pages: list[dict] = []
+    for rel in sorted(f for f in list_files(root) if f.lower().endswith(".html")):
+        text = (root / rel).read_text(encoding="utf-8", errors="replace")
+        parser = PageParser()
+        parser.feed(text)
+        parser.close()
+
+        noindex = any(
+            meta["name"] == "robots" and "noindex" in meta["content"].lower()
+            for meta in parser.metas
+        )
+        has_refresh = any(meta["http-equiv"] == "refresh" for meta in parser.metas)
+
+        if not parser.html_seen:
+            kind = "non-html"
+        elif has_refresh or noindex:
+            kind = "stub"
+        else:
+            kind = "page"
+
+        urls, errors = jsonld_urls(parser.jsonld_blocks)
+        pages.append({
+            "rel": rel,
+            "text": text,
+            "parser": parser,
+            "kind": kind,
+            "jsonld_urls": urls,
+            "jsonld_errors": errors,
+            "base_url": page_url(rel) if parser.html_seen else SITE + "/",
+        })
+    return pages
+
+
+def evaluate_links(page: dict, file_set: set[str], stub_files: set[str]) -> list[dict]:
+    """Resolve every href/src and JSON-LD URL on a non-stub page."""
+    records: list[dict] = []
+    entries: list[dict] = []
+    for link in page["parser"].links:
+        entries.append({
+            "source": "attr",
+            "attr": link["attr"],
+            "raw": link["value"],
+            "line": link["line"],
+            "in_global": link["in_global"],
+        })
+    for item in page["jsonld_urls"]:
+        entries.append({
+            "source": "json-ld",
+            "attr": "json-ld",
+            "raw": item["value"],
+            "line": item["line"],
+            "in_global": False,
+        })
+
+    for entry in entries:
+        resolved = resolve_internal(page["base_url"], entry["raw"])
+        if resolved is None:
+            continue
+        joined, parsed = resolved
+        path = parsed.path or "/"
+        candidates = candidates_for_path(path)
+        existing = [c for c in candidates if c in file_set]
+        stub_hit = next((c for c in candidates if c in stub_files), None)
+        records.append({
+            **entry,
+            "joined": joined,
+            "path": path,
+            "candidates": candidates,
+            "exists": bool(existing),
+            "stub": stub_hit,
+            "target": existing[0] if existing else candidates[0],
+        })
+    return records
+
+
+# ---------------------------------------------------------------------------
+# Checks
+# ---------------------------------------------------------------------------
+
+def violation(check: str, file: str, line: int | None, message: str, detail: str) -> dict:
+    return {"check": check, "file": file, "line": line, "message": message, "detail": detail}
+
+
+def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
+    file_set = list_files(root)
+    pages = parse_pages(root)
+
+    non_html = [p for p in pages if p["kind"] == "non-html"]
+    stubs = [p for p in pages if p["kind"] == "stub"]
+    real_pages = [p for p in pages if p["kind"] == "page"]
+    stub_files = {p["rel"] for p in stubs}
+    page_files = {p["rel"] for p in real_pages}
+
+    violations: list[dict] = []
+    stats: dict = {}
+
+    # -- 1. canonical -------------------------------------------------------
+    canonical_violations = 0
+    for page in real_pages:
+        rel = page["rel"]
+        canonicals = page["parser"].canonicals
+        expected = page_url(rel)
+        if len(canonicals) != 1:
+            canonical_violations += 1
+            violations.append(violation(
+                "1", rel, canonicals[1]["line"] if len(canonicals) > 1 else None,
+                "canonical count", f"expected exactly 1 <link rel=\"canonical\">, found {len(canonicals)}",
+            ))
+            continue
+        href = canonicals[0]["href"].strip()
+        if href != expected:
+            canonical_violations += 1
+            violations.append(violation(
+                "1", rel, canonicals[0]["line"], "canonical mismatch",
+                f"canonical=\"{href}\" expected \"{expected}\"",
+            ))
+
+    # -- Evaluate every non-stub page's links once (checks 2, 3, 4) ---------
+    link_records_by_page: dict[str, list[dict]] = {}
+    for page in real_pages:
+        link_records_by_page[page["rel"]] = evaluate_links(page, file_set, stub_files)
+        for err in page["jsonld_errors"]:
+            violations.append(violation(
+                "2", page["rel"], err["line"], "unparseable JSON-LD", err["message"],
+            ))
+
+    stub_link_violations = 0
+    broken_link_violations = 0
+    total_internal_links = 0
+    for page in real_pages:
+        rel = page["rel"]
+        for rec in link_records_by_page[rel]:
+            total_internal_links += 1
+            if rec["stub"] is not None:
+                stub_link_violations += 1
+                violations.append(violation(
+                    "2", rel, rec["line"], "link targets redirect stub",
+                    f"{rec['attr']}=\"{rec['raw']}\" -> {rec['joined']} (stub: {rec['stub']})",
+                ))
+            if not rec["exists"]:
+                broken_link_violations += 1
+                violations.append(violation(
+                    "3", rel, rec["line"], "broken internal link",
+                    f"{rec['attr']}=\"{rec['raw']}\" -> {rec['joined']} (tried: {', '.join(rec['candidates'])})",
+                ))
+
+    # -- 4. silo cross-links ------------------------------------------------
+    silo_pages_checked = 0
+    silo_body_links_checked = 0
+    silo_violations = 0
+    for page in real_pages:
+        rel = page["rel"]
+        silo = next((s for s in SILOS if rel.startswith(f"tools/{s}/")), None)
+        if silo is None:
+            continue
+        silo_pages_checked += 1
+        other = "meals" if silo == "freelance" else "freelance"
+        other_dir = f"tools/{other}"
+        for rec in link_records_by_page[rel]:
+            if rec["in_global"]:
+                continue
+            silo_body_links_checked += 1
+            target_path = unquote(rec["path"]).lstrip("/").rstrip("/")
+            if target_path == other_dir or target_path.startswith(other_dir + "/"):
+                silo_violations += 1
+                violations.append(violation(
+                    "4", rel, rec["line"], f"{silo} page cross-links to {other} silo",
+                    f"{rec['attr']}=\"{rec['raw']}\" -> {rec['joined']} (outside global site-header/site-footer)",
+                ))
+
+    # -- 5. sitemap.xml -----------------------------------------------------
+    sitemap_rel = "sitemap.xml"
+    sitemap_path = root / sitemap_rel
+    sitemap_locs: list[str] = []
+    sitemap_violations = 0
+    sitemap_targets: set[str] = set()
+    if not sitemap_path.is_file():
+        sitemap_violations += 1
+        violations.append(violation("5", sitemap_rel, None, "missing sitemap", "sitemap.xml not found"))
+    else:
+        try:
+            tree = ET.parse(sitemap_path)
+            for element in tree.getroot().iter():
+                if element.tag.rsplit("}", 1)[-1] == "loc" and element.text:
+                    sitemap_locs.append(element.text.strip())
+        except ET.ParseError as exc:
+            sitemap_violations += 1
+            violations.append(violation("5", sitemap_rel, None, "sitemap XML parse error", str(exc)))
+
+        seen_locs: dict[str, int] = {}
+        for loc in sitemap_locs:
+            parsed = urlparse(loc)
+            host = (parsed.hostname or "").lower()
+            if parsed.scheme != "https" or host not in INTERNAL_HOSTS or parsed.query or parsed.fragment:
+                sitemap_violations += 1
+                violations.append(violation(
+                    "5", sitemap_rel, None, "invalid sitemap loc",
+                    f"{loc} (must be an absolute https URL on {INTERNAL_HOSTS} without query/fragment)",
+                ))
+                continue
+            if loc in seen_locs:
+                sitemap_violations += 1
+                violations.append(violation("5", sitemap_rel, None, "duplicate sitemap loc", loc))
+                continue
+            seen_locs[loc] = 1
+
+            candidates = candidates_for_path(parsed.path or "/")
+            stub_hit = next((c for c in candidates if c in stub_files), None)
+            existing = [c for c in candidates if c in file_set]
+            if stub_hit is not None:
+                sitemap_violations += 1
+                violations.append(violation(
+                    "5", sitemap_rel, None, "sitemap lists redirect stub URL",
+                    f"{loc} (stub: {stub_hit})",
+                ))
+            elif not existing:
+                sitemap_violations += 1
+                violations.append(violation(
+                    "5", sitemap_rel, None, "sitemap loc has no matching file",
+                    f"{loc} (tried: {', '.join(candidates)})",
+                ))
+            elif existing[0] not in page_files:
+                sitemap_violations += 1
+                violations.append(violation(
+                    "5", sitemap_rel, None, "sitemap loc is not a non-stub page",
+                    f"{loc} -> {existing[0]}",
+                ))
+            else:
+                target = existing[0]
+                sitemap_targets.add(target)
+                expected_url = page_url(target)
+                if loc != expected_url:
+                    sitemap_violations += 1
+                    violations.append(violation(
+                        "5", sitemap_rel, None, "sitemap loc is not the canonical URL",
+                        f"{loc} (expected {expected_url})",
+                    ))
+
+        for rel in sorted(page_files - sitemap_targets):
+            sitemap_violations += 1
+            violations.append(violation(
+                "5", sitemap_rel, None, "non-stub page missing from sitemap",
+                f"{rel} ({page_url(rel)})",
+            ))
+
+    # -- 6. redirect stub integrity ----------------------------------------
+    refresh_re = re.compile(r"^\s*\d+\s*;\s*url\s*=\s*(.+?)\s*$", re.I)
+    replace_re = re.compile(r"location\.replace\s*\(\s*(?:\"([^\"]+)\"|'([^']+)')")
+    stub_violations = 0
+
+    for page in stubs:
+        rel = page["rel"]
+        parser = page["parser"]
+        text = page["text"]
+
+        def add_stub_violation(line: int | None, message: str, detail: str) -> None:
+            nonlocal stub_violations
+            stub_violations += 1
+            violations.append(violation("6", rel, line, message, detail))
+
+        # robots noindex
+        noindex_meta = next(
+            (m for m in parser.metas if m["name"] == "robots" and "noindex" in m["content"].lower()),
+            None,
+        )
+        if noindex_meta is None:
+            add_stub_violation(None, "stub missing noindex", "no <meta name=\"robots\" content=\"noindex\"> found")
+
+        # canonical
+        canonicals = parser.canonicals
+        canonical_href = None
+        if len(canonicals) != 1:
+            add_stub_violation(
+                canonicals[1]["line"] if len(canonicals) > 1 else None,
+                "stub canonical count", f"expected exactly 1 canonical, found {len(canonicals)}",
+            )
+        else:
+            canonical_href = canonicals[0]["href"].strip()
+            if not canonical_href:
+                add_stub_violation(canonicals[0]["line"], "stub canonical empty", "canonical href is empty")
+                canonical_href = None
+
+        # meta refresh
+        refresh_metas = [m for m in parser.metas if m["http-equiv"] == "refresh"]
+        refresh_url = None
+        if len(refresh_metas) != 1:
+            add_stub_violation(
+                refresh_metas[1]["line"] if len(refresh_metas) > 1 else None,
+                "stub meta refresh count", f"expected exactly 1 meta http-equiv=refresh, found {len(refresh_metas)}",
+            )
+        else:
+            match = refresh_re.match(refresh_metas[0]["content"])
+            if not match:
+                add_stub_violation(
+                    refresh_metas[0]["line"], "stub meta refresh malformed",
+                    f"content=\"{refresh_metas[0]['content']}\"",
+                )
+            else:
+                refresh_url = match.group(1).strip().strip('"\'')
+
+        # location.replace()
+        replaces = [next(g for g in m.groups() if g) for m in replace_re.finditer(text)]
+        replace_url = None
+        replace_line = None
+        first_replace = replace_re.search(text)
+        if first_replace:
+            replace_line = text[:first_replace.start()].count("\n") + 1
+        if not replaces:
+            add_stub_violation(None, "stub missing location.replace", "no location.replace(\"...\") script found")
+        else:
+            replace_url = replaces[0].strip()
+            if any(r.strip() != replace_url for r in replaces[1:]):
+                add_stub_violation(replace_line, "stub location.replace mismatch",
+                                   f"multiple location.replace targets: {replaces}")
+
+        # destinations must agree with each other
+        targets = {
+            "canonical": canonical_href,
+            "meta refresh": refresh_url,
+            "location.replace": replace_url,
+        }
+        present = {name: url for name, url in targets.items() if url}
+        distinct = set(present.values())
+        if len(distinct) > 1:
+            add_stub_violation(
+                canonicals[0]["line"] if len(canonicals) == 1 else None,
+                "stub destination mismatch",
+                "; ".join(f"{name}={url}" for name, url in present.items()),
+            )
+
+        # destination must be an existing non-stub page at its canonical URL
+        destination = canonical_href or refresh_url or replace_url
+        if destination:
+            dest = urlparse(destination)
+            if dest.scheme != "https" or (dest.hostname or "").lower() not in INTERNAL_HOSTS \
+                    or dest.query or dest.fragment:
+                add_stub_violation(
+                    canonicals[0]["line"] if len(canonicals) == 1 else None,
+                    "stub destination is not an internal canonical URL", destination,
+                )
+            else:
+                cands = candidates_for_path(dest.path or "/")
+                existing = [c for c in cands if c in file_set]
+                if not existing:
+                    add_stub_violation(
+                        canonicals[0]["line"] if len(canonicals) == 1 else None,
+                        "stub destination file not found", f"{destination} (tried: {', '.join(cands)})",
+                    )
+                elif existing[0] in stub_files:
+                    add_stub_violation(
+                        canonicals[0]["line"] if len(canonicals) == 1 else None,
+                        "stub destination is another stub", f"{destination} -> {existing[0]}",
+                    )
+                elif existing[0] not in page_files:
+                    add_stub_violation(
+                        canonicals[0]["line"] if len(canonicals) == 1 else None,
+                        "stub destination is not a non-stub page", f"{destination} -> {existing[0]}",
+                    )
+                else:
+                    expected_dest = page_url(existing[0])
+                    if destination != expected_dest:
+                        add_stub_violation(
+                            canonicals[0]["line"] if len(canonicals) == 1 else None,
+                            "stub destination is not the canonical URL",
+                            f"{destination} (expected {expected_dest})",
+                        )
+
+    # -- Build summary ------------------------------------------------------
+    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5}
+    violations.sort(key=lambda v: (order.get(v["check"], 9), v["file"], v["line"] or 0, v["message"]))
+
+    failing = {v["check"] for v in violations}
+    checks = [
+        {"id": "1", "name": "canonical self-URL", "scope": f"{len(real_pages)} pages", "pass": "1" not in failing},
+        {"id": "2", "name": "internal links/JSON-LD -> stub path", "scope": f"{total_internal_links} links", "pass": "2" not in failing},
+        {"id": "3", "name": "broken internal links", "scope": f"{total_internal_links} links", "pass": "3" not in failing},
+        {"id": "4", "name": "silo cross-links (freelance<->meals body)", "scope": f"{silo_pages_checked} pages / {silo_body_links_checked} body links", "pass": "4" not in failing},
+        {"id": "5", "name": "sitemap.xml consistency", "scope": f"{len(sitemap_locs)} locs", "pass": "5" not in failing},
+        {"id": "6", "name": "redirect stub integrity", "scope": f"{len(stubs)} stubs", "pass": "6" not in failing},
+    ]
+
+    stats = {
+        "html_files": len(pages),
+        "non_stub_pages": len(real_pages),
+        "redirect_stubs": len(stubs),
+        "non_html_files": len(non_html),
+        "sitemap_locs": len(sitemap_locs),
+        "checks": checks,
+        "violations": len(violations),
+        "canonical_violations": canonical_violations,
+        "stub_link_violations": stub_link_violations,
+        "broken_link_violations": broken_link_violations,
+        "silo_violations": silo_violations,
+        "sitemap_violations": sitemap_violations,
+        "stub_violations": stub_violations,
+        "total_internal_links": total_internal_links,
+        "silo_pages_checked": silo_pages_checked,
+        "silo_body_links_checked": silo_body_links_checked,
+    }
+    return violations, checks, stats
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+def print_report(root: Path, violations: list[dict], checks: list[dict], stats: dict) -> None:
+    title = "yoolab-tools QA gate (static)"
+    print(f"{title}")
+    print(f"root: {root}")
+    print(
+        f"HTML files: {stats['html_files']} "
+        f"({stats['non_stub_pages']} pages, {stats['redirect_stubs']} redirect stubs, "
+        f"{stats['non_html_files']} non-HTML ignored)"
+    )
+    print()
+
+    if violations:
+        print(f"VIOLATIONS ({len(violations)}):")
+        for v in violations:
+            loc = f"{v['file']}:{v['line']}" if v["line"] else v["file"]
+            print(f"  FAIL [{v['check']}] {v['message']} — {loc}")
+            print(f"       {v['detail']}")
+        print()
+
+    headers = ("#", "CHECK", "SCOPE", "RESULT")
+    rows = [(c["id"], c["name"], c["scope"], "PASS" if c["pass"] else "FAIL") for c in checks]
+    widths = [max(len(headers[i]), *(len(r[i]) for r in rows)) for i in range(4)]
+    border = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
+
+    def fmt(row: tuple[str, ...]) -> str:
+        return "| " + " | ".join(row[i].ljust(widths[i]) for i in range(4)) + " |"
+
+    print(border)
+    print(fmt(headers))
+    print(border)
+    for row in rows:
+        print(fmt(row))
+    print(border)
+    print()
+
+    if violations:
+        print(f"RESULT: FAIL — {len(violations)} violation(s) across {len({v['check'] for v in violations})} check(s)")
+    else:
+        print(f"RESULT: PASS — all {len(checks)} checks passed, 0 violations")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Static QA gate for yoolab-tools.")
+    ap.add_argument(
+        "--root",
+        default=str(Path(__file__).resolve().parent.parent),
+        help="Repository root (default: parent directory of scripts/)",
+    )
+    args = ap.parse_args(argv)
+    root = Path(args.root).resolve()
+    if not root.is_dir():
+        print(f"ERROR: root directory not found: {root}", file=sys.stderr)
+        return 2
+
+    violations, checks, stats = run_checks(root)
+    print_report(root, violations, checks, stats)
+    return 1 if violations else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
