@@ -14,8 +14,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: qa-gate-${{ github.ref }}
@@ -25,6 +24,8 @@ jobs:
   qa-gate:
     name: Static QA gate
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     timeout-minutes: 5
     steps:
       - name: Checkout repository
