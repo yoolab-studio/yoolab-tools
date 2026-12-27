@@ -418,6 +418,9 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
         <div>
           <h3>Free tools</h3>
           <ul>
+            <li><a href="/tools/">All free tools</a></li>
+            <li><a href="/tools/freelance/">Freelance money tools</a></li>
+            <li><a href="/tools/meals/">Grocery &amp; meal tools</a></li>
             <li><a href="/tools/freelance/get-paid/">Partial payment &amp; invoice reminder</a></li>
             <li><a href="/tools/freelance/late-fee/">Late fee &amp; due date calculator</a></li>
             <li><a href="/tools/freelance/tax-calculator/">Tax &amp; take-home calculator</a></li>
@@ -432,7 +435,11 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
             <li><a href="/tools/freelance/1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
             <li><a href="/tools/freelance/mileage-deduction/">2026 mileage deduction calculator</a></li>
             <li><a href="/tools/freelance/revision-fee/">Revision fee calculator</a></li>
-            <li><a href="/faq/">2027 Q1 FAQ</a></li>
+            <li><a href="/tools/meals/takeout-savings/">Takeout vs. cooking calculator</a></li>
+            <li><a href="/tools/meals/no-cook-planner/">No-cook dinner planner</a></li>
+            <li><a href="/tools/meals/unit-price/">Unit price calculator</a></li>
+            <li><a href="/tools/meals/food-waste-cost/">Food waste cost log</a></li>
+            <li><a href="/tools/meals/grocery-cart/">Grocery cart calculator</a></li>
           </ul>
         </div>
         <div>
@@ -559,7 +566,7 @@ const FIRST_PAY_DAY = "2026-01-01";   // earliest payment date the form accepts
     $('kitForm').addEventListener('submit', function () {
       if (!isQa) $('kitStatus').textContent = 'Check your inbox and confirm to finish.';
     });
-    if (isQa) $('kitStatus').textContent = 'Test mode: the form is off.';
+    if (isQa) $('kitStatus').textContent = 'Test mode. Form submissions and tool events are disabled.';
   })();
 
   // ---- Dates as whole day numbers, so time zones and clock changes cannot shift them ----
@@ -743,5 +750,6 @@ const FIRST_PAY_DAY = "2026-01-01";   // earliest payment date the form accepts
 </script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
+<script src="/qa-banner.js" defer></script>
 </body>
 </html>
