@@ -159,6 +159,13 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 
 .notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
 
+.related { max-width: 44rem; }
+.related h2 { margin: 28px 0 8px; }
+.related-list { list-style: none; margin: 0; padding: 0; }
+.related-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); }
+.related-list a { font-weight: 600; text-underline-offset: 3px; }
+.related-list span { font-size: .875rem; color: var(--ink-2); }
+
 @media (min-width: 980px) {
   .calc { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .pane { padding: 32px; }
@@ -295,16 +302,16 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 
     <section class="kit-reminder" id="kit-reminder" data-tool="safe-harbor" aria-labelledby="kit-title-safe-harbor">
       <p class="kit-eyebrow">Deadline reminders</p>
-      <h2 id="kit-title-safe-harbor">A heads-up before every major freelancer tax deadline</h2>
-      <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+      <h2 id="kit-title-safe-harbor">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
+      <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
       <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
         <label for="kit-email-safe-harbor">Email address</label>
         <div class="kit-form__row">
           <input id="kit-email-safe-harbor" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-          <button type="submit">Subscribe</button>
+          <button type="submit">Send me the one-pager</button>
         </div>
         <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-safe-harbor" value="safe-harbor">
-        <input type="hidden" name="fields[src]" id="kit-src-safe-harbor" value="tool-safe-harbor">
+        <input type="hidden" name="fields[src]" id="kit-src-safe-harbor" value="freelance_safe-harbor">
       </form>
       <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
     </section>
@@ -316,6 +323,15 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
         <p class="offer" id="ctaNote" hidden></p>
       </div>
       <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=safe_harbor_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="safe-harbor" data-cta-placement="result" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">See the tracker on Gumroad</a>
+    </section>
+
+    <section class="related" aria-labelledby="relatedTitle">
+      <h2 id="relatedTitle">Related tools</h2>
+      <ul class="related-list">
+        <li><a href="/tax-calculator/">Tax &amp; take-home calculator</a><span>Estimate net profit, quarterly tax and what you really keep.</span></li>
+        <li><a href="/tools/1099-nec-2000/">1099-NEC threshold 2026 ($600 → $2,000)</a><span>What changed for 2026 payments and a one-recipient check.</span></li>
+        <li><a href="/tools/aca-cliff-63840/">ACA subsidy cliff 2027 ($63,840)</a><span>Check your room to the 400% FPL line for 2027 coverage.</span></li>
+      </ul>
     </section>
 
     <section class="notes">
