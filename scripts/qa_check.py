@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Static QA gate for the yoolab-tools site (Python 3 standard library only).
 
-Runs six local, deterministic checks against the repository's HTML files and
-sitemap.xml. It never touches the network, so it is safe to run on every pull
-request and finishes in about a second.
+Runs seven local, deterministic checks against the repository's HTML files,
+sitemap.xml and the inline/script tags. It never touches the network, so it is
+safe to run on every pull request and finishes in about a second.
 
   1. canonical     Every non-stub page has exactly one <link rel="canonical">
                    pointing at its own absolute https://yoolabstudio.com/ URL.
@@ -24,9 +24,17 @@ request and finishes in about a second.
                    meta refresh and a location.replace() script that all point
                    at the same existing non-stub destination URL, and the
                    script preserves location.search and location.hash.
+  7. b8-qa-guard   Every non-stub content page ships the B8 QA ("test mode")
+                   guard: an inline window.goatcounter assignment whose path()
+                   function returns null for ?qa=1 / ?qa=true / ?utm_source=qa,
+                   and a <script src="/qa-banner.js"> tag that draws the QA
+                   banner. A page missing either one FAILS. The optional
+                   no_events flag is reported as a WARN only and never fails
+                   the gate.
 
 Exit code 0 when every check passes, 1 when any check fails. Failures print
-the file, line and reason for each violation.
+the file, line and reason for each violation; non-blocking warnings (check 7
+no_events) are printed separately.
 """
 
 from __future__ import annotations
@@ -72,9 +80,11 @@ class PageParser(HTMLParser):
         self.meta_urls: list[dict] = []   # <meta property="og:url">
         self.metas: list[dict] = []       # <meta>
         self.jsonld_blocks: list[dict] = []
+        self.scripts: list[dict] = []     # <script> tags (src + inline text)
         self._stack: list[str] = []
         self._skip_depth: int | None = None
         self._jsonld: dict | None = None
+        self._script: dict | None = None
 
     # -- tag handlers -------------------------------------------------------
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -140,8 +150,18 @@ class PageParser(HTMLParser):
                     "in_global": in_global,
                 })
 
-        if tag == "script" and not self_closing and amap.get("type", "").strip().lower() == "application/ld+json":
-            self._jsonld = {"line": line, "parts": []}
+        if tag == "script" and not self_closing:
+            script = {
+                "line": line,
+                "src": amap.get("src", "").strip(),
+                "type": amap.get("type", "").strip().lower(),
+                "parts": [],
+                "inline": "",
+            }
+            self.scripts.append(script)
+            self._script = script
+            if script["type"] == "application/ld+json":
+                self._jsonld = {"line": line, "parts": []}
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
@@ -151,6 +171,9 @@ class PageParser(HTMLParser):
                 "raw": "".join(self._jsonld["parts"]),
             })
             self._jsonld = None
+        if tag == "script" and self._script is not None:
+            self._script["inline"] = "".join(self._script.pop("parts"))
+            self._script = None
         if tag in VOID_TAGS:
             return
         if tag in self._stack:
@@ -163,6 +186,8 @@ class PageParser(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self._jsonld is not None:
             self._jsonld["parts"].append(data)
+        if self._script is not None:
+            self._script["parts"].append(data)
 
 
 # ---------------------------------------------------------------------------
@@ -259,6 +284,39 @@ def jsonld_urls(blocks: list[dict]) -> tuple[list[dict], list[dict]]:
             entry["line"] = block["line"] + (raw_text[:idx].count("\n") if idx >= 0 else 0)
 
     return urls, errors
+
+
+# ---------------------------------------------------------------------------
+# B8 QA guard helpers (check 7)
+# ---------------------------------------------------------------------------
+
+QA_BANNER_PATH = "/qa-banner.js"
+# Tokens every inline window.goatcounter path() guard carries: it tests
+# location.search for qa= / utm_source=qa and returns null (no count) for them.
+GOATCOUNTER_QA_TOKENS = ("location.search", "qa=", "utm_source=qa", "null")
+
+
+def is_qa_path_guard(script_text: str) -> bool:
+    """True for an inline window.goatcounter whose path() returns null on QA visits."""
+    match = re.search(r"window\.goatcounter\s*=\s*\{", script_text)
+    if not match:
+        return False
+    body = script_text[match.end():]
+    if not re.search(r"\bpath\s*:\s*function\s*\(", body):
+        return False
+    return all(token in body for token in GOATCOUNTER_QA_TOKENS)
+
+
+def qa_banner_script(page: dict) -> dict | None:
+    """Return the <script> tag loading /qa-banner.js on this page, if any."""
+    for script in page["parser"].scripts:
+        src = script["src"]
+        if not src:
+            continue
+        resolved = urljoin(page["base_url"], src)
+        if urlparse(resolved).path == QA_BANNER_PATH:
+            return script
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -698,8 +756,53 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
                             f"{destination} (expected {expected_dest})",
                         )
 
+    # -- 7. B8 QA guard (?qa=1 path guard + qa-banner.js) -------------------
+    # Every non-stub content page must ship the QA "test mode" guard:
+    #   a) an inline window.goatcounter path() guard that returns null for
+    #      ?qa=1 / ?qa=true / ?utm_source=qa, and
+    #   b) a <script src="/qa-banner.js"> tag for the visible test-mode banner.
+    # Missing either one is a FAIL. The optional no_events flag is a WARN only
+    # (never a failure): on main 26 of 30 pages set it at the time of writing.
+    b8_violations = 0
+    b8_warnings: list[dict] = []
+    b8_guard_pages = 0
+    b8_banner_pages = 0
+    b8_no_events_pages = 0
+    for page in real_pages:
+        rel = page["rel"]
+        scripts = page["parser"].scripts
+        guard_script = next(
+            (s for s in scripts if not s["src"] and is_qa_path_guard(s["inline"])),
+            None,
+        )
+        if guard_script is None:
+            b8_violations += 1
+            violations.append(violation(
+                "7", rel, None, "missing GoatCounter ?qa=1 path guard",
+                "no inline window.goatcounter path() guard returning null for ?qa=1 / ?utm_source=qa",
+            ))
+        else:
+            b8_guard_pages += 1
+            if "no_events" in guard_script["inline"]:
+                b8_no_events_pages += 1
+            else:
+                b8_warnings.append({
+                    "check": "7", "file": rel, "line": guard_script["line"],
+                    "message": "no_events not set (non-blocking)",
+                    "detail": "window.goatcounter has no no_events flag; QA visits are still not counted because path() returns null",
+                })
+
+        if qa_banner_script(page) is None:
+            b8_violations += 1
+            violations.append(violation(
+                "7", rel, None, "missing qa-banner.js script tag",
+                'no <script src="/qa-banner.js"> tag found',
+            ))
+        else:
+            b8_banner_pages += 1
+
     # -- Build summary ------------------------------------------------------
-    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5}
+    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6}
     violations.sort(key=lambda v: (order.get(v["check"], 9), v["file"], v["line"] or 0, v["message"]))
 
     failing = {v["check"] for v in violations}
@@ -711,6 +814,9 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         {"id": "4", "name": "silo cross-links (freelance<->meals non-global)", "scope": f"{silo_pages_checked} pages / {silo_body_links_checked} links", "pass": "4" not in failing},
         {"id": "5", "name": "sitemap.xml consistency", "scope": f"{len(sitemap_locs)} locs", "pass": "5" not in failing},
         {"id": "6", "name": "redirect stub integrity", "scope": f"{len(stubs)} stubs", "pass": "6" not in failing},
+        {"id": "7", "name": "B8 QA guard (?qa=1 path guard + qa-banner.js)",
+         "scope": f"{len(real_pages)} pages (guard {b8_guard_pages}, banner {b8_banner_pages}, no_events {b8_no_events_pages})",
+         "pass": "7" not in failing},
     ]
 
     stats = {
@@ -732,6 +838,11 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         "total_link_checks": total_link_checks,
         "silo_pages_checked": silo_pages_checked,
         "silo_body_links_checked": silo_body_links_checked,
+        "b8_violations": b8_violations,
+        "b8_guard_pages": b8_guard_pages,
+        "b8_banner_pages": b8_banner_pages,
+        "b8_no_events_pages": b8_no_events_pages,
+        "warnings": b8_warnings,
     }
     return violations, checks, stats
 
@@ -757,6 +868,14 @@ def print_report(root: Path, violations: list[dict], checks: list[dict], stats: 
             loc = f"{v['file']}:{v['line']}" if v["line"] else v["file"]
             print(f"  FAIL [{v['check']}] {v['message']} — {loc}")
             print(f"       {v['detail']}")
+        print()
+
+    warnings = stats.get("warnings") or []
+    if warnings:
+        print(f"WARNINGS ({len(warnings)} — non-blocking):")
+        for w in warnings:
+            loc = f"{w['file']}:{w['line']}" if w.get("line") else w["file"]
+            print(f"  WARN [{w['check']}] {w['message']} — {loc}")
         print()
 
     headers = ("#", "CHECK", "SCOPE", "RESULT")
