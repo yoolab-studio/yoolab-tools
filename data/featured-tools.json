@@ -1,0 +1,98 @@
+{
+  "version": 2,
+  "updated": "2026-12-28",
+  "source": "Home page featured tools (top 8) — the home grid reads this file, so cards can be swapped here without editing HTML.",
+  "how_to_edit": "Edit items below (max 8, same object shape). index.html re-renders #tools-grid and the See-all button from this file on load; the static cards in index.html mirror this file for no-JS visitors and crawlers, so update both when swapping. Keep href as an absolute path ending in a slash.",
+  "counts": {
+    "total_tools": 19,
+    "freelance_tools": 14,
+    "meals_tools": 5
+  },
+  "ranking_note": "GoatCounter weekly snapshot 2026-12-21 to 2026-12-28 (111 visits; old + new paths summed), MUSE2 1R result 1586902862313689310: hourly-rate 7 (/yoolab-tools/hourly-rate 5 + /hourly-rate 2), 1099-checker 6, get-paid 6 (/get-paid 4 + /tools/freelance/get-paid 2), 1099-nec-2000 5, underpayment-penalty 4 (first seen 12-27, Q4 Jan 15 deadline), revision-fee 4, tax-calculator 3, late-fee 3 (1099-K also 3 but left out in favour of the invoice funnel — still under See all 19 tools). Caveats: 91 unknown + 10 self visits included; company IP exclusion applied 09:09 today, so treat as relative ranking only and re-rank after 1 week. Excluded tools and their weekly counts: ACA 2, safe-harbor 2, mileage 2, Form 7206 0, invoice-aging 0, meals tools — all reachable from /tools/ and the footer Meals link.",
+  "see_all": {
+    "label": "See all 19 tools →",
+    "href": "/tools/"
+  },
+  "items": [
+    {
+      "id": "hourly-rate",
+      "href": "/tools/freelance/hourly-rate/",
+      "num": "01",
+      "chip": "Rate & quote",
+      "title": "Hourly rate & quote calculator",
+      "description": "Work out the minimum rate that covers costs, tax and unpaid time. Then turn it into a fixed project quote.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 7 views (5 on /yoolab-tools/hourly-rate + 2 on /hourly-rate) — #1 tool path in the 12-21→12-28 window; evergreen core calculator."
+    },
+    {
+      "id": "1099-checker",
+      "href": "/tools/freelance/1099-checker/",
+      "num": "02",
+      "chip": "Tax · 1099-NEC",
+      "title": "1099-NEC checker",
+      "description": "List what each client paid you in 2026. See who should send a 1099-NEC at the new $2,000 threshold — and what you still report.",
+      "cta": "Open the checker →",
+      "reason": "GoatCounter 6 views on /1099-checker — #2; 1099 filing season."
+    },
+    {
+      "id": "get-paid",
+      "href": "/tools/freelance/get-paid/",
+      "num": "03",
+      "chip": "Invoicing",
+      "title": "Partial payment & invoice reminder",
+      "description": "Enter the invoice total and what you've received. See the balance due and copy a polite follow-up email that fits.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 6 views (/get-paid 4 + /tools/freelance/get-paid 2) — tied #2; partial-payment follow-up is a core invoicing job."
+    },
+    {
+      "id": "1099-nec-2000",
+      "href": "/tools/freelance/1099-nec-2000/",
+      "num": "04",
+      "chip": "New · 1099-NEC 2026",
+      "title": "1099-NEC threshold 2026: $600 → $2,000",
+      "description": "$600 → $2,000 for 2026 payments. Compare the 2025/2026/2027 thresholds and check one recipient, backup withholding included.",
+      "cta": "Open the guide →",
+      "reason": "GoatCounter 5 views on /tools/1099-nec-2000 — #4; the 2026 $2,000 threshold is the season's headline."
+    },
+    {
+      "id": "underpayment-penalty",
+      "href": "/tools/freelance/underpayment-penalty/",
+      "num": "05",
+      "chip": "New · Jan 15 penalty",
+      "title": "Estimated tax underpayment penalty calculator (2026)",
+      "description": "See what a late or missed 2026 quarterly payment costs at the 6%, 7% and 8% IRS rates. Check how much catching up on January 15 saves.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 4 views on /tools/underpayment-penalty (first appeared 12-27) — tied #5; Q4 2026 estimated tax is due January 15, 2027."
+    },
+    {
+      "id": "revision-fee",
+      "href": "/tools/freelance/revision-fee/",
+      "num": "06",
+      "chip": "Invoicing · Revisions",
+      "title": "Revision fee calculator",
+      "description": "See what unpaid extra revisions do to your hourly rate. Get a suggested add-on fee and a polite approval request to copy.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 4 views on /revision-fee — tied #5; revision pricing sits in the invoicing funnel."
+    },
+    {
+      "id": "tax-calculator",
+      "href": "/tools/freelance/tax-calculator/",
+      "num": "07",
+      "chip": "Tax set-aside",
+      "title": "Tax & take-home calculator",
+      "description": "Estimate net profit, quarterly estimated tax and monthly set-aside. See the take-home pay you really keep.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 3 views on /tax-calculator — #7; core tax set-aside calculator for the flagship lineup."
+    },
+    {
+      "id": "late-fee",
+      "href": "/tools/freelance/late-fee/",
+      "num": "08",
+      "chip": "Invoicing · Late fee",
+      "title": "Late fee & due date calculator",
+      "description": "Add Net 7/15/30/60 terms to an invoice date. See the due date, days overdue, late fee, total due — and copy a polite reminder.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 3 views on /late-fee — #8; 1099-K also had 3 but was left out in favour of the invoice funnel (still under See all 19 tools)."
+    }
+  ]
+}
