@@ -208,6 +208,14 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 .lines .neg dd{color:var(--terra-700)}
 @media (min-width:900px){.top{padding:1.5rem 0 1.1rem}.pad{padding:1.35rem}.band{padding:1.2rem 1.35rem 1.3rem}}
 @media (max-width:599px){.top{padding:.7rem 0 .65rem}.top .lead{display:none}.eg{margin-bottom:.4rem}}
+/* Comparison chart (tree-shaken Chart.js bundle, /vendor/chart-compare.min.js) */
+.chart-box{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.chart-title{margin:0 0 .4rem;font:600 .875rem/1.3 var(--sans);color:var(--ink-900)}
+.chart-wrap{position:relative;height:230px;overflow:hidden}
+.chart-wrap canvas{display:block}
+.chart-fallback{position:absolute;inset:0;margin:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 .75rem;font-size:.8125rem;line-height:1.45;color:var(--ink-600)}
+.chart-box.is-fallback .chart-fallback{display:flex}
+.chart-cap{margin:.45rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-600);min-height:2.9em}
 </style>
 </head>
 <body>
@@ -287,6 +295,14 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
               <span class="note" id="copyStatus" role="status"></span>
             </div>
             <textarea class="manual" id="text" readonly hidden aria-label="Summary as text"></textarea>
+            <div class="chart-box" id="chartBox">
+              <p class="chart-title" id="chartTitle">Payroll tax saved vs. net kept</p>
+              <div class="chart-wrap">
+                <canvas id="compareChart" role="img" aria-label="Bar chart: payroll tax saved, running costs, extra income tax and net per year"></canvas>
+                <p class="chart-fallback">Chart unavailable — the numbers above show the same values.</p>
+              </div>
+              <p class="chart-cap" id="chartCap">Payroll tax saved, minus running costs and extra income tax, leaving the net per year.</p>
+            </div>
           </div>
           <details class="sets">
           <summary>Income tax settings</summary>
@@ -548,6 +564,27 @@ const QBI_RATE = 0.2;
     $('year').value = state.year; $('bracket').value = state.bracket; $('qbi').checked = !!state.qbi;
   }
 
+  // Comparison chart. The bundle is loaded with defer, so the first paint waits
+  // for DOMContentLoaded (deferred scripts run before it fires). The box keeps
+  // its fixed height from the start, so drawing the canvas causes no layout shift.
+  var pendingChart = null;
+  function paintChart(data) {
+    var box = $('chartBox'), canvas = $('compareChart');
+    pendingChart = data;
+    if (!data) {
+      box.classList.remove('is-ready');
+      if (window.YooLabCompareChart) window.YooLabCompareChart.destroy(canvas);
+      return;
+    }
+    if (!window.YooLabCompareChart) return;
+    window.YooLabCompareChart.render(canvas, data);
+    pendingChart = null;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.YooLabCompareChart) { $('chartBox').classList.add('is-fallback'); return; }
+    if (pendingChart) { var d = pendingChart; pendingChart = null; window.YooLabCompareChart.render($('compareChart'), d); }
+  });
+
   function render() {
     var p = number(state.profit), s = number(state.salary), c = number(state.costs), bad = false;
     bad = flag('profit', p !== null && !(p > 0 && p <= 99999999)) || bad;
@@ -558,14 +595,14 @@ const QBI_RATE = 0.2;
     if (bad || p === null || s === null) {
       $('cap').textContent = 'An S-corp would save you about'; $('big').textContent = '—';
       $('why').textContent = bad ? 'Check the fields marked in red.' : 'Enter your profit and a salary to start.';
-      $('result').hidden = true; return;
+      $('result').hidden = true; paintChart(null); return;
     }
     c = c || 0;
     var wb = WAGE_BASE[state.year], br = +state.bracket / 100, r = compute(p, s, c, wb, br, !!state.qbi);
     if (r.left < 0) {
       $('cap').textContent = 'Check the salary'; $('big').textContent = '—';
       $('why').textContent = 'Salary, payroll tax and costs add up to more than your profit, so nothing is left to take as a distribution.';
-      $('result').hidden = true; return;
+      $('result').hidden = true; paintChart(null); return;
     }
     var net = Math.round(r.net), it = Math.round(r.incomeTax);
     var costText = money(c) + ' of costs and ' + (it >= 0 ? money(it) + ' of extra income tax' : money(-it) + ' less income tax');
@@ -587,6 +624,20 @@ const QBI_RATE = 0.2;
       : share > 0 && share < 1 ? 'With a salary at ' + Math.round(share * 100) + '% of profit and these costs, an S-corp does not pay off at any profit up to $600,000.' : '';
     $('tip').textContent = tip; $('tip').hidden = !tip;
     $('result').hidden = false;
+
+    var savedAmt = Math.max(0, Math.round(r.saved)), costsAmt = Math.max(0, Math.round(c)), extraAmt = Math.round(r.incomeTax), netAmt = Math.round(r.net);
+    var chartAria = 'Bar chart: payroll tax saved ' + money(savedAmt) + ', minus ' + money(costsAmt) + ' in running costs' +
+      (extraAmt >= 0 ? ' and ' + money(extraAmt) + ' in extra income tax' : ', plus ' + money(-extraAmt) + ' in income tax saved') +
+      (netAmt >= 0 ? ', leaving a net of ' + money(netAmt) + ' per year.' : ', so the S-corp costs ' + money(-netAmt) + ' more per year.');
+    paintChart({
+      title: 'Payroll tax saved vs. net kept',
+      labels: ['Tax saved', 'Costs', 'Extra tax', 'Net / year'],
+      values: [savedAmt, costsAmt, extraAmt, netAmt],
+      colors: ['#2F4238', '#B85D3E', '#8A8378', netAmt >= 0 ? '#55705C' : '#9A2F14'],
+      valuePrefix: '$',
+      unitLabel: 'USD / year',
+      ariaLabel: chartAria
+    });
 
     $('text').value = 'S-corp vs. sole proprietor, ' + state.year + '\n' +
       'Net profit: ' + money(p) + ' | Salary: ' + money(s) + ' | S-corp costs: ' + money(c) + '\n' +
@@ -620,6 +671,7 @@ const QBI_RATE = 0.2;
   fill(); render();
 })();
 </script>
+<script src="/vendor/chart-compare.min.js?v=1.0.0-5c572a65" defer></script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
