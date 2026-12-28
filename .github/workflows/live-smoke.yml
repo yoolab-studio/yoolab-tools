@@ -1,0 +1,35 @@
+name: Live smoke
+
+# Manual-only live HTTP 200 smoke test for yoolabstudio.com.
+# Deliberately NOT wired into pull_request / push: the PR gate stays static and
+# network-free (qa-gate.yml). Run it from Actions -> "Live smoke" -> Run
+# workflow, e.g. right after a GitHub Pages deploy, to confirm that every URL
+# in the live sitemap answers HTTP 200 with the QA flag (?qa=1) attached.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: live-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live-smoke:
+    name: Live smoke (?qa=1 HTTP 200)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse the live sitemap and check every URL with ?qa=1 (retry 5xx once)
+        run: python3 scripts/live_smoke.py

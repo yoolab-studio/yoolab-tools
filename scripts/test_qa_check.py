@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Tests for the static QA gate (scripts/qa_check.py), check 7 (B8 QA guard).
+
+Run from the repository root:
+
+    python3 scripts/test_qa_check.py
+
+The baseline test runs the gate on the real checkout. The negative-fixture
+tests copy the checkout to a temporary directory, break one page on purpose
+(remove the GoatCounter ?qa=1 path guard, remove the qa-banner.js script tag,
+or drop no_events) and assert that check 7 fails exactly as intended. Nothing
+in the real checkout is modified; the temporary copies are deleted afterwards.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPTS_DIR.parent
+sys.path.insert(0, str(SCRIPTS_DIR))
+sys.dont_write_bytecode = True  # keep the checkout free of __pycache__
+
+import qa_check  # noqa: E402
+
+GUARD_RE = re.compile(r"<script>\s*window\.goatcounter\s*=.*?</script>", re.S)
+BANNER_RE = re.compile(r"<script[^>]*\bsrc=[\"']/qa-banner\.js[\"'][^>]*>\s*</script>")
+NO_EVENTS_RE = re.compile(r",\s*no_events\s*:[^}]*")
+
+
+def copy_checkout(dest: Path) -> Path:
+    """Copy the repository (without .git) into dest and return the copy root."""
+    root = dest / "repo"
+    shutil.copytree(REPO_ROOT, root, ignore=shutil.ignore_patterns(".git"))
+    return root
+
+
+def pick_page(predicate) -> str:
+    """Pick a non-stub content page whose text satisfies predicate."""
+    for page in qa_check.parse_pages(REPO_ROOT):
+        if page["kind"] == "page" and predicate(page["text"]):
+            return page["rel"]
+    raise AssertionError("no content page matches the predicate")
+
+
+def run_gate(root: Path) -> tuple[int, str, list[dict], list[dict], dict]:
+    """Run qa_check.main() on root; return (exit_code, stdout, violations, checks, stats)."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = qa_check.main(["--root", str(root)])
+    violations, checks, stats = qa_check.run_checks(root)
+    return code, buf.getvalue(), violations, checks, stats
+
+
+class BaselineTests(unittest.TestCase):
+    def test_baseline_passes_seven_checks(self) -> None:
+        code, out, violations, checks, stats = run_gate(REPO_ROOT)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(violations, [])
+        self.assertEqual([c["id"] for c in checks], ["1", "2", "3", "4", "5", "6", "7"])
+        self.assertTrue(all(c["pass"] for c in checks), checks)
+        self.assertIn("RESULT: PASS — all 7 checks passed, 0 violations", out)
+
+    def test_baseline_b8_counts(self) -> None:
+        _, _, _, _, stats = run_gate(REPO_ROOT)
+        pages = stats["non_stub_pages"]
+        self.assertEqual(stats["b8_guard_pages"], pages)
+        self.assertEqual(stats["b8_banner_pages"], pages)
+        # no_events is optional: every page without it is a warning, never a violation
+        self.assertEqual(len(stats["warnings"]), pages - stats["b8_no_events_pages"])
+        self.assertTrue(all(w["check"] == "7" for w in stats["warnings"]))
+
+    def test_redirect_stubs_are_exempt(self) -> None:
+        _, _, violations, _, stats = run_gate(REPO_ROOT)
+        stubs = {p["rel"] for p in qa_check.parse_pages(REPO_ROOT) if p["kind"] == "stub"}
+        self.assertGreater(len(stubs), 0)
+        self.assertEqual(stats["redirect_stubs"], len(stubs))
+        touched = {v["file"] for v in violations} | {w["file"] for w in stats["warnings"]}
+        self.assertEqual(stubs & touched, set())
+
+
+class NegativeFixtureTests(unittest.TestCase):
+    def test_missing_path_guard_fails_check_7(self) -> None:
+        rel = pick_page(lambda t: bool(GUARD_RE.search(t)) and "qa-banner.js" in t)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / rel
+            text = target.read_text(encoding="utf-8")
+            broken, n = GUARD_RE.subn("<!-- fixture: GoatCounter path guard removed -->", text, count=1)
+            self.assertEqual(n, 1)
+            target.write_text(broken, encoding="utf-8")
+
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            self.assertEqual(len(violations), 1, violations)
+            self.assertIn("RESULT: FAIL", out)
+            self.assertIn(f"FAIL [7] missing GoatCounter ?qa=1 path guard — {rel}", out)
+            check7 = [v for v in violations if v["check"] == "7"]
+            self.assertEqual([(v["file"], v["message"]) for v in check7],
+                             [(rel, "missing GoatCounter ?qa=1 path guard")])
+            self.assertFalse(next(c for c in checks if c["id"] == "7")["pass"])
+            self.assertEqual(stats["b8_guard_pages"], stats["non_stub_pages"] - 1)
+
+    def test_missing_qa_banner_script_fails_check_7(self) -> None:
+        rel = pick_page(lambda t: bool(GUARD_RE.search(t)) and bool(BANNER_RE.search(t)))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / rel
+            text = target.read_text(encoding="utf-8")
+            broken, n = BANNER_RE.subn("<!-- fixture: qa-banner.js script tag removed -->", text, count=1)
+            self.assertEqual(n, 1)
+            target.write_text(broken, encoding="utf-8")
+
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            self.assertEqual(len(violations), 1, violations)
+            self.assertIn(f"FAIL [7] missing qa-banner.js script tag — {rel}", out)
+            check7 = [v for v in violations if v["check"] == "7"]
+            self.assertEqual([(v["file"], v["message"]) for v in check7],
+                             [(rel, "missing qa-banner.js script tag")])
+            self.assertFalse(next(c for c in checks if c["id"] == "7")["pass"])
+            self.assertEqual(stats["b8_banner_pages"], stats["non_stub_pages"] - 1)
+
+    def test_missing_no_events_is_warning_only(self) -> None:
+        rel = pick_page(lambda t: bool(GUARD_RE.search(t)) and "no_events" in t)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / rel
+            text = target.read_text(encoding="utf-8")
+            broken, n = NO_EVENTS_RE.subn("", text, count=1)
+            self.assertEqual(n, 1)
+            self.assertNotIn("no_events", broken)
+            target.write_text(broken, encoding="utf-8")
+
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 0, out)
+            self.assertEqual(violations, [])
+            self.assertTrue(next(c for c in checks if c["id"] == "7")["pass"])
+            warned = {w["file"] for w in stats["warnings"]}
+            self.assertIn(rel, warned)
+            self.assertIn(f"WARN [7] no_events not set (non-blocking) — {rel}:", out)
+            self.assertEqual(stats["b8_no_events_pages"], stats["non_stub_pages"] - len(stats["warnings"]))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
