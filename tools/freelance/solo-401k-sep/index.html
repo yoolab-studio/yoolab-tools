@@ -208,6 +208,17 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 .lines .neg dd{color:var(--terra-700)}
 @media (min-width:900px){.top{padding:1.5rem 0 1.1rem}.pad{padding:1.35rem}.band{padding:1.2rem 1.35rem 1.3rem}}
 @media (max-width:599px){.top{padding:.7rem 0 .65rem}.top .lead{display:none}.eg{margin-bottom:.4rem}}
+/* Comparison chart (tree-shaken Chart.js bundle, /vendor/chart-compare.min.js) */
+.chart-box{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.chart-title{margin:0 0 .4rem;font:600 .875rem/1.3 var(--sans);color:var(--ink-900)}
+.chart-wrap{position:relative;height:230px;overflow:hidden}
+.chart-wrap canvas{display:block}
+.chart-fallback{position:absolute;inset:0;margin:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 .75rem;font-size:.8125rem;line-height:1.45;color:var(--ink-600)}
+.chart-box.is-fallback .chart-fallback{display:flex}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:.5rem 0 0;padding:0;list-style:none;font-size:.8125rem;line-height:1.3;color:var(--ink-600)}
+.chart-legend li{display:flex;align-items:center;gap:.35rem}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.chart-cap{margin:.45rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-600);min-height:2.9em}
 </style>
 </head>
 <body>
@@ -288,6 +299,19 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
               <span class="note" id="copyStatus" role="status"></span>
             </div>
             <textarea class="manual" id="text" readonly hidden aria-label="Summary as text"></textarea>
+            <div class="chart-box" id="chartBox">
+              <p class="chart-title" id="chartTitle">SEP IRA vs. solo 401(k) ceiling</p>
+              <div class="chart-wrap">
+                <canvas id="compareChart" role="img" aria-label="Bar chart: SEP IRA and solo 401(k) contribution ceilings"></canvas>
+                <p class="chart-fallback">Chart unavailable — the numbers above show the same values.</p>
+              </div>
+              <ul class="chart-legend" id="chartLegend" aria-label="Solo 401(k) parts">
+                <li id="legendEmployee"><i style="background:#55705C"></i>Employee</li>
+                <li><i style="background:#2F4238"></i>Employer</li>
+                <li id="legendCatchup" hidden><i style="background:#B85D3E"></i>Catch-up</li>
+              </ul>
+              <p class="chart-cap" id="chartCap">Most you can contribute for the same profit: SEP IRA vs. solo 401(k).</p>
+            </div>
           </div>
           <p class="help">Yearly profit is the bottom line of Schedule C. Day-job 401(k) is what you paid into an employer plan this year, which shares the employee limit. Age is your age on December 31. Your numbers are saved in this browser only.</p>
           <p class="fine">Estimate only, not tax, legal or investment advice. For a sole proprietor or single-member LLC with no employees. Uses the IRS limits for 2026 and 2027 and the 20% rate for the self-employed. Roth choices, after-tax money and SIMPLE plans are not covered.</p>
@@ -526,6 +550,27 @@ const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;
 
   function fill() { $('profit').value = state.profit; $('age').value = state.age; $('year').value = state.year; $('other').value = state.other; }
 
+  // Comparison chart. The bundle is loaded with defer, so the first paint waits
+  // for DOMContentLoaded (deferred scripts run before it fires). The box keeps
+  // its fixed height from the start, so drawing the canvas causes no layout shift.
+  var pendingChart = null;
+  function paintChart(data) {
+    var box = $('chartBox'), canvas = $('compareChart');
+    pendingChart = data;
+    if (!data) {
+      box.classList.remove('is-ready');
+      if (window.YooLabCompareChart) window.YooLabCompareChart.destroy(canvas);
+      return;
+    }
+    if (!window.YooLabCompareChart) return;
+    window.YooLabCompareChart.render(canvas, data);
+    pendingChart = null;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.YooLabCompareChart) { $('chartBox').classList.add('is-fallback'); return; }
+    if (pendingChart) { var d = pendingChart; pendingChart = null; window.YooLabCompareChart.render($('compareChart'), d); }
+  });
+
   function render() {
     var p = number(state.profit), other = number(state.other), bad = false;
     bad = flag('profit', p !== null && !(p > 0 && p <= 99999999)) || bad;
@@ -535,7 +580,7 @@ const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;
     if (bad || p === null) {
       $('cap').textContent = 'A solo 401(k) lets you put in up to'; $('big').textContent = '—';
       $('why').textContent = bad ? 'Check the fields marked in red.' : 'Enter your net profit to start.';
-      $('result').hidden = true; return;
+      $('result').hidden = true; paintChart(null); return;
     }
     var y = state.year, r = compute(p, state.age, y, other || 0), gap = r.solo - r.sep, overall = LIMITS[y].total;
     $('cap').textContent = gap > 0 ? 'A solo 401(k) lets you put in up to' : 'Both plans let you put in up to';
@@ -564,6 +609,25 @@ const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;
     $('tip').textContent = tip;
     $('result').hidden = false;
 
+    var sepMax = Math.round(r.sep), soloMax = Math.round(r.solo), eeMax = Math.round(r.employee), erMax = Math.round(r.employer), cuMax = Math.round(r.catchUp);
+    $('legendEmployee').hidden = !eeMax;
+    $('legendCatchup').hidden = !cuMax;
+    paintChart({
+      title: 'SEP IRA vs. solo 401(k) ceiling',
+      labels: ['SEP IRA', 'Solo 401(k)'],
+      datasets: [
+        { label: 'Employee', data: [null, eeMax], color: '#55705C' },
+        { label: 'Employer', data: [sepMax, erMax], color: '#2F4238' },
+        { label: 'Catch-up', data: [null, cuMax], color: '#B85D3E' }
+      ],
+      valuePrefix: '$',
+      unitLabel: 'USD / year',
+      caption: gap > 0
+        ? 'Solo 401(k) lets you put in ' + money(gap) + ' more than a SEP IRA for ' + y + ' on this profit.'
+        : 'Both plans allow the same maximum on this profit for ' + y + '.',
+      ariaLabel: 'Bar chart: the SEP IRA maximum is ' + money(sepMax) + '. The solo 401(k) maximum is ' + money(soloMax) + ', made of ' + money(eeMax) + ' employee, ' + money(erMax) + ' employer and ' + money(cuMax) + ' catch-up contributions.'
+    });
+
     $('text').value = 'Solo 401(k) vs. SEP IRA, ' + y + '\n' +
       'Net profit: ' + money(p) + (other ? ' | Day-job 401(k) pay-ins: ' + money(other) : '') + '\n' +
       'SEP IRA maximum: ' + money(r.sep) + '\n' +
@@ -591,6 +655,7 @@ const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;
   fill(); render();
 })();
 </script>
+<script src="/vendor/chart-compare.min.js?v=1.0.0-5c572a65" defer></script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>

@@ -209,6 +209,15 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
   .copyrow{margin-top:12px}
   .fine{margin-top:10px}
 }
+/* Comparison chart (tree-shaken Chart.js bundle, /vendor/chart-compare.min.js) */
+.chart-box{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-soft)}
+.chart-title{margin:0 0 6px;font:600 .875rem/1.3 var(--sans);color:var(--ink)}
+.chart-wrap{position:relative;height:230px;overflow:hidden}
+.chart-wrap canvas{display:block}
+.chart-empty,.chart-fallback{position:absolute;inset:0;margin:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 14px;font-size:.8125rem;line-height:1.45;color:var(--ink-2)}
+.chart-box.is-empty .chart-empty{display:flex}
+.chart-box.is-fallback .chart-fallback{display:flex}
+.chart-cap{margin:6px 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-2);min-height:2.9em}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How much estimated tax do I need to pay by January 15? | YooLab", "url": "https://yoolabstudio.com/tools/freelance/safe-harbor/", "description": "Behind on quarterly taxes? Estimate your remaining 2026 safe harbor payment for January 15, 2027 — 90% of this year's tax or 100%/110% of last year's. Earlier underpayments may still result in penalties. Free, no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
@@ -321,6 +330,16 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="after" id="after" hidden></p>
             <p class="countdown" id="countdown" hidden></p>
+
+            <div class="chart-box" id="chartBox">
+              <p class="chart-title" id="chartTitle">Your safe harbor target</p>
+              <div class="chart-wrap">
+                <canvas id="compareChart" role="img" aria-label="Bar chart: 90% of this year's tax, the prior-year test, the target, already covered and still due"></canvas>
+                <p class="chart-empty">Enter last year's tax or this year's estimate to see the chart.</p>
+                <p class="chart-fallback">Chart unavailable — the numbers above show the same values.</p>
+              </div>
+              <p class="chart-cap" id="chartCap">Your safe harbor target is the smaller of the two tests.</p>
+            </div>
 
             <div class="copyrow">
               <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy summary</button>
@@ -475,6 +494,29 @@ const PLANS = {
   var form = $('form');
   var money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   var FIELDS = ['prior', 'cur', 'withheld', 'paid'];
+
+  // Comparison chart. The bundle is loaded with defer, so the first paint waits
+  // for DOMContentLoaded (deferred scripts run before it fires). The box keeps
+  // its fixed height from the start (empty, chart or fallback), so nothing shifts.
+  var pendingChart = null;
+  function paintChart(data) {
+    var box = $('chartBox'), canvas = $('compareChart');
+    pendingChart = data;
+    if (!data) {
+      box.classList.add('is-empty');
+      box.classList.remove('is-ready');
+      if (window.YooLabCompareChart) window.YooLabCompareChart.destroy(canvas);
+      return;
+    }
+    box.classList.remove('is-empty');
+    if (!window.YooLabCompareChart) return;
+    window.YooLabCompareChart.render(canvas, data);
+    pendingChart = null;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.YooLabCompareChart) { $('chartBox').classList.add('is-fallback'); return; }
+    if (pendingChart) { var d = pendingChart; pendingChart = null; window.YooLabCompareChart.render($('compareChart'), d); }
+  });
 
   // Returns null for an empty field, NaN for something that is not an amount.
   function parseAmount(value) {
@@ -672,6 +714,35 @@ const PLANS = {
         : 'This date has passed. Pay as soon as you can. The penalty keeps growing until you do.';
     }
 
+    if (r.state === 'empty') {
+      paintChart(null);
+    } else {
+      var chCur = r.testCur == null ? null : Math.round(r.testCur);
+      var chPrior = r.testPrior == null ? null : Math.round(r.testPrior);
+      var chTarget = Math.round(r.target);
+      var chCovered = Math.round(r.covered);
+      var chDue = Math.round(r.due);
+      var priorPct = Math.round(r.priorShare * 100);
+      var chCaption = r.both
+        ? 'Your safe harbor target is the smaller of the two tests: ' + (r.basis === 'prior' ? priorName : curName) + ' at ' + money.format(r.target) + '.'
+        : r.basis === 'prior'
+          ? 'Based on your ' + p.prior + ' tax. Add your ' + p.year + ' estimate to compare 90% of this year.'
+          : 'Based on your ' + p.year + ' estimate. Add your ' + p.prior + ' tax to compare the prior-year test.';
+      var curTxt = chCur == null ? 'not entered' : money.format(chCur);
+      var priorTxt = chPrior == null ? 'not entered' : money.format(chPrior);
+      paintChart({
+        title: 'Your safe harbor target',
+        labels: [['90% of', String(p.year)], [priorPct + '% of', String(p.prior)], ['Target'], ['Covered'], ['Still', 'due']],
+        values: [chCur, chPrior, chTarget, chCovered, chDue],
+        colors: ['#47546B', '#7C8F85', '#14213D', '#1B6B57', '#B3261E'],
+        valuePrefix: '$',
+        unitLabel: 'USD / year',
+        caption: chCaption,
+        ariaLabel: "Bar chart: 90 percent of this year's tax is " + curTxt + ' and ' + priorPct + " percent of last year's tax is " + priorTxt +
+          '. The target is the smaller amount, ' + money.format(chTarget) + ', with ' + money.format(chCovered) + ' already covered and ' + money.format(chDue) + ' still due by ' + p.due + '.'
+      });
+    }
+
     $('summaryText').value = buildSummary(r, p, first);
     $('copyStatus').textContent = '';
   }
@@ -735,6 +806,7 @@ const PLANS = {
   reset();
 })();
 </script>
+<script src="/vendor/chart-compare.min.js?v=1.0.0-5c572a65" defer></script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
