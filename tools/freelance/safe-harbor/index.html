@@ -173,6 +173,42 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
   .summary-inner { position: sticky; top: 20px; }
   .cta { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; }
 }
+
+/* 2R 2026-12-28 first-screen repair: desktop intro trim; on mobile the key
+   result (Pay by January 15, 2027) is hoisted above the form as a compact
+   strip, the long intro paragraph moves below the calculator, and the hero /
+   pane spacing is compacted. Copy, canonical, JSON-LD and JS are unchanged. */
+@media (min-width:980px){
+  .intro{padding:18px 0 14px;max-width:60rem}
+  .intro p{font-size:1rem;line-height:1.5}
+  .pane{padding:24px 32px}
+  .pane-head{margin-bottom:10px}
+  .field{margin-top:14px}
+  .fields{margin-top:12px}
+}
+@media (max-width:640px){
+  main{display:flex;flex-direction:column}
+  main > *{order:4}
+  .intro{display:contents}
+  .intro h1{order:1;padding:10px 20px 6px;margin:0;font-size:clamp(1.4rem,6.2vw,1.7rem);line-height:1.12}
+  .intro p{order:3;margin:0;padding:12px 20px 0;font-size:.875rem;line-height:1.5}
+  .sheet{order:2}
+  .calc{display:flex;flex-direction:column}
+  .summary,.summary-inner,.ledger{display:contents}
+  .row.total{order:-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 20px 10px;padding:8px 14px;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:4px}
+  .row.total dt{font-size:.8125rem;font-weight:600;color:var(--ink-2);line-height:1.25}
+  .row.total dd{font-size:1.7rem;line-height:1.1;text-align:right}
+  .pane{padding:14px 20px}
+  .pane-head{margin-bottom:8px;min-height:0}
+  .field{margin-top:12px}
+  .fields{margin-top:10px;padding-top:0}
+  .summary-inner > *{margin-left:20px;margin-right:20px}
+  .summary-inner > .ledger{display:contents;margin:0}
+  .ledger > .row:not(.total){padding-left:20px;padding-right:20px}
+  .summary-inner > .pane-head{border-top:1px solid var(--rule);padding-top:14px;margin-bottom:6px}
+  .copyrow{margin-top:12px}
+  .fine{margin-top:10px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How much estimated tax do I need to pay by January 15? | YooLab", "url": "https://yoolabstudio.com/tools/freelance/safe-harbor/", "description": "Behind on quarterly taxes? Estimate your remaining 2026 safe harbor payment for January 15, 2027 — 90% of this year's tax or 100%/110% of last year's. Earlier underpayments may still result in penalties. Free, no sign-up.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
@@ -701,6 +737,7 @@ const PLANS = {
 </script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

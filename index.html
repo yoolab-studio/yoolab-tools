@@ -83,6 +83,18 @@
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="p:domain_verify" content="bab89fa73e29bca10925fb922bf5b871"/>
+<style>
+/* 2R 2026-12-28 first-screen repair (mobile): compact hero spacing so the title
+   and the primary CTA stay inside the first screen. Copy/structure unchanged. */
+@media (max-width:640px){
+  .hero{padding-block:1rem 1.5rem}
+  .hero .eyebrow{margin-bottom:.5rem}
+  .hero h1{font-size:clamp(1.75rem,8.2vw,2.25rem);line-height:1.1;margin-bottom:.65rem}
+  .hero .lead{font-size:.95rem;line-height:1.5;margin-bottom:.75rem}
+  .cta-row{gap:.5rem;margin-top:.75rem}
+  .trust-strip{margin-top:.75rem}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -412,6 +424,7 @@
   })();
   </script>
   <script src="cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

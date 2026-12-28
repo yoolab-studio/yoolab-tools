@@ -138,6 +138,32 @@ textarea { display: block; min-height: 9.5rem; line-height: 1.5; resize: vertica
   .reminder-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 64px; }
   .cta { grid-template-columns: minmax(0, 1fr) auto; padding: 32px; }
 }
+
+/* 2R 2026-12-28 first-screen repair: desktop intro trim; on mobile the Total
+   due row is hoisted above the form as a compact result strip and spacing is
+   compacted. Copy, canonical, JSON-LD and JS are unchanged. */
+@media (min-width:880px){
+  .intro{padding:12px 0 10px;max-width:56rem}
+  .intro p{font-size:1rem;line-height:1.5}
+  .pane{padding:22px 32px}
+  .pane-head{margin-bottom:14px}
+  .field{margin-bottom:14px}
+}
+@media (max-width:640px){
+  .intro{padding:8px 0 8px;max-width:none}
+  .intro h1{font-size:clamp(1.35rem,6vw,1.7rem);line-height:1.1;margin:0 0 4px}
+  .intro p{margin:0;font-size:.84rem;line-height:1.4}
+  .calc{display:flex;flex-direction:column}
+  .statement,.statement .ledger{display:contents}
+  .row.total{order:-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 16px 10px;padding:8px 14px;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--ink);border-radius:4px}
+  .row.total dt{font-size:.8125rem;font-weight:600;color:var(--ink-2);line-height:1.25}
+  .row.total dd{font-size:1.7rem;line-height:1.1;text-align:right}
+  .pane{padding:14px 16px}
+  .pane-head{min-height:0;margin-bottom:10px}
+  .field{margin-bottom:12px}
+  .statement > .pane-head,.statement > .span,.statement > .legend,.statement > .ledger > .row:not(.total){margin-left:20px;margin-right:20px}
+  .statement > .pane-head{padding-top:14px;border-top:1px solid var(--rule);margin-bottom:8px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab", "url": "https://yoolabstudio.com/tools/freelance/late-fee/", "description": "Client didn't pay on time? Find the due date from Net 7/15/30/60 terms, count days overdue, work out the late fee and total, and copy a polite reminder. Free, USD.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
@@ -668,6 +694,7 @@ const RELATED_TOOLS = [
 </script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

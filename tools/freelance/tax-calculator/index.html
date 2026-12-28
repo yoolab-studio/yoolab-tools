@@ -523,6 +523,30 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+
+/* 2R 2026-12-28 first-screen repair (mobile): compact wrap/hero and hoist the
+   take-home pay card above the input card so the key number is in the first
+   screen. Desktop is unchanged. Copy, canonical, JSON-LD and JS are unchanged. */
+@media (max-width:640px){
+  .wrap{padding:8px 14px 40px}
+  .wrap > header{margin-bottom:2px}
+  .hero{margin-bottom:8px}
+  .hero h1{font-size:clamp(1.26rem,5.2vw,1.5rem);line-height:1.15;margin-bottom:4px}
+  .hero p{font-size:.82rem;line-height:1.38}
+  .grid{display:flex;flex-direction:column;gap:8px}
+  main.grid > .card{padding:14px}
+  main.grid > section[aria-label="Calculation Results"]{display:contents}
+  .primary-metric{order:-1;margin:0;padding:9px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .primary-metric .m-label{width:100%;font-size:.68rem;letter-spacing:.03em}
+  .primary-metric .m-value{font-size:1.9rem;margin:0;line-height:1.15}
+  .primary-metric .m-sub{font-size:.76rem}
+  .card-title{margin-bottom:10px}
+  .field{margin-bottom:10px}
+  .label-row{margin-bottom:4px}
+  .input-footer{margin-top:8px;padding-top:8px}
+  .presets{margin-top:6px;gap:6px}
+  .preset-btn{padding:4px 8px;font-size:.72rem}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How Much Should Freelancers Set Aside for Taxes? Free Estimator | YooLab", "url": "https://yoolabstudio.com/tools/freelance/tax-calculator/", "description": "Not sure how much to set aside for taxes? Free US freelance estimator for net profit, quarterly estimated tax, monthly savings target, and real take-home pay.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
@@ -931,6 +955,7 @@
   </script>
   <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>
