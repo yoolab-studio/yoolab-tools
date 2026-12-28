@@ -76,6 +76,34 @@ select.input{appearance:auto;cursor:pointer}.field{font-size:14px}
 @media(max-width:900px){.invoice{gap:5px;grid-template-columns:16px minmax(144px,1.4fr) minmax(72px,1fr) 26px}}
 @media(max-width:370px){.invoice{gap:3px;grid-template-columns:15px minmax(140px,1.4fr) minmax(65px,1fr) 25px}.invoice input{padding:5px 2px}.headline span{font-size:12px}}
 @media print{#rows{max-height:none;overflow:visible}}
+/* 3R 2026-12-28 first-screen repair (T-122): desktop layout, copy, SEO and the
+   calculation JS are unchanged. At <=640px the overdue total band (#amount) is
+   hoisted above the form as a compact strip and the rest of the result card
+   (details, CSV, copy/save) stays below the form. */
+@media(max-width:640px){
+main.wrap{display:flex;flex-direction:column}
+main.wrap>*{order:6}
+main.wrap>.hero{order:1;margin:6px 2px 8px}
+.hero .label{font-size:10px;letter-spacing:.9px}
+.hero .label:before{width:18px;margin-right:7px}
+.hero h1{font-size:clamp(1.25rem,5.8vw,1.5rem);line-height:1.12;letter-spacing:-.5px;margin:3px 0 0;max-width:100%}
+.hero p{display:none}
+main.wrap>.layout{order:2;display:contents}
+#result{display:contents}
+#result>.dark{order:2;margin:0 0 8px;padding:8px 14px 9px;border-radius:14px}
+#result>.dark .row{gap:8px}
+#result>.dark h2{font-size:12px;font-weight:600}
+#result>.dark .badge{font-size:10px;padding:3px 8px}
+#result>.dark .figure{font-size:30px;line-height:1.05;letter-spacing:-.8px;margin:2px 0 1px}
+#result>.dark p{font-size:12px;line-height:1.35}
+#controls{order:3}
+#result>.pad{order:4;margin-top:8px;padding:15px;background:var(--cream);border:1px solid var(--edge);border-radius:15px;box-shadow:0 6px 22px #2F423806}
+main.wrap>#offer{order:7}
+main.wrap>.kitwrap{order:8}
+main.wrap>.next{order:9}
+main.wrap>.guide{order:10}
+main.wrap>.faq{order:11}
+}
 </style>
 </head>
 <body>
@@ -222,7 +250,7 @@ function download(name,content,type){
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
  say('Download requested. Check your downloads.');eventHook('tool_download');
 }
-function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
+function showResult(){ if(window.matchMedia('(max-width:760px)').matches){($('result').querySelector('.dark')||$('result')).scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
 function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
 const notify=()=>eventHook('tool_calculate');
 
