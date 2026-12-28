@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Manual live HTTP smoke test for the yoolabstudio.com site.
+
+Fetches the live sitemap, appends the QA flag (?qa=1) to every URL and checks
+that each page answers HTTP 200. It is deliberately NOT part of the PR gate
+(.github/workflows/qa-gate.yml stays static and network-free); it runs only
+from the manual "Live smoke" workflow (.github/workflows/live-smoke.yml) or by
+hand:
+
+    python3 scripts/live_smoke.py
+
+Transient failures (HTTP 5xx, or a network error/timeout) are retried once.
+An HTTP 4xx, or a second failure, is a FAIL: the script prints the failures
+and exits 1. Python 3 standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+
+DEFAULT_BASE_URL = "https://yoolabstudio.com"
+USER_AGENT = "YooLab-live-smoke/1.0 (+https://yoolabstudio.com)"
+MAX_ATTEMPTS = 2  # first try + one retry
+BODY_LIMIT = 1 << 20  # 1 MiB is plenty for the sitemap and a 200 page
+
+
+def qa_url(url: str) -> str:
+    """Append ?qa=1 (or &qa=1 when the URL already has a query) to a URL."""
+    return f"{url}{'&' if '?' in url else '?'}qa=1"
+
+
+def parse_sitemap(xml_text: str) -> list[str]:
+    """Return every <loc> URL in a sitemap XML document (namespace-agnostic)."""
+    root = ET.fromstring(xml_text)
+    urls: list[str] = []
+    for element in root.iter():
+        if element.tag.rsplit("}", 1)[-1] == "loc" and element.text and element.text.strip():
+            urls.append(element.text.strip())
+    return urls
+
+
+def fetch_once(url: str, timeout: float) -> tuple[int | None, bytes, str]:
+    """One GET. Returns (status, body, error); status is None on transport error."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read(BODY_LIMIT)
+            return response.status, body, ""
+    except urllib.error.HTTPError as exc:
+        return exc.code, b"", f"HTTP {exc.code} {exc.reason}"
+    except Exception as exc:  # URLError, timeout, connection reset, ...
+        return None, b"", f"{type(exc).__name__}: {exc}"
+
+
+def fetch_with_retry(url: str, timeout: float, retry_delay: float, fetch=fetch_once) -> dict:
+    """GET a URL and retry once on a transient failure (5xx or network error).
+
+    A 4xx is final and is not retried.
+    """
+    attempts = 0
+    history: list[str] = []
+    while True:
+        attempts += 1
+        status, body, error = fetch(url, timeout)
+        history.append(str(status) if status is not None else error)
+        if status == 200:
+            return {
+                "url": url, "ok": True, "status": status, "body": body,
+                "attempts": attempts, "history": history,
+            }
+        transient = status is None or 500 <= status <= 599
+        if not transient or attempts >= MAX_ATTEMPTS:
+            return {
+                "url": url, "ok": False, "status": status, "body": body,
+                "attempts": attempts, "history": history,
+            }
+        if retry_delay:
+            time.sleep(retry_delay)
+
+
+def run_smoke(urls: list[str], timeout: float, retry_delay: float, fetch=fetch_once) -> list[dict]:
+    """Smoke every URL with ?qa=1 attached; return one result dict per URL."""
+    results: list[dict] = []
+    for url in urls:
+        result = fetch_with_retry(qa_url(url), timeout, retry_delay, fetch=fetch)
+        result.pop("body", None)
+        results.append(result)
+    return results
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Live ?qa=1 HTTP 200 smoke for yoolabstudio.com.")
+    ap.add_argument("--base-url", default=DEFAULT_BASE_URL, help=f"Site base URL (default: {DEFAULT_BASE_URL})")
+    ap.add_argument("--sitemap", default=None, help="Sitemap URL (default: <base-url>/sitemap.xml)")
+    ap.add_argument("--timeout", type=float, default=20.0, help="Per-request timeout in seconds (default: 20)")
+    ap.add_argument("--retry-delay", type=float, default=3.0, help="Seconds to wait before the single retry (default: 3)")
+    args = ap.parse_args(argv)
+
+    sitemap_url = args.sitemap or args.base_url.rstrip("/") + "/sitemap.xml"
+    print(f"live smoke: sitemap {sitemap_url}")
+
+    sitemap_result = fetch_with_retry(sitemap_url, args.timeout, args.retry_delay)
+    if not sitemap_result["ok"]:
+        print(f"  FAIL sitemap: {sitemap_url} -> {sitemap_result['history']}")
+        print("RESULT: FAIL — could not load the live sitemap")
+        return 1
+
+    try:
+        urls = parse_sitemap(sitemap_result["body"].decode("utf-8", "replace"))
+    except ET.ParseError as exc:
+        print(f"  FAIL sitemap XML parse error: {exc}")
+        print("RESULT: FAIL — live sitemap is not valid XML")
+        return 1
+    if not urls:
+        print("  FAIL sitemap has no <loc> URLs")
+        print("RESULT: FAIL — live sitemap is empty")
+        return 1
+
+    retry_note = f" (retried: {' -> '.join(sitemap_result['history'])})" if sitemap_result["attempts"] > 1 else ""
+    print(f"  sitemap OK: {len(urls)} URLs{retry_note}")
+
+    results = run_smoke(urls, args.timeout, args.retry_delay)
+    for res in results:
+        retry_note = f" (retried: {' -> '.join(res['history'])})" if res["attempts"] > 1 else ""
+        status = res["status"] if res["status"] is not None else res["history"][-1]
+        print(f"  {'PASS' if res['ok'] else 'FAIL'} {res['url']} -> {status}{retry_note}")
+
+    failed = [r for r in results if not r["ok"]]
+    retried = [r for r in results if r["attempts"] > 1]
+    print()
+    print(
+        f"checked {len(results)} URLs: {len(results) - len(failed)} PASS, "
+        f"{len(failed)} FAIL (retried once: {len(retried)})"
+    )
+    if failed:
+        print("RESULT: FAIL")
+        for res in failed:
+            print(f"  - {res['url']} history={res['history']}")
+        return 1
+    print("RESULT: PASS — every sitemap URL answered HTTP 200 with ?qa=1")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
