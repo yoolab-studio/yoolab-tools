@@ -51,6 +51,14 @@
 .tf-template .tf-price s{font-weight:400;color:var(--ink-600)}
 .tf-template__cta{display:inline-block;font-weight:600}
 .tf-kit{margin-top:var(--space-8)}
+.kit-reminder .tf-bridge{margin:1rem 0 0;font-size:.9375rem;color:var(--ink-900);max-width:64ch}
+.kit-reminder .tf-bridge a{font-weight:600}
+.tf-invoicing{margin:var(--space-6) 0 var(--space-8);padding:var(--space-5);background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md)}
+.tf-invoicing h2{margin:0 0 var(--space-2);font-size:1.35rem;line-height:1.25}
+.tf-invoicing p{margin:0 0 var(--space-3);font-size:.94rem;color:var(--ink-600);max-width:64ch}
+.tf-invoicing ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem}
+.tf-invoicing li{margin:0}
+.tf-invoicing a{font-weight:600}
 @media (max-width:390px){.kit-reminder{margin-top:2rem}}
 </style>
 <script type="application/ld+json">
@@ -115,6 +123,20 @@
       <p class="eyebrow">Freelance, tax &amp; invoicing</p>
       <h1 id="th-title">Freelance, tax &amp; invoicing tools</h1>
       <p class="lead">Fourteen free browser tools for freelance work — send invoices and late fees, set an hourly rate, estimate quarterly tax and safe harbor payments, check 1099-NEC and 1099-K forms, mileage, health insurance and revisions. Free, no sign-up, nothing uploaded.</p>
+    </section>
+
+    <section class="container" id="invoicing" aria-labelledby="invoicing-title">
+      <div class="tf-invoicing">
+        <p class="eyebrow">Invoicing</p>
+        <h2 id="invoicing-title">Invoicing: get paid on time</h2>
+        <p>See what is still due on a partial payment, add late-fee terms, spot invoices 30, 60 or 90 days overdue, and price extra revisions.</p>
+        <ul>
+          <li><a href="/tools/freelance/get-paid/">Partial payment &amp; invoice reminder →</a></li>
+          <li><a href="/tools/freelance/late-fee/">Late fee &amp; due date calculator →</a></li>
+          <li><a href="/tools/freelance/invoice-aging/">Invoice aging report (30/60/90 days) →</a></li>
+          <li><a href="/tools/freelance/revision-fee/">Revision fee calculator →</a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="container" aria-labelledby="th-list-title">
@@ -206,17 +228,10 @@
         </a>
       </div>
 
-      <section class="tf-template" aria-labelledby="tf-template-title">
-        <h2 id="tf-template-title">The tracker that goes with these tools</h2>
-        <p>Record income, expenses and tax set-asides as you go — the same numbers your Schedule C and quarterly estimates are built from.</p>
-        <p class="tf-price">Freelance Income, Expense &amp; Tax Set-Aside Tracker — <s>$12</s> $6.99 with code FIRST10 for the first 10 buyers</p>
-        <a class="tf-template__cta" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=freelance_hub_tracker&amp;utm_content=hub_featured" rel="noopener" target="_blank" data-cta-tool="freelance-hub" data-cta-placement="hub_featured" data-cta-campaign="freelance_hub_tracker">See the tracker on Gumroad →</a>
-      </section>
-
       <section class="kit-reminder tf-kit" data-tool="freelance-hub" aria-labelledby="kit-title-freelance-hub">
         <p class="kit-eyebrow">Deadline reminders</p>
         <h2 id="kit-title-freelance-hub">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
-        <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
+        <p>One short email before each major freelancer tax deadline, nothing more. No weekly newsletter.</p>
         <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
           <label for="kit-email-freelance-hub">Email address</label>
           <div class="kit-form__row">
@@ -227,6 +242,14 @@
           <input type="hidden" name="fields[src]" id="kit-src-freelance-hub" value="freelance_hub">
         </form>
         <p class="kit-microcopy">Optional. Kit stores your email and referral tags. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+        <p class="tf-bridge">Want the full tracker too? The first 10 buyers get it for $6.99 (reg. $12) with code FIRST10 — <a href="#tracker">see the tracker below →</a></p>
+      </section>
+
+      <section class="tf-template" id="tracker" aria-labelledby="tf-template-title">
+        <h2 id="tf-template-title">The tracker that goes with these tools</h2>
+        <p>Record income, expenses and tax set-asides as you go — the same numbers your Schedule C and quarterly estimates are built from.</p>
+        <p class="tf-price">Freelance Income, Expense &amp; Tax Set-Aside Tracker — <s>$12</s> $6.99 with code FIRST10 for the first 10 buyers</p>
+        <a class="tf-template__cta" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=freelance_hub_tracker&amp;utm_content=hub_featured" rel="noopener" target="_blank" data-cta-tool="freelance-hub" data-cta-placement="hub_featured" data-cta-campaign="freelance_hub_tracker">See the tracker on Gumroad →</a>
       </section>
 
       <p class="th-note">See <a href="/tools/">all free tools</a> from YooLab Studio. Estimates only — not tax, legal or financial advice.</p>
@@ -244,27 +267,9 @@
           <h3>Free tools</h3>
           <ul>
             <li><a href="/tools/">All free tools</a></li>
-            <li><a href="/tools/freelance/">Freelance money tools</a></li>
-            <li><a href="/tools/meals/">Grocery &amp; meal tools</a></li>
-            <li><a href="/tools/freelance/get-paid/">Partial payment &amp; invoice reminder</a></li>
-            <li><a href="/tools/freelance/late-fee/">Late fee &amp; due date calculator</a></li>
-            <li><a href="/tools/freelance/tax-calculator/">Tax &amp; take-home calculator</a></li>
-            <li><a href="/tools/freelance/hourly-rate/">Hourly rate &amp; quote calculator</a></li>
-            <li><a href="/tools/freelance/1099-checker/">1099-NEC checker</a></li>
-            <li><a href="/tools/freelance/1099-nec-2000/">1099-NEC threshold 2026 ($600 → $2,000)</a></li>
-            <li><a href="/tools/freelance/aca-cliff-63840/">ACA subsidy cliff 2027 ($63,840)</a></li>
-            <li><a href="/tools/freelance/se-health-deduction/">Self-employed health insurance deduction (Form 7206)</a></li>
-            <li><a href="/tools/freelance/underpayment-penalty/">Estimated tax underpayment penalty calculator (2026)</a></li>
-            <li><a href="/tools/freelance/invoice-aging/">Invoice aging report (30, 60, 90 days overdue)</a></li>
-            <li><a href="/tools/freelance/safe-harbor/">Safe harbor estimated tax calculator</a></li>
-            <li><a href="/tools/freelance/1099-k-reconciler/">1099-K vs bank deposits reconciler</a></li>
-            <li><a href="/tools/freelance/mileage-deduction/">2026 mileage deduction calculator</a></li>
-            <li><a href="/tools/freelance/revision-fee/">Revision fee calculator</a></li>
-            <li><a href="/tools/meals/takeout-savings/">Takeout vs. cooking calculator</a></li>
-            <li><a href="/tools/meals/no-cook-planner/">No-cook dinner planner</a></li>
-            <li><a href="/tools/meals/unit-price/">Unit price calculator</a></li>
-            <li><a href="/tools/meals/food-waste-cost/">Food waste cost log</a></li>
-            <li><a href="/tools/meals/grocery-cart/">Grocery cart calculator</a></li>
+            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/freelance/#invoicing">Invoicing</a></li>
+            <li><a href="/tools/meals/">Meals</a></li>
           </ul>
         </div>
         <div>

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "source": "Home page featured tools (top 8) — the home grid reads this file, so cards can be swapped here without editing HTML.",
+  "how_to_edit": "Edit items below (max 8, same object shape). index.html re-renders #tools-grid and the See-all button from this file on load; the static cards in index.html mirror this file for no-JS visitors and crawlers, so update both when swapping. Keep href as an absolute path ending in a slash.",
+  "counts": {
+    "total_tools": 19,
+    "freelance_tools": 14,
+    "meals_tools": 5
+  },
+  "ranking_note": "GoatCounter public dashboard, 2026-12-21 to 2026-12-28 (all 111 visits, top 10 paths shown by GoatCounter public view): / 43, /1099-checker 6, /tools/1099-nec-2000 5, /yoolab-tools/hourly-rate 5, /tools/underpayment-penalty 4, /contact 4, /revision-fee 4, /get-paid 4, /tax-calculator 3, /late-fee 3. Ranking = GoatCounter tool demand first, then flagship deadline/coverage picks. Runners-up (swap in via items if MUSE2 review recommends): revision-fee (4), late-fee (3), aca-cliff-63840, se-health-deduction, takeout-savings.",
+  "see_all": {
+    "label": "See all 19 tools →",
+    "href": "/tools/"
+  },
+  "items": [
+    {
+      "id": "1099-checker",
+      "href": "/tools/freelance/1099-checker/",
+      "num": "01",
+      "chip": "Tax · 1099-NEC",
+      "title": "1099-NEC checker",
+      "description": "See who must send a 1099-NEC at the $2,000 threshold.",
+      "cta": "Open the checker →",
+      "reason": "GoatCounter 6 views on /1099-checker — the most-viewed tool path in the window; 1099 filing season."
+    },
+    {
+      "id": "1099-nec-2000",
+      "href": "/tools/freelance/1099-nec-2000/",
+      "num": "02",
+      "chip": "New · 1099-NEC 2026",
+      "title": "1099-NEC threshold 2026: $600 → $2,000",
+      "description": "What changed for 2026 and the $2,000 threshold.",
+      "cta": "Open the guide →",
+      "reason": "GoatCounter 5 views on /tools/1099-nec-2000 — tied 2nd among tool paths; the 2026 $2,000 threshold is the season's headline."
+    },
+    {
+      "id": "hourly-rate",
+      "href": "/tools/freelance/hourly-rate/",
+      "num": "03",
+      "chip": "Rate & quote",
+      "title": "Hourly rate & quote calculator",
+      "description": "Find the hourly rate that covers costs and tax.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 5 views on /yoolab-tools/hourly-rate — tied 2nd among tool paths; evergreen core calculator."
+    },
+    {
+      "id": "underpayment-penalty",
+      "href": "/tools/freelance/underpayment-penalty/",
+      "num": "04",
+      "chip": "New · Jan 15 penalty",
+      "title": "Estimated tax underpayment penalty calculator (2026)",
+      "description": "What a late 2026 payment costs — and Jan 15 catch-up.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 4 views on /tools/underpayment-penalty; Q4 2026 estimated tax is due January 15, 2027."
+    },
+    {
+      "id": "get-paid",
+      "href": "/tools/freelance/get-paid/",
+      "num": "05",
+      "chip": "Invoicing",
+      "title": "Partial payment & invoice reminder",
+      "description": "Balance still due, plus a polite follow-up email.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 4 views on /get-paid; partial-payment follow-up is a core invoicing job."
+    },
+    {
+      "id": "tax-calculator",
+      "href": "/tools/freelance/tax-calculator/",
+      "num": "06",
+      "chip": "Tax set-aside",
+      "title": "Tax & take-home calculator",
+      "description": "Net profit, quarterly tax and monthly set-aside.",
+      "cta": "Open the calculator →",
+      "reason": "GoatCounter 3 views on /tax-calculator; core tax set-aside calculator for the flagship lineup."
+    },
+    {
+      "id": "safe-harbor",
+      "href": "/tools/freelance/safe-harbor/",
+      "num": "07",
+      "chip": "Jan 15 deadline",
+      "title": "Safe harbor estimated tax calculator",
+      "description": "Remaining 2026 safe harbor payment for Jan 15, 2027.",
+      "cta": "Open the calculator →",
+      "reason": "Flagship deadline pick: the Q4 2026 safe harbor payment is due January 15, 2027 (18 days out)."
+    },
+    {
+      "id": "grocery-cart",
+      "href": "/tools/meals/grocery-cart/",
+      "num": "08",
+      "chip": "Meals & groceries",
+      "title": "Grocery cart calculator: stay under your budget",
+      "description": "Running total and budget left before checkout.",
+      "cta": "Open the calculator →",
+      "reason": "Meals representative pick: newest meals tool (grocery budget) so the home grid covers meals alongside tax and invoicing."
+    }
+  ]
+}
