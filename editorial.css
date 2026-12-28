@@ -122,3 +122,21 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 /* nav CTA contrast: keep white label on sage button (overrides .nav a) */
 .nav a.btn--primary{color:#fff;text-decoration:none}
 .nav a.btn--primary:hover{background:var(--sage-600);text-decoration:none}
+
+/* Mobile header (<=899px): one compact row (56px, single line). The nav and the
+   Deadline reminders CTA move into a dropdown menu opened by the hamburger
+   button (header-menu.js adds the button and the .menu-ready class). Without
+   JS the previous wrapped nav stays visible. Same rule as header.css. */
+.site-header .menu-btn{display:none}
+@media (max-width:899px){
+  .site-header .container{height:56px;flex-wrap:nowrap;gap:.75rem;padding:0;align-items:center}
+  .site-header .wordmark img{width:118px}
+  .site-header .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-900);cursor:pointer}
+  .site-header .menu-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .site-header .menu-btn svg{display:block;width:22px;height:22px}
+  .site-header.menu-ready .nav{display:none}
+  .site-header.menu-ready.menu-open .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;width:auto;height:auto;max-height:calc(100vh - 56px);overflow-y:auto;white-space:normal;padding:.15rem 1.25rem 1rem;margin:0;background:var(--ivory-50);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(31,29,26,.14);z-index:60}
+  .site-header.menu-ready.menu-open .nav a{display:flex;align-items:center;width:100%;min-height:44px;padding:.55rem .25rem;font-size:1rem;line-height:1.25;border-bottom:1px solid #EFEAE2;border-radius:0}
+  .site-header.menu-ready.menu-open .nav a:last-child{border-bottom:0}
+  .site-header.menu-ready.menu-open .nav a.btn{flex:none;width:100%;margin-top:.65rem;min-height:44px;padding:.7rem 1rem;font-size:.9375rem;border:1px solid transparent;border-radius:999px;justify-content:center}
+}
