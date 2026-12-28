@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How Much of a Shared Bill Is for Business? Expense Split Calculator | YooLab Studio</title>
+<meta name="description" content="Split a recurring bill into business and personal amounts. Enter a monthly cost, the number of months paid and your work-use percentage to get a bookkeeping estimate.">
+<meta name="robots" content="index,follow">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Much of a Shared Bill Is for Business? Expense Split Calculator">
+<meta property="og:description" content="Split a recurring bill into business and personal amounts. Enter a monthly cost, the number of months paid and your work-use percentage to get a bookkeeping estimate.">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Twelve monthly bills of $80 split into $576 for work and $384 for personal use.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Much of a Shared Bill Is for Business? Expense Split Calculator">
+<meta name="twitter:description" content="Split a recurring bill into business and personal amounts. Enter a monthly cost, the number of months paid and your work-use percentage to get a bookkeeping estimate.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="canonical" href="https://yoolabstudio.com/tools/freelance/business-split/">
+<meta property="og:url" content="https://yoolabstudio.com/tools/freelance/business-split/">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Business and Personal Expense Split Calculator","url":"https://yoolabstudio.com/tools/freelance/business-split/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Split a recurring bill into business and personal amounts. Enter a monthly cost, the number of months paid and your work-use percentage to get a bookkeeping estimate.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the business share automatically deductible?","acceptedAnswer":{"@type":"Answer","text":"No. This is a recordkeeping estimate. The nature of the cost and applicable tax rules matter. Consult a qualified professional for your situation."}},{"@type":"Question","name":"Where does the work percentage come from?","acceptedAnswer":{"@type":"Answer","text":"Use your own records, such as time logs or storage usage. The 60% example is fictional and is not a recommended percentage."}},{"@type":"Question","name":"What if the amount or usage changes?","acceptedAnswer":{"@type":"Answer","text":"Run a separate calculation for each period with consistent costs and usage. For a one-time cost, choose one month."}},{"@type":"Question","name":"How does rounding work?","acceptedAnswer":{"@type":"Answer","text":"The work share is rounded once on the period total, with half cents rounded up. The personal share gets the remainder, so the two amounts always add up."}},{"@type":"Question","name":"Is the bill saved online?","acceptedAnswer":{"@type":"Answer","text":"No. Save locally keeps one split on this device. Delete saved removes it. The optional email form sends your email and referral tags only."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Business and personal expense split calculator","item":"https://yoolabstudio.com/tools/freelance/business-split/"}]}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/footer.css">
+<style>
+:root{--paper:#FAF8F5;--pine:#2F4238;--rust:#B85D3E;--ink:#21372c;--leaf:#436c56;--muted:#59695e;--edge:#dedfd5;--pale:#edf2e9;--cream:#fffefa;--peach:#f5e6dc;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}h1,h2,h3,p,ul,dl,dd,fieldset{margin:0}h1,h2,h3{line-height:1.13}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=checkbox],input[type=radio],input[type=range]{cursor:pointer}button{border:0;border-radius:10px;background:transparent;font-weight:650;padding:0;transition:background .16s}a{color:inherit;text-underline-offset:.16em}button:disabled{opacity:.48;cursor:default}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #c17144;outline-offset:3px}a:hover{color:#894127}.wrap{width:min(1090px,92%);margin-inline:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.icon{width:18px;height:18px;flex-shrink:0}.inline{display:inline-flex;align-items:center;gap:8px}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:34px 0 27px}.label{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d}.label:before{content:"";display:inline-block;vertical-align:middle;height:2px;width:28px;background:var(--rust);margin-right:11px}.hero h1{font:normal clamp(34px,4.1vw,54px)/1.09 var(--serif);letter-spacing:-1.95px;margin:10px 0 12px;max-width:835px}.hero p{font-size:17px;max-width:710px;color:var(--muted)}.art{width:173px;height:136px;flex-shrink:0;margin-right:16px}
+.layout{display:grid;grid-template-columns: .91fr 1.09fr;gap:23px;align-items:start}.layout>*{min-width:0}.card{background:var(--cream);border:1px solid var(--edge);border-radius:20px;box-shadow:0 6px 22px #2F423806;overflow:hidden}.pad{padding:25px}.kicker{font-size:19px;letter-spacing:-.45px;font-weight:650}.textbtn{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 3px;color:#84412b;min-height:36px}.textbtn:hover{background:var(--peach)}.rule{border:0;border-top:1px solid var(--edge);margin:19px 0}.help{display:block;color:var(--muted);font-size:13px;line-height:1.48;margin-top:5px}fieldset{min-width:0;border:0;padding:0}legend,.field{font-weight:650;font-size:15px;padding:0}.pills{display:flex;gap:7px;margin-top:10px}.pills>*{flex:1;min-width:0;position:relative}.pills span,.pills button{display:grid;place-items:center;background:#fff;border:1px solid #ced3ca;min-height:44px;text-align:center;color:var(--pine);font-size:14px;font-weight:600;padding:6px 3px;cursor:pointer;border-radius:10px}.pills input{position:absolute;opacity:0}.pills input:checked+span,.pills button[aria-pressed=true]{background:var(--pale);border:1px solid var(--leaf);box-shadow:inset 0 0 0 .5px var(--leaf)}.pills input:focus-visible+span{outline:3px solid #c17144;outline-offset:2px}.pills button:hover,.pills span:hover{border-color:var(--leaf)}
+.dark{background:var(--pine);color:#fffdf5;padding:25px 26px;position:relative}.dark h2{font-size:15px;font-weight:550;color:#e2ebdc}.figure{font:normal clamp(38px,4vw,52px)/1.13 var(--serif);letter-spacing:-1.7px;overflow-wrap:anywhere;display:block;margin:8px 0}.dark p{font-size:14px;color:#e2ebdc}.badge{border-radius:20px;background:#ffffff12;border:1px solid #ffffff36;color:#ffead6;font-weight:600;font-size:12px;padding:5px 11px;white-space:nowrap}.actions{display:flex;gap:10px;margin-top:19px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;background:#fff;border:1px solid #c5cec3;min-height:47px;padding:11px 16px}.btn:hover:not(:disabled){background:var(--pale)}.actions .btn:first-child{flex:1}.btn.main{color:#fff;background:var(--pine);border-color:var(--pine)}.btn.main:hover:not(:disabled){background:#1b3529}.status:empty{display:none}.status{color:#3c5f4d;font-size:14px;margin-top:11px}.manual{display:block;width:100%;min-height:116px;font:15px/1.45 Arial;padding:8px;border:1px solid var(--edge);border-radius:6px;margin-top:10px}
+.faq{margin:24px 0}.faq details{border-bottom:1px solid var(--edge);padding:0 2px}.faq summary{font-weight:600;min-height:54px;display:flex;gap:1em;align-items:center;justify-content:space-between}.faq summary:after{content:'+';font-size:22px;font-weight:400;color:var(--rust)}.faq details[open] summary:after{content:'−'}.faq summary::-webkit-details-marker{display:none}.faq p{max-width:890px;color:var(--muted);font-size:15px;margin:0 0 15px}
+.signup{background:#eaf0e7;border:1px solid #dce4d7;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:25px;border-radius:18px;padding:26px 28px;margin-top:23px}.signup h2{font:normal 27px/1.1 var(--serif);letter-spacing:-.6px;margin:0 0 8px}.signup p{font-size:14px;color:#485f50}.kitrow{display:flex;gap:8px}.kitrow input{width:100%;min-width:0;background:var(--cream);border:1px solid #bac6b8;border-radius:10px;padding:10px 12px}.kitrow button{flex-shrink:0}.signup .help{font-size:12px}.signup label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.err{padding:12px 13px;border-radius:10px;background:#fff0e9;color:#852e19;font-size:14px;margin-top:13px}.jump{display:none}
+@media(max-width:920px){.art{width:130px;margin-right:0}.layout{grid-template-columns:1fr 1.12fr;gap:14px}.pad,.dark{padding:19px}.signup{grid-template-columns:1fr;gap:12px;padding:21px}.btn{padding-inline:12px}.hero p{font-size:16px}.hero h1{letter-spacing:-1.3px}}
+@media(max-width:760px){.wrap{width:min(94%,560px)}.layout{grid-template-columns:minmax(0,1fr);gap:16px}.hero{margin:23px 2px 19px;display:block}.hero h1{max-width:95%}.art{display:none}.jump{display:flex;width:100%;margin-top:17px}.card,.signup{border-radius:15px}label{font-size:10px;letter-spacing:1.25px}.btn{font-size:14px}.actions .btn{flex:auto}.faq{margin:16px 0}.faq summary{font-size:15px;padding:11px 0}.kitrow{flex-wrap:wrap}.kitrow input{flex:1 0 160px;height:46px}.kitrow button{flex-grow:1}.signup{padding:18px}.signup h2{font-size:25px}.textbtn{font-size:13px}}
+@media(max-width:374px){.pad,.dark{padding:15px}.badge{font-size:11px;padding:4px 8px}.pills span,.pills button{font-size:12px}.actions .btn{width:100%}.hero h1{font-size:31px}.kicker{font-size:17px}.figure{font-size:35px}.dark h2{font-size:14px}.hero p{font-size:15px}}
+@media print{.signup,.actions,.jump,.textbtn,.art,.faq,.status,.manual{display:none}.wrap{width:100%}.dark,.dark h2,.dark p,.badge{color:var(--ink);background:#fff}.layout{display:block}.card{break-inside:avoid;box-shadow:none}.hero{margin:15px 0}.hero h1{font-size:32px}}
+ 
+.layout{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}.hero{margin:25px 0}.hero h1{max-width:830px}.hero p{max-width:720px}.hero .art{width:185px;height:auto;margin-right:10px}.label{letter-spacing:1.5px}.card{box-shadow:0 5px 18px #384c3806}.guide{margin-top:24px;display:grid;gap:25px;grid-template-columns:1fr 1.35fr;padding:24px 0 0;border-top:1px solid var(--edge)}.guide h2,.faq>h2{font:normal 25px/1.15 var(--serif);letter-spacing:-.3px}.guide ol{padding-left:21px;margin:12px 0;font-size:15px}.guide li{padding:2px 0 3px 5px}.guide li::marker{color:#92442c;font-weight:700}.examples{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.example{color:#233d2d;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;border:1px solid var(--edge);border-radius:14px;padding:14px;background:var(--cream);min-width:0}.example:hover{background:#f2efe7}.example small{font-size:13px;font-weight:400;line-height:1.4;color:var(--muted)}.example i{font-style:normal;color:#914027;font-size:13px;font-weight:bold}.faq{margin:19px 0}.faq h2{margin-bottom:9px}.sale{border-radius:18px;background:#f2e6da;padding:23px 26px;gap:18px;margin-top:22px;display:flex;align-items:center;justify-content:space-between}.sale h2{font:normal 25px/1.18 var(--serif)}.sale p{color:#514f41;font-size:14px;margin-top:5px}.sale a{text-decoration:none;flex-shrink:0}.kitwrap{border:1px solid var(--edge);border-radius:15px;background:#fffcf7;margin:25px 0 10px}.kitwrap summary{padding:14px 20px;font-size:15px;font-weight:650}.signup{margin:0;border-top-left-radius:0;border-top-right-radius:0}.run{margin-top:19px;width:100%}.hint{font-size:13px;color:var(--muted);margin-top:13px}.field{display:block;margin:13px 0 5px}.sub{margin-top:4px;font-size:14px;color:var(--muted)}.dark .figure{font-size:clamp(36px,4.3vw,49px);font-variant-numeric:lining-nums}.fine{font-size:13px;color:var(--muted);margin-top:12px}.actions .btn{flex:1;padding:11px}.actions .btn:first-child{flex:1.25}.sidenote{font-size:13px;color:#654531;margin-top:15px;padding:12px 15px;background:#f7ede5;border-radius:10px}.muted{color:var(--muted)}.secondary{font:600 14px/1.25 Arial;display:flex;align-items:center;gap:7px}.secondary input{height:18px;width:18px;accent-color:var(--pine);margin:0}.result:focus{outline:0}.result{scroll-margin-top:16px}.error{margin-top:12px;font-size:14px;color:#933513}.error:empty{display:none}.pills button{padding:5px 7px}.actionnote{font-size:12px;color:#5c6b60;margin-top:9px;text-align:center}
+@media(max-width:900px){.guide{gap:15px;grid-template-columns:1fr 1.35fr}.hero .art{width:155px}.examples{gap:7px}.example{padding:12px}.sale{padding:17px}.actions .btn{min-width:130px}}
+@media(max-width:760px){.layout,.guide{grid-template-columns:minmax(0,1fr)}.hero{margin:22px 2px}.hero h1{max-width:100%}.guide{margin-top:20px}.guide ol{margin-bottom:4px}.sale{display:block}.sale .btn{margin-top:14px}.signup{margin:0}.kitwrap summary{padding:14px 15px}.faq{margin-top:25px}.example{font-size:14px}.hero .label{font-size:10px}.dark .figure{font-size:38px}}
+@media(max-width:365px){.examples{grid-template-columns:1fr}.hero .label{letter-spacing:.8px}.actions{gap:6px}.actions .btn{padding:10px 5px;min-width:110px}.sale .btn{width:100%}}
+@media print{.kitwrap,.guide,.sale,.signup,.run,.hint,.actionnote{display:none}.card{break-inside:auto}.layout{display:block}.dark h2,.dark p,.dark .badge{color:var(--pine)}}
+
+.input{height:46px;border:1px solid #c9d1c6;background:#fff;border-radius:10px;color:#21372c;min-width:0;width:100%;padding:9px 11px;font-size:16px;line-height:1.25;font-variant-numeric:tabular-nums}
+select.input{appearance:auto;cursor:pointer}.field{font-size:14px}
+.input[aria-invalid=true]{border-color:#a84c30;box-shadow:0 0 0 1px #a84c30}
+.half{display:grid;gap:13px;grid-template-columns:repeat(2,minmax(0,1fr))}.half label,.half>*{min-width:0}
+.slim{background:#edf2e9;color:var(--ink);padding:6px 10px;border-radius:8px;font-weight:650;font-size:13px;min-height:37px}
+.slim:hover{background:#d8e6d5}.dark .figure{font-size:clamp(32px,4vw,48px);line-height:1.14}
+.dbar{height:11px;border-radius:10px;overflow:hidden;background:#eeefe8;margin:7px 0 16px}.dbar>div{background:#51735c;height:100%;border-radius:10px}
+.row{gap:10px;flex-wrap:wrap}.line{font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.storage{font-size:13px;margin-top:11px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:var(--muted)}
+.storage button{font-size:13px;padding:0;min-height:32px}.storage small{font-size:13px}.storage .textbtn:disabled{display:none}
+.next{border-top:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 5px;padding:18px 0 0;flex-wrap:wrap;font-size:15px}
+.next a{color:#85432d;text-underline-offset:3px}.chip{font-size:12px;font-weight:650;color:#74402b;background:var(--peach);padding:5px 10px;border-radius:20px}
+.example{min-height:128px}.guide a{color:var(--pine)}.sidenote{font-size:14px}.sale .btn{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:390px){.half{gap:9px}.input{padding:9px 6px}.pad,.dark{padding:15px}.btn{min-width:0}.hero h1{font-size:32px}.kicker{font-size:17px}.line{font-size:14px}.sale a{font-size:14px;flex-shrink:1}}
+@media print{.sale,.storage,.next,.kitwrap,.guide,.actions,.noPrint{display:none}}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:9px 0;font-size:15px;font-variant-numeric:tabular-nums;flex-wrap:wrap}.stat strong{font-weight:650}.stat:first-child{margin-top:0}.actions .btn{min-width:105px}.kitwrap{margin-top:12px}.signup{border-radius:14px}.dirty .figure,.dirty #details{opacity:.55}.hero i{color:#a44a2d}.line small{color:#536858}.signup input{max-width:100%}.actions .btn:disabled{opacity:.55}.example{display:flex;flex-direction:column;gap:5px;justify-content:space-between}.example small{font-size:14px;color:var(--muted)}@media(max-width:460px){.stat{font-size:14px;gap:5px}.actions .btn{padding-inline:8px}} 
+.wrap{width:min(1050px,92%)}.hero{margin:21px 0 19px}.hero h1{margin:6px 0 8px;font-size:clamp(33px,3.9vw,49px);max-width:100%}.hero i{color:#A24E33}.hero p{font-size:16px;max-width:100%}.layout{gap:16px;align-items:stretch}.layout .card{padding:20px 23px}.layout .dark{background:var(--pine)}.label{font-size:10.5px}.half{gap:14px}.field{margin:12px 0 5px}.input{font-size:17px}.head h2{font-size:17px}.head .textbtn{padding:2px 0;min-height:24px}.run{margin-top:14px;min-height:45px}.dark h2{font-size:15px}.dark .figure{font-size:clamp(30px,3.65vw,46px);margin:6px 0 1px}.dark .badge{padding:4px 10px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.compare div{display:grid;gap:4px;border-top:1px solid #ffffff40;padding-top:11px}.compare span{font-size:13px;color:#dae3d9}.compare b{font-size:clamp(17px,2.0vw,24px);color:#fff;font-weight:580;font-variant-numeric:tabular-nums;letter-spacing:-.35px;overflow-wrap:anywhere}.compare div+div b{color:#ffbd95}.result{display:flex;flex-direction:column}.result .actions{margin-top:auto;gap:6px;padding-top:15px}.actions .btn{font-size:14px;padding:6px 10px;min-height:44px;flex:auto;min-width:0;background:none;border-color:#c0cdb977;color:#fffef6}.actions .btn:hover:not(:disabled){background:#ffffff14}.actions .btn:first-child{background:#fffdf7;color:#1d3526;flex:1.05}.result .status,.result .textbtn{color:white}.result .textbtn{min-height:36px}.result .manual{color:#263829}.result .status{font-size:13px}.meter{display:flex;background:#ef986e;border-radius:8px;height:6px;overflow:hidden;margin-top:14px}.meter div{background:#c0d9be}.sale,.signup{padding:17px 23px}.sale{margin-top:15px}.sale h2,.signup h2{font-size:23px}.sale small{display:block;color:#75422c;font-size:13px;margin-top:4px}.signup h2{margin-bottom:5px}.caption{margin-top:2px}.card .input{font-variant-numeric:tabular-nums}.hero .label{letter-spacing:1.18px}.kitrow .btn{font-size:14px}.error{margin:5px 0 0}.layout label{min-width:0}.note{font-size:12px;color:var(--muted);margin-top:8px}.input:focus{border-color:#2f4238}.kitrow input{font-size:16px}
+@media(max-width:920px){.layout .card{padding:16px}.hero{margin:16px 0}.head h2{font-size:16px}.layout .field{font-size:13px}.result .actions{padding-top:12px}.compare div{padding-top:8px}.compare b{font-size:18px}.layout .half{gap:10px}}
+@media(max-width:760px){.wrap{width:min(93%,550px)}.hero{margin:13px 0}.hero .label{font-size:10px}.hero h1{font-size:clamp(26px,7.35vw,34px);letter-spacing:-1.15px;margin:4px 0 5px}.hero p{font-size:14px;line-height:1.32}.layout{gap:10px}.layout .card{padding:13px 15px}.layout .field{margin-top:8px;margin-bottom:3px;font-size:13px}.layout .input{height:44px;font-size:16px}.run{margin-top:10px;padding:7px 8px}.note{margin-top:6px}.dark .figure{margin:1px 0;font-size:32px}.compare{margin-top:9px}.compare div{gap:0;padding-top:6px}.compare span,.dark p{font-size:13px}.compare b{font-size:18px}.result .actions{padding-top:10px}.sale,.signup{padding:15px}.sale h2,.signup h2{font-size:21px}.sale{margin-top:11px}.sale a{margin-top:10px;width:100%}.head .textbtn{min-height:24px}.meter{margin-top:10px}.dark h2{font-size:14px}.badge{font-size:11px}.kitwrap{margin-top:10px}}
+@media(max-width:370px){.hero p{font-size:13px}.layout .card{padding:10px 12px}.layout .field{font-size:12px}.hero{margin:9px 0}.dark .figure{font-size:27px}.actions .btn{font-size:13px;max-width:49%;padding:6px 3px}.compare b{font-size:16px}.hero .label{letter-spacing:.6px}.kitrow{gap:5px}.sale small{font-size:12px}.compare{gap:6px}}
+@media print{.layout .dark,.compare div b,.compare div+div b,.compare span,.result .textbtn{color:#202b27;background:white}.result .actions{display:none}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4c-1 0-2-1-2-2V5c0-1 1-2 2-2h10c1 0 2 1 2 2v1"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="container">
+    <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/#tools">Free tools</a>
+      <a href="/#templates">Templates</a>
+      <a href="/#about">About</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="hero"><div><div class="label">Freelance / Mixed-use expenses</div><h1><i>$576 for work</i> out of $960?</h1><p>Split a shared bill between work and personal use. Change the example to match your records.</p></div></section>
+<noscript>Turn on JavaScript to use this tool. Your browser handles the calculations.</noscript>
+<div class="layout"><form class="card" id="controls" novalidate tabindex="-1" autocomplete="off">
+<div class="row head"><h2>Shared expense</h2><button type="button" class="textbtn" id="reset">Reset example</button></div>
+<label><span class="field">Monthly bill (USD)</span><input id="bill" class="input" required inputmode="decimal" maxlength="8"></label>
+<div class="half"><label><span class="field">Months paid</span><input class="input" id="months" required inputmode="numeric" maxlength="2"></label><label><span class="field">Business use (%)</span><input class="input" id="share" required inputmode="decimal" maxlength="6"></label></div>
+<p class="error" id="problem" role="alert"></p>
+<button id="calculate" type="submit" class="btn main run" data-yl-event="calculate">Check my split →</button>
+<p class="note">An allocation estimate only. Tax eligibility depends on the expense and your records.</p>
+</form>
+<section class="card result dark" id="result" tabindex="-1" aria-label="Result">
+<div aria-live="polite"><div class="row"><h2>Business share</h2><span id="mode" class="badge">Example</span></div>
+<div class="figure" id="amount">—</div><p id="caption" class="caption"></p></div>
+<div class="compare"><div><span id="al"></span><b id="av"></b></div><div><span id="bl"></span><b id="bv"></b></div></div>
+<div class="meter" role="presentation"><div id="bar"></div></div>
+<div class="actions"><button id="copy" class="btn" data-yl-event="copy"><svg aria-hidden="true" class="icon" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#copyIcon"/></svg> Copy result</button><button id="save" class="btn">Save locally</button><button class="textbtn" id="forget">Delete saved</button></div>
+<p id="status" class="status" role="status"></p><textarea class="manual" readonly hidden id="manual" aria-label="Copy this result"></textarea>
+</section>
+</div>
+<aside id="offer" class="sale" hidden><div><h2>Keep work expenses separate all year</h2><p>Record each business share alongside your income and spending in the freelancer tracker.</p><small id="promo">$12 regular · $6.99 with FIRST10 while available. Verify the price at checkout.</small></div><a class="btn main" id="tracker" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="business-split" data-cta-placement="result" data-cta-campaign="business_split_tool">Check FIRST10 price ↗</a></aside>
+<div class="kitwrap">
+<section class="signup kit-reminder" id="deadline-reminders" data-tool="business-split" aria-labelledby="notifyhead">
+<div><h2 id="notifyhead">Get the 2027 U.S. tax dates PDF</h2><p>Save estimated tax deadlines and get YooLab emails about tax reminders and free tools.</p></div>
+<form id="kit" class="kit-form" method="post" action="https://app.kit.com/forms/10373460/subscriptions" target="_blank" rel="noopener noreferrer" accept-charset="UTF-8" aria-label="Deadline reminders email sign-up">
+<label for="email">Email address</label>
+<div class="kitrow"><input name="email_address" autocomplete="email" type="email" id="email" required placeholder="you@example.com" maxlength="254" aria-describedby="consent"><button id="join" class="btn main" type="submit">Send the PDF</button></div>
+<input type="hidden" name="fields[utm_campaign]" id="utmCampaign" value="business-split"><input type="hidden" name="fields[src]" id="src" value="freelance_business-split">
+<small id="consent" class="help">Optional. Kit stores your email and referral tags. Unsubscribe anytime.</small>
+<p class="status" id="kitstatus" role="status"></p>
+</form>
+</section></div>
+<nav class="next" aria-label="Related tool"><b>Offering a discount to a client?</b><a id="sibling" href="https://yoolabstudio.com/tools/freelance/early-payment/">Compare early payment terms →</a></nav>
+<section class="guide"><div><h2>How to use this tool</h2><ol><li>Enter a recurring monthly cost and the number of months you paid it.</li><li>Choose a work percentage based on your own usage records.</li><li>Copy the split into your bookkeeping notes. Keep proof of payments and your method.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button class="example" id="example1" data-yl-event="example"><b>Shared software</b><small>$80 × 12 months at 60% for work.</small><i>$576 work · $384 personal →</i></button><button class="example" id="example2" data-yl-event="example"><b>Cloud storage</b><small>$25 × 6 months at 40% for work.</small><i>$60 work · $90 personal →</i></button></div></div></section>
+<section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Is the business share automatically deductible?</summary><p>No. This is a recordkeeping estimate. The nature of the cost and applicable tax rules matter. Consult a qualified professional for your situation.</p></details>
+<details><summary>Where does the work percentage come from?</summary><p>Use your own records, such as time logs or storage usage. The 60% example is fictional and is not a recommended percentage.</p></details>
+<details><summary>What if the amount or usage changes?</summary><p>Run a separate calculation for each period with consistent costs and usage. For a one-time cost, choose one month.</p></details>
+<details><summary>How does rounding work?</summary><p>The work share is rounded once on the period total, with half cents rounded up. The personal share gets the remainder, so the two amounts always add up.</p></details>
+<details><summary>Is the bill saved online?</summary><p>No. Save locally keeps one split on this device. Delete saved removes it. The optional email form sends your email and referral tags only.</p></details></section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/tools/">All free tools</a></li>
+            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/freelance/#invoicing">Invoicing</a></li>
+            <li><a href="/tools/meals/">Meals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_planner" data-cta-campaign="hub_planner">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+<script>
+'use strict';
+// Verified tracker sales page (FIRST10 $6.99 offer). Leave blank to hide the paid CTA.
+// Use the existing Kit form only for the tax reminders described on the form.
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts";
+const PROMO="FIRST10"; // Clear this value when the offer ends.
+const TOOL='business-split';
+const KIT_FORM_ID='10373460';
+// GoatCounter loader is included in <head> (yoolab-tools.goatcounter.com, same QA/skipgc guard as the existing tool pages).
+// Kit hidden fields: fields[utm_campaign] and fields[src] (the same custom fields as the other tool pages).
+const $=id=>document.getElementById(id);
+const qs=new URLSearchParams(location.search);
+const qa=/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search);
+// Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
+function eventHook(name){}
+function saleLink(raw,params){
+ try{
+  const u=new URL(raw);
+  const domains=['yoolabstudio.gumroad.com'];
+  if(u.protocol!=='https:'||u.username||u.password||u.port||!domains.includes(u.hostname)||!/^\/l\/[a-z0-9_-]+\/?$/i.test(u.pathname))return '';
+  if(PROMO)u.pathname=u.pathname.replace(/\/$/,"")+"/"+encodeURIComponent(PROMO);
+  for(const [field,def] of [['utm_source','webtool'],['utm_medium','referral'],['utm_campaign','business_split_tool'],['utm_content','result']]){
+   const x=params.get(field)||'';
+   if(!u.searchParams.has(field))u.searchParams.set(field,/^[a-z0-9._~-]{1,60}$/i.test(x)?x:def)
+  }
+  return u.href
+ }catch{return ''}
+}
+const paid=saleLink(TRACKER_URL,qs);
+if(paid){
+ $('offer').hidden=false;
+ if(!PROMO){$('promo').hidden=true;$('tracker').textContent='View the $12 tracker ↗'}$('tracker').href=paid;
+}
+$('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
+if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
+$('kit').addEventListener('submit',e=>{
+ if(qa){e.preventDefault();return}
+ eventHook('kit_submit_attempt');
+ $('kitstatus').textContent='Check the Kit page for the result and your inbox for a confirmation request.';
+});
+function say(t){$('status').textContent=t}
+function clearNotice(){say('');$('manual').hidden=true;$('manual').value=''}
+async function copyText(value){
+ if(!value)return;
+ try{await navigator.clipboard.writeText(value);say('Copied.');eventHook('tool_copy')}
+ catch{$('manual').hidden=false;$('manual').value=value;$('manual').focus();$('manual').select();say('Select and copy this text.')}
+}
+function download(name,content,type){
+ const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ say('Download requested. Check your downloads.');eventHook('tool_download');
+}
+function showResult(){ if(window.matchMedia('(max-width:760px)').matches){$('result').scrollIntoView({block:'start'});$('result').focus({preventScroll:true})} }
+function exampleView(){$('controls').scrollIntoView({block:'start'});$('controls').focus({preventScroll:true})}
+
+
+const KEY='yoolab:'+TOOL+':v1'+(qa?':qa':'');
+function restore(){
+ try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):null}catch{return null}
+}
+function persist(value){
+ try{
+  const data=JSON.stringify(value);localStorage.setItem(KEY,data);
+  if(localStorage.getItem(KEY)!==data)throw Error('storage');
+  $('forget').disabled=false;say('Saved on this device. This version will open next time.');eventHook('tool_save')
+ }catch{say('Storage is unavailable. Copy your results before leaving.')}
+}
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(KEY);$('forget').disabled=true;say('Saved data removed. This page still shows your current work.')}
+ catch{say('Your browser blocked access to storage.')}
+};
+$('forget').disabled=!restore();
+function cents(value){
+ const raw=String(value).trim();
+ if(!/^(?:[0-9]{1,5}(?:\.[0-9]{0,2})?|\.[0-9]{1,2})$/.test(raw))return null;
+ const [a,b='']=raw.split('.');return Number(a)*100+Number(b.padEnd(2,'0'))
+}
+const usd=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
+function put(id,t){$(id).textContent=t}
+function problem(id,text){
+ put('problem',text);
+ if(id){$(id).setAttribute('aria-invalid','true');$(id).focus()}
+}
+function valid(){
+ put('problem','');document.querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'));clearNotice()
+}
+const sibling=$('sibling');
+if(qa)sibling.search='?qa=1';
+else {
+ const query=new URLSearchParams();
+ for(const k of ['utm_source','utm_medium','utm_campaign','utm_content']){
+  const v=qs.get(k);if(v&&/^[a-z0-9._~-]{1,60}$/i.test(v))query.set(k,v)
+ }
+ sibling.search=query.toString();
+ sibling.addEventListener('click',()=>eventHook('related_tool_click'))
+}
+function positiveInteger(v,low,high){return /^\d{1,3}$/.test(v)&&Number(v)>=low&&Number(v)<=high?Number(v):null}
+function rounded(n,bp){return Math.floor((n*bp+5000)/10000)}
+function compute(b,m,p){
+ const bill=cents(b),months=positiveInteger(m,1,12),rate=cents(p);
+ if(!bill)return {index:0,error:'Enter $0.01 to $99,999.99 without commas.'};
+ if(months===null)return {index:1,error:'Enter 1 to 12 whole months.'};
+ if(rate===null||rate>10000)return {index:2,error:'Use 0 to 100 percent with up to two decimals.'};
+ const total=bill*months,work=rounded(total,rate),personal=total-work;
+ const caption=rate/100+'% of '+usd(total)+' across '+months+(months===1?' month.':' months.');
+ return {amount:usd(work),caption,al:'Work · '+rate/100+'%',av:usd(work),bl:'Personal · '+(10000-rate)/100+'%',bv:usd(personal),ratio:rate/100,report:usd(bill)+' × '+months+' = '+usd(total)+'\nBusiness ('+rate/100+'%) '+usd(work)+'\nPersonal '+usd(personal)+'\nBookkeeping estimate only.',total,work,personal}
+}
+const keys=Array.from($('controls').querySelectorAll('input')).map(x=>x.id);
+const samples=[['80','12','60'],['25','6','40']];
+let report='',touched=false;
+const read=()=>keys.map(k=>$(k).value.trim());
+function render(mode,force=false){
+ valid();const o=compute(...read());
+ if(o.error){
+  put('amount','—');put('caption','Complete the fields to compare.');put('mode','Check inputs');
+  for(const k of ['al','av','bl','bv'])put(k,'—');
+  if($('bar'))$('bar').style.width='0%';
+  $('copy').disabled=$('save').disabled=true;report='';
+  if(force)problem(keys[o.index],o.error);return false
+ }
+ for(const k of ['amount','caption','al','av','bl','bv'])put(k,o[k]);
+ if($('bar'))$('bar').style.width=o.ratio+'%';
+ put('mode',mode);$('copy').disabled=$('save').disabled=false;report=o.report;return true
+}
+function loadForm(values,mode){touched=false;keys.forEach((k,i)=>$(k).value=values[i]);return render(mode)}
+function example(i){loadForm(samples[i],'Example');exampleView()}
+$('example1').onclick=()=>example(0);$('example2').onclick=()=>example(1);
+$('reset').onclick=()=>loadForm(samples[0],'Example');
+$('controls').addEventListener('input',()=>{touched=true;render('Live estimate')});
+$('controls').onsubmit=e=>{
+ e.preventDefault();const own=read().join('|')!==samples[0].join('|')&&read().join('|')!==samples[1].join('|');
+ if(render(own?'Your result':'Example',true)){
+  eventHook(own?'tool_calculate':'sample_check');$('calculate').blur();
+  if($('amount').getBoundingClientRect().bottom>window.innerHeight)$('amount').scrollIntoView({block:'center'})
+ }
+};
+$('copy').onclick=()=>copyText(report);
+$('save').onclick=()=>persist(read());
+const saved=restore();
+if(!(Array.isArray(saved)&&saved.length===keys.length&&saved.every(v=>typeof v==='string'&&v.length<=14)&&loadForm(saved,'Saved')))loadForm(samples[0],'Example');
+
+</script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
+<script src="/qa-banner.js" defer></script>
+</body>
+</html>
