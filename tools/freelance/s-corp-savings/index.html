@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S Corp vs. Sole Proprietor Tax Calculator (2026–2027) | YooLab Studio</title>
+<meta name="description" content="See what an S-corp election would really save a freelancer: payroll tax saved, minus running costs and the QBI deduction you give up. Updated for 2027.">
+<link rel="canonical" href="https://yoolabstudio.com/tools/freelance/s-corp-savings/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="S Corp vs. Sole Proprietor Tax Calculator (2026–2027) | YooLab Studio">
+<meta property="og:description" content="See what an S-corp election would really save a freelancer: payroll tax saved, minus running costs and the QBI deduction you give up. Updated for 2027.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/freelance/s-corp-savings/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="S Corp vs. Sole Proprietor Tax Calculator (2026–2027) by YooLab Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="S Corp vs. Sole Proprietor Tax Calculator (2026–2027) | YooLab Studio">
+<meta name="twitter:description" content="See what an S-corp election would really save a freelancer: payroll tax saved, minus running costs and the QBI deduction you give up. Updated for 2027.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "S Corp vs. Sole Proprietor Tax Calculator (2026–2027)", "url": "https://yoolabstudio.com/tools/freelance/s-corp-savings/", "description": "See what an S-corp election would really save a freelancer: payroll tax saved, minus running costs and the QBI deduction you give up. Updated for 2027.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en-US", "publisher": {"@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does an S-corp cut self-employment tax?", "acceptedAnswer": {"@type": "Answer", "text": "A sole proprietor pays 15.3% Social Security and Medicare tax on 92.35% of the whole profit. An S-corp owner pays that tax only on the salary. The rest of the profit comes out as a distribution, which has no payroll tax."}}, {"@type": "Question", "name": "What counts as a reasonable salary?", "acceptedAnswer": {"@type": "Answer", "text": "There is no fixed percentage. The IRS looks at what the work would pay elsewhere, given your duties, hours and experience. If the salary is set low only to cut tax, the IRS can treat distributions as wages and bill the payroll tax."}}, {"@type": "Question", "name": "When is the deadline to elect S-corp status for 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For a business on the calendar year, Form 2553 is due by March 15, 2027, or any time during 2026. A later filing normally takes effect the next year, though the IRS can accept a late election when you show reasonable cause. A sole proprietor needs an LLC or corporation first."}}, {"@type": "Question", "name": "Why does the calculator subtract extra income tax?", "acceptedAnswer": {"@type": "Answer", "text": "Two reasons. The 20% qualified business income deduction applies to the profit left in the business, not to your salary. And because less payroll tax is paid, less of it is deducted. Many calculators skip this step, which makes the saving look larger than it is."}}, {"@type": "Question", "name": "What does an S-corp cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "You run payroll, file quarterly payroll returns and a separate business return (Form 1120-S), and some states charge S-corps a yearly fee or tax. Prices vary a lot, so the costs box is yours to fill in. The $3,000 in the example is only a placeholder."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://yoolabstudio.com/tools/"}, {"@type": "ListItem", "position": 2, "name": "Freelance, tax & invoicing", "item": "https://yoolabstudio.com/tools/freelance/"}, {"@type": "ListItem", "position": 3, "name": "S Corp vs. Sole Proprietor Tax Calculator (2026–2027)", "item": "https://yoolabstudio.com/tools/freelance/s-corp-savings/"}]}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/footer.css">
+<style>
+/* YooLab Studio tokens (same values as the site's editorial.css) */
+:root{
+  --ivory-50:#FAF8F5; --ivory-0:#FFFDF9; --ink-900:#1F1D1A; --ink-600:#5B564E;
+  --deep:#2F4238; --sage-700:#46594A; --sage-600:#55705C; --sage-100:#E7EDE7;
+  --terra:#B85D3E; --terra-600:#A84A26; --terra-700:#8E3F1F; --terra-100:#F6E4D9;
+  --line:#E3DCD2; --line-strong:#8A8378; --bad:#9A2F14;
+  --display:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --hatch:repeating-linear-gradient(135deg,var(--terra-100) 0 3px,var(--terra) 3px 4.5px);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--ivory-50);color:var(--ink-900);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.5rem + 2.6vw,3.1rem);line-height:1.08;max-width:20ch}
+h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.1rem);line-height:1.18}
+a{color:var(--terra-700);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--terra-600);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;left:1rem;top:-3rem;background:var(--ink-900);color:#fff;padding:.5rem .75rem;z-index:100}
+.skip-link:focus{top:.75rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(100% - 2*clamp(1.25rem,4vw,2.5rem),70rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.75rem 1.35rem;border:1px solid transparent;border-radius:999px;font:600 .9375rem/1.1 var(--sans);text-decoration:none;text-align:center;cursor:pointer}
+.btn-deep{background:var(--deep);color:#fff}.btn-deep:hover{background:var(--sage-700)}
+.btn-terra{background:var(--terra-600);color:#fff}.btn-terra:hover{background:var(--terra-700)}
+
+.top{padding:clamp(2.5rem,5vw,4rem) 0 1.75rem}
+.crumb{margin:0 0 .9rem;font-size:.875rem;color:var(--ink-600)}
+.crumb a{color:var(--ink-600)}
+.top .lead{margin:1rem 0 0;max-width:58ch;font-size:1.125rem;line-height:1.55;color:var(--ink-600)}
+
+.tool{display:grid;gap:1.5rem;align-items:start}
+.panel{min-width:0;background:var(--ivory-0);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pad{padding:1.25rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1rem;margin-bottom:1rem}
+.head h2{font-size:1.3rem}
+.head div{display:flex;flex-wrap:wrap;gap:.1rem .9rem}
+.link{background:none;border:0;padding:.45rem 0;font:600 .875rem/1.2 var(--sans);color:var(--sage-700);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.field{margin-top:1.1rem}
+.head + .field,.pair > .field{margin-top:0}
+.pair{display:grid;gap:1.1rem 1rem;margin-top:1.1rem}
+.field > label,legend{display:block;margin:0 0 .3rem;padding:0;font-weight:600;font-size:.9375rem;line-height:1.35}
+fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
+.box{display:flex;align-items:center;background:#fff;border:1px solid var(--line-strong);border-radius:6px}
+.box span{padding:0 .8rem;color:var(--ink-600);font-size:.9375rem;white-space:nowrap}
+.box input,.pick{width:100%;min-width:0;height:46px;padding:.5rem .8rem;border:0;background:transparent;color:var(--ink-900);font:600 1rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.box span:first-child:not([hidden]) + input{padding-left:0}
+.box input::placeholder{color:#6B655B;font-weight:400}
+.box input:focus,.pick:focus{outline:0}
+.box:focus-within{outline:3px solid var(--terra-600);outline-offset:1px}
+.box.bad{border-color:var(--bad);background:#FFF4EF}
+.help{margin:.35rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-600)}
+.err{margin:.35rem 0 0;font-size:.8125rem;color:var(--bad)}
+.check{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.1rem;font-size:.9375rem}
+.check input{flex:none;width:18px;height:18px;margin:.2rem 0 0;accent-color:var(--deep)}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:inline-flex;align-items:center;min-height:42px;padding:.5rem .95rem;border:1px solid var(--line-strong);border-radius:999px;font-size:.9375rem;cursor:pointer}
+.seg input:checked + label{background:var(--deep);border-color:var(--deep);color:#fff}
+.seg input:focus-visible + label{outline:3px solid var(--terra-600);outline-offset:2px}
+
+.band{background:var(--deep);color:#fff;padding:1.25rem}
+.band .cap{margin:0;font-size:.9375rem;color:#DDE5DE}
+.band .big{display:block;margin:.15rem 0 .35rem;font:600 clamp(2.5rem,8vw,3.4rem)/1.06 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:anywhere}
+.band .why{margin:0;max-width:46ch;font-size:.9375rem;color:#E6ECE4}
+.lines{margin:0}
+.lines div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}
+.lines dt{color:var(--ink-600)}
+.lines dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.lines .sum{border-bottom:0;border-top:2px solid var(--ink-900)}
+.lines .sum dt{color:var(--ink-900);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.1rem}
+.note{font-size:.875rem;font-weight:600;color:var(--sage-700)}
+.fine{margin:1rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-600)}
+
+.kitwrap{margin-top:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--sage-100);overflow:hidden}
+.kitwrap summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;font:600 1rem/1.35 var(--sans);cursor:pointer;list-style:none}
+.kitwrap summary::-webkit-details-marker{display:none}
+.kitwrap summary::after{content:"+";font:400 1.4rem/1 var(--sans);color:var(--sage-700)}
+.kitwrap[open] summary::after{content:"\2212"}
+.kitwrap.meal summary{font:600 clamp(1.25rem,1.1rem + .7vw,1.5rem)/1.2 var(--display);cursor:default;pointer-events:none;padding-bottom:.25rem}
+.kitwrap.meal summary::after{content:none}
+.kit{padding:0 1.25rem 1.25rem}
+.kit p{margin:0;color:var(--ink-600);font-size:.9375rem;max-width:56ch}
+.kit form{margin-top:.9rem}
+.kit label{display:block;margin-bottom:.3rem;font-weight:600;font-size:.875rem}
+.kit .row{display:flex;flex-direction:column;gap:.6rem;max-width:34rem}
+.kit input[type=email]{width:100%;min-height:46px;padding:.65rem .9rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--ivory-0);color:var(--ink-900);font:400 1rem/1.3 var(--sans)}
+.kit .small{margin-top:.6rem;font-size:.8125rem}
+.kit button:disabled{opacity:.5;cursor:default}
+.offer{display:grid;gap:1.1rem;align-items:center;margin-top:1.5rem;padding:1.5rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--ivory-0)}
+.offer h2{font-size:clamp(1.25rem,1.1rem + .7vw,1.5rem)}
+.offer p{margin:.4rem 0 0;color:var(--ink-600);font-size:.9375rem;max-width:56ch}
+.offer .deal{color:var(--terra-700);font-weight:600}
+
+.qa{padding:2.75rem 0 1rem;max-width:46rem}
+.qa h3{margin:1.6rem 0 .35rem;font:600 1.0625rem/1.35 var(--sans);letter-spacing:0}
+.qa p{margin:0;color:var(--ink-600)}
+.qa h2 + p{margin-top:.6rem}
+.qa h2:not(:first-child){margin-top:2.25rem}
+.more{padding:1.25rem 0 3rem;color:var(--ink-600)}
+
+.guide{padding-top:2.75rem}
+.guide h2:not(:first-child){margin-top:2.25rem}
+.steps{margin:1rem 0 0;padding-left:1.25rem;max-width:46rem;color:var(--ink-600)}
+.steps li{margin:.45rem 0;padding-left:.25rem}
+.steps b{color:var(--ink-900)}
+.examples{display:grid;gap:1rem;margin-top:1rem}
+.examples article{padding:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--ivory-0)}
+.examples h3{font-size:1.2rem}
+.examples p{margin:.45rem 0 0;font-size:.9375rem;color:var(--ink-600)}
+.examples .link{margin-top:.4rem}
+
+@media (min-width:560px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.kit .row{flex-direction:row}.kit .row .btn{flex:none}}
+@media (min-width:900px){
+  .examples{grid-template-columns:1fr 1fr}
+  .tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pad,.band{padding:1.6rem}
+  .kitwrap summary{padding:1.1rem 2rem}.kit{padding:0 2rem 1.6rem}
+  .offer{grid-template-columns:minmax(0,1fr) auto;padding:1.6rem 2rem}
+}
+
+/* Freelance pages: open email block, template card with picture, small tables */
+.kitbox.kit{margin-top:1.25rem;padding:1.5rem 1.25rem;border-radius:14px;background:var(--sage-100)}
+.kitbox h2{font-size:clamp(1.25rem,1.1rem + .7vw,1.5rem)}
+.kitbox h2 + p{margin-top:.5rem}
+.offer img{display:block;width:100%;max-width:320px;height:auto;border-radius:8px;border:1px solid var(--line)}
+.opt{font-weight:400;color:var(--ink-600)}
+.tip{margin:1rem 0 0;padding:.8rem 1rem;border-radius:10px;background:var(--sage-100);font-size:.9375rem}
+.mode{margin:0 0 1rem;padding:.8rem 1rem;border-radius:10px;background:var(--terra-100);font-size:.9375rem}
+.mode .link{padding:0;color:var(--terra-700)}
+.manual{width:100%;min-height:8rem;margin-top:.8rem;padding:.7rem;font:400 .875rem/1.5 var(--sans);border:1px solid var(--line-strong);border-radius:6px}
+.q{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.q th,.q td{padding:.5rem 0 .5rem .6rem;text-align:right;border-bottom:1px solid var(--line);vertical-align:baseline}
+.q th:first-child,.q td:first-child{padding-left:0;text-align:left}
+.q thead th{font-weight:600;font-size:.8125rem;color:var(--ink-600);line-height:1.3}
+.q tbody th{font-weight:600}
+.q td.hit{color:var(--terra-700);font-weight:600}
+@media (min-width:900px){
+  .kitbox.kit{padding:1.6rem 2rem}
+  .offer.pic{grid-template-columns:200px minmax(0,1fr) auto}
+}
+
+/* One-screen layout: the main inputs and the answer fit in the first view on a phone and on a laptop */
+.top{padding:1rem 0 .85rem}
+.top h1{font-size:clamp(1.5rem,1.15rem + 1.9vw,2.35rem);line-height:1.12;max-width:27ch}
+.top .lead{margin-top:.4rem;max-width:62ch;font-size:.9375rem;line-height:1.45}
+.crumb{margin-bottom:.4rem;font-size:.8125rem}
+.tool{gap:.85rem}
+.pad{padding:1rem}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem .75rem;margin-top:.65rem}
+.eg + .pair{margin-top:0}
+.field > label{margin-bottom:.2rem;font-size:.875rem;line-height:1.3}
+.box input,.pick{height:44px}
+.box span{padding:0 .6rem}
+.eg{margin:0 0 .55rem;font-size:.8125rem;color:var(--ink-600)}
+.eg .link{padding:0;font-size:.8125rem}
+.band{padding:.9rem 1rem 1rem}
+.band .cap,.band .why{font-size:.875rem;line-height:1.45}
+.band .big{margin:.05rem 0 .2rem;font-size:clamp(2.1rem,7.5vw,3.1rem)}
+.sets{margin-top:.7rem;border-top:1px solid var(--line)}
+.sets summary{padding:.85rem 0;font:600 .875rem/1.3 var(--sans);color:var(--sage-700);cursor:pointer}
+.sets{margin:1rem 0 0}
+.sets + .help{margin-top:.6rem}
+.sets .pair{margin-top:.5rem}
+.sets .check{margin-top:.7rem;font-size:.875rem}
+.lines .neg dd{color:var(--terra-700)}
+@media (min-width:900px){.top{padding:1.5rem 0 1.1rem}.pad{padding:1.35rem}.band{padding:1.2rem 1.35rem 1.3rem}}
+@media (max-width:599px){.top{padding:.7rem 0 .65rem}.top .lead{display:none}.eg{margin-bottom:.4rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#tools">Free tools</a>
+        <a href="/#templates">Templates</a>
+        <a href="/#about">About</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
+      </nav>
+    </div>
+  </header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="top">
+      <p class="crumb"><a href="/tools/">Tools</a> / <a href="/tools/freelance/">Freelance, tax &amp; invoicing</a></p>
+      <h1>The 15.3% question: would an S-corp really save you money?</h1>
+      <p class="lead">Enter your profit and the salary you would pay yourself. The answer counts running costs and the income tax you give back, not only the payroll tax you save.</p>
+    </section>
+
+    <noscript><p>Turn on JavaScript to use this calculator.</p></noscript>
+
+    <div class="tool">
+      <form class="panel pad" id="form" novalidate autocomplete="off">
+        <h2 class="vh">Your numbers</h2>
+        <p class="eg" id="eg" hidden>Example numbers. Type your own.</p>
+        <div class="pair">
+          <div class="field">
+            <label for="profit">Yearly profit</label>
+            <div class="box"><span>$</span><input id="profit" type="text" inputmode="decimal" aria-describedby="profitErr"></div>
+            <p class="err" id="profitErr" hidden>Enter your yearly profit, like 120000.</p>
+          </div>
+          <div class="field">
+            <label for="salary">Your salary</label>
+            <div class="box"><span>$</span><input id="salary" type="text" inputmode="decimal" aria-describedby="salaryErr"></div>
+            <p class="err" id="salaryErr" hidden>Enter a yearly salary, like 60000.</p>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="costs">Yearly costs</label>
+            <div class="box"><span>$</span><input id="costs" type="text" inputmode="decimal" aria-describedby="costsErr"></div>
+            <p class="err" id="costsErr" hidden>Enter a dollar amount, or 0.</p>
+          </div>
+          <div class="field">
+            <label for="year">Tax year</label>
+            <div class="box"><select class="pick" id="year"><option value="2027">2027</option><option value="2026">2026</option></select></div>
+          </div>
+        </div>
+      </form>
+
+      <section class="panel" aria-label="Your result">
+        <div class="band" aria-live="polite">
+          <p class="cap" id="cap">An S-corp would save you about</p>
+          <strong class="big" id="big">—</strong>
+          <p class="why" id="why"></p>
+        </div>
+        <div class="pad">
+          <div id="result" hidden>
+            <dl class="lines">
+              <div><dt>Self-employment tax as a sole proprietor</dt><dd id="oSe"></dd></div>
+              <div><dt>Payroll tax on your salary</dt><dd id="oPay"></dd></div>
+              <div><dt>Payroll tax saved</dt><dd id="oSaved"></dd></div>
+              <div class="neg"><dt>S-corp costs</dt><dd id="oCosts"></dd></div>
+              <div class="neg" id="itRow"><dt id="itLabel">Extra income tax</dt><dd id="oIt"></dd></div>
+              <div class="sum"><dt>Net, per year</dt><dd id="oNet"></dd></div>
+            </dl>
+            <p class="tip" id="tip" hidden></p>
+            <div class="acts">
+              <button type="button" class="btn btn-deep" id="copyBtn" data-yl-event="copy">Copy summary</button>
+              <span class="note" id="copyStatus" role="status"></span>
+            </div>
+            <textarea class="manual" id="text" readonly hidden aria-label="Summary as text"></textarea>
+          </div>
+          <details class="sets">
+          <summary>Income tax settings</summary>
+          <div class="pair">
+            <div class="field">
+              <label for="bracket">Your federal tax bracket</label>
+              <div class="box"><select class="pick" id="bracket">
+                <option value="10">10%</option><option value="12">12%</option><option value="22">22%</option><option value="24">24%</option>
+                <option value="32">32%</option><option value="35">35%</option><option value="37">37%</option>
+              </select></div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="qbi"> <span>I get the 20% qualified business income (QBI) deduction</span></label>
+          </details>
+          <p class="help">Yearly costs mean a payroll service, the extra tax return and state fees. Your numbers are saved in this browser only.</p>
+          <p class="fine">Estimate only, not tax or legal advice. Federal taxes only. Counts Social Security and Medicare at 15.3% (Social Security stops at $192,300 of pay for 2027 and $184,500 for 2026) and $42 of federal unemployment tax. Leaves out state taxes, the 0.9% additional Medicare tax and the QBI limits at higher incomes.</p>
+        </div>
+      </section>
+    </div>
+
+      <section class="kit kitbox kit-reminder" id="kit" data-tool="s-corp-savings" aria-labelledby="kitTitle">
+        <h2 id="kitTitle">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
+        <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
+        <form class="kit-form" id="kitForm" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+          <label for="kitEmail">Email address</label>
+          <div class="row">
+            <input type="email" id="kitEmail" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="254" required>
+            <button type="submit" class="btn btn-deep" id="kitBtn">Send me the one-pager</button>
+          </div>
+          <input type="hidden" name="fields[utm_campaign]" value="s-corp-savings">
+          <input type="hidden" name="fields[src]" value="freelance_s-corp-savings">
+          <p class="small">Only deadline reminders and new free tools. Unsubscribe anytime. Kit stores your email, not what you type in the tool. See the <a href="/privacy/">privacy note</a>.</p>
+          <p class="small note" id="kitStatus" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="offer pic" id="template" aria-labelledby="templateTitle" hidden>
+        <img id="templateImg" src="/assets/mockups/tracker-dashboard-laptop-600.webp" alt="The tracker dashboard open on a laptop" width="600" height="338" loading="lazy">
+        <div>
+          <h2 id="templateTitle">Know your real profit before you decide</h2>
+          <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker keeps your income, expenses and tax set-aside in one place all year, so the profit figure you test here is one you can trust.</p>
+          <p class="deal" id="templateNote" hidden></p>
+        </div>
+        <a class="btn btn-terra" id="templateLink" href="https://yoolabstudio.gumroad.com/l/hbizts" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="s-corp-savings" data-cta-placement="result" data-cta-campaign="s_corp_savings_tool">See the tracker on Gumroad</a>
+      </aside>
+
+    <section class="guide">
+      <h2>How to use it</h2>
+      <ol class="steps">
+        <li><b>Enter your net profit.</b> Use the bottom line of your Schedule C, before any pay to yourself.</li>
+        <li><b>Enter a salary you could defend.</b> It should match what the same work would pay if you hired someone. Try two or three figures to see how much the answer moves.</li>
+        <li><b>Enter what the S-corp would cost to run.</b> Add up a payroll service, the separate business tax return and any state fee. Then read the net figure, not only the payroll tax saved.</li>
+      </ol>
+
+      <h2>Two examples</h2>
+      <div class="examples">
+        <article>
+          <h3>$120,000 profit, $60,000 salary: saves about $1,945</h3>
+          <p>Payroll tax falls by $7,733. Running costs take $3,000 and extra income tax takes about $2,789, mostly because the 20% QBI deduction no longer covers the salary.</p>
+          <button type="button" class="link" data-example="0" data-yl-event="example">Load this example</button>
+        </article>
+        <article>
+          <h3>$70,000 profit, $40,000 salary: costs about $828 more</h3>
+          <p>Payroll tax falls by $3,729, but $3,000 of running costs and about $1,556 of extra income tax are larger. At this profit the election loses money.</p>
+          <button type="button" class="link" data-example="1" data-yl-event="example">Load this example</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="qa" style="padding-top:2.25rem">
+      <h2>S-corp questions freelancers ask</h2>
+      
+      <h3>How does an S-corp cut self-employment tax?</h3>
+      <p>A sole proprietor pays 15.3% Social Security and Medicare tax on 92.35% of the whole profit. An S-corp owner pays that tax only on the salary. The rest of the profit comes out as a distribution, which has no payroll tax.</p>
+
+      <h3>What counts as a reasonable salary?</h3>
+      <p>There is no fixed percentage. The IRS looks at what the work would pay elsewhere, given your duties, hours and experience. If the salary is set low only to cut tax, the IRS can treat distributions as wages and bill the payroll tax.</p>
+
+      <h3>When is the deadline to elect S-corp status for 2027?</h3>
+      <p>For a business on the calendar year, Form 2553 is due by March 15, 2027, or any time during 2026. A later filing normally takes effect the next year, though the IRS can accept a late election when you show reasonable cause. A sole proprietor needs an LLC or corporation first.</p>
+
+      <h3>Why does the calculator subtract extra income tax?</h3>
+      <p>Two reasons. The 20% qualified business income deduction applies to the profit left in the business, not to your salary. And because less payroll tax is paid, less of it is deducted. Many calculators skip this step, which makes the saving look larger than it is.</p>
+
+      <h3>What does an S-corp cost to run?</h3>
+      <p>You run payroll, file quarterly payroll returns and a separate business return (Form 1120-S), and some states charge S-corps a yearly fee or tax. Prices vary a lot, so the costs box is yours to fill in. The $3,000 in the example is only a placeholder.</p>
+      
+
+      <h2>Where the numbers come from</h2>
+      <p>The election deadline is in the IRS <a href="https://www.irs.gov/instructions/i2553" rel="noopener" target="_blank">Form 2553 instructions</a>. The salary rule is on the IRS page <a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues" rel="noopener" target="_blank">S corporation compensation and medical insurance issues</a>. Self-employment tax follows <a href="https://www.irs.gov/taxtopics/tc554" rel="noopener" target="_blank">IRS Topic 554</a>, and the Social Security limits are from the <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener" target="_blank">Social Security Administration</a>. Income tax is figured at one flat bracket on the difference between the two setups, so treat it as a rough figure. Checked December 28, 2026.</p>
+    </section>
+
+    <p class="more">Related tools: <a href="/tools/freelance/tax-calculator/">tax and take-home calculator</a>, <a href="/tools/freelance/safe-harbor/">safe harbor calculator</a> and <a href="/tools/freelance/hourly-rate/">hourly rate calculator</a>. See <a href="/tools/freelance/">all freelance tools</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/tools/">All free tools</a></li>
+            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/freelance/#invoicing">Invoicing</a></li>
+            <li><a href="/tools/meals/">Meals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Templates</h3>
+          <ul>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-minimal-planner-53p?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_planner&amp;utm_content=footer_planner" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_planner" data-cta-campaign="hub_planner">2027 Minimal Planner &amp; Budget Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/l/2027-freelancer-kit?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_bundle&amp;utm_content=footer_bundle" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_bundle" data-cta-campaign="hub_bundle">2027 Freelancer Kit Bundle</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+const TOOL = "s-corp-savings";
+const PAGE_URL = "https://yoolabstudio.com/tools/freelance/s-corp-savings/";
+const STORE_KEY = "yoolab_s_corp_savings_v1";   // localStorage key for this tool
+
+// Paid template card. Empty TRACKER_URL hides it.
+const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+const TRACKER_UTM = "utm_source=webtool&utm_medium=referral&utm_campaign=s_corp_savings_tool&utm_content=result";
+const TRACKER_NOTE = "First 10 buyers: $6.99 (reg. $12) with code FIRST10";   // price line under the card text, or ""
+
+// Kit form for tax deadline reminders. Empty hides the block.
+const KIT_FORM_ID = "10373460";
+
+// Update each year. Social Security wage base by tax year (Social Security Administration).
+const WAGE_BASE = { 2026: 184500, 2027: 192300 };
+const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;   // both halves of Social Security and Medicare
+const FUTA_RATE = 0.006, FUTA_WAGES = 7000;                         // federal unemployment tax after the usual state credit
+const QBI_RATE = 0.2;
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var EXAMPLES = [
+    { profit: '120,000', salary: '60,000', costs: '3,000', year: '2027', bracket: '22', qbi: true },
+    { profit: '70,000', salary: '40,000', costs: '3,000', year: '2027', bracket: '22', qbi: true }
+  ];
+  function copyOf(x) { return { profit: x.profit, salary: x.salary, costs: x.costs, year: x.year, bracket: x.bracket, qbi: x.qbi }; }
+  var state = copyOf(EXAMPLES[0]), exampleOn = true;
+
+  // ---- Shared: saved data, copy, template link, email form ----
+  // GoatCounter events are sent by the site's /tool-engage.js and /cta-track.js through the
+  // data-yl-event and data-cta-* attributes in the HTML. Nothing is sent from this script.
+  var isQa = /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search);
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); return v && typeof v === 'object' ? v : null; }
+    catch (e) { return null; }
+  }
+  function save(data) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); return true; }
+    catch (e) { return false; }
+  }
+  function wipe() { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  // Reads "1,200", "$1200.50" or "1200". Empty gives null, anything else that is not a number gives NaN.
+  function number(value) {
+    var s = String(value).replace(/[$,\s]/g, '');
+    if (s === '') return null;
+    return /^(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN;
+  }
+  function flag(id, bad) {
+    $(id + 'Err').hidden = !bad; $(id).parentNode.classList.toggle('bad', bad);
+    $(id).setAttribute('aria-invalid', String(bad));
+    return bad;
+  }
+
+  function wireCopy(btn, box, status, emptyText) {
+    btn.addEventListener('click', function () {
+      if (!box.value) { status.textContent = emptyText; return; }
+      var done = function (ok) { status.textContent = ok ? 'Copied' : 'Copying is blocked in this browser.'; };
+      var fallback = function () {
+        box.hidden = false; box.focus(); box.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        if (ok) box.hidden = true;
+        done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(box.value).then(function () { done(true); }, fallback);
+      else fallback();
+    });
+  }
+  (function () {
+    // Template card: shown only when TRACKER_URL is an https link to one of the stores below.
+    try {
+      var u = new URL(TRACKER_URL), stores = ['yoolabstudio.gumroad.com', 'gumroad.com', 'yoolabstudio.com'];
+      if (u.protocol !== 'https:' || stores.indexOf(u.hostname) < 0 || u.pathname.length < 2) throw 0;
+      new URLSearchParams(TRACKER_UTM).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      $('templateLink').href = u.href;
+      $('templateNote').textContent = TRACKER_NOTE; $('templateNote').hidden = !TRACKER_NOTE;
+      $('template').hidden = false;
+    } catch (e) { $('template').hidden = true; }
+    $('templateImg').addEventListener('error', function () { $('templateImg').hidden = true; });
+
+    // Email form (Kit). Leave KIT_FORM_ID empty to hide the block.
+    if (!/^\d+$/.test(KIT_FORM_ID)) { $('kit').hidden = true; return; }
+    $('kitForm').action = 'https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions';
+    $('kitForm').addEventListener('submit', function () {
+      if (!isQa) $('kitStatus').textContent = 'Check your inbox and confirm to finish.';
+    });
+    if (isQa) $('kitStatus').textContent = 'Test mode: the form is off.';
+  })();
+
+  var usd0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  function money(n) { return usd0.format(Math.round(n)); }
+
+  // p = profit, s = salary, c = yearly S-corp costs, wb = wage base, br = bracket (0.22), qbi = true or false
+  function compute(p, s, c, wb, br, qbi) {
+    var base = p * SE_SHARE;
+    var se = SS_RATE * Math.min(base, wb) + MEDICARE_RATE * base;         // sole proprietor
+    var fica = SS_RATE * Math.min(s, wb) + MEDICARE_RATE * s;             // employer and employee halves
+    var futa = FUTA_RATE * Math.min(s, FUTA_WAGES);
+    var left = p - s - fica / 2 - futa - c;                               // profit left in the S-corp
+    var q = qbi ? QBI_RATE : 0;
+    var taxedSole = (p - se / 2) * (1 - q);
+    var taxedCorp = s + left - q * Math.max(0, left);
+    var incomeTax = br * (taxedCorp - taxedSole);                         // extra income tax as an S-corp
+    var saved = se - fica - futa;
+    return { se: se, pay: fica + futa, saved: saved, left: left, incomeTax: incomeTax, net: saved - c - incomeTax };
+  }
+  // Lowest profit, in $1,000 steps, where the S-corp stops losing money at the same salary share.
+  function breakEven(share, c, wb, br, qbi) {
+    for (var p = 10000; p <= 600000; p += 1000) {
+      var r = compute(p, p * share, c, wb, br, qbi);
+      if (r.left >= 0 && r.net >= 0) return p;
+    }
+    return 0;
+  }
+
+  function fill() {
+    $('profit').value = state.profit; $('salary').value = state.salary; $('costs').value = state.costs;
+    $('year').value = state.year; $('bracket').value = state.bracket; $('qbi').checked = !!state.qbi;
+  }
+
+  function render() {
+    var p = number(state.profit), s = number(state.salary), c = number(state.costs), bad = false;
+    bad = flag('profit', p !== null && !(p > 0 && p <= 99999999)) || bad;
+    bad = flag('salary', s !== null && !(s >= 0 && s <= 99999999)) || bad;
+    bad = flag('costs', c !== null && !(c >= 0 && c <= 99999999)) || bad;
+    $('eg').hidden = !exampleOn;
+    $('text').value = ''; $('copyStatus').textContent = '';
+    if (bad || p === null || s === null) {
+      $('cap').textContent = 'An S-corp would save you about'; $('big').textContent = '—';
+      $('why').textContent = bad ? 'Check the fields marked in red.' : 'Enter your profit and a salary to start.';
+      $('result').hidden = true; return;
+    }
+    c = c || 0;
+    var wb = WAGE_BASE[state.year], br = +state.bracket / 100, r = compute(p, s, c, wb, br, !!state.qbi);
+    if (r.left < 0) {
+      $('cap').textContent = 'Check the salary'; $('big').textContent = '—';
+      $('why').textContent = 'Salary, payroll tax and costs add up to more than your profit, so nothing is left to take as a distribution.';
+      $('result').hidden = true; return;
+    }
+    var net = Math.round(r.net), it = Math.round(r.incomeTax);
+    var costText = money(c) + ' of costs and ' + (it >= 0 ? money(it) + ' of extra income tax' : money(-it) + ' less income tax');
+    $('cap').textContent = net > 0 ? 'An S-corp would save you about' : net < 0 ? 'An S-corp would cost you about' : 'An S-corp comes out about even';
+    $('big').textContent = money(Math.abs(net));
+    $('why').textContent = net > 0 ? 'a year for ' + state.year + ', after ' + costText + '. Payroll tax alone falls by ' + money(r.saved) + '.'
+      : net < 0 ? 'more a year for ' + state.year + '. The ' + money(r.saved) + ' of payroll tax saved is smaller than ' + costText + '.'
+      : 'a year for ' + state.year + ', after ' + costText + '.';
+
+    $('oSe').textContent = money(r.se); $('oPay').textContent = money(r.pay); $('oSaved').textContent = money(r.saved);
+    $('oCosts').textContent = '−' + money(c);
+    $('itLabel').textContent = it >= 0 ? 'Extra income tax' : 'Income tax saved';
+    $('oIt').textContent = (it >= 0 ? '−' : '+') + money(Math.abs(it));
+    $('itRow').classList.toggle('neg', it >= 0);
+    $('oNet').textContent = (net < 0 ? '−' : '') + money(Math.abs(net));
+
+    var share = s / p, even = share > 0 && share < 1 ? breakEven(share, c, wb, br, !!state.qbi) : 0;
+    var tip = even ? 'Break-even: with a salary at ' + Math.round(share * 100) + '% of profit and these costs, an S-corp starts to pay off at about ' + money(even) + ' of profit.'
+      : share > 0 && share < 1 ? 'With a salary at ' + Math.round(share * 100) + '% of profit and these costs, an S-corp does not pay off at any profit up to $600,000.' : '';
+    $('tip').textContent = tip; $('tip').hidden = !tip;
+    $('result').hidden = false;
+
+    $('text').value = 'S-corp vs. sole proprietor, ' + state.year + '\n' +
+      'Net profit: ' + money(p) + ' | Salary: ' + money(s) + ' | S-corp costs: ' + money(c) + '\n' +
+      'Self-employment tax as a sole proprietor: ' + money(r.se) + '\n' +
+      'Payroll tax on the salary: ' + money(r.pay) + '\n' +
+      'Payroll tax saved: ' + money(r.saved) + '\n' +
+      (it >= 0 ? 'Extra income tax' : 'Income tax saved') + ' (' + state.bracket + '% bracket' + (state.qbi ? ', with QBI' : '') + '): ' + money(Math.abs(it)) + '\n' +
+      'Net: ' + (net > 0 ? 'saves about ' : net < 0 ? 'costs about ' : '') + money(Math.abs(net)) + ' a year\n' +
+      (tip ? tip + '\n' : '') + 'Estimate only, not tax advice.\n' + PAGE_URL;
+  }
+
+  function changed() { exampleOn = false; save(state); render(); }
+  ['profit', 'salary', 'costs', 'year', 'bracket'].forEach(function (k) {
+    $(k).addEventListener('input', function () { state[k] = this.value; changed(); });
+  });
+  $('qbi').addEventListener('change', function () { state.qbi = this.checked; changed(); });
+  document.addEventListener('click', function (e) {
+    var i = e.target.dataset && e.target.dataset.example; if (i === undefined) return;
+    state = copyOf(EXAMPLES[i]); exampleOn = true; fill(); render(); $('form').scrollIntoView();
+  });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  wireCopy($('copyBtn'), $('text'), $('copyStatus'), 'Nothing to copy yet.');
+
+  (function () {
+    var d = load(); if (!d) return;
+    var str = function (v) { return typeof v === 'string' ? v.slice(0, 20) : ''; };
+    state = { profit: str(d.profit), salary: str(d.salary), costs: str(d.costs), year: WAGE_BASE[d.year] ? String(d.year) : '2027',
+      bracket: [10, 12, 22, 24, 32, 35, 37].indexOf(+d.bracket) >= 0 ? String(+d.bracket) : '22', qbi: d.qbi !== false };
+    exampleOn = false;
+  })();
+  fill(); render();
+})();
+</script>
+<script src="/tool-engage.js" defer></script>
+<script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
+<script src="/qa-banner.js" defer></script>
+</body>
+</html>
