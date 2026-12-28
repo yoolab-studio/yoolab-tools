@@ -29,35 +29,37 @@
 <style>
 /* 1099-NEC threshold checker — Warm Ivory Editorial (same tokens as editorial.css) */
 [hidden]{display:none!important}
-.nt-top{padding-block:clamp(2.75rem,5vw,4.25rem) var(--space-8)}
-.nt-top h1{max-width:24ch}
-.nt-top .lead{max-width:64ch}
-.nt-notice{border:1px solid var(--line);border-left:3px solid var(--terra-500);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--ivory-0);padding:.875rem 1rem;font-size:.9rem;color:var(--ink-600);max-width:none;margin:0 0 var(--space-6);line-height:1.55}
+.nt-top{padding-block:8px var(--space-3)}
+.nt-top .eyebrow{margin-bottom:4px}
+.nt-top h1{max-width:none;font-size:clamp(1.6rem,1.1rem+1.9vw,2.25rem);line-height:1.1;margin:0 0 4px}
+.nt-top .lead{max-width:none;font-size:.875rem;line-height:1.45;margin:0;color:var(--ink-600)}
+.nt-trust{margin:var(--space-4) 0 0;font-size:.8125rem}
+.nt-notice{border:1px solid var(--line);border-left:3px solid var(--terra-500);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--ivory-0);padding:.6rem .85rem;font-size:.8125rem;color:var(--ink-600);max-width:none;margin:var(--space-4) 0 0;line-height:1.5}
 .nt-notice strong{color:var(--ink-900)}
-.nt-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:var(--space-6);align-items:start;padding-bottom:var(--space-8)}
+.nt-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:var(--space-6);align-items:start;padding-bottom:var(--space-6)}
 @media (max-width:899px){.nt-grid{grid-template-columns:1fr}}
 .nt-panel{background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-card);min-width:0;overflow:hidden}
-.nt-entry{padding:clamp(1.25rem,3vw,2rem)}
-.nt-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:var(--space-3)}
-.nt-head h2{font-size:1.375rem;margin:0}
+.nt-entry{padding:clamp(1rem,1.6vw,1.25rem) clamp(1rem,1.8vw,1.5rem)}
+.nt-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:8px}
+.nt-head h2{font-size:1.2rem;margin:0}
 .nt-tools{display:flex;gap:.9rem}
-.nt-tool{background:none;border:0;padding:.25rem .1rem;font:600 .8125rem/1.2 var(--font-sans);color:var(--terra-700);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;min-height:36px}
+.nt-tool{background:none;border:0;padding:.25rem .1rem;font:600 .8125rem/1.2 var(--font-sans);color:var(--terra-700);text-decoration:underline;text-underline-offset:.18em;cursor:pointer;min-height:34px}
 .nt-tool:hover{color:var(--ink-900)}
 fieldset{border:0;padding:0;margin:0;min-width:0}
-.nt-legend{font-weight:600;font-size:.875rem;padding:0;margin:var(--space-3) 0 .35rem}
-.nt-pills{display:flex;gap:.5rem;margin-top:.2rem}
+.nt-legend{font-weight:600;font-size:.8125rem;line-height:1.3;padding:0;margin:4px 0 2px}
+.nt-pills{display:flex;gap:.5rem;margin-top:2px}
 .nt-pills>*{flex:1;min-width:0;position:relative}
-.nt-pills span{display:grid;place-items:center;background:#fff;border:1px solid var(--line-strong);min-height:48px;text-align:center;color:var(--ink-900);font-size:.8125rem;font-weight:600;padding:.4rem .3rem;cursor:pointer;border-radius:10px;line-height:1.25}
+.nt-pills span{display:grid;place-items:center;background:#fff;border:1px solid var(--line-strong);min-height:44px;text-align:center;color:var(--ink-900);font-size:.8125rem;font-weight:600;padding:.3rem .3rem;cursor:pointer;border-radius:10px;line-height:1.25}
 .nt-pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .nt-pills input:checked+span{background:var(--sage-100);border-color:var(--sage-700);box-shadow:inset 0 0 0 .5px var(--sage-700)}
 .nt-pills input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .nt-pills span:hover{border-color:var(--sage-700)}
 @media (max-width:480px){.nt-pills{gap:.4rem}.nt-pills span{font-size:.75rem;padding:.35rem .2rem}}
-.nt-field{display:block;margin-top:var(--space-4)}
-.nt-label{display:block;font-weight:600;font-size:.875rem;margin-bottom:.35rem}
-.nt-box{display:flex;align-items:center;gap:.25rem;border:1px solid var(--line-strong);padding:0 .85rem;border-radius:10px;background:#fff;color:var(--ink-600);height:50px}
+.nt-field{display:block;margin-top:10px}
+.nt-label{display:block;font-weight:600;font-size:.8125rem;line-height:1.3;margin-bottom:2px}
+.nt-box{display:flex;align-items:center;gap:.25rem;border:1px solid var(--line-strong);padding:0 .85rem;border-radius:10px;background:#fff;color:var(--ink-600);height:46px}
 .nt-box:focus-within{outline:2px solid var(--sage-700);outline-offset:1px}
-.nt-box input{border:0;background:none;outline:none;width:100%;min-width:0;font:600 1.0625rem/1.3 var(--font-sans);color:var(--ink-900);padding:.4rem 0}
+.nt-box input{border:0;background:none;outline:none;width:100%;min-width:0;font:600 1.0625rem/1.3 var(--font-sans);color:var(--ink-900);padding:.3rem 0}
 .nt-box input::placeholder{color:#7a837c;font-weight:400}
 .nt-help{display:block;color:var(--ink-600);font-size:.8125rem;line-height:1.5;margin:.4rem 0 0;max-width:60ch}
 .nt-rule{border:0;border-top:1px solid var(--line);margin:var(--space-5) 0}
@@ -156,6 +158,45 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .nt-related__list li{display:flex;flex-direction:column;padding:.5rem 0;border-bottom:1px solid var(--line)}
 .nt-related__list a{font-weight:600}
 .nt-related__list span{font-size:.86rem;color:var(--ink-600)}
+/* 6R 2026-12-28 first-screen repair (T-129): desktop structure and the calculation
+   JS are unchanged (top microcopy compressed per MUSE2 6R). At <=640px the verdict band (.nt-band) is hoisted above the form
+   as a compact strip, the result details follow below, and the intro notice moves
+   under the checker. */
+@media (max-width:640px){
+  .nt-top{padding-block:3px 1px}
+  .nt-top .eyebrow{display:none}
+  .nt-top h1{font-size:clamp(1.15rem,5vw,1.35rem);line-height:1.12;margin:0}
+  .nt-top .lead{margin-top:2px;font-size:.6875rem;line-height:1.3}
+  .nt-grid{display:flex;flex-direction:column;gap:8px;padding-bottom:14px}
+  #result{display:contents}
+  .nt-band{order:1;border-radius:14px;box-shadow:var(--shadow-card);padding:6px 14px 7px}
+  .nt-bandhead h2{font-size:.72rem}
+  .nt-badge{font-size:.65rem;padding:2px 8px}
+  .nt-figure{font-size:1.45rem;line-height:1.08;margin:1px 0 0}
+  .nt-band p{font-size:.75rem;line-height:1.3}
+  #controls{order:2;border-radius:16px}
+  #controls .nt-entry{padding:8px 14px 12px}
+  .nt-head{margin-bottom:1px}
+  .nt-head h2{font-size:1.0625rem}
+  .nt-tool{min-height:26px;padding:2px .1rem;font-size:.75rem}
+  .nt-legend{margin:0 0 1px;font-size:.75rem}
+  .nt-pills span{min-height:40px;font-size:.72rem;padding:.2rem;line-height:1.2}
+  .nt-field{margin-top:6px}
+  .nt-label{font-size:.8125rem;margin-bottom:1px}
+  .nt-box{height:42px}
+  .nt-box input{font-size:1rem;padding:.2rem 0}
+  .nt-help{font-size:.75rem;line-height:1.35;margin:4px 0 0}
+  .nt-rule{margin:10px 0}
+  .nt-check{padding:8px 0 0;font-size:.8125rem}
+  .nt-check small{font-size:.72rem}
+  .nt-jump{display:none}
+  .nt-result{order:3;background:var(--ivory-0);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);padding:12px 14px 14px}
+  .nt-row{padding:.45rem 0;font-size:.8125rem}
+  .nt-takeaway{margin-top:10px;padding:.65rem .8rem;font-size:.8125rem}
+  .nt-fine{font-size:.72rem;margin-top:.5rem}
+  .nt-trust{margin-top:12px}
+  .nt-notice{margin-top:10px;padding:8px 12px;font-size:.75rem;line-height:1.45}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -233,15 +274,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   <main id="main">
     <section class="container nt-top" aria-labelledby="nt-title">
       <p class="eyebrow">Free tool · Freelancers &amp; taxes · 1099-NEC 2026</p>
-      <h1 id="nt-title">The 1099-NEC line moved from $600 to $2,000</h1>
-      <p class="lead">For payments made in 2026, a client generally has to send you Form 1099-NEC once they pay you $2,000 or more for the calendar year — up from $600 or more for payments made in 2025 and earlier (before 2026). For 2027 payments the line is $2,100 or more, adjusted for inflation. Check one recipient, see the backup withholding exception, and sort out 1099-K and 1099-MISC mix-ups.</p>
-      <ul class="trust-strip">
-        <li>Free</li><li>No sign-up</li><li>No upload</li><li>Your numbers stay in this browser</li>
-      </ul>
+      <h1 id="nt-title">The 1099-NEC line moved: $600 → $2,000</h1>
+      <p class="lead">Paid $2,000 or more by one client in 2026? Expect a 1099-NEC by Feb 1, 2027. Enter the total to see your gap to the line.</p>
     </section>
 
     <div class="container">
-      <p class="nt-notice" role="note"><strong>Estimate only, not tax advice.</strong> Applies the general U.S. federal 1099-NEC rule to payments made in 2026 — one recipient, calendar-year total, based on the date each payment was made. Some states and special cases differ, and exceptions apply (for example payments to corporations, attorneys' fees, backup withholding, and card or payment-app payments reported on Form 1099-K). Check the IRS instructions or a tax professional before filing or paying.</p>
       <noscript><p>Turn on JavaScript to use this checker. The rules it applies are explained further down this page.</p></noscript>
 
       <div class="nt-grid">
@@ -267,6 +304,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
               <span class="nt-box">$<input id="amount" aria-label="Amount one client paid you for services in US dollars" type="text" value="2,400" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="2,400"></span>
             </label>
             <p class="nt-help">Add up everything that one recipient (one client) paid you during the calendar year for services — fees, commissions and hourly work — before taxes and fees. The threshold is based on when each payment was made.</p>
+            <p class="nt-help" id="yearHelp">For 2027 payments the line is $2,100 or more, adjusted for inflation. Exceptions: payments to corporations, attorneys' fees, backup withholding, and card or payment-app payments reported on Form 1099-K.</p>
             <hr class="nt-rule">
             <fieldset>
               <legend class="nt-legend">How did the client pay?</legend>
@@ -306,6 +344,11 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
           </div>
         </section>
       </div>
+
+      <ul class="trust-strip nt-trust">
+        <li>Free</li><li>No sign-up</li><li>No upload</li><li>Your numbers stay in this browser</li>
+      </ul>
+      <p class="nt-notice" role="note"><strong>Estimate only, not tax advice.</strong> Applies the general U.S. federal 1099-NEC rule to payments made in 2026 — one recipient, calendar-year total, based on the date each payment was made. Some states and special cases differ, and exceptions apply (for example payments to corporations, attorneys' fees, backup withholding, and card or payment-app payments reported on Form 1099-K). Check the IRS instructions or a tax professional before filing or paying.</p>
     </div>
 
     <section class="container nt-offer" id="offer" aria-labelledby="offerTitle">
