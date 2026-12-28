@@ -4,13 +4,13 @@
   "source": "Home page featured tools (top 8) — the home grid reads this file, so cards can be swapped here without editing HTML.",
   "how_to_edit": "Edit items below (max 8, same object shape). index.html re-renders #tools-grid and the See-all button from this file on load; the static cards in index.html mirror this file for no-JS visitors and crawlers, so update both when swapping. Keep href as an absolute path ending in a slash.",
   "counts": {
-    "total_tools": 21,
-    "freelance_tools": 16,
+    "total_tools": 22,
+    "freelance_tools": 17,
     "meals_tools": 5
   },
-  "ranking_note": "GoatCounter weekly snapshot 2026-12-21 to 2026-12-28 (111 visits; old + new paths summed), MUSE2 1R result 1586902862313689310: hourly-rate 7 (/yoolab-tools/hourly-rate 5 + /hourly-rate 2), 1099-checker 6, get-paid 6 (/get-paid 4 + /tools/freelance/get-paid 2), 1099-nec-2000 5, underpayment-penalty 4 (first seen 12-27, Q4 Jan 15 deadline), revision-fee 4, tax-calculator 3, late-fee 3 (1099-K also 3 but left out in favour of the invoice funnel — still under See all 21 tools). Caveats: 91 unknown + 10 self visits included; company IP exclusion applied 09:09 today, so treat as relative ranking only and re-rank after 1 week. Excluded tools and their weekly counts: ACA 2, safe-harbor 2, mileage 2, Form 7206 0, invoice-aging 0, meals tools — all reachable from /tools/ and the footer Meals link.",
+  "ranking_note": "GoatCounter weekly snapshot 2026-12-21 to 2026-12-28 (111 visits; old + new paths summed), MUSE2 1R result 1586902862313689310: hourly-rate 7 (/yoolab-tools/hourly-rate 5 + /hourly-rate 2), 1099-checker 6, get-paid 6 (/get-paid 4 + /tools/freelance/get-paid 2), 1099-nec-2000 5, underpayment-penalty 4 (first seen 12-27, Q4 Jan 15 deadline), revision-fee 4, tax-calculator 3, late-fee 3 (1099-K also 3 but left out in favour of the invoice funnel — still under See all 22 tools). Caveats: 91 unknown + 10 self visits included; company IP exclusion applied 09:09 today, so treat as relative ranking only and re-rank after 1 week. Excluded tools and their weekly counts: ACA 2, safe-harbor 2, mileage 2, Form 7206 0, invoice-aging 0, meals tools — all reachable from /tools/ and the footer Meals link.",
   "see_all": {
-    "label": "See all 21 tools →",
+    "label": "See all 22 tools →",
     "href": "/tools/"
   },
   "items": [
@@ -92,7 +92,7 @@
       "title": "Late fee & due date calculator",
       "description": "Add Net 7/15/30/60 terms to an invoice date. See the due date, days overdue, late fee, total due — and copy a polite reminder.",
       "cta": "Open the calculator →",
-      "reason": "GoatCounter 3 views on /late-fee — #8; 1099-K also had 3 but was left out in favour of the invoice funnel (still under See all 21 tools)."
+      "reason": "GoatCounter 3 views on /late-fee — #8; 1099-K also had 3 but was left out in favour of the invoice funnel (still under See all 22 tools)."
     }
   ]
 }
