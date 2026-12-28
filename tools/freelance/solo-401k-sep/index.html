@@ -537,11 +537,24 @@ const SS_RATE = 0.124, MEDICARE_RATE = 0.029, SE_SHARE = 0.9235;
       $('why').textContent = bad ? 'Check the fields marked in red.' : 'Enter your net profit to start.';
       $('result').hidden = true; return;
     }
-    var y = state.year, r = compute(p, state.age, y, other || 0), gap = r.solo - r.sep;
+    var y = state.year, r = compute(p, state.age, y, other || 0), gap = r.solo - r.sep, overall = LIMITS[y].total;
     $('cap').textContent = gap > 0 ? 'A solo 401(k) lets you put in up to' : 'Both plans let you put in up to';
     $('big').textContent = money(r.solo);
-    $('why').textContent = gap > 0 ? 'for ' + y + '. A SEP IRA stops at ' + money(r.sep) + ' on the same profit, ' + money(gap) + ' less.'
-      : 'for ' + y + '. Your employee room is already used at your day job, so the two plans come out the same.';
+    // gap === 0 can have three causes: the employer part alone fills the overall limit,
+    // day-job deferrals use up the employee room, or the amounts round down to the same figure.
+    var why;
+    if (gap > 0) {
+      why = 'for ' + y + '. A SEP IRA stops at ' + money(r.sep) + ' on the same profit, ' + money(gap) + ' less.';
+    } else if (r.employer >= overall) {
+      why = 'for ' + y + '. Your employer contribution ' + (other > 0
+        ? 'reaches the ' + money(overall) + ' overall limit (and your day-job deferrals take employee room)'
+        : 'alone reaches the ' + money(overall) + ' overall limit') + ', so both plans come out the same.';
+    } else if (r.room === 0) {
+      why = 'for ' + y + '. Your employee room is already used at your day job, so the two plans come out the same.';
+    } else {
+      why = 'for ' + y + '. Both plans round to the same amount on this profit.';
+    }
+    $('why').textContent = why;
     $('oNe').textContent = money(Math.round(r.ne)); $('oSep').textContent = money(r.sep);
     $('oEe').textContent = money(r.employee); $('oEr').textContent = money(r.employer);
     $('cuRow').hidden = !r.catchUp; $('oCu').textContent = money(r.catchUp);
