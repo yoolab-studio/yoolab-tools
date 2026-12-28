@@ -6,8 +6,8 @@ Run from the repository root:
     python3 scripts/test_live_smoke.py
 
 A fake fetch() stands in for the HTTP call so the retry rules (5xx / network
-error retried once, 4xx never retried) and the ?qa=1 URL building can be
-checked deterministically.
+error retried once, 4xx never retried), the ?qa=1 URL building, the final-URL
+check and the HTML body-marker check can be checked deterministically.
 """
 
 from __future__ import annotations
@@ -29,11 +29,14 @@ SITEMAP_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 """
 
+PAGE = b"<!doctype html><html><head><title>Tool | YooLab</title></head><body>ok</body></html>"
+QA_PAGE_URL = "https://yoolabstudio.com/tools/freelance/hourly-rate/?qa=1"
+
 
 class FakeResponse:
-    """Sequence of (status, body, error) tuples returned by a fake fetch."""
+    """Sequence of (status, body, final_url, error) tuples returned by a fake fetch."""
 
-    def __init__(self, *responses: tuple[int | None, bytes, str]) -> None:
+    def __init__(self, *responses: tuple[int | None, bytes, str, str]) -> None:
         self.responses = list(responses)
         self.calls: list[str] = []
 
@@ -54,6 +57,11 @@ class QaUrlTests(unittest.TestCase):
         self.assertEqual(live_smoke.qa_url("https://yoolabstudio.com/x/?a=1"),
                          "https://yoolabstudio.com/x/?a=1&qa=1")
 
+    def test_same_url_compares_scheme_host_path_query(self) -> None:
+        self.assertTrue(live_smoke.same_url(QA_PAGE_URL, QA_PAGE_URL))
+        self.assertFalse(live_smoke.same_url(QA_PAGE_URL, "https://yoolabstudio.com/tools/freelance/hourly-rate/"))
+        self.assertFalse(live_smoke.same_url(QA_PAGE_URL, "https://yoolabstudio.com/tools/freelance/1099-checker/?qa=1"))
+
 
 class SitemapTests(unittest.TestCase):
     def test_parse_sitemap_namespace_agnostic(self) -> None:
@@ -68,59 +76,109 @@ class SitemapTests(unittest.TestCase):
 
 class RetryTests(unittest.TestCase):
     def test_200_first_try(self) -> None:
-        fetch = FakeResponse((200, b"ok", ""))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((200, b"ok", "https://x/", ""))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertTrue(res["ok"])
         self.assertEqual(res["attempts"], 1)
         self.assertEqual(len(fetch.calls), 1)
 
     def test_5xx_retried_once_then_200(self) -> None:
-        fetch = FakeResponse((503, b"", "HTTP 503"), (200, b"ok", ""))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((503, b"", "https://x/", "HTTP 503"), (200, b"ok", "https://x/", ""))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertTrue(res["ok"])
         self.assertEqual(res["attempts"], 2)
         self.assertEqual(res["history"], ["503", "200"])
         self.assertEqual(len(fetch.calls), 2)
 
     def test_5xx_twice_fails(self) -> None:
-        fetch = FakeResponse((502, b"", "HTTP 502"), (500, b"", "HTTP 500"))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((502, b"", "https://x/", "HTTP 502"), (500, b"", "https://x/", "HTTP 500"))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertFalse(res["ok"])
         self.assertEqual(res["attempts"], 2)
         self.assertEqual(res["history"], ["502", "500"])
+        self.assertIn("500", res["reason"])
 
     def test_4xx_is_not_retried(self) -> None:
-        fetch = FakeResponse((404, b"", "HTTP 404"))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((404, b"", "https://x/", "HTTP 404 Not Found"))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertFalse(res["ok"])
         self.assertEqual(res["attempts"], 1)
         self.assertEqual(len(fetch.calls), 1)
+        self.assertIn("404", res["reason"])
 
     def test_network_error_retried_once(self) -> None:
-        fetch = FakeResponse((None, b"", "URLError: timed out"), (200, b"ok", ""))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((None, b"", "https://x/", "URLError: timed out"), (200, b"ok", "https://x/", ""))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertTrue(res["ok"])
         self.assertEqual(res["attempts"], 2)
         self.assertEqual(res["history"], ["URLError: timed out", "200"])
 
     def test_network_error_twice_fails(self) -> None:
-        fetch = FakeResponse((None, b"", "URLError: reset"), (None, b"", "URLError: reset"))
-        res = live_smoke.fetch_with_retry("https://x/", 5, 0, fetch=fetch)
+        fetch = FakeResponse((None, b"", "https://x/", "URLError: reset"), (None, b"", "https://x/", "URLError: reset"))
+        res = live_smoke.request_with_retry("https://x/", 5, 0, fetch=fetch)
         self.assertFalse(res["ok"])
+        self.assertEqual(res["attempts"], 2)
+        self.assertIn("URLError", res["reason"])
+
+
+class ContentValidationTests(unittest.TestCase):
+    def test_200_with_final_url_and_markers_passes(self) -> None:
+        fetch = FakeResponse((200, PAGE, QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["reason"], "")
+
+    def test_redirect_to_other_url_fails_without_retry(self) -> None:
+        # e.g. 200 after following a redirect to a different path (or the ?qa=1 dropped)
+        fetch = FakeResponse((200, PAGE, "https://yoolabstudio.com/tools/freelance/1099-checker/?qa=1", ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["attempts"], 1)
+        self.assertIn("unexpected final URL", res["reason"])
+
+    def test_redirect_that_drops_qa_query_fails(self) -> None:
+        fetch = FakeResponse((200, PAGE, "https://yoolabstudio.com/tools/freelance/hourly-rate/", ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertFalse(res["ok"])
+        self.assertIn("unexpected final URL", res["reason"])
+
+    def test_missing_title_marker_fails(self) -> None:
+        fetch = FakeResponse((200, b"<html><body>hi</body></html>", QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["reason"], "body missing <title")
+
+    def test_missing_closing_html_marker_fails(self) -> None:
+        fetch = FakeResponse((200, b"<!doctype html><html><head><title>x</title></head><body>hi", QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["reason"], "body missing </html>")
+
+    def test_markers_are_case_insensitive(self) -> None:
+        page = b"<!DOCTYPE HTML><HTML><HEAD><TITLE>x</TITLE></HEAD><BODY>ok</BODY></HTML>"
+        fetch = FakeResponse((200, page, QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertTrue(res["ok"], res)
+
+    def test_5xx_retry_then_valid_200_passes(self) -> None:
+        fetch = FakeResponse((503, b"", QA_PAGE_URL, "HTTP 503"), (200, PAGE, QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
+        self.assertTrue(res["ok"], res)
         self.assertEqual(res["attempts"], 2)
 
 
 class RunSmokeTests(unittest.TestCase):
     def test_run_smoke_attaches_qa_and_flags_one_failure(self) -> None:
         fetch = FakeResponse(
-            (200, b"ok", ""),                                  # / -> /?qa=1
-            (404, b"", "HTTP 404"),                            # /tools/freelance/hourly-rate/ -> ?qa=1
+            (200, PAGE, "https://yoolabstudio.com/?qa=1", ""),
+            (404, b"", "https://yoolabstudio.com/tools/freelance/hourly-rate/?qa=1", "HTTP 404 Not Found"),
         )
         urls = ["https://yoolabstudio.com/", "https://yoolabstudio.com/tools/freelance/hourly-rate/"]
         results = live_smoke.run_smoke(urls, 5, 0, fetch=fetch)
         self.assertEqual(fetch.calls, [u + "?qa=1" for u in urls])
         self.assertEqual([r["ok"] for r in results], [True, False])
         self.assertEqual([r["status"] for r in results], [200, 404])
+        self.assertIn("404", results[1]["reason"])
         self.assertNotIn("body", results[0])
 
 
