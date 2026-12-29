@@ -111,6 +111,10 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 .lines .sum dt{color:var(--ink-900);font-weight:600}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.1rem}
 .note{font-size:.875rem;font-weight:600;color:var(--sage-700)}
+/* 2R 2026-12-29: one-line CTA directly under the result number */
+.band .result-cta{margin:.9rem 0 0}
+.result-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1rem;border-radius:999px;background:#fff;color:#1F1D1A;font-weight:700;font-size:1rem;line-height:1.3;font-family:var(--sans);text-decoration:none;text-align:center}
+.result-cta a:hover{background:var(--ivory-50)}
 .fine{margin:1rem 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-600)}
 
 .kitwrap{margin-top:1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--sage-100);overflow:hidden}
@@ -312,6 +316,7 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
           <p class="cap" id="cap">Estimated underpayment penalty</p>
           <strong class="big" id="big">—</strong>
           <p class="why" id="why">Enter your required payment for the year to start.</p>
+          <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=underpayment_penalty_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="underpayment-penalty" data-cta-placement="result_inline" data-cta-campaign="underpayment_penalty_tool" data-yl-event="tracker">Set tax aside from every payment — see the Freelance Tax Tracker&nbsp;→</a></p>
         </div>
         <div class="pad">
           <div id="result" hidden>
@@ -452,7 +457,7 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
-        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
       </div>
     </div>
   </footer>

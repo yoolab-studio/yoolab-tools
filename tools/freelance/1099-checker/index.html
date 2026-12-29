@@ -130,6 +130,11 @@ input[type="text"], select {
 .cta a { display: inline-block; padding: 13px 18px; font-weight: 600; color: var(--ink); background: var(--gold); border-radius: 11px; text-decoration: none; }
 .cta a:hover { background: #fff; }
 
+/* 2R 2026-12-29: one-line CTA directly under the result numbers */
+.result-cta { margin: 14px 0 0; }
+.result-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 18px; font: 700 1rem/1.3 var(--sans); color: #fff; background: var(--ink); border-radius: 11px; text-decoration: none; text-align: center; }
+.result-cta a:hover { background: #0f322d; }
+
 .faq-hint { margin: 18px 2px 0; font-size: 14px; color: var(--ink-2); } .faq-hint a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
 
 .notes { max-width: 44rem; padding: 12px 0 0; }
@@ -189,6 +194,7 @@ input[type="text"], select {
   .summary .row:not(.total) { order: 3; padding: 10px 14px; }
   .summary .takeaway { order: 3; margin: 10px 14px 0; }
   .summary .changed { order: 3; margin: 8px 14px 0; }
+  .summary .result-cta { order: 1; margin: 2px 10px 0; }
   .summary .copyrow { order: 3; margin: 0; padding: 12px 14px 16px; }
   #form .estimate-notice { margin: 8px 0 0; padding: 6px 10px; font-size: .6875rem; line-height: 1.4; }
 }
@@ -274,6 +280,7 @@ input[type="text"], select {
             </dl>
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="changed" id="changed" hidden></p>
+            <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_checker_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result_inline" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">Keep income by client all year — see the Freelance Tax Tracker&nbsp;→</a></p>
 
             <div class="copyrow">
               <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy checklist</button>
@@ -377,7 +384,7 @@ input[type="text"], select {
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
-        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
       </div>
     </div>
   </footer>
