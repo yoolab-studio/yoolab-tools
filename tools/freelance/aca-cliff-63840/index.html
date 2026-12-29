@@ -174,6 +174,27 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .ac-related__list a{font-weight:600}
 .ac-related__list span{font-size:.86rem;color:var(--ink-600)}
 
+/* 6R 2026-12-29 first-screen repair: at <=640px the top hero is compacted and the
+   estimate notice moves below the input panel so the first input (coverage year)
+   enters the 390x844 first screen. Desktop layout, copy, JSON-LD and JS unchanged. */
+@media (max-width:640px){
+  .ac-top{padding-block:.45rem .3rem}
+  .ac-top .eyebrow{font-size:.66rem;line-height:1.3;letter-spacing:.06em;margin:0 0 .3rem}
+  .ac-top h1{font-size:clamp(1.3rem,5.6vw,1.5rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 .25rem}
+  .ac-top .lead{font-size:.8125rem;line-height:1.4;margin:0}
+  .ac-top .trust-strip{font-size:.72rem;gap:.15rem .85rem;margin-top:.4rem}
+  .ac-calc{display:flex;flex-direction:column}
+  .ac-calc .ac-grid{display:contents}
+  .ac-calc #controls{order:1}
+  .ac-calc .ac-notice{order:2;margin:.75rem 0 0;padding:.55rem .7rem;font-size:.75rem;line-height:1.42}
+  .ac-calc #result{order:3;margin-top:.9rem}
+  .ac-calc noscript{order:4}
+  .ac-entry{padding:.85rem .9rem 1rem}
+  .ac-head{margin-bottom:.25rem}
+  .ac-head h2{font-size:1.125rem}
+  .ac-legend{margin:.35rem 0 .2rem}
+  .ac-pills{margin-top:0}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -258,7 +279,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       </ul>
     </section>
 
-    <div class="container">
+    <div class="container ac-calc">
       <p class="ac-notice" role="note"><strong>Estimate only, not tax or health insurance advice.</strong> Uses the 2026 HHS poverty guidelines for 2027 coverage (48 states + DC) and the 2025 guidelines for 2026 coverage. Alaska, Hawaii, state-run marketplaces and special household rules differ — confirm on HealthCare.gov before enrolling. This tool shows the 400% FPL line and MAGI moves — it does not calculate your premium or the exact credit.</p>
       <noscript><p>Turn on JavaScript to use this simulator. The rules it applies are explained further down this page.</p></noscript>
 
