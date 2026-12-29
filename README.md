@@ -18,21 +18,19 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 Everything runs client-side; no data is uploaded. Tools link to the paid Freelance Income & Expense Tax Tracker on Gumroad.
 
-## Canonical product prices (confirmed 2026-12-22)
+## Canonical product prices (updated 2026-12-29)
 
 | Product | Price |
 |---|---|
-| 1호 `2027 Minimal Planner` | `$7.99` |
-| 2호 `Freelance Income, Expense & Tax Set-Aside Tracker` | `$12` (`FIRST10` first 10 buyers: `$6.99`, applied automatically via `/l/hbizts/FIRST10`) |
-| 3호 `2027 Freelancer Kit` (bundle) | `$16` |
+| `Freelance Income, Expense & Tax Set-Aside Tracker` | `$12` (`FIRST10` first 10 buyers: `$6.99`, applied automatically via `/l/hbizts/FIRST10`) |
 
-All site CTAs point to `/l/hbizts/FIRST10?...` so the `$6.99` FIRST10 price applies automatically. No other price or discount code appears on these pages. `tax-calculator`, `1099-checker`, `faq` and `hourly-rate` carry the `.estimate-notice` banner; `late-fee` states the figures are an estimate, not legal advice.
+Two earlier templates are unpublished as of 2026-12-29, so no page links to them or shows their prices. All site CTAs point to `/l/hbizts/FIRST10?...` so the `$6.99` FIRST10 price applies automatically. No other price or discount code appears on these pages. `tax-calculator`, `1099-checker`, `faq` and `hourly-rate` carry the `.estimate-notice` banner; `late-fee` states the figures are an estimate, not legal advice.
 
 Published with GitHub Pages from the `main` branch.
 
 ## Meta / social tags (sharing and Search Console)
 
-Every page (`/`, the eight tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<meta name="robots" content="index,follow">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
+Every page (`/`, the eight tools and `/faq/`) carries: `<title>`, `<meta name="description">`, `<meta name="robots" content="index,follow">`, `<meta name="author" content="YooLab Studio">`, `<link rel="canonical">`, `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card=summary_large_image` with `twitter:title`, `twitter:description`, `twitter:image`.
 
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`https://yoolabstudio.com/tools/freelance/get-paid/`), matching the `sitemap.xml` entries.
@@ -58,7 +56,6 @@ Every Gumroad CTA carries `data-cta-tool`, `data-cta-placement` and `data-cta-ca
 | Page | `data-cta-tool` | `data-cta-placement` | `utm_campaign` | `utm_content` |
 |---|---|---|---|---|
 | `/` tracker link | `hub` | `footer_tracker` | `hub_tracker` | `footer_tracker` |
-| `/` bundle link | `hub` | `footer_bundle` | `hub_bundle` | `footer_bundle` |
 | `/tools/freelance/get-paid/` | `get-paid` | `result` | `get_paid_tool` | `result` |
 | `/tools/freelance/late-fee/` | `late-fee` | `result` | `late_fee_tool` | `result` |
 | `/tools/freelance/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `result` |
