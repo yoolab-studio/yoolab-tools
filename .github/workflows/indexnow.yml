@@ -1,0 +1,38 @@
+name: IndexNow ping
+
+# After a change lands on main, tell IndexNow (Bing and the other engines that
+# share it) which sitemap pages changed in the push. Deliberately NOT wired to
+# pull_request: nothing is sent before the merge is live, and the static PR
+# gate (qa-gate.yml) stays network-free. A failed ping never fails a deploy.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    name: IndexNow changed pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository (full history for git diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ping IndexNow for sitemap pages changed in this push
+        run: python3 scripts/indexnow_ping.py "${{ github.event.before }}" "${{ github.sha }}"
