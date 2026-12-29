@@ -169,6 +169,27 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .sh-pills span{line-height:1.25}
 .sh-kitstatus{font-size:.8125rem;color:var(--sage-700);font-weight:600;margin:.5rem 0 0}
 .sh-kitstatus:empty{display:none}
+/* 6R 2026-12-29 first-screen repair: at <=640px the top hero is compacted and the
+   estimate notice moves below the input panel so the first input (tax year)
+   enters the 390x844 first screen. Desktop layout, copy, JSON-LD and JS unchanged. */
+@media (max-width:640px){
+  .sh-top{padding-block:.45rem .3rem}
+  .sh-top .eyebrow{font-size:.66rem;line-height:1.3;letter-spacing:.06em;margin:0 0 .3rem}
+  .sh-top h1{font-size:clamp(1.3rem,5.6vw,1.5rem);line-height:1.12;letter-spacing:-.01em;margin:0 0 .25rem}
+  .sh-top .lead{font-size:.8125rem;line-height:1.4;margin:0}
+  .sh-top .trust-strip{font-size:.72rem;gap:.15rem .85rem;margin-top:.4rem}
+  .sh-calc{display:flex;flex-direction:column}
+  .sh-calc .sh-grid{display:contents}
+  .sh-calc #controls{order:1}
+  .sh-calc .sh-notice{order:2;margin:.75rem 0 0;padding:.55rem .7rem;font-size:.75rem;line-height:1.42}
+  .sh-calc #result{order:3;margin-top:.9rem}
+  .sh-calc noscript{order:4}
+  .sh-entry{padding:.85rem .9rem 1rem}
+  .sh-head{margin-bottom:.25rem}
+  .sh-head h2{font-size:1.125rem}
+  .sh-legend{margin:.35rem 0 .2rem}
+  .sh-pills{margin-top:0}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -285,7 +306,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       </ul>
     </section>
 
-    <div class="container">
+    <div class="container sh-calc">
       <p class="sh-notice" role="note"><strong>Estimate only, not tax advice.</strong> Runs the simplified Form 7206 steps for one Schedule C business (no W-2 wages, no Form 2555) and the ACA 400% FPL line for the matching coverage year. Confirm with the IRS instructions or a tax professional before filing.</p>
       <noscript><p>Turn on JavaScript to use this calculator. The rules it applies are explained further down this page.</p></noscript>
 
