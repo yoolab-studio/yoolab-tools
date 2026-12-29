@@ -76,6 +76,10 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .nt-figure{display:block;font:normal clamp(1.6rem,3.2vw,2.3rem)/1.13 var(--font-display);letter-spacing:-.02em;overflow-wrap:anywhere;margin:.55rem 0 .4rem;color:#fffdf5}
 .nt-band p{font-size:.875rem;color:#e2ebdc;margin:0;max-width:52ch}
 .nt-result{padding:clamp(1.25rem,3vw,2rem)}
+/* 2R 2026-12-29: one-line CTA directly under the verdict band */
+.nt-panel > .result-cta{margin:0;padding:clamp(1.1rem,2.5vw,1.5rem) clamp(1.25rem,3vw,2rem) 0}
+.result-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.1rem;border-radius:var(--radius-pill);background:var(--terra-600);color:#fff;font:700 1rem/1.3 var(--font-sans);text-decoration:none;text-align:center}
+.result-cta a:hover{background:var(--terra-700)}
 .nt-ledger{margin:0}
 .nt-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .nt-row:first-child{padding-top:0}
@@ -191,6 +195,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   .nt-check small{font-size:.72rem}
   .nt-jump{display:none}
   .nt-result{order:3;background:var(--ivory-0);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);padding:12px 14px 14px}
+  .nt-panel > .result-cta{order:1;padding:8px 14px 0}
   .nt-row{padding:.45rem 0;font-size:.8125rem}
   .nt-takeaway{margin-top:10px;padding:.65rem .8rem;font-size:.8125rem}
   .nt-fine{font-size:.72rem;margin-top:.5rem}
@@ -325,6 +330,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <output class="nt-figure" id="verdict">Enter an amount</output>
             <p id="verdictSub">Enter what one client paid you for services this year.</p>
           </div>
+          <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_nec_2000_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="1099-nec-2000" data-cta-placement="result_inline" data-cta-campaign="1099_nec_2000_tool" data-yl-event="tracker">Track each client's total all year — see the Freelance Tax Tracker&nbsp;→</a></p>
           <div class="nt-result">
             <dl class="nt-ledger">
               <div class="nt-row"><dt>Threshold (per client, per year)</dt><dd id="oThreshold">$2,000</dd></div>
@@ -360,7 +366,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
         <p class="nt-first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
       </div>
       <div class="nt-offer__cta">
-        <a class="btn btn--accent" id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_nec_2000_tool&amp;utm_content=result" target="_blank" rel="noopener noreferrer" data-yl-event="tracker" data-cta-tool="1099-nec-2000" data-cta-placement="result" data-cta-campaign="1099_nec_2000_tool">See the tracker on Gumroad</a>
+        <a class="btn btn--accent" id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_nec_2000_tool&amp;utm_content=result" target="_blank" rel="noopener" data-yl-event="tracker" data-cta-tool="1099-nec-2000" data-cta-placement="result" data-cta-campaign="1099_nec_2000_tool">See the tracker on Gumroad</a>
         <small>Regular price $12 · Gumroad</small>
       </div>
     </section>
@@ -537,7 +543,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
-        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
       </div>
     </div>
   </footer>
@@ -715,6 +721,34 @@ $('copy').onclick = copySummary;
 $('jump').onclick = function () { $('result').scrollIntoView({ block: 'start' }); $('result').focus({ preventScroll: true }); };
 window.addEventListener('pageshow', update);
 update();
+
+// Thresholds from /data/tax_rates.json (single source of truth). The static
+// YEARS values above and the page copy remain the fallback when the fetch
+// fails or is slow.
+(function loadTaxRates() {
+  if (typeof fetch !== 'function') return;
+  fetch('/data/tax_rates.json', { cache: 'no-cache' })
+    .then(res => res.ok ? res.json() : null)
+    .then(data => {
+      const table = data && data['1099_nec_threshold'];
+      if (!table) return;
+      let changed = false;
+      Object.keys(YEARS).forEach(key => {
+        const item = table[key];
+        const amount = item && item.amount;
+        if (typeof amount === 'number' && Number.isFinite(amount) && amount > 0) {
+          const cents = Math.round(amount * 100);
+          if (cents !== YEARS[key].threshold) {
+            YEARS[key].threshold = cents;
+            YEARS[key].badge = key + ' · ' + money0(cents) + ' line';
+            changed = true;
+          }
+        }
+      });
+      if (changed) update();
+    })
+    .catch(() => {});
+})();
 </script>
 <script src="/header-menu.js" defer></script>
 <script src="/qa-banner.js" defer></script>

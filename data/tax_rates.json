@@ -1,0 +1,80 @@
+{
+  "schema": "yoolab-tax-rates-v1",
+  "updated": "2026-12-29",
+  "note": "Single source of truth for the federal tax constants used by yoolabstudio.com free tools. The static HTML on each page carries the same values as a no-JavaScript / fetch-failure fallback; the page script fetches this file and re-renders when it loads. When a value changes, update this file and the static prose/meta copy together.",
+  "sources": {
+    "IRS Notice 2026-10": {
+      "url": "https://www.irs.gov/pub/irs-drop/n-26-10.pdf",
+      "covers": "2026 standard mileage rates, Jan 1 - Jun 30 2026"
+    },
+    "IRS Announcement 2026-11 (2026-29 I.R.B. 49)": {
+      "url": "https://www.irs.gov/pub/irs-irbs/irb26-29.pdf",
+      "covers": "2026 standard mileage rates, Jul 1 - Dec 31 2026 (modifies Notice 2026-10)"
+    },
+    "IRS Notice 2027-2": {
+      "url": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf",
+      "press_release": "IR-2026-155 (2026-12-28)",
+      "covers": "2027 standard mileage rates, effective Jan 1 2027"
+    },
+    "IRS Rev. Proc. 2026-35": {
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "press_release": "IR-2026-133 (2026-11-05)",
+      "covers": "2027 inflation-adjusted 1099 reporting threshold (sec. 3.52)"
+    },
+    "One Big Beautiful Bill Act (P.L. 119-21) sec. 70433": {
+      "covers": "1099-NEC / 1099 reporting threshold of $2,000 for payments made after Dec 31, 2025"
+    }
+  },
+  "mileage": {
+    "unit": "USD per mile",
+    "2026": {
+      "business_h1": {
+        "rate": 0.725,
+        "period": "2026-01-01/2026-06-30",
+        "source": "IRS Notice 2026-10"
+      },
+      "business_h2": {
+        "rate": 0.76,
+        "period": "2026-07-01/2026-12-31",
+        "source": "IRS Announcement 2026-11 (2026-29 I.R.B. 49)"
+      },
+      "business_depreciation_component": {
+        "rate": 0.35,
+        "source": "IRS Notice 2027-2 (prior-year figure)"
+      },
+      "medical_moving_h1": 0.205,
+      "medical_moving_h2": 0.235,
+      "charity": 0.14
+    },
+    "2027": {
+      "business": {
+        "rate": 0.765,
+        "effective_from": "2027-01-01",
+        "announced": "2026-12-28",
+        "source": "IRS Notice 2027-2",
+        "press_release": "IR-2026-155"
+      },
+      "business_depreciation_component": {
+        "rate": 0.36,
+        "source": "IRS Notice 2027-2"
+      },
+      "medical_moving": 0.225,
+      "charity": 0.14
+    }
+  },
+  "1099_nec_threshold": {
+    "unit": "USD per payer per calendar year",
+    "2025": {
+      "amount": 600,
+      "source": "IRC 6041A before the One Big Beautiful Bill Act (payments made in 2025 and earlier)"
+    },
+    "2026": {
+      "amount": 2000,
+      "source": "One Big Beautiful Bill Act (P.L. 119-21) sec. 70433; 2026 Instructions for Forms 1099-MISC and 1099-NEC"
+    },
+    "2027": {
+      "amount": 2100,
+      "source": "IRS Rev. Proc. 2026-35 sec. 3.52 (inflation adjustment under IRC 6041(h))"
+    }
+  }
+}

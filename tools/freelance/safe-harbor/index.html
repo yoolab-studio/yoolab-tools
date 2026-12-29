@@ -159,6 +159,12 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 
 .notes h3 { margin: 22px 0 6px; font: 600 1.0625rem/1.3 var(--sans); }
 
+/* 2R 2026-12-29: one-line CTA directly under the result numbers */
+.result-cta { margin: 14px 0 0; }
+.result-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; font: 700 1rem/1.3 var(--sans); color: #fff; background: var(--ink); border-radius: 4px; text-decoration: none; text-align: center; }
+.result-cta a:hover { background: #27354f; }
+@media (max-width: 640px) { .summary-inner > .result-cta { order: -1; margin: 0 20px 10px; } }
+
 .related { max-width: 44rem; }
 .related h2 { margin: 28px 0 8px; }
 .related-list { list-style: none; margin: 0; padding: 0; }
@@ -330,6 +336,7 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="after" id="after" hidden></p>
             <p class="countdown" id="countdown" hidden></p>
+            <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=safe_harbor_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="safe-harbor" data-cta-placement="result_inline" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">Keep this number all year — see the Freelance Tax Tracker&nbsp;→</a></p>
 
             <div class="chart-box" id="chartBox">
               <p class="chart-title" id="chartTitle">Your safe harbor target</p>
@@ -458,7 +465,7 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
       </div>
       <div class="footer-bottom">
         <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
-        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener noreferrer" target="_blank">Featured on Twelve Tools</a></p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
       </div>
     </div>
   </footer>
