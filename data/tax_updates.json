@@ -1,0 +1,53 @@
+{
+  "schema": "yoolab-tax-updates-v1",
+  "updated": "2026-12-30",
+  "note": "Latest confirmed federal tax updates shown in the site rail (Recent Updates). Every number is taken from data/tax_rates.json (the single source of truth); no estimates and no URLs that are not already cited in the repository.",
+  "source_of_truth": "/data/tax_rates.json",
+  "updates": [
+    {
+      "id": "mileage-2027-rate",
+      "date": "2026-12-30",
+      "effective_date": "2027-01-01",
+      "category": "Mileage",
+      "title": "2027 business mileage rate: 76.5\u00a2 per mile from Jan 1",
+      "summary": "IRS Notice 2027-2 sets the 2027 standard business mileage rate at 76.5\u00a2 per mile (2026: 72.5\u00a2 for Jan\u2013Jun, 76\u00a2 for Jul\u2013Dec).",
+      "value": "0.765 USD per mile",
+      "source": {
+        "name": "IRS Notice 2027-2 (IR-2026-155, 2026-12-28)",
+        "url": "https://www.irs.gov/pub/irs-drop/n-27-02.pdf"
+      },
+      "href": "/tools/freelance/mileage-deduction/",
+      "href_label": "Open the mileage deduction calculator"
+    },
+    {
+      "id": "1099-nec-threshold-2027",
+      "date": "2026-12-30",
+      "effective_date": "2027-01-01",
+      "category": "1099-NEC",
+      "title": "2027 1099-NEC threshold: $2,100 per payer",
+      "summary": "IRS Rev. Proc. 2026-35 sec. 3.52 adjusts the 1099 reporting threshold to $2,100 for 2027 payments; the 2026 threshold is $2,000 (P.L. 119-21 sec. 70433).",
+      "value": "2100 USD per payer per calendar year",
+      "source": {
+        "name": "IRS Rev. Proc. 2026-35 (IR-2026-133, 2026-11-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+      },
+      "href": "/tools/freelance/1099-nec-2000/",
+      "href_label": "Compare the 2025 / 2026 / 2027 thresholds"
+    },
+    {
+      "id": "1099-nec-deadline-2027",
+      "date": "2026-12-30",
+      "deadline": "2027-02-01",
+      "category": "Deadline",
+      "title": "2026 Form 1099-NEC due Monday, February 1, 2027",
+      "summary": "January 31, 2027 is a Sunday, so the 1099-NEC deadline moves to February 1, 2027. For 2026 payments the threshold is $2,000 per payer.",
+      "value": "2027-02-01",
+      "source": {
+        "name": "IRS Instructions for Forms 1099-MISC and 1099-NEC (12/2026), cited in the YooLab FAQ Q1",
+        "url": "https://yoolabstudio.com/faq/#q1"
+      },
+      "href": "/tools/freelance/1099-checker/",
+      "href_label": "Check who should send a 1099-NEC"
+    }
+  ]
+}

@@ -72,18 +72,18 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/kit-embed.css">
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -134,7 +134,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     <svg class="motif" viewBox="0 0 198 159" aria-hidden="true" fill="none" stroke="#77b9dc" opacity=".16"><g transform="rotate(-16 155 135)"><rect x="65" y="95" width="141" height="133" rx="14"/><rect x="76" y="84" width="145" height="133" rx="14"/><rect x="87" y="73" width="148" height="135" rx="14"/><rect x="98" y="62" width="152" height="137" rx="14"/><rect x="109" y="51" width="155" height="140" rx="14"/><path d="M128 85h70m-70 14h22m-22 20h70m-70 14h70" stroke-width="3" stroke-linecap="round"/></g></svg>
     <div class="labelrow"><h2>Unexplained difference</h2><div class="pill"><svg aria-hidden="true" class="icon"><use href="#check" id="stateIcon"/></svg><span id="state">Balanced</span></div></div>
     <div aria-live="polite" aria-atomic="true"><output id="delta">$0.00</output><p id="explain">All $800.00 of the gap is explained.</p></div>
-    <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_k_reconciler_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Match payouts all year — see the Freelance Tax Tracker&nbsp;→</a></p>
+    <p class="result-cta" data-kit-status="waitlist"><a href="#kit-reminder" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-kit-status="waitlist" data-yl-event="tracker">Next update + free checklist by email&nbsp;→</a></p>
    </div>
    <div class="ledger">
     <div class="flex"><h3>Where the money went</h3><span id="tag" class="small">Example</span></div>
@@ -174,12 +174,36 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
   <details><summary>What if a December payment arrived in January?</summary><p>Use one processor, one currency and one consistent reporting period. Add the unpaid net balance at the start of 2026. Subtract the net balance that had yet to reach your bank at the end of 2026. Include pending transfers once, even if they have already left the processor. Don’t subtract a bank fee or refund twice. If you have a negative balance, several currencies or unrelated transfers, reconcile the individual transactions separately.</p></details>
   <details><summary>Can I use the result as my Schedule C income?</summary><p>No. This compares cash movements only. Form 1099-K Box 1a generally shows gross payments before fees and refunds. A match cannot establish your taxable profit or verify the form. Check the underlying records, including income outside this processor. Don’t add a 1099-NEC for the same transaction here. See the <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="noopener" target="_blank">IRS guide to Form 1099-K</a> or ask a tax professional.</p></details>
  </section>
- <aside class="promo flex" id="promo" hidden>
-  <div><h2>Keep next month’s payments organized</h2><p>Track client income, expenses and tax savings in one Excel or Google Sheets workbook.</p></div>
-  <div class="buy"><a class="action primary" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_k_reconciler_tool&amp;utm_content=reconciler_footer" target="_blank" rel="noopener" data-cta-tool="1099-k-reconciler" data-cta-placement="result" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">See the tracker on Gumroad</a><small id="offer">Regular price $12 · Gumroad</small></div>
+ <aside class="promo flex" id="promo" data-kit-status="waitlist">
+  <div><h2>Keep next month’s payments organized</h2><p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p></div>
+  <div class="buy"><a class="action primary" id="tracker" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="1099-k-reconciler" data-cta-placement="result" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Get the next update by email →</a><small id="offer">Waitlist — free checklist via email</small></div>
  </aside>
 </main>
   <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -196,9 +220,9 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -220,10 +244,6 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     </div>
   </footer>
 <script>
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
-const OFFER_CODE = "FIRST10"; // Set to "" after this launch offer ends.
-// Optional: paste the full Gumroad Links URL for this pin, including its discount path and UTM fields.
-const PIN_TRACKED_URL = "";
 const ids=['gross','bank','fees','refunds','closing','opening','credit','debit'];
 const names=['Gross payments','Bank deposits','Processing fees','Refunds and disputes','Closing balance','Opening balance','Other credits','Other reductions'];
 const example=['10,000.00','9,200.00','300.00','200.00','300.00','','',''];
@@ -240,28 +260,6 @@ function cents(value,required=false){
 function reconcile(v){
  const expected=v.gross+v.opening+v.credit-v.fees-v.refunds-v.debit-v.closing;
  return {expected,delta:v.bank-expected,gap:v.gross-v.bank};
-}
-function linkFor(raw,code,tracked,search){
- const p=new URLSearchParams(search);
- if(!raw)return null;
- const source=(p.get('utm_source')||'').toLowerCase();
- const src=['pinterest','hashnode','devto','dev','newsletter'].includes(source)?source:'webtool';
- const campaign=(p.get('utm_campaign')||'').toLowerCase();
- const gapPin=src==='pinterest'&&(campaign==='1099_k_gap800'||campaign==='gap800');
- const special=gapPin&&!!tracked;
- try{
-  const u=new URL(special?tracked:raw);
-  if(u.origin!=='https://yoolabstudio.gumroad.com'||u.username||u.password||!/^\/l\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(u.pathname))return null;
-  u.pathname=u.pathname.replace(/\/$/,'');
-  if(code && u.pathname.split('/').length===3)u.pathname+='/'+encodeURIComponent(code);
-  if(!special){
-   if(!u.searchParams.has('utm_source'))u.searchParams.set('utm_source',src);
-   if(!u.searchParams.has('utm_medium'))u.searchParams.set('utm_medium',gapPin?'pin':'referral');
-   if(!u.searchParams.has('utm_campaign'))u.searchParams.set('utm_campaign',gapPin?'1099_k_gap800':src==='pinterest'?'payout_2026':'1099_k_reconciler_tool');
-   if(!u.searchParams.has('utm_content'))u.searchParams.set('utm_content','reconciler_footer');
-  }
-  return u.href;
- }catch{return null}
 }
 const $=id=>document.getElementById(id);
 const ink='#2f68ed',colors={gross:'#8b9db7',opening:'#0e9979',credit:'#49a98b',fees:'#ffa65b',refunds:'#8c78e8',debit:'#da7194',closing:'#23b9ab'};
@@ -369,19 +367,12 @@ $('csv').addEventListener('click',()=>{
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  notify('CSV prepared. Check your browser’s downloads.');
 });
-const dst=linkFor(TRACKER_URL,OFFER_CODE,PIN_TRACKED_URL,location.search);
-if(dst){
- $('tracker').href=dst;$('promo').hidden=false;
- if(OFFER_CODE==='FIRST10'&&new URL(dst).pathname.endsWith('/FIRST10')){
-  say('offer','First 10 buyers: $6.99 (reg. $12) with code FIRST10');
-  say('tracker','See the tracker on Gumroad');
- }
-}
 recalc();
 </script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

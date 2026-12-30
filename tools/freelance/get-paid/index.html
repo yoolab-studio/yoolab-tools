@@ -63,18 +63,18 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/kit-embed.css">
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -116,12 +116,37 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
 <p class="faq-hint">Related free tools: <a href="/tools/freelance/safe-harbor/">Safe Harbor</a> · <a href="/tools/freelance/1099-k-reconciler/">1099-K Recon</a> · <a href="/tools/freelance/mileage-deduction/">Mileage</a></p>
 <div id="cta">
 <h2 id="ctaTitle">Used the free calculator?</h2>
-<p>Tracking several invoices? <a id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=get_paid_tool&amp;utm_content=result" rel="noopener" target="_blank" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool" data-yl-event="tracker">See the freelance tracker in action →</a></p>
-<p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
+<p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
+<p>Tracking several invoices? <a id="tracker" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="get-paid" data-cta-placement="result" data-cta-campaign="get_paid_tool" data-yl-event="tracker">Get the next update by email →</a></p>
+<p class="first10">Waitlist — free checklist via email</p>
 </div>
 </main>
 
   <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -138,9 +163,9 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -163,17 +188,7 @@ textarea{width:100%;min-height:180px;display:block;resize:vertical;margin:20px 0
   </footer>
 <script>
 'use strict';
-// Set only to the verified Gumroad product URL for the paid freelancer tracker.
-// /FIRST10 applies the $6.99 launch discount automatically (Gumroad checkout has no code field).
-const TRACKER_URL = 'https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&utm_medium=referral&utm_campaign=get_paid_tool&utm_content=result';
 const byId=id=>document.getElementById(id);
-if(TRACKER_URL){
-  try{const u=new URL(TRACKER_URL);
-    if(u.origin==='https://yoolabstudio.gumroad.com'&&!u.username&&!u.password&&/^\/l\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(u.pathname)){
-      byId('tracker').href=u.href;byId('cta').hidden=false
-    }
-  }catch{}
-}
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const money=n=>usd.format(n/100);
 function cents(input){
@@ -219,5 +234,6 @@ render();
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body></html>

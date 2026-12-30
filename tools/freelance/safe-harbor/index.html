@@ -148,7 +148,6 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 
 .fine { margin: 14px 0 0; font-size: .8125rem; color: var(--ink-2); }
 
-/* Product link: hidden by the script if TRACKER_URL is not a YooLab Gumroad link */
 .cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; }
 
 .cta p { margin: 6px 0 0; max-width: 38rem; color: #d5dbe7; }
@@ -232,18 +231,18 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/kit-embed.css">
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -337,7 +336,7 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="after" id="after" hidden></p>
             <p class="countdown" id="countdown" hidden></p>
-            <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=safe_harbor_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="safe-harbor" data-cta-placement="result_inline" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">Keep this number all year — see the Freelance Tax Tracker&nbsp;→</a></p>
+            <p class="result-cta" data-kit-status="waitlist"><a href="#kit-reminder" data-cta-tool="safe-harbor" data-cta-placement="result_inline" data-cta-campaign="safe_harbor_tool" data-kit-status="waitlist" data-yl-event="tracker">Next update + free checklist by email&nbsp;→</a></p>
 
             <div class="chart-box" id="chartBox">
               <p class="chart-title" id="chartTitle">Your safe harbor target</p>
@@ -379,13 +378,13 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
       <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
     </section>
 
-    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+    <section class="cta" id="cta" aria-labelledby="ctaTitle" data-kit-status="waitlist">
       <div>
         <h2 id="ctaTitle">Have these numbers ready every quarter</h2>
-        <p>The Freelance Income, Expense &amp; Tax Tracker keeps your income and expenses in one place all year, so your next estimated payment starts from real numbers.</p>
-        <p class="offer" id="ctaNote" hidden></p>
+        <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
+        <p class="offer" id="ctaNote">Waitlist — free checklist via email</p>
       </div>
-      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=safe_harbor_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="safe-harbor" data-cta-placement="result" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">See the tracker on Gumroad</a>
+      <a id="ctaLink" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="safe-harbor" data-cta-placement="result" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">Get the next update by email →</a>
     </section>
 
     <section class="related" aria-labelledby="relatedTitle">
@@ -429,6 +428,30 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
 </div>
 
   <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -445,9 +468,9 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -470,18 +493,6 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
   </footer>
 
 <script>
-// Product link. The block is hidden unless this is a valid
-// https://yoolabstudio.gumroad.com/l/... URL. A discount link such as
-// .../l/<product>/FIRST10 is accepted too.
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
-
-// Added to the link so Gumroad shows which tool sent the visit.
-const TRACKER_UTM = "utm_source=webtool&utm_medium=referral&utm_campaign=safe_harbor_tool&utm_content=result";
-
-// Optional one-line offer shown above the button. Leave empty for none,
-// and empty it again when the offer ends.
-const TRACKER_NOTE = "First 10 buyers: $6.99 (reg. $12) with code FIRST10";
-
 // US federal rules from the 2026 Form 1040-ES. Review these every tax year.
 const CURRENT_YEAR_SHARE = 0.90;      // 90% of this year's tax
 const PRIOR_YEAR_SHARE = 1.00;        // 100% of last year's tax
@@ -788,27 +799,6 @@ const PLANS = {
     }
   });
 
-  // Product link: shown only for a real YooLab Gumroad product URL.
-  function trackerLink(value) {
-    try {
-      var u = new URL(value);
-      var ok = u.protocol === 'https:' && u.hostname === 'yoolabstudio.gumroad.com' &&
-        /^\/l\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?\/?$/.test(u.pathname);
-      if (!ok) return null;
-      if (TRACKER_UTM && !u.searchParams.has('utm_source')) {
-        new URLSearchParams(TRACKER_UTM).forEach(function (val, k) { u.searchParams.set(k, val); });
-      }
-      return u.href;
-    } catch (e) { return null; }
-  }
-  var link = trackerLink(TRACKER_URL);
-  if (link) {
-    $('ctaLink').href = link;
-    if (TRACKER_NOTE) { $('ctaNote').textContent = TRACKER_NOTE; $('ctaNote').hidden = false; }
-  } else {
-    $('cta').hidden = true;
-  }
-
   reset();
 })();
 </script>
@@ -816,6 +806,7 @@ const PLANS = {
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

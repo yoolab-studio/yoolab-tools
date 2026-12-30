@@ -218,6 +218,7 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 .chart-box.is-fallback .chart-fallback{display:flex}
 .chart-cap{margin:.45rem 0 0;font-size:.8125rem;line-height:1.45;color:var(--ink-600);min-height:2.9em}
 </style>
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -225,12 +226,11 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -340,14 +340,14 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
         </form>
       </section>
 
-      <aside class="offer pic" id="template" aria-labelledby="templateTitle" hidden>
+      <aside class="offer pic" id="template" aria-labelledby="templateTitle" data-kit-status="waitlist">
         <img id="templateImg" src="/assets/mockups/tracker-dashboard-laptop-600.webp" alt="The tracker dashboard open on a laptop" width="600" height="338" loading="lazy">
         <div>
           <h2 id="templateTitle">Know your real profit before you decide</h2>
-          <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker keeps your income, expenses and tax set-aside in one place all year, so the profit figure you test here is one you can trust.</p>
-          <p class="deal" id="templateNote" hidden></p>
+          <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
+          <p class="deal" id="templateNote">Waitlist — free checklist via email</p>
         </div>
-        <a class="btn btn-terra" id="templateLink" href="https://yoolabstudio.gumroad.com/l/hbizts" target="_blank" rel="noopener" data-yl-event="tracker" data-cta-tool="s-corp-savings" data-cta-placement="result" data-cta-campaign="s_corp_savings_tool">See the tracker on Gumroad</a>
+        <a class="btn btn-terra" id="templateLink" href="#kit" data-kit-status="waitlist" data-yl-event="tracker" data-cta-tool="s-corp-savings" data-cta-placement="result" data-cta-campaign="s_corp_savings_tool">Get the next update by email →</a>
       </aside>
 
     <section class="guide">
@@ -401,6 +401,30 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 </main>
 
 <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -417,9 +441,9 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -445,11 +469,6 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
 const TOOL = "s-corp-savings";
 const PAGE_URL = "https://yoolabstudio.com/tools/freelance/s-corp-savings/";
 const STORE_KEY = "yoolab_s_corp_savings_v1";   // localStorage key for this tool
-
-// Paid template card. Empty TRACKER_URL hides it.
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
-const TRACKER_UTM = "utm_source=webtool&utm_medium=referral&utm_campaign=s_corp_savings_tool&utm_content=result";
-const TRACKER_NOTE = "First 10 buyers: $6.99 (reg. $12) with code FIRST10";   // price line under the card text, or ""
 
 // Kit form for tax deadline reminders. Empty hides the block.
 const KIT_FORM_ID = "10373460";
@@ -512,15 +531,7 @@ const QBI_RATE = 0.2;
     });
   }
   (function () {
-    // Template card: shown only when TRACKER_URL is an https link to one of the stores below.
-    try {
-      var u = new URL(TRACKER_URL), stores = ['yoolabstudio.gumroad.com', 'gumroad.com', 'yoolabstudio.com'];
-      if (u.protocol !== 'https:' || stores.indexOf(u.hostname) < 0 || u.pathname.length < 2) throw 0;
-      new URLSearchParams(TRACKER_UTM).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
-      $('templateLink').href = u.href;
-      $('templateNote').textContent = TRACKER_NOTE; $('templateNote').hidden = !TRACKER_NOTE;
-      $('template').hidden = false;
-    } catch (e) { $('template').hidden = true; }
+    // Template card is a static free-waitlist slot (data-kit-status="waitlist").
     $('templateImg').addEventListener('error', function () { $('templateImg').hidden = true; });
 
     // Email form (Kit). Leave KIT_FORM_ID empty to hide the block.
@@ -674,6 +685,7 @@ const QBI_RATE = 0.2;
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

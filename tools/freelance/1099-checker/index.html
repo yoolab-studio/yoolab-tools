@@ -124,7 +124,6 @@ input[type="text"], select {
 .copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
 .btn { min-height: 44px; padding: 12px 18px; font: 600 1rem/1.2 var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 11px; cursor: pointer; }
 
-/* Product link: hidden by the script if TRACKER_URL is not a YooLab Gumroad link */
 .cta { display: grid; gap: 18px; align-items: center; margin-top: 28px; padding: 28px 20px; background: var(--ink); color: #fff; border-radius: 22px; }
 
 .cta p { margin: 6px 0 0; max-width: 38rem; color: #d8e7df; }
@@ -206,18 +205,18 @@ input[type="text"], select {
 <link rel="stylesheet" href="/header.css">
 <link rel="stylesheet" href="/footer.css">
 <link rel="stylesheet" href="/kit-embed.css">
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -281,7 +280,7 @@ input[type="text"], select {
             </dl>
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="changed" id="changed" hidden></p>
-            <p class="result-cta"><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=1099_checker_tool&amp;utm_content=result_inline" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result_inline" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">Keep income by client all year — see the Freelance Tax Tracker&nbsp;→</a></p>
+            <p class="result-cta" data-kit-status="waitlist"><a href="#kit-reminder" data-cta-tool="1099-checker" data-cta-placement="result_inline" data-cta-campaign="1099_checker_tool" data-kit-status="waitlist" data-yl-event="tracker">Next update + free checklist by email&nbsp;→</a></p>
 
             <div class="copyrow">
               <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy checklist</button>
@@ -313,13 +312,13 @@ input[type="text"], select {
     <p class="faq-hint">1099-NEC deadline and the new $2,000 threshold: <a href="/faq/#q1">Read Q1 of the 2027 Q1 FAQ →</a></p>
     <p class="faq-hint">The $600 → $2,000 threshold change, year by year: <a href="/tools/freelance/1099-nec-2000/">Open the 1099-NEC threshold guide →</a></p>
     <p class="faq-hint">Related free tools: <a href="/tools/freelance/1099-k-reconciler/">1099-K Recon</a> · <a href="/tools/freelance/safe-harbor/">Safe Harbor</a> · <a href="/tools/freelance/mileage-deduction/">Mileage</a></p>
-    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+    <section class="cta" id="cta" aria-labelledby="ctaTitle" data-kit-status="waitlist">
       <div>
         <h2 id="ctaTitle">Used the free calculator?</h2>
-        <p>The Freelance Income, Expense &amp; Tax Tracker keeps your income by client all year, so the total is ready whether a 1099 turns up or not.</p>
-        <p class="first10">First 10 buyers: <strong>$6.99</strong> (reg. $12) with code <strong>FIRST10</strong></p>
+        <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
+        <p class="first10">Waitlist — free checklist via email</p>
       </div>
-      <a id="ctaLink" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=cta&amp;utm_campaign=1099_checker_tool&amp;utm_content=result" target="_blank" rel="noopener" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">See the tracker on Gumroad</a>
+      <a id="ctaLink" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">Get the next update by email →</a>
     </section>
 
     <section class="notes">
@@ -348,6 +347,30 @@ input[type="text"], select {
 </div>
 
   <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -364,9 +387,9 @@ input[type="text"], select {
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -389,13 +412,6 @@ input[type="text"], select {
   </footer>
 
 <script>
-// Product link. The block is hidden unless this is a valid
-// https://yoolabstudio.gumroad.com/l/... URL.
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&utm_medium=cta&utm_campaign=1099_checker_tool&utm_content=result";
-
-// Added to the link so Gumroad shows which tool sent the visit.
-const TRACKER_UTM = "utm_source=webtool&utm_medium=cta&utm_campaign=1099_checker_tool&utm_content=result";
-
 // US federal figures for payments made in 2026. Review these every tax year.
 const NEC_THRESHOLD = 2000;   // Form 1099-NEC line for 2026 payments
 const OLD_THRESHOLD = 600;    // line used through 2025
@@ -602,28 +618,13 @@ const FORMS_DUE = "February 1, 2027";
     }
   });
 
-  // Product link: shown only for a real YooLab Gumroad product URL.
-  function trackerLink(value) {
-    try {
-      var u = new URL(value);
-      var ok = u.protocol === 'https:' && u.hostname === 'yoolabstudio.gumroad.com' &&
-        /^\/l\/[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)?\/?$/.test(u.pathname);
-      if (!ok) return null;
-      if (TRACKER_UTM && !u.searchParams.has('utm_source')) {
-        new URLSearchParams(TRACKER_UTM).forEach(function (v, k) { u.searchParams.set(k, v); });
-      }
-      return u.href;
-    } catch (e) { return null; }
-  }
-  var link = trackerLink(TRACKER_URL);
-  if (link) $('ctaLink').href = link; else $('cta').hidden = true;
-
   reset();
 })();
 </script>
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

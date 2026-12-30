@@ -16,15 +16,16 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 - `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all ten pages
 - `/cta-track.js` — Local CTA click separation tracker (see below)
 
-Everything runs client-side; no data is uploaded. Tools link to the paid Freelance Income & Expense Tax Tracker on Gumroad.
+Everything runs client-side; no data is uploaded. The paid Freelance Income & Expense Tax Set-Aside Tracker is unpublished as of 2026-12-30, so no page links to it: every toolkit slot is a free waitlist slot that links to the free Kit deadline-reminder form (`10373460`).
 
-## Canonical product prices (updated 2026-12-29)
+## Toolkit waitlist (updated 2026-12-30)
 
-| Product | Price |
-|---|---|
-| `Freelance Income, Expense & Tax Set-Aside Tracker` | `$12` (`FIRST10` first 10 buyers: `$6.99`, applied automatically via `/l/hbizts/FIRST10`) |
+The Freelance Income, Expense & Tax Set-Aside Tracker Gumroad product (`is_published: false`, 2026-12-30) and the two earlier templates are unpublished. As of 2026-12-30 the repository contains **zero** `/l/...` Gumroad product links and no price or discount copy remains in the HTML.
 
-Two earlier templates are unpublished as of 2026-12-29, so no page links to them or shows their prices. All site CTAs point to `/l/hbizts/FIRST10?...` so the `$6.99` FIRST10 price applies automatically. No other price or discount code appears on these pages. `tax-calculator`, `1099-checker`, `faq` and `hourly-rate` carry the `.estimate-notice` banner; `late-fee` states the figures are an estimate, not legal advice.
+- The five `result_inline` CTA slots (`1099-checker`, `1099-k-reconciler`, `1099-nec-2000`, `safe-harbor`, `underpayment-penalty`) keep their 1:1 structure (`<p class="result-cta" data-kit-status="waitlist">` → `data-cta-placement="result_inline"`) and link to the page's own free Kit form (`#kit-reminder` / `#kit`) with the honest label "Next update + free checklist by email →".
+- The offer / template blocks on the freelance tool pages, `/tools/freelance/`, `/faq/` and the home `#templates` section are honest "Free toolkit · Coming soon" waitlist cards (`data-kit-status="waitlist"`); their old `TRACKER_URL`/`PROMO`/`OFFER_CODE` JS gates were removed.
+- The footer column is now **Free toolkit**: `Free toolkit waitlist — updates by email` → `/#newsletter` (Kit form `10373460`). The generic Gumroad store link and the three free Gumroad downloads are unchanged.
+- `tax-calculator`, `1099-checker`, `faq` and `hourly-rate` carry the `.estimate-notice` banner; `late-fee` states the figures are an estimate, not legal advice.
 
 Published with GitHub Pages from the `main` branch.
 
@@ -51,22 +52,24 @@ Each page carries its own `<script type="application/ld+json">` block(s), genera
 
 ## CTA click separation — what works now (client-side only)
 
-Every Gumroad CTA carries `data-cta-tool`, `data-cta-placement` and `data-cta-campaign`, and its URL has a matching `utm_content` so clicks are separated per slot both on the site and on Gumroad.
+Every CTA link carries `data-cta-tool`, `data-cta-placement` and `data-cta-campaign`; since 2026-12-30 the toolkit targets are the free Kit waitlist slots, and the old external product links (with their two 1R UTM inconsistencies on `1099-checker` and `1099-k-reconciler`) are gone.
 
-| Page | `data-cta-tool` | `data-cta-placement` | `utm_campaign` | `utm_content` |
+| Page | `data-cta-tool` | `data-cta-placement` | `data-cta-campaign` | target |
 |---|---|---|---|---|
-| `/` tracker link | `hub` | `footer_tracker` | `hub_tracker` | `footer_tracker` |
-| `/tools/freelance/get-paid/` | `get-paid` | `result` | `get_paid_tool` | `result` |
-| `/tools/freelance/late-fee/` | `late-fee` | `result` | `late_fee_tool` | `result` |
-| `/tools/freelance/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `result` |
-| `/tools/freelance/hourly-rate/` | `hourly-rate` | `result` | `hourly_rate_tool` | `result` |
-| `/tools/freelance/1099-checker/` | `1099-checker` | `result` | `1099_checker_tool` | `result` |
-| `/tools/freelance/safe-harbor/` | `safe-harbor` | `result` | `safe_harbor_tool` | `result` |
-| `/tools/freelance/1099-k-reconciler/` | `1099-k-reconciler` | `result` | `1099_k_reconciler_tool` | `reconciler_footer` |
-| `/tools/freelance/mileage-deduction/` | `mileage-deduction` | `result` | `mileage_deduction_tool` | `result` |
-| `/faq/` | `faq_2027q1` | `footer` | `faq_2027q1` | `faq_cta` |
-
-`utm_source=webtool` on every CTA; `utm_medium=referral` on the hub and the calculators, `utm_medium=cta` on `/tools/freelance/1099-checker/` and `/faq/`. On `/tools/freelance/1099-k-reconciler/` only, a Pinterest visit with `utm_campaign=1099_k_gap800` (or the legacy `gap800`) keeps `utm_source=pinterest&utm_medium=pin&utm_campaign=1099_k_gap800` on the CTA instead of falling back to the tool campaign; `?qa=1` no longer hides that CTA and its clicks are separated by `cta-track.js` (`is_qa: true`, `yoolab_cta_qa_counts_v1`). Every Gumroad CTA is a real `href` in the static HTML (with `target="_blank" rel="noopener"`), so the buttons work even before any script runs; the page scripts only re-validate the URL and unhide elements.
+| `/` templates card | `hub` | `templates_card` | `hub_tracker` | `#newsletter` (waitlist) |
+| `/` footer | `hub` | `footer_tracker` | `hub_tracker` | `/#newsletter` (waitlist) |
+| `/tools/freelance/get-paid/` | `get-paid` | `result` | `get_paid_tool` | `#kit-reminder` |
+| `/tools/freelance/late-fee/` | `late-fee` | `result` | `late_fee_tool` | `#kit-reminder` |
+| `/tools/freelance/tax-calculator/` | `tax-calculator` | `result` | `tax_calc_tool` | `#kit-reminder` |
+| `/tools/freelance/hourly-rate/` | `hourly-rate` | `result` | `hourly_rate_tool` | `#kit-reminder` |
+| `/tools/freelance/1099-checker/` | `1099-checker` | `result_inline` + `result` | `1099_checker_tool` | `#kit-reminder` |
+| `/tools/freelance/safe-harbor/` | `safe-harbor` | `result_inline` + `result` | `safe_harbor_tool` | `#kit-reminder` |
+| `/tools/freelance/1099-k-reconciler/` | `1099-k-reconciler` | `result_inline` + `result` | `1099_k_reconciler_tool` | `#kit-reminder` |
+| `/tools/freelance/1099-nec-2000/` | `1099-nec-2000` | `result_inline` + `result` | `1099_nec_2000_tool` | `#kit-reminder` |
+| `/tools/freelance/mileage-deduction/` | `mileage-deduction` | `result` | `mileage_deduction_tool` | `#kit-reminder` |
+| `/tools/freelance/underpayment-penalty/` | `underpayment-penalty` | `result_inline` + `result` | `underpayment_penalty_tool` | `#kit` |
+| `/tools/freelance/business-split/` · `early-payment/` · `invoice-aging/` | tool slug | `result` | `<tool>_tool` | `#deadline-reminders` |
+| `/faq/` | `faq_2027q1` | `footer` | `faq_2027q1` | `/#newsletter` |
 
 `cta-track.js` (plain vanilla JS, loaded locally by every page with `defer`) listens for clicks in the capture phase and, when a CTA link is clicked:
 
@@ -96,8 +99,16 @@ JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
 - **Needs GA4 / GTM configured later:** no analytics tag or key is installed in this repository today. Once a GA4 measurement ID (via gtag) or GTM container is added, the existing `window.dataLayer` push can be wired as a `yoolab_cta_click` event trigger — no further change to the pages is needed.
 - **Google Search Console:** GSC reports search impressions/clicks and indexing for the sitemap URLs; it does **not** receive CTA clicks. There is no server-side or Gumroad-side click tracking in this repo, and none is claimed.
 
+## 2R 2026-12-30 zerobase IA v1 (first PR)
+
+- **Header = 5 tabs** on all 30 sitemap pages: `Tools`, `Makers`, `Trades`, `Party`, `FAQ` (`/tools/`, `/tools/makers/`, `/tools/trades/`, `/tools/party/`, `/faq/`); mobile header stays 56px (≤64px) with the hamburger menu.
+- **Right rail** (`site-rail.css` + `site-rail.js`, markup inside the global `site-footer`): fixed 260px on desktop ≥1024px; single column at the bottom below 1024px. It shows **Recent Updates** (from `data/tax_updates.json`, schema `yoolab-tax-updates-v1`, updated 2026-12-30, three confirmed items grounded in `data/tax_rates.json` — 76.5¢ 2027 mileage, $2,100 2027 1099-NEC threshold, Feb 1 2027 1099-NEC deadline), **Recent Tools** (last 3 tool pages in `localStorage` key `yoolab_recent_tools_v1`, try/catch safe fallback, same-site `/tools/{freelance|meals}/<slug>/` paths only) and a **calendar hook** (`/data/tax-deadlines-2027.ics`, 5 confirmed dates: 2027-01-15, 2027-02-01, 2027-04-15, 2027-06-15, 2027-09-15) plus the email-reminder link.
+- **Coming Soon hub skeletons**: `/tools/makers/`, `/tools/trades/`, `/tools/party/` — `meta robots="noindex, follow"`, self-canonical, `Author: YooLab Studio`, not listed in `sitemap.xml`. `qa_check.py` classifies noindex-without-refresh pages as `noindex` (checks 1/2/3/7 still apply; check 6 redirect-stub rules do not; they may not be listed in the sitemap).
+- **QA gate check 8 `sitemap 30 URL: file exists (HTTP 200) + self-canonical`**: `sitemap.xml` must list exactly 30 URLs; each must exist as a real HTML file in the repo and carry exactly one canonical equal to its own sitemap URL. `scripts/live_smoke.py` now also checks the live canonical on every URL. `qa-gate.yml` also runs `test_qa_check.py` and `test_live_smoke.py`.
+- **Ads OFF**: no `adsbygoogle` / `googlesyndication` / `pagead` script or slot exists in the repository.
+
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists all ten live HTTPS URLs (hub, eight tools and FAQ) with `lastmod` `2026-12-22` for the hub and the three new tools (`2026-12-21` for the other six), no trailing-slash mismatch against canonical URLs, and no extra parameters.
+- `sitemap.xml` lists the 30 live HTTPS URLs (unchanged by 2R: hub, 23 tools, 3 hubs and FAQ plus the 4 core pages), no trailing-slash mismatch against canonical URLs, and no extra parameters. The 3 noindex Coming Soon hubs are deliberately NOT in the sitemap.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolabstudio.com/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.

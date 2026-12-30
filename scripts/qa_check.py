@@ -31,6 +31,17 @@ safe to run on every pull request and finishes in about a second.
                    banner. A page missing either one FAILS. The optional
                    no_events flag is reported as a WARN only and never fails
                    the gate.
+  8. sitemap-30    CI 200 + canonical gate: sitemap.xml must list exactly 30
+                   URLs. Every one of them must exist as a real HTML file in
+                   the repo (so GitHub Pages answers HTTP 200) and carry
+                   exactly one <link rel="canonical" href="..."> that equals
+                   its own sitemap URL exactly.
+
+Page kinds: "page" (indexable content page — must be in sitemap.xml),
+"noindex" (noindex without meta refresh, e.g. the /tools/makers|trades|party/
+Coming Soon hubs — canonical, links and QA guard are checked, it must NOT be
+in sitemap.xml, and it is exempt from the redirect-stub check 6), "stub"
+(redirect stub: noindex + meta refresh + location.replace), "non-html".
 
 Exit code 0 when every check passes, 1 when any check fails. Failures print
 the file, line and reason for each violation; non-blocking warnings (check 7
@@ -348,8 +359,10 @@ def parse_pages(root: Path) -> list[dict]:
 
         if not parser.html_seen:
             kind = "non-html"
-        elif has_refresh or noindex:
+        elif has_refresh:
             kind = "stub"
+        elif noindex:
+            kind = "noindex"
         else:
             kind = "page"
 
@@ -431,15 +444,20 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     non_html = [p for p in pages if p["kind"] == "non-html"]
     stubs = [p for p in pages if p["kind"] == "stub"]
     real_pages = [p for p in pages if p["kind"] == "page"]
+    noindex_pages = [p for p in pages if p["kind"] == "noindex"]
+    content_pages = real_pages + noindex_pages
     stub_files = {p["rel"] for p in stubs}
+    noindex_files = {p["rel"] for p in noindex_pages}
     page_files = {p["rel"] for p in real_pages}
 
     violations: list[dict] = []
     stats: dict = {}
 
     # -- 1. canonical -------------------------------------------------------
+    # Indexable pages AND noindex content pages (Coming Soon hubs) carry exactly
+    # one self-referencing canonical.
     canonical_violations = 0
-    for page in real_pages:
+    for page in content_pages:
         rel = page["rel"]
         canonicals = page["parser"].canonicals
         expected = page_url(rel)
@@ -458,9 +476,9 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
                 f"canonical=\"{href}\" expected \"{expected}\"",
             ))
 
-    # -- Evaluate every non-stub page's links once (checks 2, 3, 4) ---------
+    # -- Evaluate every content page's links once (checks 2, 3, 4) ---------
     link_records_by_page: dict[str, list[dict]] = {}
-    for page in real_pages:
+    for page in content_pages:
         link_records_by_page[page["rel"]] = evaluate_links(page, file_set, stub_files)
         for err in page["jsonld_errors"]:
             violations.append(violation(
@@ -470,7 +488,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     stub_link_violations = 0
     broken_link_violations = 0
     total_internal_links = 0
-    for page in real_pages:
+    for page in content_pages:
         rel = page["rel"]
         for rec in link_records_by_page[rel]:
             total_internal_links += 1
@@ -606,8 +624,8 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
             elif existing[0] not in page_files:
                 sitemap_violations += 1
                 violations.append(violation(
-                    "5", sitemap_rel, None, "sitemap loc is not a non-stub page",
-                    f"{loc} -> {existing[0]}",
+                    "5", sitemap_rel, None, "sitemap loc is not an indexable page",
+                    f"{loc} -> {existing[0]}" + (" (noindex page)" if existing[0] in noindex_files else ""),
                 ))
             else:
                 target = existing[0]
@@ -768,7 +786,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     b8_guard_pages = 0
     b8_banner_pages = 0
     b8_no_events_pages = 0
-    for page in real_pages:
+    for page in content_pages:
         rel = page["rel"]
         scripts = page["parser"].scripts
         guard_script = next(
@@ -801,30 +819,87 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         else:
             b8_banner_pages += 1
 
+    # -- 8. sitemap 30 URL: file exists (HTTP 200) + self-canonical ---------
+    # CI "200 + canonical" gate for the 30 sitemap URLs: the sitemap must still
+    # list exactly 30 URLs, each one must exist as a real HTML file in the repo
+    # (GitHub Pages answers HTTP 200 for it) and its one <link rel="canonical">
+    # must equal its own sitemap URL exactly.
+    EXPECTED_SITEMAP_URLS = 30
+    sm8_violations = 0
+    sitemap_30_canonical_ok = 0
+    if len(sitemap_locs) != EXPECTED_SITEMAP_URLS:
+        sm8_violations += 1
+        violations.append(violation(
+            "8", sitemap_rel, None, "sitemap URL count",
+            f"expected exactly {EXPECTED_SITEMAP_URLS} sitemap URLs, found {len(sitemap_locs)}",
+        ))
+    page_by_rel = {p["rel"]: p for p in pages}
+    for loc in sitemap_locs:
+        parsed = urlparse(loc)
+        candidates = candidates_for_path(parsed.path or "/")
+        existing = [c for c in candidates if c in file_set]
+        if not existing:
+            sm8_violations += 1
+            violations.append(violation(
+                "8", sitemap_rel, None, "sitemap URL has no HTML file (not HTTP 200)",
+                f"{loc} (tried: {', '.join(candidates)})",
+            ))
+            continue
+        rel = existing[0]
+        page = page_by_rel.get(rel)
+        if page is None or page["kind"] != "page":
+            sm8_violations += 1
+            violations.append(violation(
+                "8", sitemap_rel, None, "sitemap URL is not a real indexable HTML page",
+                f"{loc} -> {rel} (kind={page['kind'] if page else 'missing'})",
+            ))
+            continue
+        canonicals = page["parser"].canonicals
+        href = canonicals[0]["href"].strip() if len(canonicals) == 1 else None
+        if href != loc:
+            sm8_violations += 1
+            violations.append(violation(
+                "8", rel, canonicals[0]["line"] if canonicals else None,
+                "sitemap URL canonical mismatch",
+                f"sitemap loc {loc} but page canonical={href!r} (count={len(canonicals)})",
+            ))
+        else:
+            sitemap_30_canonical_ok += 1
+
     # -- Build summary ------------------------------------------------------
-    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6}
+    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7}
     violations.sort(key=lambda v: (order.get(v["check"], 9), v["file"], v["line"] or 0, v["message"]))
 
     failing = {v["check"] for v in violations}
     total_link_checks = total_internal_links + rss_link_count
     checks = [
-        {"id": "1", "name": "canonical self-URL", "scope": f"{len(real_pages)} pages", "pass": "1" not in failing},
+        {"id": "1", "name": "canonical self-URL",
+         "scope": f"{len(content_pages)} pages ({len(real_pages)} indexable + {len(noindex_pages)} noindex)",
+         "pass": "1" not in failing},
         {"id": "2", "name": "links/og:url/JSON-LD/RSS -> stub path", "scope": f"{total_link_checks} links", "pass": "2" not in failing},
         {"id": "3", "name": "broken internal links", "scope": f"{total_link_checks} links", "pass": "3" not in failing},
         {"id": "4", "name": "silo cross-links (freelance<->meals non-global)", "scope": f"{silo_pages_checked} pages / {silo_body_links_checked} links", "pass": "4" not in failing},
         {"id": "5", "name": "sitemap.xml consistency", "scope": f"{len(sitemap_locs)} locs", "pass": "5" not in failing},
         {"id": "6", "name": "redirect stub integrity", "scope": f"{len(stubs)} stubs", "pass": "6" not in failing},
         {"id": "7", "name": "B8 QA guard (?qa=1 path guard + qa-banner.js)",
-         "scope": f"{len(real_pages)} pages (guard {b8_guard_pages}, banner {b8_banner_pages}, no_events {b8_no_events_pages})",
+         "scope": f"{len(content_pages)} pages (guard {b8_guard_pages}, banner {b8_banner_pages}, no_events {b8_no_events_pages})",
          "pass": "7" not in failing},
+        {"id": "8", "name": "sitemap 30 URL: file exists (HTTP 200) + self-canonical",
+         "scope": f"{len(sitemap_locs)} URLs (canonical match {sitemap_30_canonical_ok}, expected {EXPECTED_SITEMAP_URLS})",
+         "pass": "8" not in failing},
     ]
 
     stats = {
         "html_files": len(pages),
         "non_stub_pages": len(real_pages),
+        "noindex_pages": len(noindex_pages),
+        "content_pages": len(content_pages),
         "redirect_stubs": len(stubs),
         "non_html_files": len(non_html),
         "sitemap_locs": len(sitemap_locs),
+        "sitemap_30_expected": EXPECTED_SITEMAP_URLS,
+        "sitemap_30_canonical_ok": sitemap_30_canonical_ok,
+        "sitemap_30_violations": sm8_violations,
         "checks": checks,
         "violations": len(violations),
         "canonical_violations": canonical_violations,
@@ -857,7 +932,8 @@ def print_report(root: Path, violations: list[dict], checks: list[dict], stats: 
     print(f"root: {root}")
     print(
         f"HTML files: {stats['html_files']} "
-        f"({stats['non_stub_pages']} pages, {stats['redirect_stubs']} redirect stubs, "
+        f"({stats['non_stub_pages']} pages, {stats.get('noindex_pages', 0)} noindex pages, "
+        f"{stats['redirect_stubs']} redirect stubs, "
         f"{stats['non_html_files']} non-HTML ignored)"
     )
     print()

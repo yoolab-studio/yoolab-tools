@@ -64,13 +64,14 @@ class BaselineTests(unittest.TestCase):
         code, out, violations, checks, stats = run_gate(REPO_ROOT)
         self.assertEqual(code, 0, out)
         self.assertEqual(violations, [])
-        self.assertEqual([c["id"] for c in checks], ["1", "2", "3", "4", "5", "6", "7"])
+        self.assertEqual([c["id"] for c in checks], ["1", "2", "3", "4", "5", "6", "7", "8"])
         self.assertTrue(all(c["pass"] for c in checks), checks)
-        self.assertIn("RESULT: PASS — all 7 checks passed, 0 violations", out)
+        self.assertIn("RESULT: PASS — all 8 checks passed, 0 violations", out)
 
     def test_baseline_b8_counts(self) -> None:
         _, _, _, _, stats = run_gate(REPO_ROOT)
-        pages = stats["non_stub_pages"]
+        pages = stats["content_pages"]
+        self.assertEqual(pages, stats["non_stub_pages"] + stats["noindex_pages"])
         self.assertEqual(stats["b8_guard_pages"], pages)
         self.assertEqual(stats["b8_banner_pages"], pages)
         # no_events is optional: every page without it is a warning, never a violation
@@ -84,6 +85,61 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(stats["redirect_stubs"], len(stubs))
         touched = {v["file"] for v in violations} | {w["file"] for w in stats["warnings"]}
         self.assertEqual(stubs & touched, set())
+
+
+class Sitemap30AndNoindexTests(unittest.TestCase):
+    """Check 8 (CI 200 + canonical for the 30 sitemap URLs) and noindex hubs."""
+
+    def test_baseline_sitemap_30_urls_canonical_match(self) -> None:
+        code, out, violations, checks, stats = run_gate(REPO_ROOT)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(stats["sitemap_locs"], 30)
+        self.assertEqual(stats["sitemap_30_expected"], 30)
+        self.assertEqual(stats["sitemap_30_canonical_ok"], 30)
+        check8 = next(c for c in checks if c["id"] == "8")
+        self.assertTrue(check8["pass"], check8)
+
+    def test_noindex_hubs_are_not_in_sitemap(self) -> None:
+        pages = qa_check.parse_pages(REPO_ROOT)
+        noindex = {p["rel"] for p in pages if p["kind"] == "noindex"}
+        stubs = {p["rel"] for p in pages if p["kind"] == "stub"}
+        self.assertEqual(noindex, {"tools/makers/index.html", "tools/trades/index.html", "tools/party/index.html"})
+        self.assertEqual(len(stubs), 14)
+        sitemap = (REPO_ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for rel in noindex:
+            self.assertNotIn(f"https://yoolabstudio.com/{rel.rsplit('/', 1)[0]}/", sitemap)
+
+    def test_sitemap_with_29_urls_fails_check_8(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / "sitemap.xml"
+            text = target.read_text(encoding="utf-8")
+            broken, n = re.subn(r"\s*<url>.*?</url>", "", text, count=1, flags=re.S)
+            self.assertEqual(n, 1)
+            target.write_text(broken, encoding="utf-8")
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            check8 = next(c for c in checks if c["id"] == "8")
+            self.assertFalse(check8["pass"])
+            self.assertIn("FAIL [8] sitemap URL count", out)
+            self.assertEqual(stats["sitemap_30_violations"] >= 1, True)
+
+    def test_broken_canonical_fails_check_8(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            rel = "tools/freelance/hourly-rate/index.html"
+            target = root / rel
+            text = target.read_text(encoding="utf-8")
+            broken, n = re.subn(r'<link rel="canonical" href="[^"]+">',
+                                '<link rel="canonical" href="https://yoolabstudio.com/wrong/">', text, count=1)
+            self.assertEqual(n, 1)
+            target.write_text(broken, encoding="utf-8")
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            check8 = next(c for c in checks if c["id"] == "8")
+            self.assertFalse(check8["pass"])
+            self.assertIn("FAIL [8] sitemap URL canonical mismatch", out)
+            self.assertEqual(stats["sitemap_30_canonical_ok"], 29)
 
 
 class NegativeFixtureTests(unittest.TestCase):
@@ -106,7 +162,7 @@ class NegativeFixtureTests(unittest.TestCase):
             self.assertEqual([(v["file"], v["message"]) for v in check7],
                              [(rel, "missing GoatCounter ?qa=1 path guard")])
             self.assertFalse(next(c for c in checks if c["id"] == "7")["pass"])
-            self.assertEqual(stats["b8_guard_pages"], stats["non_stub_pages"] - 1)
+            self.assertEqual(stats["b8_guard_pages"], stats["content_pages"] - 1)
 
     def test_missing_qa_banner_script_fails_check_7(self) -> None:
         rel = pick_page(lambda t: bool(GUARD_RE.search(t)) and bool(BANNER_RE.search(t)))
@@ -126,7 +182,7 @@ class NegativeFixtureTests(unittest.TestCase):
             self.assertEqual([(v["file"], v["message"]) for v in check7],
                              [(rel, "missing qa-banner.js script tag")])
             self.assertFalse(next(c for c in checks if c["id"] == "7")["pass"])
-            self.assertEqual(stats["b8_banner_pages"], stats["non_stub_pages"] - 1)
+            self.assertEqual(stats["b8_banner_pages"], stats["content_pages"] - 1)
 
     def test_missing_no_events_is_warning_only(self) -> None:
         rel = pick_page(lambda t: bool(GUARD_RE.search(t)) and "no_events" in t)
@@ -146,7 +202,7 @@ class NegativeFixtureTests(unittest.TestCase):
             warned = {w["file"] for w in stats["warnings"]}
             self.assertIn(rel, warned)
             self.assertIn(f"WARN [7] no_events not set (non-blocking) — {rel}:", out)
-            self.assertEqual(stats["b8_no_events_pages"], stats["non_stub_pages"] - len(stats["warnings"]))
+            self.assertEqual(stats["b8_no_events_pages"], stats["content_pages"] - len(stats["warnings"]))
 
 
 if __name__ == "__main__":

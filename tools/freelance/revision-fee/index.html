@@ -135,6 +135,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -142,12 +143,11 @@
     <div class="container">
       <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
       <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Free tools</a>
-        <a href="/#templates">Templates</a>
-        <a href="/#about">About</a>
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
         <a href="/faq/">FAQ</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
       </nav>
     </div>
   </header>
@@ -256,14 +256,14 @@
       </section>
     </div>
 
-    <aside class="container rf-offer" id="offer" aria-labelledby="rf-offer-title" hidden>
+    <aside class="container rf-offer" id="offer" aria-labelledby="rf-offer-title" data-kit-status="waitlist">
       <div>
         <h2 id="rf-offer-title">Track the extra fee through to payment</h2>
-        <p>Once the client approves, log the payment alongside your other income and expenses in the Freelance Income, Expense &amp; Tax Set-Aside Tracker.</p>
+        <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
       </div>
       <div class="rf-offer__cta">
-        <a class="btn btn--accent" id="tracker" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tool&amp;utm_content=result" target="_blank" rel="noopener" data-yl-event="tracker" data-yl-event-path="revision-fee-tracker" data-cta-tool="revision-fee" data-cta-placement="result" data-cta-campaign="revision_fee_tool">See the tracker on Gumroad</a>
-        <small id="price">Regular price $12 · Gumroad</small>
+        <a class="btn btn--accent" id="tracker" href="#kit-reminder" data-kit-status="waitlist" data-yl-event="tracker" data-yl-event-path="revision-fee-tracker" data-cta-tool="revision-fee" data-cta-placement="result" data-cta-campaign="revision_fee_tool">Get the next update by email →</a>
+        <small id="price">Waitlist — free checklist via email</small>
       </div>
     </aside>
 
@@ -281,18 +281,18 @@
     <section class="container rf-templates" id="templates" aria-labelledby="templates-title">
       <p class="eyebrow">Templates</p>
       <h2 id="templates-title">When you'd rather have it all in one file</h2>
-      <p class="lead">The calculators are free, always. If you want to keep the whole year in one place, this is the paid template — made by the same studio, with no subscription.</p>
+      <p class="lead">The calculators are free, always. The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now — join the free waitlist and we'll email you the next free checklist and a note when the card is ready.</p>
       <div class="templates-grid">
         <article class="price-card price-card--media">
           <img class="price-card__media" src="/assets/mockups/tracker-dashboard-laptop-1200.webp" srcset="/assets/mockups/tracker-dashboard-laptop-600.webp 600w, /assets/mockups/tracker-dashboard-laptop-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Freelance income and tax set-aside tracker dashboard">
           <h3>Freelance Income, Expense &amp; Tax Set-Aside Tracker</h3>
-          <p class="price-card__price">$12</p>
-          <p class="price-card__tag">First 10 buyers: $6.99 with code FIRST10</p>
+          <p class="price-card__price">Coming soon</p>
+          <p class="price-card__tag">Waitlist · free checklist via email</p>
           <p>A U.S. freelancer workbook with 8 working sheets and a 12-month tracker: know what you earned, what you owe, and what to set aside each month.</p>
-          <a class="btn btn--primary" href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_tracker&amp;utm_content=tracker_card" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="tracker_card" data-cta-campaign="revision_fee_tracker">See the tracker →</a>
+          <a class="btn btn--primary" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="revision-fee" data-cta-placement="tracker_card" data-cta-campaign="revision_fee_tracker">Get the next update by email →</a>
         </article>
       </div>
-      <p class="kit-microcopy">Prices in USD. Checkout, payment and downloads are handled securely by Gumroad.</p>
+      <p class="kit-microcopy">The tracker is being updated and isn't on sale right now. Join the free deadline-reminder list for a free checklist and a note when it's ready.</p>
       <p><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=revision_fee_store" rel="noopener" target="_blank" data-cta-tool="revision-fee" data-cta-placement="store" data-cta-campaign="revision_fee_store">Browse the full Gumroad store →</a></p>
     </section>
 
@@ -315,6 +315,30 @@
   </main>
 
   <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -331,9 +355,9 @@
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -357,7 +381,6 @@
   <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
   <script>
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
 const CAMPAIGN_LINKS = {}; // Optional exact "utm_source|utm_campaign" -> full, registered Gumroad URL with its query.
 const TOOL = "revision-fee";
 const $=id=>document.getElementById(id);
@@ -397,13 +420,6 @@ function makeLink(base,kind,search,registered={}){
   }
   return url.href;
  }catch{return ''}
-}
-function loadLinks(){
- const g=makeLink(TRACKER_URL,'tracker',location.search,CAMPAIGN_LINKS);
- if(g){
-  $('tracker').href=g;$('offer').hidden=false;
-  if(/\/FIRST10\/?$/i.test(new URL(g).pathname))set('price','First 10 buyers: $6.99 with code FIRST10 · Regular price $12');
- }
 }
 let sample=true,edited=false,current=null;
 function read(id,dec,max,neg=false,min=0,optional=false){
@@ -492,9 +508,10 @@ function calculate(){
 }
 $('inputs').addEventListener('input',refresh);
 
-loadLinks();reset(true);
+reset(true);
   </script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>
