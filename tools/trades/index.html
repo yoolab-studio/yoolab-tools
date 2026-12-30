@@ -3,35 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trades tools — coming soon | YooLab Studio</title>
-<meta name="description" content="Coming soon: free browser-based calculators for skilled trades — job quotes, labour rates and material markups. No sign-up, nothing uploaded.">
+<title>Trades Tools: Contractor Job Profit Calculator | YooLab Studio</title>
+<meta name="description" content="Free browser calculator for solo trades — compare a contractor job estimate with actual costs, see your true hourly rate and margin after owner pay, and export a CSV. Free, no sign-up, nothing uploaded.">
 <link rel="canonical" href="https://yoolabstudio.com/tools/trades/">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index,follow">
 <meta name="author" content="YooLab Studio">
 <meta name="theme-color" content="#FAF8F5">
-<link rel="stylesheet" href="/header.css">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Trades Tools: Contractor Job Profit Calculator | YooLab Studio">
+<meta property="og:description" content="Free browser calculator for solo trades — compare a contractor job estimate with actual costs, see your true hourly rate and margin after owner pay, and export a CSV. Free, no sign-up, nothing uploaded.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/trades/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tools · Trades — YooLab Studio free tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trades Tools: Contractor Job Profit Calculator | YooLab Studio">
+<meta name="twitter:description" content="Free browser calculator for solo trades — compare a contractor job estimate with actual costs, see your true hourly rate and margin after owner pay, and export a CSV. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/footer.css">
-<link rel="stylesheet" href="/site-rail.css">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:#FAF8F5;color:#1F1D1A;font:400 1rem/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.skip-link{position:absolute;left:1rem;top:-3rem;background:#1F1D1A;color:#fff;padding:.5rem .75rem;z-index:100}
-.skip-link:focus{top:.75rem}
-.hub-top{width:min(100% - 2.5rem,70rem);margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) 0 2rem}
-.hub-top h1{font-family:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;font-size:clamp(2rem,1.4rem+2.6vw,3rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 1rem}
-.hub-top .eyebrow{font-family:inherit;font-weight:600;font-size:.75rem;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:#8E3F1F;margin:0 0 .75rem}
-.hub-top .lead{font-size:1.125rem;color:#5B564E;line-height:1.55;max-width:62ch;margin:0 0 1rem}
-.hub-crumb{margin:0 0 1rem;font-size:.9rem;color:#5B564E}
-.hub-crumb a{color:#5B564E}
-.hub-card{width:min(100% - 2.5rem,70rem);margin:0 auto 3rem;background:#FFFDF9;border:1px solid #E3DCD2;border-left:3px solid #C05A32;border-radius:14px;padding:1.5rem}
-.hub-card h2{font-family:"Fraunces","Newsreader",ui-serif,Georgia,"Times New Roman",serif;font-size:1.4rem;line-height:1.2;margin:0 0 .5rem}
-.hub-card p{margin:0 0 1rem;max-width:62ch;color:#1F1D1A}
-.hub-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.hub-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75rem 1.25rem;border-radius:999px;font-weight:600;font-size:.9375rem;line-height:1;text-decoration:none}
-.hub-btn--primary{background:#46594A;color:#fff}
-.hub-btn--ghost{border:1px solid #8A8378;color:#1F1D1A}
-.hub-btn:focus-visible,.hub-crumb a:focus-visible{outline:3px solid #A84A26;outline-offset:2px}
+/* /tools/trades/ hub — same directory skeleton as /tools/ on the shared Warm Ivory tokens */
+.th-top{padding-block:clamp(2.75rem,5vw,4.25rem) var(--space-8)}
+.th-top h1{max-width:22ch}
+.th-top .lead{max-width:62ch}
+.th-crumb{margin:0 0 var(--space-4);font-size:.9rem;color:var(--ink-600)}
+.th-crumb a{color:var(--ink-600)}
+.th-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4);margin-top:var(--space-6)}
+@media (min-width:640px){.th-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.th-grid{grid-template-columns:repeat(2,1fr)}}
+.th-card{display:flex;flex-direction:column;gap:var(--space-3);background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5);text-decoration:none;color:inherit;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.th-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover)}
+.th-chip-label{align-self:flex-start;font:600 .6875rem/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sage-700);background:var(--sage-100);padding:.375rem .5rem;border-radius:var(--radius-sm)}
+.th-chip-label--new{color:var(--terra-700);background:var(--terra-100)}
+.th-card h2{font-size:1.25rem;line-height:1.25;margin:0}
+.th-card p{margin:0;font-size:.94rem;color:var(--ink-600);max-width:none}
+.th-card__cta{margin-top:auto;font-weight:600;color:var(--sage-700)}
+.th-note{margin-top:var(--space-8);font-size:.85rem;color:var(--ink-600)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Trades Tools: Contractor Job Profit Calculator | YooLab Studio",
+  "url": "https://yoolabstudio.com/tools/trades/",
+  "description": "Free browser calculator for solo trades — compare a contractor job estimate with actual costs, see your true hourly rate and margin after owner pay, and export a CSV. Free, no sign-up, nothing uploaded.",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "YooLab Studio",
+    "url": "https://yoolabstudio.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "YooLab Studio",
+    "url": "https://yoolabstudio.com/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 1,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Contractor Job Profit & Estimate-vs-Actual Calculator",
+        "url": "https://yoolabstudio.com/tools/trades/contractor-job-profit-calculator/"
+      }
+    ]
+  }
+}
+</script>
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
@@ -39,6 +85,7 @@ body{margin:0;background:#FAF8F5;color:#1F1D1A;font:400 1rem/1.65 "Inter",system
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,19 +103,24 @@ body{margin:0;background:#FAF8F5;color:#1F1D1A;font:400 1rem/1.65 "Inter",system
   </header>
 
   <main id="main">
-    <section class="hub-top">
-      <p class="hub-crumb"><a href="/tools/">Tools</a> / Trades</p>
+    <section class="container th-top" aria-labelledby="th-title">
+      <p class="th-crumb"><a href="/tools/">Tools</a> / Trades</p>
       <p class="eyebrow">Tools · Trades</p>
-      <h1>Trades tools — coming soon</h1>
-      <p class="lead">Free browser tools for skilled trades — job quotes, labour rates and material markups in plain language. This hub is being built right now.</p>
+      <h1 id="th-title">Trades tools</h1>
+      <p class="lead">Free browser tools for skilled trades — quote a job, then log actual hours and materials to see real profit and your true hourly rate. Free, no sign-up, nothing uploaded.</p>
     </section>
-    <section class="hub-card" aria-labelledby="hub-card-title">
-      <h2 id="hub-card-title">Coming soon</h2>
-      <p>The first Trades tools are in design. Join the free email list and we'll tell you when they go live.</p>
-      <div class="hub-actions">
-        <a class="hub-btn hub-btn--primary" href="/tools/">Browse the free tools &rarr;</a>
-        <a class="hub-btn hub-btn--ghost" href="/#newsletter">Get updates by email</a>
+
+    <section class="container" aria-labelledby="th-list-title">
+      <h2 id="th-list-title" class="vh">All trades tools</h2>
+      <div class="th-grid" id="th-grid">
+        <a class="th-card" href="/tools/trades/contractor-job-profit-calculator/">
+          <span class="th-chip-label th-chip-label--new">New · Job profit</span>
+          <h2>Contractor Job Profit Calculator (Estimate vs Actual)</h2>
+          <p>Quote a job, then log real hours, materials and drive time to see your true net profit, real hourly rate and margin after owner pay.</p>
+          <span class="th-card__cta">Open the calculator →</span>
+        </a>
       </div>
+      <p class="th-note">See <a href="/tools/">all free tools</a> from YooLab Studio, or the <a href="/tools/makers/">Makers</a>, <a href="/tools/party/">Party</a> and <a href="/tools/learning/">Learning</a> hubs. Estimates only — not accounting, tax or legal advice.</p>
     </section>
   </main>
 
@@ -108,7 +160,11 @@ body{margin:0;background:#FAF8F5;color:#1F1D1A;font:400 1rem/1.65 "Inter",system
           <ul>
             <li><a href="/tools/">All free tools</a></li>
             <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/makers/">Makers</a></li>
+            <li><a href="/tools/trades/">Trades</a></li>
+            <li><a href="/tools/party/">Party</a></li>
             <li><a href="/tools/meals/">Meals</a></li>
+            <li><a href="/tools/learning/">Learning</a></li>
           </ul>
         </div>
         <div>

@@ -90,16 +90,17 @@ class BaselineTests(unittest.TestCase):
 class SitemapCountAndNoindexTests(unittest.TestCase):
     """Check 8 (CI 200 + canonical for the sitemap URLs) and noindex hubs.
 
-    2R pinned 30 URLs; 3R (2026-12-30) adds 3 tool pages + 2 hubs that went
-    live with them (makers, party) = 35. /tools/trades/ stays noindex.
+    2R pinned 30 URLs; 3R (2026-12-30) added 3 tool pages + 2 hubs that went
+    live with them (makers, party) = 35; 4R (2026-12-30) adds 3 revised tool
+    pages + 2 hubs that went live with their first tools (trades, learning) = 40.
     """
 
-    def test_baseline_sitemap_35_urls_canonical_match(self) -> None:
+    def test_baseline_sitemap_40_urls_canonical_match(self) -> None:
         code, out, violations, checks, stats = run_gate(REPO_ROOT)
         self.assertEqual(code, 0, out)
-        self.assertEqual(stats["sitemap_locs"], 35)
-        self.assertEqual(stats["sitemap_expected_urls"], 35)
-        self.assertEqual(stats["sitemap_canonical_ok"], 35)
+        self.assertEqual(stats["sitemap_locs"], 40)
+        self.assertEqual(stats["sitemap_expected_urls"], 40)
+        self.assertEqual(stats["sitemap_canonical_ok"], 40)
         check8 = next(c for c in checks if c["id"] == "8")
         self.assertTrue(check8["pass"], check8)
 
@@ -107,17 +108,21 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
         pages = qa_check.parse_pages(REPO_ROOT)
         noindex = {p["rel"] for p in pages if p["kind"] == "noindex"}
         stubs = {p["rel"] for p in pages if p["kind"] == "stub"}
-        self.assertEqual(noindex, {"tools/trades/index.html"})
+        # 4R: trades went live with its first tool, so no noindex hub skeletons remain
+        self.assertEqual(noindex, set())
         self.assertEqual(len(stubs), 14)
         sitemap = (REPO_ROOT / "sitemap.xml").read_text(encoding="utf-8")
         for rel in noindex:
             self.assertNotIn(f"https://yoolabstudio.com/{rel.rsplit('/', 1)[0]}/", sitemap)
-        # makers + party hubs are live and listed
+        # makers + party (3R) and trades + learning (4R) hubs are live and listed
         for live in ("tools/makers/", "tools/party/", "tools/makers/wholesale-price-calculator/",
-                     "tools/makers/craft-fair-break-even/", "tools/party/presentation-night-ideas/"):
+                     "tools/makers/craft-fair-break-even/", "tools/party/presentation-night-ideas/",
+                     "tools/trades/", "tools/trades/contractor-job-profit-calculator/",
+                     "tools/makers/craft-fair-breakeven-pricing-calculator/",
+                     "tools/learning/", "tools/learning/hangul-tracing-worksheet/"):
             self.assertIn(f"https://yoolabstudio.com/{live}", sitemap)
 
-    def test_sitemap_with_34_urls_fails_check_8(self) -> None:
+    def test_sitemap_with_39_urls_fails_check_8(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = copy_checkout(Path(tmp))
             target = root / "sitemap.xml"
@@ -147,7 +152,7 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
             check8 = next(c for c in checks if c["id"] == "8")
             self.assertFalse(check8["pass"])
             self.assertIn("FAIL [8] sitemap URL canonical mismatch", out)
-            self.assertEqual(stats["sitemap_canonical_ok"], 34)
+            self.assertEqual(stats["sitemap_canonical_ok"], 39)
 
 
 class NegativeFixtureTests(unittest.TestCase):

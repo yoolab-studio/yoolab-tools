@@ -118,11 +118,24 @@ JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
 - **Existing 30 URLs preserved 100%** (no moves, no redirects); `/tools/` directory and the home page now list 26 tools (`numberOfItems: 26`).
 - **`site-rail.js` Recent Tools** accepts `/tools/{freelance|meals|makers|trades|party}/<slug>/` paths, so the new tools are recorded like the existing ones.
 - **Rail fallback text**: the static Recent Updates item 2 now reads `2027 1099-NEC threshold: $2,100 per payer`, identical to the `data/tax_updates.json` title (2R non-blocking note ①).
-- **QA gate check 8** is now `sitemap URL count: file exists (HTTP 200) + self-canonical` with `EXPECTED_SITEMAP_URLS = 35` (2R's 30 + 3 tool pages + 2 live hubs). `test_qa_check.py` updated to match.
+- **QA gate check 8** is `sitemap URL count: file exists (HTTP 200) + self-canonical`: 3R pinned `EXPECTED_SITEMAP_URLS = 35` (4R: 40). `test_qa_check.py` updated to match.
 - **Known deferred (2R non-blocking note ②)**: the five meals pages still carry the inert `TRACKER_URL = ""` template gate (card hidden, no user-visible effect). Left as-is to avoid touching live JS in five working pages during this PR.
+
+## 4R 2026-12-30 — three revised tools live: Trades, Makers and a new Learning hub
+
+- **New tool pages (3)** — the 3R revised tools that passed PICKLE4 re-QA (PASS 96/100), integrated into the site chrome (calculator logic verbatim; own header/footer stripped; path normalised from the standalone `.html` / `/tools/business/` canonicals):
+  - `/tools/trades/contractor-job-profit-calculator/` (Gemini) — Contractor Job Profit & Estimate-vs-Actual Calculator (canonical normalised from `/tools/business/contractor-job-profit-calculator.html`)
+  - `/tools/makers/craft-fair-breakeven-pricing-calculator/` (Gemini) — Maker & Craft Fair Break-Even & Pricing Calculator (canonical normalised from `/tools/makers/craft-fair-breakeven-pricing-calculator.html`)
+  - `/tools/learning/hangul-tracing-worksheet/` (Claude) — Hangul Tracing Worksheet Maker (canonical already `/tools/learning/hangul-tracing-worksheet/`)
+  Each is indexable (`robots: index,follow`), self-canonical, `Author: YooLab Studio`, 5-tab header, right rail, B8 QA guard (`?qa=1` + `/qa-banner.js`), JSON-LD (WebApplication + BreadcrumbList; FAQPage on the Hangul tool), no ads, no old `/l/hbizts` links. The standalone product CTA boxes pointed at the non-existent `/#products` anchor and were replaced with the site's honest free-toolkit waitlist CTA (`/#newsletter`).
+- **Hubs that went live**: `/tools/trades/` (was the last `noindex, follow` Coming Soon skeleton) and the new `/tools/learning/` hub are indexable CollectionPages listed in `sitemap.xml`; `/tools/makers/` now lists 3 tools.
+- **Existing 35 URLs preserved 100%** (no moves, no redirects); `/tools/` directory and the home page now list 29 tools (`numberOfItems: 29`), and `data/featured-tools.json` `counts.total_tools` / `see_all.label` are 29 (3R non-blocking note ㉠).
+- **`site-rail.js` Recent Tools** accepts `/tools/{freelance|meals|makers|trades|party|learning}/<slug>/` paths.
+- **QA gate check 8** `EXPECTED_SITEMAP_URLS = 40` (3R's 35 + 3 revised tool pages + 2 live hubs: trades, learning). `test_qa_check.py` updated to match.
+- **Known deferred**: `meals` 5p `TRACKER_URL = ""` still untouched; `tool-vault` r4 lives outside the repo (see `#글로벌팀` attachment).
 
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists the 35 live HTTPS URLs (2R's 30 unchanged + 3R's 3 tool pages + 2 hubs that went live: makers, party), no trailing-slash mismatch against canonical URLs, and no extra parameters. `/tools/trades/` is the only noindex Coming Soon hub and is deliberately NOT in the sitemap.
+- `sitemap.xml` lists the 40 live HTTPS URLs (2R's 30 unchanged + 3R's 3 tool pages + 2 hubs + 4R's 3 revised tool pages + 2 hubs that went live: trades, learning), no trailing-slash mismatch against canonical URLs, and no extra parameters. No noindex hub skeletons remain.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolabstudio.com/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.
