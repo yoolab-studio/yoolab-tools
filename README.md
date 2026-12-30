@@ -134,8 +134,19 @@ JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
 - **QA gate check 8** `EXPECTED_SITEMAP_URLS = 40` (3R's 35 + 3 revised tool pages + 2 live hubs: trades, learning). `test_qa_check.py` updated to match.
 - **Known deferred**: `meals` 5p `TRACKER_URL = ""` still untouched; `tool-vault` r4 lives outside the repo (see `#글로벌팀` attachment).
 
+## 2026-12-31 — Play tab live with the first game: Receipt Dodge v1.1
+
+- **Header = 6 tabs** on all 42 content pages: `Tools`, `Play`, `Makers`, `Trades`, `Party`, `FAQ` — the new `Play` tab (`/play/`, inserted right after `Tools`) links the games hub, and `/play/` + `/play/receipt-dodge/` mark it with `aria-current="page"`.
+- **New Play hub `/play/`** (indexable `CollectionPage`, JSON-LD `ItemList` `numberOfItems: 1`, self-canonical, B8 QA guard, right rail): one game card for Receipt Dodge with the cover `/assets/play/receipt-dodge-cover.png` (960×540, real start-screen capture), the one-line hook, description and the Play CTA.
+- **New game page `/play/receipt-dodge/`** (indexable `WebApplication` `GameApplication` + `BreadcrumbList`, self-canonical, full OG/Twitter meta): the game fills the viewport right under the header in an `<iframe src="/play/receipt-dodge/game.html">` (stage height `100dvh` minus the 56px mobile / 108px desktop header), followed by the How to play, EN/KO and share-card copy, a full-screen link to `game.html`, the shared footer + right rail.
+- **`/play/receipt-dodge/game.html` is the canonical build, byte-identical**: `receipt_dodge_built_v1_1.html` `54,801 B`, sha256 `309458bb83c04f6d7ae67f7dc38ff2a20ee4bc159a09ea4d9d35e5f63960a562` (unchanged — the two P3 notes from QA stay deferred). The game keeps its own CSP `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; base-uri 'none'; form-action 'none'`, has no external requests, and the iframe carries no `sandbox` attribute (same-origin file, needed for download/share/clipboard/localStorage). It prints `games.yoolabstudio.com` on the share card although the page lives at `/play/receipt-dodge/` (canonical file left untouched).
+- **OG image** `og-receipt-dodge.png` (1200×630 PNG, real 1200×630 start-screen capture + brand bar) is the `og:image` / `twitter:image` of `/play/` and `/play/receipt-dodge/`; the other 40 pages still use `og-yoolab-tools.png`.
+- **`sitemap.xml` 40 → 42 URLs**: the 40 existing URLs are unchanged; two appended — `https://yoolabstudio.com/play/` and `https://yoolabstudio.com/play/receipt-dodge/` (`lastmod` 2026-12-31). `EXPECTED_SITEMAP_URLS = 42` in `scripts/qa_check.py`; `scripts/test_qa_check.py` updated (42 URLs, `GameAssetTests`).
+- **QA gate: new page kind `asset`** for `play/<slug>/game.html` (`GAME_ASSET_RE`): the embedded game document is exempt from checks 1, 2, 5, 6 and 7 (no canonical / no site chrome / no GoatCounter guard, never in `sitemap.xml`), and check 3 fails if an asset is not embedded with a `src` to `/play/<slug>/game.html` by its sibling wrapper `play/<slug>/index.html` (or if the file is missing).
+- **Not changed**: `site-rail.js` Recent Tools still accepts `/tools/{...}/<slug>/` paths only; `data/featured-tools.json` still counts the 29 tools; no page links to a paid product, no ads, no `noreferrer`.
+
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists the 40 live HTTPS URLs (2R's 30 unchanged + 3R's 3 tool pages + 2 hubs + 4R's 3 revised tool pages + 2 hubs that went live: trades, learning), no trailing-slash mismatch against canonical URLs, and no extra parameters. No noindex hub skeletons remain.
+- `sitemap.xml` lists the 42 live HTTPS URLs (2R's 30 unchanged + 3R's 3 tool pages + 2 hubs + 4R's 3 revised tool pages + 2 hubs that went live: trades, learning + 2026-12-31 Play hub `/play/` and `/play/receipt-dodge/`), no trailing-slash mismatch against canonical URLs, and no extra parameters. No noindex hub skeletons remain.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolabstudio.com/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.

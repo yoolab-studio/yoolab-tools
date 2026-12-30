@@ -92,15 +92,17 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
 
     2R pinned 30 URLs; 3R (2026-12-30) added 3 tool pages + 2 hubs that went
     live with them (makers, party) = 35; 4R (2026-12-30) adds 3 revised tool
-    pages + 2 hubs that went live with their first tools (trades, learning) = 40.
+    pages + 2 hubs that went live with their first tools (trades, learning) = 40;
+    2026-12-31 adds the Play hub (/play/) and its first game wrapper
+    (/play/receipt-dodge/) = 42. The original 40 URLs are unchanged.
     """
 
-    def test_baseline_sitemap_40_urls_canonical_match(self) -> None:
+    def test_baseline_sitemap_42_urls_canonical_match(self) -> None:
         code, out, violations, checks, stats = run_gate(REPO_ROOT)
         self.assertEqual(code, 0, out)
-        self.assertEqual(stats["sitemap_locs"], 40)
-        self.assertEqual(stats["sitemap_expected_urls"], 40)
-        self.assertEqual(stats["sitemap_canonical_ok"], 40)
+        self.assertEqual(stats["sitemap_locs"], 42)
+        self.assertEqual(stats["sitemap_expected_urls"], 42)
+        self.assertEqual(stats["sitemap_canonical_ok"], 42)
         check8 = next(c for c in checks if c["id"] == "8")
         self.assertTrue(check8["pass"], check8)
 
@@ -119,8 +121,11 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
                      "tools/makers/craft-fair-break-even/", "tools/party/presentation-night-ideas/",
                      "tools/trades/", "tools/trades/contractor-job-profit-calculator/",
                      "tools/makers/craft-fair-breakeven-pricing-calculator/",
-                     "tools/learning/", "tools/learning/hangul-tracing-worksheet/"):
+                     "tools/learning/", "tools/learning/hangul-tracing-worksheet/",
+                     "play/", "play/receipt-dodge/"):
             self.assertIn(f"https://yoolabstudio.com/{live}", sitemap)
+        # the raw game document is an embedded asset, never a sitemap URL
+        self.assertNotIn("https://yoolabstudio.com/play/receipt-dodge/game.html", sitemap)
 
     def test_sitemap_with_39_urls_fails_check_8(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,7 +157,59 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
             check8 = next(c for c in checks if c["id"] == "8")
             self.assertFalse(check8["pass"])
             self.assertIn("FAIL [8] sitemap URL canonical mismatch", out)
-            self.assertEqual(stats["sitemap_canonical_ok"], 39)
+            self.assertEqual(stats["sitemap_canonical_ok"], 41)
+
+
+class GameAssetTests(unittest.TestCase):
+    """Embedded game assets: play/<slug>/game.html (kind "asset").
+
+    The raw game build is byte-identical to the canonical file (sha256 kept),
+    so it has no canonical, no site chrome and no GoatCounter guard. The gate
+    classifies it as "asset": exempt from the content-page checks, never listed
+    in sitemap.xml, and only allowed when its sibling wrapper page embeds it in
+    an iframe (check 3).
+    """
+
+    ASSET = "play/receipt-dodge/game.html"
+    WRAPPER = "play/receipt-dodge/index.html"
+
+    def test_game_asset_is_classified_and_exempt(self) -> None:
+        pages = {p["rel"]: p for p in qa_check.parse_pages(REPO_ROOT)}
+        self.assertIn(self.ASSET, pages)
+        self.assertEqual(pages[self.ASSET]["kind"], "asset")
+        self.assertEqual(pages[self.WRAPPER]["kind"], "page")
+        code, out, violations, checks, stats = run_gate(REPO_ROOT)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(stats["game_assets"], 1)
+        self.assertEqual(stats["game_asset_violations"], 0)
+        self.assertEqual(stats["content_pages"], stats["non_stub_pages"] + stats["noindex_pages"])
+        self.assertEqual(stats["content_pages"], 42)
+        touched = {v["file"] for v in violations} | {w["file"] for w in stats["warnings"]}
+        self.assertNotIn(self.ASSET, touched)
+
+    def test_unembedded_game_asset_fails_check_3(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / self.WRAPPER
+            text = target.read_text(encoding="utf-8")
+            broken, n = re.subn(r'src="/play/receipt-dodge/game\.html"',
+                                'data-game-src="/play/receipt-dodge/game.html"', text, count=1)
+            self.assertEqual(n, 1)
+            target.write_text(broken, encoding="utf-8")
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            self.assertFalse(next(c for c in checks if c["id"] == "3")["pass"])
+            self.assertIn(f"FAIL [3] game asset not embedded by its wrapper page — {self.ASSET}", out)
+            self.assertEqual(stats["game_asset_violations"], 1)
+
+    def test_missing_game_file_fails_check_3(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            (root / self.ASSET).unlink()
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            self.assertFalse(next(c for c in checks if c["id"] == "3")["pass"])
+            self.assertIn("broken internal link", out)
 
 
 class NegativeFixtureTests(unittest.TestCase):
