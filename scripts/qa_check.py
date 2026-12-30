@@ -32,18 +32,18 @@ safe to run on every pull request and finishes in about a second.
                    no_events flag is reported as a WARN only and never fails
                    the gate.
   8. sitemap-count CI 200 + canonical gate: sitemap.xml must list exactly
-                   EXPECTED_SITEMAP_URLS URLs (35 since 3R 2026-12-30: the
-                   2R baseline 30 + 3 new tool pages + 2 hubs that went live
-                   with their first tools; /tools/trades/ stays noindex).
+                   EXPECTED_SITEMAP_URLS URLs (40 since 4R 2026-12-30: the
+                   3R baseline 35 + 3 revised tool pages + 2 hubs that went live
+                   with their first tools: /tools/trades/ and /tools/learning/).
                    Every one of them must exist as a real HTML file in the
                    repo (so GitHub Pages answers HTTP 200) and carry exactly
                    one <link rel="canonical" href="..."> that equals its own
                    sitemap URL exactly.
 
 Page kinds: "page" (indexable content page — must be in sitemap.xml),
-"noindex" (noindex without meta refresh, e.g. the /tools/makers|trades|party/
-Coming Soon hubs — canonical, links and QA guard are checked, it must NOT be
-in sitemap.xml, and it is exempt from the redirect-stub check 6), "stub"
+"noindex" (noindex without meta refresh, e.g. a Coming Soon hub — canonical,
+links and QA guard are checked, it must NOT be in sitemap.xml, and it is
+exempt from the redirect-stub check 6), "stub"
 (redirect stub: noindex + meta refresh + location.replace), "non-html".
 
 Exit code 0 when every check passes, 1 when any check fails. Failures print
@@ -827,11 +827,14 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
     # exactly EXPECTED_SITEMAP_URLS URLs, each one must exist as a real HTML
     # file in the repo (GitHub Pages answers HTTP 200 for it) and its one
     # <link rel="canonical"> must equal its own sitemap URL exactly.
-    # 2R (2026-12-30) pinned 30; 3R (2026-12-30) adds the 3 PASS tools
+    # 2R (2026-12-30) pinned 30; 3R (2026-12-30) added 3 PASS tools
     # (makers/wholesale-price-calculator, makers/craft-fair-break-even,
-    # party/presentation-night-ideas) and the 2 hubs that now list them
-    # (makers, party) = 35. The original 30 URLs are unchanged.
-    EXPECTED_SITEMAP_URLS = 35
+    # party/presentation-night-ideas) and 2 live hubs (makers, party) = 35.
+    # 4R (2026-12-30) adds the 3 revised tools (trades/contractor-job-profit-calculator,
+    # makers/craft-fair-breakeven-pricing-calculator, learning/hangul-tracing-worksheet)
+    # and the 2 hubs that now list their first tools (trades, learning) = 40.
+    # The original 35 URLs are unchanged.
+    EXPECTED_SITEMAP_URLS = 40
     sm8_violations = 0
     sitemap_30_canonical_ok = 0
     if len(sitemap_locs) != EXPECTED_SITEMAP_URLS:

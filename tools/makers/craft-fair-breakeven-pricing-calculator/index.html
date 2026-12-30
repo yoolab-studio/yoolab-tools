@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Maker &amp; Craft Fair Break-Even &amp; Pricing Calculator | YooLab Studio</title>
+<meta name="description" content="Free unit pricing and craft fair break-even calculator for Etsy sellers, cottage bakers, candle makers and handmade shops. Compare retail and wholesale prices, fees and booth profit. No sign-up, nothing uploaded.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="YooLab Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Maker &amp; Craft Fair Break-Even &amp; Pricing Calculator | YooLab Studio">
+<meta property="og:description" content="Free unit pricing and craft fair break-even calculator for Etsy sellers, cottage bakers, candle makers and handmade shops. Compare retail and wholesale prices, fees and booth profit. No sign-up, nothing uploaded.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio free tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maker &amp; Craft Fair Break-Even &amp; Pricing Calculator | YooLab Studio">
+<meta name="twitter:description" content="Free unit pricing and craft fair break-even calculator for Etsy sellers, cottage bakers, candle makers and handmade shops. Compare retail and wholesale prices, fees and booth profit. No sign-up, nothing uploaded.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="canonical" href="https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Maker & Craft Fair Break-Even & Pricing Calculator","url":"https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free unit pricing and craft fair break-even calculator for Etsy sellers, cottage bakers, candle makers and handmade shops. Compare retail and wholesale prices, fees and booth profit. No sign-up, nothing uploaded.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Makers","item":"https://yoolabstudio.com/tools/makers/"},{"@type":"ListItem","position":3,"name":"Craft fair break-even and pricing calculator","item":"https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/"}]}</script>
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/footer.css">
+<style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --ink: #1F2A24;
+      --muted: #5A665F;
+      --green: #2F4238;
+      --green-soft: #E9EFEA;
+      --accent: #B85D3E;
+      --accent-soft: #F9ECE7;
+      --border: #E2DDD5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 16px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
+    }
+    .brand { font-weight: 800; color: var(--green); text-decoration: none; font-size: 1.08rem; }
+    .badge { background: var(--green-soft); color: var(--green); font-size: 0.82rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+    h1 { font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 8px; color: var(--green); letter-spacing: -0.02em; }
+    .lead { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-btn { padding: 7px 12px; font-size: 0.875rem; background: #fff; border: 1px solid var(--border); color: var(--green); border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .preset-btn:hover { background: var(--green-soft); }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: 0 2px 10px rgba(47,66,56,0.04); margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.08rem; margin: 0 0 14px; color: var(--green); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .row2 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-size: 1rem; color: var(--ink); background: #FCFBF9;
+    }
+    input:focus, select:focus { outline: 2px solid var(--green); background: #fff; }
+    .hint { font-size: 0.875rem; color: var(--muted); margin-top: 3px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi.primary { background: var(--green); color: #FAF8F5; border-color: var(--green); }
+    .kpi.primary .kpi-label { color: #D3E0D7; }
+    .kpi.accent { background: var(--accent-soft); border-color: #E7C3B6; }
+    .kpi-label { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 0.875rem; margin-top: 3px; opacity: 0.92; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 8px; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { font-size: 0.875rem; text-transform: uppercase; color: var(--muted); }
+    .pill-good { background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.875rem; }
+    .pill-warn { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.875rem; }
+    .pill-neg { background: #FBE3DA; color: #8A2E12; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.875rem; }
+    .grid > * { min-width: 0; }
+    .status-banner { overflow-wrap: anywhere; padding: 12px 14px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; margin: 12px 0 4px; border: 1px solid var(--border); background: var(--green-soft); color: var(--green); }
+    .status-banner.warn { background: var(--accent-soft); color: #8A2E12; border-color: #E7C3B6; }
+    .jump-link { display: none; }
+    @media (max-width: 860px) { .jump-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 14px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--green); font-weight: 700; text-decoration: none; min-height: 44px; } }
+    #scorecard { scroll-margin-top: 12px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    button.act { cursor: pointer; border: none; border-radius: 10px; padding: 11px 16px; font-size: 0.94rem; font-weight: 700; }
+    .btn-primary { background: var(--green); color: #FAF8F5; }
+    .btn-accent { background: var(--accent); color: #FAF8F5; }
+    .cta-box {
+      background: linear-gradient(135deg, #2F4238 0%, #22322A 100%);
+      color: #FAF8F5; border-radius: var(--radius); padding: 18px 20px; margin-top: 14px;
+    }
+    .cta-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .cta-box p { margin: 0 0 12px; font-size: 0.9rem; color: #DCE5DE; }
+    .cta-link { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 9px; font-weight: 700; font-size: 0.92rem; }
+    @media print {
+      .topbar, .presets, .actions, .cta-box, .site-header, .site-footer { display: none !important; }
+      body { background: #fff; }
+      .grid { grid-template-columns: 1fr; }
+    }
+.crumbs{font-size:15px;line-height:1.45;color:#56655b;margin:22px 0 0}.crumbs a{color:#2f4238}
+.eyebrow{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d;margin:14px 0 0}
+
+@media (max-width:420px){table{table-layout:fixed;width:100%}th,td{padding:8px 3px;overflow-wrap:anywhere}td{font-size:.84rem}th{font-size:.74rem}}
+</style>
+<link rel="stylesheet" href="/site-rail.css">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="crumbs"><a href="/tools/">Tools</a> / <a href="/tools/makers/">Makers</a> / Craft fair pricing &amp; break-even</p>
+    <p class="eyebrow" style="margin-top:12px">Makers · Craft fair pricing &amp; break-even</p>
+
+    <h1>Maker &amp; Craft Fair Break-Even &amp; Batch Pricing Calculator</h1>
+    <p class="lead">Price handmade goods, cottage-food batches, and market booths with confidence. See exact unit cost, wholesale vs. retail tiers, and how many items you must sell to clear your booth fee.</p>
+
+    <a class="jump-link" href="#scorecard">See results ↓</a>
+
+    <div class="presets">
+      <button type="button" class="preset-btn" onclick="applyPreset('candle')">Soy Candles (Batch of 24)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('bakery')">Sourdough / Cookies (Batch of 36)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('soap')">Artisan Soap Bars (Batch of 40)</button>
+      <button type="button" class="preset-btn" onclick="applyPreset('ceramics')">Handmade Mugs (Batch of 16)</button>
+    </div>
+
+    <main class="grid">
+      <section>
+        <div class="card">
+          <h2>1. Batch Cost &amp; Unit Economics</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="prodName">Product Name</label>
+              <input id="prodName" type="text" value="8oz Botanical Soy Candle" />
+            </div>
+            <div class="field">
+              <label for="batchUnits">Units Made per Batch</label>
+              <input id="batchUnits" type="number" min="1" step="1" value="24" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="batchRaw">Total Raw Materials per Batch ($)</label>
+              <input id="batchRaw" type="number" min="0" step="1" value="96" />
+              <div class="hint">Wax, fragrance, wicks, flour, clay, etc.</div>
+            </div>
+            <div class="field">
+              <label for="pkgUnit">Packaging &amp; Label per Unit ($)</label>
+              <input id="pkgUnit" type="number" min="0" step="0.1" value="1.65" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="batchHrs">Production &amp; Prep Hours (per Batch)</label>
+              <input id="batchHrs" type="number" min="0" step="0.25" value="3.5" />
+            </div>
+            <div class="field">
+              <label for="laborRate">Your Maker Wage ($/hr)</label>
+              <input id="laborRate" type="number" min="0" step="1" value="24" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Market Booth &amp; Sales Channel</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="retailPrice">Planned Retail Price ($)</label>
+              <input id="retailPrice" type="number" min="0.5" step="0.5" value="24" />
+            </div>
+            <div class="field">
+              <label for="channelFee">POS / Card / Etsy Fee (%)</label>
+              <input id="channelFee" type="number" min="0" max="35" step="0.1" value="2.9" />
+              <div class="hint">Square POS ~2.9% &middot; Etsy total ~10.5%</div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="boothFee">Booth / Market Fee ($)</label>
+              <input id="boothFee" type="number" min="0" step="5" value="140" />
+            </div>
+            <div class="field">
+              <label for="eventExtra">Travel, Tent, Ice &amp; Snacks ($)</label>
+              <input id="eventExtra" type="number" min="0" step="5" value="55" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="targetProfit">Target Event Take-Home Profit ($)</label>
+            <input id="targetProfit" type="number" min="0" step="25" value="400" />
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card" id="scorecard">
+          <h2>Break-Even &amp; Pricing Dashboard</h2>
+          <div class="kpi-grid">
+            <div class="kpi primary">
+              <div class="kpi-label">Break-Even Units</div>
+              <div class="kpi-val" id="kBreakEven">0 units</div>
+              <div class="kpi-sub" id="kBreakRev">$0 sales to cover booth</div>
+            </div>
+            <div class="kpi accent">
+              <div class="kpi-label">Units for Target Profit</div>
+              <div class="kpi-val" id="kGoalUnits">0 units</div>
+              <div class="kpi-sub" id="kGoalRev">$0 gross event sales</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">True Landed Cost / Unit</div>
+              <div class="kpi-val" id="kUnitCost">$0.00</div>
+              <div class="kpi-sub" id="kCostSplit">Materials + Labor + Pkg</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Net Contribution / Unit</div>
+              <div class="kpi-val" id="kContrib">$0.00</div>
+              <div class="kpi-sub" id="kMarginBadge">&mdash;</div>
+            </div>
+          </div>
+
+          <div id="batchNote" class="status-banner" role="status">Checking batch size...</div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Pricing Tier</th>
+                <th>Formula</th>
+                <th>Price</th>
+                <th>Profit/Unit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Wholesale (2&times; Cost)</td>
+                <td>2.0&times; landed</td>
+                <td id="tWhPrice">$0.00</td>
+                <td id="tWhProf">$0.00</td>
+              </tr>
+              <tr>
+                <td>Recommended Retail (3&times;)</td>
+                <td>3.0&times; landed</td>
+                <td id="tRecPrice">$0.00</td>
+                <td id="tRecProf">$0.00</td>
+              </tr>
+              <tr>
+                <td>Premium Boutique (4&times;)</td>
+                <td>4.0&times; landed</td>
+                <td id="tPremPrice">$0.00</td>
+                <td id="tPremProf">$0.00</td>
+              </tr>
+              <tr>
+                <td><strong>Your Planned Price</strong></td>
+                <td>After <span id="tFeeLbl">2.9</span>% fee</td>
+                <td id="tPlanPrice"><strong>$0.00</strong></td>
+                <td id="tPlanProf"><strong>$0.00</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="actions">
+            <button type="button" class="act btn-primary" onclick="exportCSV()">Export Pricing Sheet CSV</button>
+            <button type="button" class="act btn-accent" onclick="window.print()">Print Market Card</button>
+          </div>
+        </div>
+
+        <div class="cta-box">
+          <h3>Free toolkit &middot; Coming soon</h3>
+          <p>More free tools and templates are on the way. Join the free email list for a heads-up when they go live.</p>
+          <a class="cta-link" href="/#newsletter">Join the free email list &rarr;</a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  
+  <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 per payer</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/tools/">All free tools</a></li>
+            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/makers/">Makers</a></li>
+            <li><a href="/tools/trades/">Trades</a></li>
+            <li><a href="/tools/party/">Party</a></li>
+            <li><a href="/tools/meals/">Meals</a></li>
+            <li><a href="/tools/learning/">Learning</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Free toolkit</h3>
+          <ul>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    const ids = ['prodName','batchUnits','batchRaw','pkgUnit','batchHrs','laborRate','retailPrice','channelFee','boothFee','eventExtra','targetProfit'];
+    const $ = id => document.getElementById(id);
+    const num = id => Math.max(0, parseFloat($(id).value) || 0);
+    const money = v => (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2);
+
+    const presets = {
+      candle: { prodName: '8oz Botanical Soy Candle', batchUnits: 24, batchRaw: 96, pkgUnit: 1.65, batchHrs: 3.5, laborRate: 24, retailPrice: 24, channelFee: 2.9, boothFee: 140, eventExtra: 55, targetProfit: 400 },
+      bakery: { prodName: 'Artisan Cookie 4-Pack Box', batchUnits: 36, batchRaw: 68, pkgUnit: 0.95, batchHrs: 4, laborRate: 22, retailPrice: 14, channelFee: 2.9, boothFee: 95, eventExtra: 40, targetProfit: 300 },
+      soap: { prodName: 'Cold-Process Lavender Soap Bar', batchUnits: 40, batchRaw: 82, pkgUnit: 0.65, batchHrs: 3, laborRate: 22, retailPrice: 9.5, channelFee: 2.9, boothFee: 120, eventExtra: 45, targetProfit: 350 },
+      ceramics: { prodName: 'Wheel-Thrown Speckled Mug', batchUnits: 16, batchRaw: 58, pkgUnit: 1.8, batchHrs: 8, laborRate: 28, retailPrice: 44, channelFee: 3.1, boothFee: 185, eventExtra: 75, targetProfit: 500 }
+    };
+
+    function applyPreset(key) {
+      Object.entries(presets[key]).forEach(([k, v]) => $(k).value = v);
+      calc();
+    }
+
+    function calc() {
+      const units = Math.max(1, num('batchUnits'));
+      const rawPerUnit = num('batchRaw') / units;
+      const laborPerUnit = (num('batchHrs') * num('laborRate')) / units;
+      const pkg = num('pkgUnit');
+      const landed = rawPerUnit + laborPerUnit + pkg;
+
+      const price = num('retailPrice');
+      const feePct = num('channelFee') / 100;
+      const feePerUnit = price * feePct;
+      const contrib = price - feePerUnit - landed;
+      const marginPct = price > 0 ? (contrib / price) * 100 : 0;
+
+      const fixedEvent = num('boothFee') + num('eventExtra');
+      const goal = num('targetProfit');
+
+      const beUnits = contrib > 0.01 ? Math.ceil(fixedEvent / contrib) : 0;
+      const goalUnits = contrib > 0.01 ? Math.ceil((fixedEvent + goal) / contrib) : 0;
+
+      $('kBreakEven').textContent = contrib > 0.01 ? `${beUnits} units` : 'Raise Price';
+      $('kBreakRev').textContent = contrib > 0.01 ? `${money(beUnits * price)} sales to cover $${fixedEvent.toFixed(0)} fixed` : 'Unit profit is $0 or negative';
+      $('kGoalUnits').textContent = contrib > 0.01 ? `${goalUnits} units` : 'N/A';
+      $('kGoalRev').textContent = contrib > 0.01 ? `${money(goalUnits * price)} gross event revenue` : 'Increase margin first';
+
+      $('kUnitCost').textContent = money(landed);
+      $('kCostSplit').textContent = `Raw ${money(rawPerUnit)} + Labor ${money(laborPerUnit)} + Pkg ${money(pkg)}`;
+      $('kContrib').textContent = money(contrib);
+      $('kMarginBadge').innerHTML = marginPct < 0
+        ? `<span class="pill-neg">${marginPct.toFixed(1)}% Negative Margin</span>`
+        : marginPct >= 45
+          ? `<span class="pill-good">${marginPct.toFixed(1)}% Healthy Margin</span>`
+          : `<span class="pill-warn">${marginPct.toFixed(1)}% Tight Margin</span>`;
+
+      const batchesForGoal = goalUnits > 0 ? Math.ceil(goalUnits / units) : 0;
+      const batchesForBE = beUnits > 0 ? Math.ceil(beUnits / units) : 0;
+      const note = $('batchNote');
+      if (contrib <= 0.01) {
+        note.className = 'status-banner warn';
+        note.textContent = 'Raise the price or cut costs first: each sale does not cover its own unit cost, so no batch size can reach break-even.';
+      } else if (goalUnits > units) {
+        note.className = 'status-banner warn';
+        note.textContent = `Target needs ${batchesForGoal} batches (${goalUnits} units at ${units} units per batch). Break-even (${beUnits} units) needs ${batchesForBE} ${batchesForBE === 1 ? 'batch' : 'batches'}. Make ${goalUnits} units, not just one batch.`;
+      } else {
+        note.className = 'status-banner';
+        note.textContent = `One batch (${units} units) covers break-even (${beUnits}) and your target (${goalUnits}).`;
+      }
+
+      const wh = landed * 2;
+      const rec = landed * 3;
+      const prem = landed * 4;
+      $('tWhPrice').textContent = money(wh);
+      $('tWhProf').textContent = money(wh * (1 - feePct) - landed);
+      $('tRecPrice').textContent = money(rec);
+      $('tRecProf').textContent = money(rec * (1 - feePct) - landed);
+      $('tPremPrice').textContent = money(prem);
+      $('tPremProf').textContent = money(prem * (1 - feePct) - landed);
+      $('tFeeLbl').textContent = num('channelFee').toFixed(1);
+      $('tPlanPrice').textContent = money(price);
+      $('tPlanProf').textContent = money(contrib);
+    }
+
+    function exportCSV() {
+      const units = Math.max(1, num('batchUnits'));
+      const landed = (num('batchRaw') / units) + ((num('batchHrs') * num('laborRate')) / units) + num('pkgUnit');
+      const price = num('retailPrice');
+      const contrib = price * (1 - num('channelFee') / 100) - landed;
+      const fixedEvent = num('boothFee') + num('eventExtra');
+      const beUnits = contrib > 0.01 ? Math.ceil(fixedEvent / contrib) : 0;
+      const goalUnitsCsv = contrib > 0.01 ? Math.ceil((fixedEvent + num('targetProfit')) / contrib) : 0;
+      const rows = [
+        ['Product','Batch Units','Landed Unit Cost ($)','Planned Retail ($)','Fee (%)','Net Contribution/Unit ($)','Event Fixed Costs ($)','Break-Even Units','Units For Target Profit','Batches Needed For Target'],
+        [$('prodName').value.replace(/,/g,' '), units, landed.toFixed(2), price.toFixed(2), num('channelFee').toFixed(1), contrib.toFixed(2), fixedEvent.toFixed(2), beUnits, goalUnitsCsv, goalUnitsCsv > 0 ? Math.ceil(goalUnitsCsv / units) : 0]
+      ];
+      const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'maker-pricing-breakeven.csv';
+      a.click();
+    }
+
+    ids.forEach(id => $(id).addEventListener('input', calc));
+    calc();
+  </script>
+
+<script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
+<script src="/qa-banner.js" defer></script>
+</body>
+</html>
