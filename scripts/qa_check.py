@@ -31,11 +31,14 @@ safe to run on every pull request and finishes in about a second.
                    banner. A page missing either one FAILS. The optional
                    no_events flag is reported as a WARN only and never fails
                    the gate.
-  8. sitemap-30    CI 200 + canonical gate: sitemap.xml must list exactly 30
-                   URLs. Every one of them must exist as a real HTML file in
-                   the repo (so GitHub Pages answers HTTP 200) and carry
-                   exactly one <link rel="canonical" href="..."> that equals
-                   its own sitemap URL exactly.
+  8. sitemap-count CI 200 + canonical gate: sitemap.xml must list exactly
+                   EXPECTED_SITEMAP_URLS URLs (35 since 3R 2026-12-30: the
+                   2R baseline 30 + 3 new tool pages + 2 hubs that went live
+                   with their first tools; /tools/trades/ stays noindex).
+                   Every one of them must exist as a real HTML file in the
+                   repo (so GitHub Pages answers HTTP 200) and carry exactly
+                   one <link rel="canonical" href="..."> that equals its own
+                   sitemap URL exactly.
 
 Page kinds: "page" (indexable content page — must be in sitemap.xml),
 "noindex" (noindex without meta refresh, e.g. the /tools/makers|trades|party/
@@ -819,12 +822,16 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         else:
             b8_banner_pages += 1
 
-    # -- 8. sitemap 30 URL: file exists (HTTP 200) + self-canonical ---------
-    # CI "200 + canonical" gate for the 30 sitemap URLs: the sitemap must still
-    # list exactly 30 URLs, each one must exist as a real HTML file in the repo
-    # (GitHub Pages answers HTTP 200 for it) and its one <link rel="canonical">
-    # must equal its own sitemap URL exactly.
-    EXPECTED_SITEMAP_URLS = 30
+    # -- 8. sitemap URL count: file exists (HTTP 200) + self-canonical ------
+    # CI "200 + canonical" gate for every sitemap URL: the sitemap must list
+    # exactly EXPECTED_SITEMAP_URLS URLs, each one must exist as a real HTML
+    # file in the repo (GitHub Pages answers HTTP 200 for it) and its one
+    # <link rel="canonical"> must equal its own sitemap URL exactly.
+    # 2R (2026-12-30) pinned 30; 3R (2026-12-30) adds the 3 PASS tools
+    # (makers/wholesale-price-calculator, makers/craft-fair-break-even,
+    # party/presentation-night-ideas) and the 2 hubs that now list them
+    # (makers, party) = 35. The original 30 URLs are unchanged.
+    EXPECTED_SITEMAP_URLS = 35
     sm8_violations = 0
     sitemap_30_canonical_ok = 0
     if len(sitemap_locs) != EXPECTED_SITEMAP_URLS:
@@ -884,7 +891,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         {"id": "7", "name": "B8 QA guard (?qa=1 path guard + qa-banner.js)",
          "scope": f"{len(content_pages)} pages (guard {b8_guard_pages}, banner {b8_banner_pages}, no_events {b8_no_events_pages})",
          "pass": "7" not in failing},
-        {"id": "8", "name": "sitemap 30 URL: file exists (HTTP 200) + self-canonical",
+        {"id": "8", "name": "sitemap URL count: file exists (HTTP 200) + self-canonical",
          "scope": f"{len(sitemap_locs)} URLs (canonical match {sitemap_30_canonical_ok}, expected {EXPECTED_SITEMAP_URLS})",
          "pass": "8" not in failing},
     ]
@@ -897,9 +904,9 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         "redirect_stubs": len(stubs),
         "non_html_files": len(non_html),
         "sitemap_locs": len(sitemap_locs),
-        "sitemap_30_expected": EXPECTED_SITEMAP_URLS,
-        "sitemap_30_canonical_ok": sitemap_30_canonical_ok,
-        "sitemap_30_violations": sm8_violations,
+        "sitemap_expected_urls": EXPECTED_SITEMAP_URLS,
+        "sitemap_canonical_ok": sitemap_30_canonical_ok,
+        "sitemap_check8_violations": sm8_violations,
         "checks": checks,
         "violations": len(violations),
         "canonical_violations": canonical_violations,

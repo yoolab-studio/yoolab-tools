@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Craft Fair Break-Even Calculator | YooLab Studio</title>
+<meta name="description" content="How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="YooLab Studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YooLab Studio">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Craft Fair Break-Even Calculator | YooLab Studio">
+<meta property="og:description" content="How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.">
+<meta property="og:url" content="https://yoolabstudio.com/tools/makers/craft-fair-break-even/">
+<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio free tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Craft Fair Break-Even Calculator | YooLab Studio">
+<meta name="twitter:description" content="How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<link rel="canonical" href="https://yoolabstudio.com/tools/makers/craft-fair-break-even/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Craft Fair Break-Even Calculator","url":"https://yoolabstudio.com/tools/makers/craft-fair-break-even/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Makers","item":"https://yoolabstudio.com/tools/makers/"},{"@type":"ListItem","position":3,"name":"Craft fair break-even calculator","item":"https://yoolabstudio.com/tools/makers/craft-fair-break-even/"}]}</script>
+<link rel="stylesheet" href="/header.css">
+<link rel="stylesheet" href="/footer.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f5;color:#2f4238;font:19px/1.45 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:0 clamp(14px,4vw,48px) 50px}.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1,h2,#figure{font-family:Georgia,serif}h1{font-size:clamp(36px,5vw,59px);letter-spacing:-.04em;line-height:1.07;margin:35px 0 10px}h2{font-size:29px;margin:0}p{margin:8px 0 20px}.deck{display:grid;grid-template-columns:1.05fr 1fr;align-items:start;gap:24px;margin:28px 0}article,#result{min-width:0;border-radius:22px;padding:clamp(16px,3vw,30px)}article{background:white;border:1px solid #dadfd9}label{display:grid;grid-template-columns:1fr minmax(110px,36%);gap:12px;align-items:center;margin-top:16px}input,button{color:inherit;font:inherit;max-width:100%;min-width:0;border:1px solid #98a79c;border-radius:10px;padding:10px 12px}input{font-weight:600;text-align:right;width:100%;background:#fbfbf8}input:invalid{border:2px solid #af4926}button{cursor:pointer;font-weight:650;font-size:18px;background:#fff}button:hover{background:#f5e6d8}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:4px solid #dd8b5d;outline-offset:3px}#result{background:#2f4238;color:white;overflow-wrap:anywhere}#figure{display:block;font-size:clamp(34px,5vw,58px);font-weight:bold;color:#ffe2b4;line-height:1.1;margin:10px 0}#result .row{padding:12px 0;border-top:1px solid #ffffff55;gap:4px}#result button{color:#2f4238;border:0;flex:1 1 auto}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 0}details{border-block:1px solid #c3c9c5;padding:20px 0;margin:30px 0}summary{cursor:pointer;font-weight:bold}#hint{margin:20px 0 0;color:#ffe2b4}.tip{padding:20px;border-left:5px solid #b85d3e;background:#f3ebe0}#compare{color:#ffe2b4}
+@media(max-width:780px){.deck{grid-template-columns:minmax(0,1fr);gap:16px}h1{margin-top:22px}label{margin-top:12px}body{font-size:18px}}
+@media(max-width:420px){label{grid-template-columns:1fr;gap:5px}input{text-align:left}}
+@media print{@page{margin:12mm}body,#result,#figure,#hint,#compare{color:#132d23;background:white;font-size:14pt}.actions,button,details,.tip,.site-header,.site-footer{display:none}.deck{display:block;margin:0}article,#result{padding:10px;border:0}h1{font-size:23pt;margin-top:0}h2{font-size:17pt}label,#result .row{margin:0;padding:3px;grid-template-columns:1fr 128px}input{padding:2px;border:none}#figure{font-size:24pt}p{margin:6px 0}}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:18px;table-layout:fixed}th,td{padding:10px 2px;border-bottom:1px solid #c3c9c5;overflow-wrap:anywhere}th{vertical-align:bottom} @media(max-width:380px){#sample table{font-size:17px}}
+.crumbs{font-size:15px;line-height:1.45;color:#56655b;margin:22px 0 0}.crumbs a{color:#2f4238}
+.eyebrow{font:bold 11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.65px;color:#85432d;margin:14px 0 0}
+</style>
+<link rel="stylesheet" href="/site-rail.css">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
+    </div>
+  </header>
+<main id="main">
+<p class="crumbs"><a href="/tools/">Tools</a> / <a href="/tools/makers/">Makers</a> / Craft fair break-even</p>
+<p class="eyebrow" style="margin-top:12px">Makers · Craft fair break-even</p>
+<h1>Craft Fair Break-Even Calculator</h1><p>How many pieces will cover your booth, travel and production costs?</p>
+<noscript>Enable JavaScript to calculate your results locally.</noscript>
+<div class="deck"><article><div class="row"><h2>Your numbers</h2><button id="reset">Load example</button></div>
+<p>Start with the example. Edit any value to update the estimate in USD.</p>
+<label>Booth fee ($)<input data-label="Booth fee ($)" type="number" required min="0" max="99999" step="0.01" inputmode="decimal" value="100"></label>
+<label>Other fixed costs ($)<input data-label="Other fixed costs ($)" type="number" required min="0" max="99999" step="0.01" inputmode="decimal" value="20"></label>
+<label>Price per item ($)<input data-label="Price per item ($)" type="number" required min="0.01" max="99999" step="0.01" inputmode="decimal" value="25"></label>
+<label>Cost per item ($)<input data-label="Cost per item ($)" type="number" required min="0" max="99999" step="0.01" inputmode="decimal" value="10"></label>
+<label>Sales fee (%)<input data-label="Sales fee (%)" type="number" required min="0" max="99.99" step="0.01" inputmode="decimal" value="0"></label>
+<label>Expected units sold<input data-label="Expected units sold" type="number" required min="0" max="10000" step="1" inputmode="numeric" value="16"></label>
+<label>Target profit ($)<input data-label="Target profit ($)" type="number" required min="0" max="99999" step="0.01" inputmode="decimal" value="150"></label>
+
+<div class="actions"><button id="jump">See results ↓</button></div></article>
+<aside id="result" tabindex="-1"><div aria-live="polite" aria-atomic="true"><div id="caption"></div><output id="figure"></output><p id="line"></p><div id="details"></div><p id="hint"></p><p id="compare"></p></div>
+<div class="actions"><button id="keep">Compare changes</button><button id="csv">Save CSV</button><button id="print">Print</button></div></aside></div>
+<div class="tip"><b>Try this</b><p>The sample booth costs $120 in total. Each $25 sale contributes $15, so eight sales cover the event. Try a $130 booth fee.</p>Use “Compare changes” to hold the current profit in this tab, then edit one number. Reloading clears the comparison.</div>
+<details id="sample"><summary>Compare two craft fairs · worked example</summary><p>This fixed example is separate from your numbers.</p><table><tr><th>Market</th><th>Fixed costs</th><th>Units sold</th><th>Profit</th></tr><tr><td>Saturday</td><td>$120</td><td>16</td><td>$120</td></tr><tr><td>Sunday</td><td>$180</td><td>19</td><td>$105</td></tr></table><p>With $15 left per sale, Sunday earns $15 less despite three extra sales. Which market is worth repeating?</p></details><details open><summary>How the estimate works</summary><p>Break-even units equal fixed costs divided by the amount left per sale, rounded up. For the profit target, add your goal to fixed costs first. Fees round to the nearest cent per item. This assumes one product or a representative average. Unsold stock is reusable.</p>Include labor and packaging in your costs. Use pre-tax prices. Fees are estimates. Enter extra charges once and exclude any costs already counted. This worksheet does not calculate taxes.</details></main>
+
+  <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 per payer</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="wordmark">YooLab Studio</p>
+          <p>Digital workflows and practical tools for everyday work.</p>
+        </div>
+        <div>
+          <h3>Free tools</h3>
+          <ul>
+            <li><a href="/tools/">All free tools</a></li>
+            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
+            <li><a href="/tools/makers/">Makers</a></li>
+            <li><a href="/tools/party/">Party</a></li>
+            <li><a href="/tools/meals/">Meals</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Free toolkit</h3>
+          <ul>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
+            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
+        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+'use strict';
+const fair=true,fields=[...document.querySelectorAll('input')],el=id=>document.getElementById(id);
+const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),num=n=>n.toLocaleString('en-US');
+function calculate(v){
+ const [a,b,c,d,e,f,g]=v;
+ if(fair){
+  const fixed=a+b, unit=c-d-Math.round(c*e/10000),profit=unit*f-fixed;
+  const need=unit>0?Math.ceil(fixed/unit):fixed===0?0:null;
+  const goal=unit>0?Math.ceil((fixed+g)/unit):fixed+g===0?0:null;
+  return {caption:'Break-even quantity',main:need===null?'Unreachable':num(need)+(need===1?' item':' items'),profit,
+  line:unit<=0?'Each sale covers none of your fixed costs. Raise your price or reduce costs.':need===0?'There are no fixed costs to recover.':'At '+num(need)+' sold, you have '+usd(need*unit-fixed)+' left after costs.',
+  rows:[['Fixed costs',usd(fixed)],['Left per item',usd(unit)],['Sales revenue',usd(f*c)],['Expected profit',usd(profit)],['Items for target',goal===null?'Unreachable':num(goal)]],
+  hint:goal===null?'Your target is out of reach.':profit>=g?'Your sales plan meets the target.':unit>0?'Sell '+num(goal-f)+' more to reach your target.':'Adjust your unit economics.'};
+ }
+ const unit=a+b, total=unit*c+d, revenue=e*c,profit=revenue-total-Math.round(revenue*f/10000);
+ const rate=10000-f-g;
+ let price=rate>0?Math.ceil(total*10000/(c*rate)):null;
+ if(price===0)price=1;
+ return {caption:'Estimated order profit',main:usd(profit),profit,line:'For '+num(c)+' pieces at '+usd(e)+' each, before tax.',
+ rows:[['Order revenue',usd(revenue)],['Costs incl. fees',usd(revenue-profit)],['Profit margin',(profit*100/revenue).toFixed(2)+'%'],['Target price per piece',price===null?'Check rates':usd(price)]],
+ hint:price===null?'Fees plus target margin must be below 100%.':profit*10000<g*revenue?'The quote misses your margin goal. Try '+usd(price)+' per piece.':'The quote meets your margin goal.'};
+}
+let rows=[],base=null;
+function render(){
+ let v=fields.map(i=>i.valueAsNumber),bad=fields.find(i=>!i.validity.valid||!Number.isFinite(i.valueAsNumber));
+ for(let id of ['csv','keep','print'])el(id).disabled=!!bad;
+ el('details').replaceChildren();el('compare').textContent='';rows=[];
+ if(bad){el('caption').textContent='Check your numbers';el('figure').textContent='—';el('line').textContent=bad.dataset.label+' must be between '+bad.min+' and '+bad.max+'.';el('hint').textContent=bad.step==='1'?'Enter a whole number.':'Use up to two decimal places.';return}
+ let r=calculate(v.map((n,i)=>fields[i].step==='1'?n:Math.round(n*100)));
+ el('caption').textContent=r.caption;el('figure').textContent=r.main;el('line').textContent=r.line;el('hint').textContent=r.hint;
+ for(let [key,val] of r.rows){let div=document.createElement('div'),b=document.createElement('b');b.textContent=val;div.className='row';div.append(key,b);el('details').append(div)}
+ if(base!==null)el('compare').textContent='Profit change vs. '+usd(base)+': '+usd(r.profit-base);
+ rows=[...fields.map((x,i)=>[x.dataset.label,v[i]]),[r.caption,r.main],...r.rows,['Note',r.hint]];
+ return r
+}
+const events=new Set();
+function signal(name){
+ if(!events.has(name)){events.add(name);document.dispatchEvent(new CustomEvent('yoolab:maker',{detail:{tool:fair?'booth':'wholesale',action:name}}))}
+}
+fields.forEach(x=>x.addEventListener('input',()=>{if(render())signal('result_edited')}));
+el('sample').addEventListener('toggle',()=>{if(el('sample').open)signal('sample_open')});
+el('reset').onclick=()=>{fields.forEach(i=>i.value=i.defaultValue);base=null;render()};
+el('keep').onclick=()=>{base=render().profit;render();signal('compare')};
+el('print').onclick=()=>window.print();
+el('jump').onclick=()=>{el('result').focus();el('result').scrollIntoView({block:'start'})};
+el('csv').onclick=()=>{
+ const content=[['Field','Value'],...rows].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));a.download='craft-fair-break-even.csv';a.click();signal('csv_click');setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};render();
+</script>
+<script src="/cta-track.js" defer></script>
+<script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
+<script src="/qa-banner.js" defer></script>
+</body>
+</html>

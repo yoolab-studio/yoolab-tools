@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://yoolabstudio.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://yoolabstudio.com/faq/</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://yoolabstudio.com/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://yoolabstudio.com/tools/freelance/</loc>
@@ -119,5 +119,25 @@
   <url>
     <loc>https://yoolabstudio.com/tools/meals/grocery-cart/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://yoolabstudio.com/tools/makers/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://yoolabstudio.com/tools/makers/craft-fair-break-even/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://yoolabstudio.com/tools/makers/wholesale-price-calculator/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://yoolabstudio.com/tools/party/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://yoolabstudio.com/tools/party/presentation-night-ideas/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
