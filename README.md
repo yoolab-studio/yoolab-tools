@@ -102,13 +102,27 @@ JSON.parse(localStorage.getItem('yoolab_cta_qa_counts_v1') || '{}')
 ## 2R 2026-12-30 zerobase IA v1 (first PR)
 
 - **Header = 5 tabs** on all 30 sitemap pages: `Tools`, `Makers`, `Trades`, `Party`, `FAQ` (`/tools/`, `/tools/makers/`, `/tools/trades/`, `/tools/party/`, `/faq/`); mobile header stays 56px (≤64px) with the hamburger menu.
-- **Right rail** (`site-rail.css` + `site-rail.js`, markup inside the global `site-footer`): fixed 260px on desktop ≥1024px; single column at the bottom below 1024px. It shows **Recent Updates** (from `data/tax_updates.json`, schema `yoolab-tax-updates-v1`, updated 2026-12-30, three confirmed items grounded in `data/tax_rates.json` — 76.5¢ 2027 mileage, $2,100 2027 1099-NEC threshold, Feb 1 2027 1099-NEC deadline), **Recent Tools** (last 3 tool pages in `localStorage` key `yoolab_recent_tools_v1`, try/catch safe fallback, same-site `/tools/{freelance|meals}/<slug>/` paths only) and a **calendar hook** (`/data/tax-deadlines-2027.ics`, 5 confirmed dates: 2027-01-15, 2027-02-01, 2027-04-15, 2027-06-15, 2027-09-15) plus the email-reminder link.
+- **Right rail** (`site-rail.css` + `site-rail.js`, markup inside the global `site-footer`): fixed 260px on desktop ≥1024px; single column at the bottom below 1024px. It shows **Recent Updates** (from `data/tax_updates.json`, schema `yoolab-tax-updates-v1`, updated 2026-12-30, three confirmed items grounded in `data/tax_rates.json` — 76.5¢ 2027 mileage, $2,100 2027 1099-NEC threshold, Feb 1 2027 1099-NEC deadline), **Recent Tools** (last 3 tool pages in `localStorage` key `yoolab_recent_tools_v1`, try/catch safe fallback, same-site `/tools/{freelance|meals|makers|trades|party}/<slug>/` paths only) and a **calendar hook** (`/data/tax-deadlines-2027.ics`, 5 confirmed dates: 2027-01-15, 2027-02-01, 2027-04-15, 2027-06-15, 2027-09-15) plus the email-reminder link.
 - **Coming Soon hub skeletons**: `/tools/makers/`, `/tools/trades/`, `/tools/party/` — `meta robots="noindex, follow"`, self-canonical, `Author: YooLab Studio`, not listed in `sitemap.xml`. `qa_check.py` classifies noindex-without-refresh pages as `noindex` (checks 1/2/3/7 still apply; check 6 redirect-stub rules do not; they may not be listed in the sitemap).
 - **QA gate check 8 `sitemap 30 URL: file exists (HTTP 200) + self-canonical`**: `sitemap.xml` must list exactly 30 URLs; each must exist as a real HTML file in the repo and carry exactly one canonical equal to its own sitemap URL. `scripts/live_smoke.py` now also checks the live canonical on every URL. `qa-gate.yml` also runs `test_qa_check.py` and `test_live_smoke.py`.
 - **Ads OFF**: no `adsbygoogle` / `googlesyndication` / `pagead` script or slot exists in the repository.
 
+## 3R 2026-12-30 — three new tools live in the Makers and Party hubs
+
+- **New tool pages (3)** — integrated from the 2R clean-room PASS three (verbatim calculator logic, new site chrome):
+  - `/tools/makers/craft-fair-break-even/` (GPT) — Craft Fair Break-Even Calculator
+  - `/tools/makers/wholesale-price-calculator/` (GPT) — Wholesale Price Calculator
+  - `/tools/party/presentation-night-ideas/` (Claude) — Presentation Night Idea Generator
+  Each is indexable (`robots: index,follow`), self-canonical, `Author: YooLab Studio`, 5-tab header, right rail (`site-rail.css`/`site-rail.js`), B8 QA guard (`?qa=1` + `/qa-banner.js`), JSON-LD (WebApplication + BreadcrumbList, FAQPage on the party tool), no ads, no old `/l/hbizts` links.
+- **Hubs that went live**: `/tools/makers/` (2 tools) and `/tools/party/` (1 tool) are now real hubs — `robots: index,follow`, listed in `sitemap.xml`. `/tools/trades/` has no tool yet and stays a `noindex, follow` Coming Soon skeleton (not in the sitemap).
+- **Existing 30 URLs preserved 100%** (no moves, no redirects); `/tools/` directory and the home page now list 26 tools (`numberOfItems: 26`).
+- **`site-rail.js` Recent Tools** accepts `/tools/{freelance|meals|makers|trades|party}/<slug>/` paths, so the new tools are recorded like the existing ones.
+- **Rail fallback text**: the static Recent Updates item 2 now reads `2027 1099-NEC threshold: $2,100 per payer`, identical to the `data/tax_updates.json` title (2R non-blocking note ①).
+- **QA gate check 8** is now `sitemap URL count: file exists (HTTP 200) + self-canonical` with `EXPECTED_SITEMAP_URLS = 35` (2R's 30 + 3 tool pages + 2 live hubs). `test_qa_check.py` updated to match.
+- **Known deferred (2R non-blocking note ②)**: the five meals pages still carry the inert `TRACKER_URL = ""` template gate (card hidden, no user-visible effect). Left as-is to avoid touching live JS in five working pages during this PR.
+
 ## Sitemap / robots (GSC readiness)
 
-- `sitemap.xml` lists the 30 live HTTPS URLs (unchanged by 2R: hub, 23 tools, 3 hubs and FAQ plus the 4 core pages), no trailing-slash mismatch against canonical URLs, and no extra parameters. The 3 noindex Coming Soon hubs are deliberately NOT in the sitemap.
+- `sitemap.xml` lists the 35 live HTTPS URLs (2R's 30 unchanged + 3R's 3 tool pages + 2 hubs that went live: makers, party), no trailing-slash mismatch against canonical URLs, and no extra parameters. `/tools/trades/` is the only noindex Coming Soon hub and is deliberately NOT in the sitemap.
 - `robots.txt` allows all crawling (`User-agent: *` / `Allow: /`) and points to `Sitemap: https://yoolabstudio.com/sitemap.xml`.
 - `.nojekyll` keeps GitHub Pages from re-processing the files.

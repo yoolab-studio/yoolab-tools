@@ -6,8 +6,8 @@
  * 2. Recent Tools: stores the last 3 tool pages opened in this browser under
  *    localStorage key "yoolab_recent_tools_v1" (safe try/catch fallback when
  *    storage is unavailable or the value is corrupt) and renders
- *    [data-rail-recent]. Only same-site /tools/{freelance|meals}/<slug>/ paths
- *    are accepted.
+ *    [data-rail-recent]. Only same-site /tools/{freelance|meals|makers|trades|party}/<slug>/
+ *    paths are accepted (3R 2026-12-30: makers + party tools added).
  *
  * No cookies, no PII, no third-party requests. The calendar (.ics) link is a
  * plain static download link in the rail markup.
@@ -18,8 +18,8 @@
   var RECENT_KEY = 'yoolab_recent_tools_v1';
   var MAX_RECENT = 3;
   var UPDATES_URL = '/data/tax_updates.json';
-  var TOOL_RE = /^\/tools\/(?:freelance|meals)\/[a-z0-9-]+\/$/;
-  var HREF_RE = /^\/tools\/(?:freelance|meals)\/[a-z0-9-]+\/$/;
+  var TOOL_RE = /^\/tools\/(?:freelance|meals|makers|trades|party)\/[a-z0-9-]+\/$/;
+  var HREF_RE = /^\/tools\/(?:freelance|meals|makers|trades|party)\/[a-z0-9-]+\/$/;
 
   function qs(sel, root) {
     try { return (root || document).querySelector(sel); } catch (e) { return null; }
