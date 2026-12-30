@@ -1,0 +1,82 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//YooLab Studio//2027 US Tax Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:YooLab 2027 US Tax Deadlines
+BEGIN:VEVENT
+UID:20270115-2026q4estimatedtaxpaymentdue@yoolabstudio.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:2026 Q4 estimated tax payment due (Form 1040-ES)
+DESCRIPTION:2026 Q4 estimated tax payment covering Sep 1 - Dec 31 2026 is d
+ ue Friday January 15 2027. Estimate only - not tax advice. https://yoolabs
+ tudio.com/faq/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tax deadline tomorrow: 2026 Q4 estimated tax payment due (Form 
+ 1040-ES)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-form1099-necdeadlinefor2026p@yoolabstudio.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Form 1099-NEC deadline for 2026 payments
+DESCRIPTION:January 31 2027 is a Sunday so the Form 1099-NEC deadline moves
+  to Monday February 1 2027. https://yoolabstudio.com/tools/freelance/1099-
+ nec-2000/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tax deadline tomorrow: Form 1099-NEC deadline for 2026 payments
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270415-2027q1estimatedtaxpaymentand@yoolabstudio.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:2027 Q1 estimated tax payment and 2026 return due
+DESCRIPTION:First 2027 estimated tax payment (Q1) and the 2026 Form 1040 fi
+ ling deadline: Thursday April 15 2027. https://yoolabstudio.com/tools/free
+ lance/safe-harbor/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tax deadline tomorrow: 2027 Q1 estimated tax payment and 2026 r
+ eturn due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270615-2027q2estimatedtaxpaymentdue@yoolabstudio.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:2027 Q2 estimated tax payment due
+DESCRIPTION:2027 Q2 estimated tax payment (Form 1040-ES). https://yoolabstu
+ dio.com/tools/freelance/safe-harbor/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tax deadline tomorrow: 2027 Q2 estimated tax payment due
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270915-2027q3estimatedtaxpaymentdue@yoolabstudio.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:2027 Q3 estimated tax payment due
+DESCRIPTION:2027 Q3 estimated tax payment (Form 1040-ES). https://yoolabstu
+ dio.com/tools/freelance/safe-harbor/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tax deadline tomorrow: 2027 Q3 estimated tax payment due
+END:VALARM
+END:VEVENT
+END:VCALENDAR

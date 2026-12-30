@@ -33,6 +33,11 @@ PAGE = b"<!doctype html><html><head><title>Tool | YooLab</title></head><body>ok<
 QA_PAGE_URL = "https://yoolabstudio.com/tools/freelance/hourly-rate/?qa=1"
 
 
+def page_with_canonical(canonical: str) -> bytes:
+    return ('<!doctype html><html><head><title>Tool | YooLab</title>'
+            f'<link rel="canonical" href="{canonical}"></head><body>ok</body></html>').encode()
+
+
 class FakeResponse:
     """Sequence of (status, body, final_url, error) tuples returned by a fake fetch."""
 
@@ -160,6 +165,20 @@ class ContentValidationTests(unittest.TestCase):
         res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
         self.assertTrue(res["ok"], res)
 
+    def test_canonical_ok_when_expected_matches(self) -> None:
+        body = page_with_canonical("https://yoolabstudio.com/tools/freelance/hourly-rate/")
+        fetch = FakeResponse((200, body, QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch,
+                                   expected_canonical="https://yoolabstudio.com/tools/freelance/hourly-rate/")
+        self.assertTrue(res["ok"], res)
+
+    def test_missing_canonical_fails_when_expected(self) -> None:
+        fetch = FakeResponse((200, PAGE, QA_PAGE_URL, ""))
+        res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch,
+                                   expected_canonical="https://yoolabstudio.com/tools/freelance/hourly-rate/")
+        self.assertFalse(res["ok"])
+        self.assertIn("canonical mismatch", res["reason"])
+
     def test_5xx_retry_then_valid_200_passes(self) -> None:
         fetch = FakeResponse((503, b"", QA_PAGE_URL, "HTTP 503"), (200, PAGE, QA_PAGE_URL, ""))
         res = live_smoke.smoke_url(QA_PAGE_URL, 5, 0, fetch=fetch)
@@ -170,7 +189,7 @@ class ContentValidationTests(unittest.TestCase):
 class RunSmokeTests(unittest.TestCase):
     def test_run_smoke_attaches_qa_and_flags_one_failure(self) -> None:
         fetch = FakeResponse(
-            (200, PAGE, "https://yoolabstudio.com/?qa=1", ""),
+            (200, page_with_canonical("https://yoolabstudio.com/"), "https://yoolabstudio.com/?qa=1", ""),
             (404, b"", "https://yoolabstudio.com/tools/freelance/hourly-rate/?qa=1", "HTTP 404 Not Found"),
         )
         urls = ["https://yoolabstudio.com/", "https://yoolabstudio.com/tools/freelance/hourly-rate/"]
@@ -180,6 +199,17 @@ class RunSmokeTests(unittest.TestCase):
         self.assertEqual([r["status"] for r in results], [200, 404])
         self.assertIn("404", results[1]["reason"])
         self.assertNotIn("body", results[0])
+
+    def test_run_smoke_fails_when_canonical_does_not_match_sitemap_url(self) -> None:
+        fetch = FakeResponse(
+            (200, page_with_canonical("https://yoolabstudio.com/wrong/"),
+             "https://yoolabstudio.com/tools/freelance/hourly-rate/?qa=1", ""),
+        )
+        urls = ["https://yoolabstudio.com/tools/freelance/hourly-rate/"]
+        results = live_smoke.run_smoke(urls, 5, 0, fetch=fetch)
+        self.assertFalse(results[0]["ok"])
+        self.assertIn("canonical mismatch", results[0]["reason"])
+        self.assertEqual(results[0]["attempts"], 1)
 
 
 if __name__ == "__main__":

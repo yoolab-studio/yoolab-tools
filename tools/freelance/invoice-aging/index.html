@@ -107,6 +107,7 @@ main.wrap>.guide{order:10}
 main.wrap>.faq{order:11}
 }
 </style>
+<link rel="stylesheet" href="/site-rail.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -117,14 +118,13 @@ main.wrap>.faq{order:11}
 <header class="site-header">
   <div class="container">
     <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/#tools">Free tools</a>
-      <a href="/#templates">Templates</a>
-      <a href="/#about">About</a>
-      <a href="/faq/">FAQ</a>
-      <a href="/contact/">Contact</a>
-      <a class="btn btn--primary" href="/#newsletter">Deadline reminders</a>
-    </nav>
+      <nav class="nav" aria-label="Primary">
+        <a href="/tools/" aria-current="page">Tools</a>
+        <a href="/tools/makers/">Makers</a>
+        <a href="/tools/trades/">Trades</a>
+        <a href="/tools/party/">Party</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
   </div>
 </header>
 <main class="wrap">
@@ -148,7 +148,7 @@ main.wrap>.faq{order:11}
 <p id="status" class="status" role="status"></p><textarea aria-label="Text to copy" class="manual" id="manual" readonly hidden></textarea>
 </div></section>
 </div>
-<aside id="offer" class="sale" hidden><div><h2>Which invoices are still open next week?</h2><p>Use the Freelance Income, Expense &amp; Tax Set-Aside Tracker to record payments, expenses and unpaid balances as you go — the same tracker that feeds your Schedule C totals.</p><p style="color:#7c3b22;font-weight:650">First 10 buyers: $6.99 (reg. $12) with code FIRST10</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener" data-yl-event="tracker" data-cta-tool="invoice-aging" data-cta-placement="result" data-cta-campaign="invoice_aging_tool">See the tracker on Gumroad ↗</a></aside>
+<aside id="offer" class="sale" data-kit-status="waitlist"><div><h2>Which invoices are still open next week?</h2><p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p><p style="color:#7c3b22;font-weight:650">Waitlist — free checklist via email</p></div><a class="btn main" id="tracker" href="#deadline-reminders" data-kit-status="waitlist" data-yl-event="tracker" data-cta-tool="invoice-aging" data-cta-placement="result" data-cta-campaign="invoice_aging_tool">Get the next update by email →</a></aside>
 <div class="kitwrap">
 <section class="signup kit-reminder" id="deadline-reminders" data-tool="invoice-aging" aria-labelledby="notifyhead">
 <div><h2 id="notifyhead">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2><p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p></div>
@@ -170,6 +170,30 @@ main.wrap>.faq{order:11}
 </main>
 
 <footer class="site-footer">
+    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
+      <section class="site-rail__box" aria-labelledby="rail-updates-title">
+        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
+        <ul class="site-rail__list" data-rail-updates>
+          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 (2026: $2,000)</a><time datetime="2026-12-30">2026-12-30</time></li>
+          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-recent-title">
+        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
+        <ul class="site-rail__list" data-rail-recent>
+          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
+        </ul>
+      </section>
+      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
+        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
+        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
+        <ul class="site-rail__list">
+          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
+          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
+        </ul>
+      </section>
+    </aside>
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -186,9 +210,9 @@ main.wrap>.faq{order:11}
           </ul>
         </div>
         <div>
-          <h3>Templates</h3>
+          <h3>Free toolkit</h3>
           <ul>
-            <li><a href="https://yoolabstudio.gumroad.com/l/hbizts/FIRST10?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_tracker&amp;utm_content=footer_tracker" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker">Freelance Income, Expense &amp; Tax Set-Aside Tracker</a></li>
+            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
             <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
           </ul>
         </div>
@@ -212,9 +236,7 @@ main.wrap>.faq{order:11}
 
 <script>
 'use strict';
-// Verified tracker sales page (FIRST10 $6.99 offer). Leave blank to hide the paid CTA.
-// Use the existing Kit form only for the tax reminders described on the form.
-const TRACKER_URL = "https://yoolabstudio.gumroad.com/l/hbizts/FIRST10";
+// The paid tracker CTA is a static free-waitlist slot (data-kit-status="waitlist") linking to the Kit form below.
 const TOOL='invoice-aging';
 const KIT_FORM_ID='10373460';
 // GoatCounter loader is included in <head> (yoolab-tools.goatcounter.com, same QA/skipgc guard as the existing tool pages).
@@ -224,22 +246,6 @@ const qs=new URLSearchParams(location.search);
 const qa=qs.has('qa')||/^(qa|internal|test|staff)$/i.test(qs.get('utm_source')||'');
 // Events are handled by the shared /tool-engage.js and /cta-track.js loaders (data-yl-event / data-cta-* attributes).
 function eventHook(name){}
-function saleLink(raw,params){
- try{
-  const u=new URL(raw);
-  const domains=['yoolabstudio.gumroad.com','gumroad.com'];
-  if(u.protocol!=='https:'||u.username||u.password||u.port||!domains.includes(u.hostname)||u.pathname.length<2)return '';
-  for(const [field,def] of [['utm_source','webtool'],['utm_medium','referral'],['utm_campaign','invoice_aging_tool'],['utm_content','result']]){
-   const x=params.get(field)||'';
-   if(!u.searchParams.has(field))u.searchParams.set(field,/^[a-z0-9._~-]{1,60}$/i.test(x)?x:def)
-  }
-  return u.href
- }catch{return ''}
-}
-const paid=saleLink(TRACKER_URL,qs);
-if(paid){
- $('offer').hidden=false;$('tracker').href=paid;
-}
 $('kit').action='https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions';
 if(qa){$('kitstatus').textContent='Test mode. Form submissions and tool events are disabled.';$('join').disabled=true}
 $('kit').addEventListener('submit',e=>{
@@ -367,6 +373,7 @@ if(!(saved&&typeof saved.asof==='string'&&Array.isArray(saved.rows)&&saved.rows.
 <script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/header-menu.js" defer></script>
+<script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>
 </html>

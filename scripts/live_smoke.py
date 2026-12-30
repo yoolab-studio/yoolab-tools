@@ -4,8 +4,10 @@
 Fetches the live sitemap, appends the QA flag (?qa=1) to every URL and checks
 that each page:
   * answers HTTP 200,
-  * is served from the requested URL (no redirect to another path), and
-  * returns an HTML document (a <title> tag and a closing </html>).
+  * is served from the requested URL (no redirect to another path),
+  * returns an HTML document (a <title> tag and a closing </html>), and
+  * carries <link rel="canonical"> equal to its own sitemap URL (CI 200 +
+    canonical gate, 2R 2026-12-30).
 
 It is deliberately NOT part of the PR gate (.github/workflows/qa-gate.yml
 stays static and network-free); it runs only from the manual "Live smoke"
@@ -22,6 +24,7 @@ and exits 1. Python 3 standard library only.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import time
 import urllib.error
@@ -34,6 +37,8 @@ USER_AGENT = "YooLab-live-smoke/1.0 (+https://yoolabstudio.com)"
 MAX_ATTEMPTS = 2  # first try + one retry
 BODY_LIMIT = 1 << 20  # 1 MiB is plenty for the sitemap and a 200 page
 BODY_MARKERS = ("<title", "</html>")  # required, case-insensitive
+CANONICAL_TAG_RE = re.compile(r"<link\b[^>]*\brel=[\"']canonical[\"'][^>]*>", re.I)
+HREF_ATTR_RE = re.compile(r"\bhref=[\"']([^\"']+)[\"']", re.I)
 
 
 def qa_url(url: str) -> str:
@@ -98,7 +103,18 @@ def request_with_retry(url: str, timeout: float, retry_delay: float, fetch=fetch
             time.sleep(retry_delay)
 
 
-def content_problem(requested_url: str, body: bytes, final_url: str) -> str:
+def extract_canonical(body: bytes) -> str | None:
+    """Return the href of the first <link rel="canonical"> tag, or None."""
+    text = body.decode("utf-8", "replace")
+    for tag in CANONICAL_TAG_RE.findall(text):
+        match = HREF_ATTR_RE.search(tag)
+        if match:
+            return match.group(1).strip()
+    return None
+
+
+def content_problem(requested_url: str, body: bytes, final_url: str,
+                    expected_canonical: str | None = None) -> str:
     """Return why a 200 response is not the expected page, or '' when it is."""
     if not same_url(requested_url, final_url):
         return f"unexpected final URL {final_url}"
@@ -106,14 +122,19 @@ def content_problem(requested_url: str, body: bytes, final_url: str) -> str:
     for marker in BODY_MARKERS:
         if marker not in text:
             return f"body missing {marker}"
+    if expected_canonical is not None:
+        canonical = extract_canonical(body)
+        if canonical != expected_canonical:
+            return f"canonical mismatch: got {canonical!r}, expected {expected_canonical!r}"
     return ""
 
 
-def smoke_url(url: str, timeout: float, retry_delay: float, fetch=fetch_once) -> dict:
-    """Smoke one URL: HTTP 200, same final URL, HTML body markers present."""
+def smoke_url(url: str, timeout: float, retry_delay: float, fetch=fetch_once,
+              expected_canonical: str | None = None) -> dict:
+    """Smoke one URL: HTTP 200, same final URL, HTML body markers, canonical."""
     result = request_with_retry(url, timeout, retry_delay, fetch)
     if result["ok"]:
-        problem = content_problem(url, result["body"], result["final_url"])
+        problem = content_problem(url, result["body"], result["final_url"], expected_canonical)
         if problem:
             result["ok"] = False
             result["reason"] = problem
@@ -124,7 +145,7 @@ def run_smoke(urls: list[str], timeout: float, retry_delay: float, fetch=fetch_o
     """Smoke every URL with ?qa=1 attached; return one result dict per URL."""
     results: list[dict] = []
     for url in urls:
-        result = smoke_url(qa_url(url), timeout, retry_delay, fetch=fetch)
+        result = smoke_url(qa_url(url), timeout, retry_delay, fetch=fetch, expected_canonical=url)
         result.pop("body", None)
         results.append(result)
     return results
@@ -165,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     for res in results:
         if res["ok"]:
             retry_note = f" (retried: {' -> '.join(res['history'])})" if res["attempts"] > 1 else ""
-            print(f"  PASS {res['url']} -> 200, final URL OK, <title>+</html> present, {res['bytes']} B{retry_note}")
+            print(f"  PASS {res['url']} -> 200, final URL OK, <title>+</html> + canonical OK, {res['bytes']} B{retry_note}")
         else:
             print(
                 f"  FAIL {res['url']} -> {res['reason']} "
@@ -184,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         for res in failed:
             print(f"  - {res['url']} | reason={res['reason']} | history={res['history']}")
         return 1
-    print("RESULT: PASS — every sitemap URL answered HTTP 200 with ?qa=1 (final URL + HTML markers OK)")
+    print("RESULT: PASS — every sitemap URL answered HTTP 200 with ?qa=1 (final URL + HTML markers + self-canonical OK)")
     return 0
 
 
