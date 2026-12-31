@@ -13,10 +13,19 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 - `/tools/freelance/mileage-deduction/` — 2026 IRS Split Mileage Deduction Calculator (72.5¢ Jan–Jun / 76¢ Jul–Dec, Schedule C)
 - `/faq/` — 2027 Q1 Freelancer Tax & Late Fee FAQ (5 questions, FAQPage JSON-LD, links to the tools)
 - `/sitemap.xml`, `/robots.txt` — Search engine index files
-- `/og-yoolab-tools.png` — 1200×630 OG/Twitter share image used by all ten pages
+- `/og-studio.png` — 1200×630 YooLab Studio OG/Twitter share image (v2 2026-12-31, referenced as `og-studio.png?v=2` on 41 pages; four tool pages keep their own card)
 - `/cta-track.js` — Local CTA click separation tracker (see below)
 
 Everything runs client-side; no data is uploaded. The paid Freelance Income & Expense Tax Set-Aside Tracker is unpublished as of 2026-12-30, so no page links to it: every toolkit slot is a free waitlist slot that links to the free Kit deadline-reminder form (`10373460`).
+
+## 4R 2026-12-31 — studio polish (⌘K, crosslinks, 2-step CTA, OG v2, chip order)
+
+- **⌘K / Ctrl+K search**: `studio.js` focuses the existing search (the visible inline search on `/` and `/tools/`, otherwise the header search dialog — no second search box). `Escape` hides the popover and blurs the field. The desktop header button shows a `⌘K` / `Ctrl K` hint (`kbd.yl-kbd`, hidden below 900px).
+- **Related tools & guides**: `data/catalog.json` carries `related` for all 31 tool pages and `hub_related` for the 9 hubs (`/tools/`, the six tool hubs, `/books/`, `/templates/`). `scripts/sync_site.py` validates every ref (live internal page, never self, never across the freelance↔meals silo) and fills the `<!-- yl:related -->` block.
+- **Two-step Next block**: step 1 `Save your result` = `Print or save as PDF` + `Copy summary` (copies the page heading, the selector in the item's `copy` field and the canonical URL); step 2 `Related products & guides` = the topic product card, two tool cards, and `/books/` `/templates/` `/tools/` links. The five inline `result_cta` buttons now link to `#yl-next` and read `Save this result & see next steps →`; visible `Waitlist — …` copy became `Free checklist by email` (Kit forms stay as the optional secondary path).
+- **OG v2**: legacy `og-yoolab-tools.png` ("Free tools for freelancers" / `yoolab-studio.github.io/yoolab-tools/`) is deleted; every page's `og:image` / `twitter:image` points at `og-studio.png?v=2` (41 pages) or its own tool card (4); `og:title`, `og:description`, `twitter:title`, `twitter:description`, `og:image:alt` are aligned on all 45 pages and missing twitter tags were added.
+- **Category order**: catalog `groups` = Freelance and tax · Makers · Trades · Party · Learning · Meals; home `.hm-rooms` in the same order; `/tools/` jump chips/sections put `Meals` last (label `Meals`). URLs are unchanged.
+- No URL added or removed: `sitemap.xml` stays at 44 URLs.
 
 ## Studio shell (2026-12-31)
 
@@ -58,7 +67,7 @@ Every page (`/`, the eight tools and `/faq/`) carries: `<title>`, `<meta name="d
 - Titles and descriptions are written as problem-sentence English long-tail search phrases (e.g. “Client Didn't Pay on Time? Calculate Overdue Invoice Late Fees | YooLab”); no keyword stuffing.
 - Canonical / `og:url` use the exact live URL, directory form with a trailing slash (`https://yoolabstudio.com/tools/freelance/get-paid/`), matching the `sitemap.xml` entries.
 - `<title>` = `og:title` = `twitter:title`; `<meta name="description">` = `og:description` = `twitter:description`.
-- The share image is `https://yoolabstudio.com/og-yoolab-tools.png` (1200×630 PNG, 143,313 B, sha256 `5a470ea3d744ca7a…`), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on all ten pages.
+- The share image is `https://yoolabstudio.com/og-studio.png?v=2` (new 1200×630 YooLab Studio card, 2026-12-31 4R), declared in `og:image`, `og:image:width/height/alt` and `twitter:image` on 41 pages; `og-1099-nec-2000.png`, `og-aca-cliff-63840.png`, `og-se-health-deduction.png` and `tools/meals/grocery-cart/pin.png` stay as the tool-specific cards for their four pages.
 - External product links keep `rel="noopener"` (no `noreferrer`, no `no-referrer`).
 
 ## Structured data (JSON-LD)

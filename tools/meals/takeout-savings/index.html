@@ -12,10 +12,18 @@
 <meta property="og:site_name" content="YooLab Studio">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How much can I save by cooking at home instead of ordering takeout?">
+<meta property="og:title" content="How much can I save by cooking at home instead of ordering takeout? | YooLab Studio">
 <meta property="og:description" content="Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.">
 <link rel="canonical" href="https://yoolabstudio.com/tools/meals/takeout-savings/">
 <meta property="og:url" content="https://yoolabstudio.com/tools/meals/takeout-savings/">
+<meta property="og:image" content="https://yoolabstudio.com/og-studio.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YooLab Studio: free tools, books and templates, with Play coming soon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much can I save by cooking at home instead of ordering takeout? | YooLab Studio">
+<meta name="twitter:description" content="Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-studio.png?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Takeout vs. Cooking at Home Calculator","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the cost of takeout with a home dinner for the same household. Pick nights to swap and see the grocery budget, weekly difference and monthly estimate.","url":"https://yoolabstudio.com/tools/meals/takeout-savings/","isAccessibleForFree":true,"inLanguage":"en-US"}</script>
 <style>
 :root{--paper:#FAF8F5;--pine:#2F4238;--rust:#B85D3E;--ink:#21372c;--leaf:#436c56;--muted:#59695e;--edge:#dedfd5;--pale:#edf2e9;--cream:#fffefa;--peach:#f5e6dc;--serif:Georgia,'Times New Roman',serif}
@@ -94,7 +102,7 @@ main.wrap>.kitwrap{order:10}
       <a class="yl-tab" data-tab="books" href="/books/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8.200 3.700 5.500 3.300 2.500 3.500v11.700c3-.2 5.700.2 7.500 1.500 1.800-1.300 4.500-1.700 7.500-1.500V3.500c-3-.2-5.700.2-7.500 1.500zM10 5v11.700"/></svg>Books</a>
       <a class="yl-tab" data-tab="templates" href="/templates/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 10.500l1.300 1.300 2.700-2.900M7.500 14.700h5"/></svg>Templates</a>
     </nav>
-    <a class="yl-find" href="/tools/" data-yl-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a>
+    <a class="yl-find" href="/tools/" data-yl-find aria-label="Search the studio (Cmd or Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd class="yl-kbd" data-yl-kbd aria-hidden="true">⌘K</kbd></a>
   </div>
 </header>
 <main class="wrap">
@@ -138,18 +146,36 @@ main.wrap>.kitwrap{order:10}
 </div></div></section></div>
 <aside id="offer" class="sale" hidden><div><h2>Turn your dinner budget into a weekly plan</h2><p>Use YooLab’s paid Notion template to plan dinners, organize groceries and revisit your week.</p></div><a class="btn main" id="tracker" target="_blank" rel="noopener" data-yl-event="tracker" data-cta-tool="takeout-savings" data-cta-placement="result" data-cta-campaign="meal_planner">View the Notion template ↗</a></aside>
 <!-- yl:next -->
-<section class="yl-next" aria-labelledby="yl-next-title">
-  <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><p>Your numbers stay on this device. A PDF is the easiest way to keep them.</p></div>
-  <h2 id="yl-next-title">Plan the rest of the week</h2>
-  <div class="yl-next__grid">
-    <a class="yl-next__main" href="https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_planner" rel="noopener" target="_blank" data-cta-tool="planner-sample" data-cta-placement="next_takeout-savings" data-cta-campaign="planner-sample"><img src="/assets/cards/tpl-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>2027 Minimal Planner: 7-page sample</b><span>Print seven real pages and see if the layout suits you.</span><em>Get the free sample</em></span></a>
-    <ul class="yl-cards">
+<section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
+  <div class="yl-next__step yl-next__step--save">
+    <p class="yl-next__label"><span aria-hidden="true">1</span>Save your result</p>
+    <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><button class="yl-btn yl-btn--line" type="button" data-yl-copy-summary data-yl-copy="#result" data-yl-event="copy_summary">Copy summary</button><span class="yl-next__status" role="status" aria-live="polite"></span><p>Your numbers stay on this device. Copy a summary or save a PDF to keep them.</p></div>
+  </div>
+  <div class="yl-next__step yl-next__step--next">
+    <p class="yl-next__label"><span aria-hidden="true">2</span>Related products &amp; guides</p>
+    <h2 id="yl-next-title">Plan the rest of the week</h2>
+    <div class="yl-next__grid">
+      <a class="yl-next__main" href="https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_planner" rel="noopener" target="_blank" data-cta-tool="planner-sample" data-cta-placement="next_takeout-savings" data-cta-campaign="planner-sample"><img src="/assets/cards/tpl-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>2027 Minimal Planner: 7-page sample</b><span>Print seven real pages and see if the layout suits you.</span><em>Get the free sample</em></span></a>
+      <ul class="yl-cards">
 <li><a class="yl-card" href="/tools/meals/no-cook-planner/"><img src="/assets/cards/no-cook-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>No-cook dinner planner</b><span>One to five dinners with a single grocery list.</span></a></li>
 <li><a class="yl-card" href="/tools/meals/grocery-cart/"><img src="/assets/cards/grocery-cart.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Grocery cart total</b><span>Keep a running total and stay under budget.</span></a></li>
-    </ul>
+      </ul>
+    </div>
+    <p class="yl-next__more"><a href="/books/">Books &amp; guides</a> · <a href="/templates/">Templates</a> · <a href="/tools/">All tools</a></p>
   </div>
 </section>
 <!-- /yl:next -->
+<!-- yl:related -->
+<section class="yl-related" aria-labelledby="yl-related-title">
+  <h2 id="yl-related-title">Related tools &amp; guides</h2>
+  <ul class="yl-related__list">
+  <li><a href="/tools/meals/no-cook-planner/"><b>No-cook dinner planner</b><span>One to five dinners with a single grocery list.</span></a></li>
+  <li><a href="/tools/meals/grocery-cart/"><b>Grocery cart total</b><span>Keep a running total and stay under budget.</span></a></li>
+  <li><a href="/tools/meals/food-waste-cost/"><b>Food waste cost</b><span>What this week’s bin cost you, and the yearly pace.</span></a></li>
+  <li><a href="/tools/meals/unit-price/"><b>Unit price</b><span>Is the bigger pack really cheaper?</span></a></li>
+  </ul>
+</section>
+<!-- /yl:related -->
 <section class="guide"><div><h2>How to use this tool</h2><ol><li>Use the full price of a typical takeout order, including delivery.</li><li>Price the ingredients you’d use for the same number of people.</li><li>Pick your swap nights and calculate. Copy the plan or download it as a CSV.</li></ol></div><div><h2>Try two examples</h2><div class="examples"><button type="button" class="example" id="solo" data-yl-event="example"><b>Two solo dinners</b><small>$22 out vs. $8 at home on Tuesday and Thursday. Save $28 a week.</small><i>Try this example →</i></button>
 <button type="button" class="example" id="family" data-yl-event="example"><b>Three family dinners</b><small>$46 out vs. $19 at home on Monday, Wednesday and Friday. Save $81 a week.</small><i>Try this example →</i></button></div></div></section>
 <section class="faq" aria-label="Frequently asked questions"><h2>Common questions</h2><details><summary>Do I enter the full grocery receipt?</summary><p>Only if you use it all for one dinner. For a $6 bag of rice that covers six dinners, count $1 for the rice. Add the other ingredients used that night.</p></details>
@@ -192,11 +218,11 @@ main.wrap>.kitwrap{order:10}
         <h2>Tools</h2>
         <ul>
           <li><a href="/tools/freelance/">Freelance and tax</a></li>
-          <li><a href="/tools/meals/">Meals</a></li>
           <li><a href="/tools/makers/">Makers</a></li>
           <li><a href="/tools/trades/">Trades</a></li>
           <li><a href="/tools/party/">Party</a></li>
           <li><a href="/tools/learning/">Learning</a></li>
+          <li><a href="/tools/meals/">Meals</a></li>
         </ul>
       </div>
       <div>
