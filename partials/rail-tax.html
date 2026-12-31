@@ -1,0 +1,21 @@
+<aside class="site-rail" id="site-rail" data-site-rail aria-label="Dates, rule changes and recent tools">
+  <section class="yl-date" data-yl-date aria-labelledby="rail-date-title">
+    <h2 id="rail-date-title">Next tax date</h2>
+    <b><time datetime="{{date_iso}}">{{date_short}}</time></b>
+    <p>{{date_label}}</p>
+    <a href="{{date_href}}">{{date_cta}}</a>
+    <a href="/data/tax-deadlines-2027.ics" download>Add 2027 dates to my calendar</a>
+  </section>
+  <section aria-labelledby="rail-updates-title">
+    <h2 id="rail-updates-title">Rule changes</h2>
+    <ul data-rail-updates>
+{{updates}}
+    </ul>
+  </section>
+  <section aria-labelledby="rail-recent-title">
+    <h2 id="rail-recent-title">Opened recently</h2>
+    <ul data-rail-recent>
+      <li><span>Tools you open show up here, on this device only.</span></li>
+    </ul>
+  </section>
+</aside>

@@ -28,8 +28,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hangul Tracing Worksheet Maker","url":"https://yoolabstudio.com/tools/learning/hangul-tracing-worksheet/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a free printable Hangul tracing worksheet in seconds. Pick a starter set or build any Korean word, choose box size and trace style, then print or save as PDF. No sign-up. Nothing you type leaves your browser.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this really free? Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free, and there is no account. The worksheet is built on your device. Nothing you type is uploaded or stored."}},{"@type":"Question","name":"How do I save the worksheet as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press \"Print or save as PDF\", then choose \"Save as PDF\" as the printer. On a phone, use the share or print option in your browser menu."}},{"@type":"Question","name":"The Korean letters look like empty squares. Why?","acceptedAnswer":{"@type":"Answer","text":"Your device is missing a Korean font. Current versions of Windows, macOS, iOS, Android and ChromeOS include one. On Linux, install a Noto CJK font and reload the page."}},{"@type":"Question","name":"Does it show stroke order?","acceptedAnswer":{"@type":"Answer","text":"The basic letter sets list the standard stroke count for each letter. Numbered stroke arrows are not included, so follow the top-to-bottom, left-to-right rule."}},{"@type":"Question","name":"Can I use these worksheets in my class?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print as many copies as you need for personal or classroom use."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Learning","item":"https://yoolabstudio.com/tools/learning/"},{"@type":"ListItem","position":3,"name":"Hangul tracing worksheet","item":"https://yoolabstudio.com/tools/learning/hangul-tracing-worksheet/"}]}</script>
-<link rel="stylesheet" href="/header.css">
-<link rel="stylesheet" href="/footer.css">
 <style>
 :root{--ivory:#FAF8F5;--green:#2F4238;--terra:#B85D3E;--ink:#1F2A24;--muted:#56625B;--line:#DCD5CA;--card:#FFFFFF;--tint:#EEF1EC;--trace:#C4C4C4}
 *{box-sizing:border-box}
@@ -116,7 +114,6 @@ details.builder summary{cursor:pointer;font-weight:700;color:var(--green);paddin
   .scaler{transform:none!important;height:auto!important;width:auto!important}
   .sheet,.sheet.letter{box-shadow:none;width:auto;padding:0}
 }</style>
-<link rel="stylesheet" href="/site-rail.css">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
@@ -125,20 +122,24 @@ details.builder summary{cursor:pointer;font-weight:700;color:var(--green);paddin
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style id="page-size">@page { size: letter; margin: 12mm; }</style>
+<!-- yl:head -->
+<script>try{if(localStorage.getItem("yoolab_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/fraunces-studio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/studio.css">
+<!-- /yl:head -->
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a class="wordmark" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="260" height="95"></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/tools/" aria-current="page">Tools</a>
-        <a href="/tools/makers/">Makers</a>
-        <a href="/tools/trades/">Trades</a>
-        <a href="/tools/party/">Party</a>
-        <a href="/faq/">FAQ</a>
-      </nav>
-    </div>
-  </header>
+  <header class="site-header" data-tab="tools">
+  <div class="yl-shell yl-head">
+    <a class="yl-logo" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="153" height="56"></a>
+    <nav class="yl-tabs" aria-label="Studio">
+      <a class="yl-tab" data-tab="tools" href="/tools/" aria-current="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.4"/><path d="M7 6h6M7 10h.01M10 10h.01M13 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01"/></svg>Tools</a>
+      <a class="yl-tab" data-tab="books" href="/books/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8.200 3.700 5.500 3.300 2.500 3.500v11.700c3-.2 5.700.2 7.500 1.500 1.800-1.300 4.500-1.700 7.500-1.500V3.500c-3-.2-5.700.2-7.500 1.500zM10 5v11.700"/></svg>Books</a>
+      <a class="yl-tab" data-tab="templates" href="/templates/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 10.500l1.300 1.300 2.700-2.900M7.500 14.700h5"/></svg>Templates</a>
+    </nav>
+    <a class="yl-find" href="/tools/" data-yl-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a>
+  </div>
+</header>
 <main id="main" class="wrap">
   <p class="crumbs"><a href="/tools/">Tools</a> / <a href="/tools/learning/">Learning</a> / Hangul tracing worksheet</p>
   <h1>Hangul Tracing Worksheet Maker</h1>
@@ -231,73 +232,72 @@ details.builder summary{cursor:pointer;font-weight:700;color:var(--green);paddin
   </div>
 </main>
 
-  <footer class="site-footer">
-    <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent updates, recent tools and deadlines">
-      <section class="site-rail__box" aria-labelledby="rail-updates-title">
-        <h2 class="site-rail__title" id="rail-updates-title">Recent Updates</h2>
-        <ul class="site-rail__list" data-rail-updates>
-          <li><a href="/tools/freelance/mileage-deduction/">2027 business mileage rate: 76.5&cent; per mile from Jan 1</a><time datetime="2026-12-30">2026-12-30</time></li>
-          <li><a href="/tools/freelance/1099-nec-2000/">2027 1099-NEC threshold: $2,100 per payer</a><time datetime="2026-12-30">2026-12-30</time></li>
-          <li><a href="/tools/freelance/1099-checker/">2026 Form 1099-NEC due Monday, February 1, 2027</a><time datetime="2026-12-30">2026-12-30</time></li>
+<aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent tools and more from the studio">
+  <section aria-labelledby="rail-recent-title">
+    <h2 id="rail-recent-title">Opened recently</h2>
+    <ul data-rail-recent>
+      <li><span>Tools you open show up here, on this device only.</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="rail-more-title">
+    <h2 id="rail-more-title">More from the studio</h2>
+    <ul>
+      <li><a href="/books/">Books</a></li>
+      <li><a href="/templates/">Templates</a></li>
+    </ul>
+  </section>
+</aside>
+<footer class="site-footer">
+  <div class="yl-shell">
+    <div class="yl-foot">
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/tools/freelance/">Freelance and tax</a></li>
+          <li><a href="/tools/meals/">Meals</a></li>
+          <li><a href="/tools/makers/">Makers</a></li>
+          <li><a href="/tools/trades/">Trades</a></li>
+          <li><a href="/tools/party/">Party</a></li>
+          <li><a href="/tools/learning/">Learning</a></li>
         </ul>
-      </section>
-      <section class="site-rail__box" aria-labelledby="rail-recent-title">
-        <h2 class="site-rail__title" id="rail-recent-title">Recent Tools</h2>
-        <ul class="site-rail__list" data-rail-recent>
-          <li class="site-rail__empty">Tools you open are listed here (saved in this browser only).</li>
-        </ul>
-      </section>
-      <section class="site-rail__box" aria-labelledby="rail-calendar-title">
-        <h2 class="site-rail__title" id="rail-calendar-title">Deadline reminders</h2>
-        <p class="site-rail__note">Next: 2026 Q4 estimated tax &mdash; January 15, 2027.</p>
-        <ul class="site-rail__list">
-          <li><a href="/data/tax-deadlines-2027.ics" download>Add 2027 IRS deadlines to calendar (.ics)</a></li>
-          <li><a href="/#newsletter">Get deadline reminders by email &rarr;</a></li>
-        </ul>
-      </section>
-    </aside>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <p class="wordmark">YooLab Studio</p>
-          <p>Digital workflows and practical tools for everyday work.</p>
-        </div>
-        <div>
-          <h3>Free tools</h3>
-          <ul>
-            <li><a href="/tools/">All free tools</a></li>
-            <li><a href="/tools/freelance/">Freelance &amp; Tax</a></li>
-            <li><a href="/tools/makers/">Makers</a></li>
-            <li><a href="/tools/trades/">Trades</a></li>
-            <li><a href="/tools/party/">Party</a></li>
-            <li><a href="/tools/meals/">Meals</a></li>
-            <li><a href="/tools/learning/">Learning</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Free toolkit</h3>
-          <ul>
-            <li><a href="/#newsletter" data-cta-tool="hub" data-cta-placement="footer_tracker" data-cta-campaign="hub_tracker" data-kit-status="waitlist">Free toolkit waitlist &mdash; updates by email</a></li>
-            <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Studio</h3>
-          <ul>
-            <li><a href="/#about">About</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a></li>
-            <li><a href="/privacy/">Privacy</a></li>
-          </ul>
-        </div>
       </div>
-      <div class="footer-bottom">
-        <p class="footer-legal">© 2026 YooLab Studio. All rights reserved.<br>Calculators and templates provide general estimates only and are not tax, legal, or financial advice. Deadline dates can change — confirm with the IRS or your tax professional.<br>U.S. freelancers · USD · The numbers you type stay in this browser.</p>
-        <p class="footer-featured"><a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <div>
+        <h2>Books</h2>
+        <ul>
+          <li><a href="https://yoolabstudio.gumroad.com/l/gjnfb?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=books_guide" rel="noopener" target="_blank" data-cta-tool="guide" data-cta-placement="footer" data-cta-campaign="guide">Freelance finance: a 7-page guide</a></li>
+          <li><a href="/faq/" data-cta-tool="faq-2027" data-cta-placement="footer" data-cta-campaign="faq-2027">Freelancer tax questions for early 2027</a></li>
+          <li><a href="/?want=kit-1099#newsletter" data-cta-tool="kit-1099" data-cta-placement="footer" data-cta-campaign="kit-1099">2027 1099 Tax Survival Kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Templates</h2>
+        <ul>
+          <li><a href="https://yoolabstudio.gumroad.com/l/get-paid-checklist-for-freelancers?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_checklist" rel="noopener" target="_blank" data-cta-tool="get-paid-checklist" data-cta-placement="footer" data-cta-campaign="get-paid-checklist">Get-Paid Checklist</a></li>
+          <li><a href="https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_planner" rel="noopener" target="_blank" data-cta-tool="planner-sample" data-cta-placement="footer" data-cta-campaign="planner-sample">2027 Minimal Planner: 7-page sample</a></li>
+          <li><a href="/?want=tracker#newsletter" data-cta-tool="tracker" data-cta-placement="footer" data-cta-campaign="tracker">Income, expense and tax tracker</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="https://yoolabstudio.gumroad.com/?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=hub_store" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="hub_store" data-cta-campaign="hub_store">Gumroad store</a></li>
+          <!-- Adobe Stock: put the contributor page URL in href, then remove this comment wrapper.
+          <li><a href="" rel="noopener" target="_blank" data-cta-tool="hub" data-cta-placement="stock">Stock art on Adobe Stock</a></li>
+          -->
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="yl-fine">
+      <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
+      <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
+      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+    </div>
+  </div>
+</footer>
 
 
 
@@ -520,7 +520,7 @@ render();
 </script>
 
 <script src="/cta-track.js" defer></script>
-<script src="/header-menu.js" defer></script>
+<script src="/studio.js" defer></script>
 <script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
 </body>

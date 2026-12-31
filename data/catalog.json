@@ -1,0 +1,700 @@
+{
+ "schema": "yoolab-catalog-v1",
+ "updated": "2026-12-31",
+ "note": "Single source for tabs, cards, counts, search, right rail dates and the Next block. Edit here, then run: python3 scripts/sync_site.py",
+ "tabs": [
+  {
+   "id": "tools",
+   "label": "Tools",
+   "href": "/tools/",
+   "live": true
+  },
+  {
+   "id": "play",
+   "label": "Play",
+   "href": "/play/",
+   "live": false
+  },
+  {
+   "id": "books",
+   "label": "Books",
+   "href": "/books/",
+   "live": true
+  },
+  {
+   "id": "templates",
+   "label": "Templates",
+   "href": "/templates/",
+   "live": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "freelance",
+   "label": "Freelance and tax",
+   "href": "/tools/freelance/"
+  },
+  {
+   "id": "meals",
+   "label": "Meals",
+   "href": "/tools/meals/"
+  },
+  {
+   "id": "makers",
+   "label": "Makers",
+   "href": "/tools/makers/"
+  },
+  {
+   "id": "trades",
+   "label": "Trades",
+   "href": "/tools/trades/"
+  },
+  {
+   "id": "party",
+   "label": "Party",
+   "href": "/tools/party/"
+  },
+  {
+   "id": "learning",
+   "label": "Learning",
+   "href": "/tools/learning/"
+  }
+ ],
+ "topics": [
+  {
+   "id": "invoicing",
+   "label": "Get paid",
+   "next": "Get this one paid"
+  },
+  {
+   "id": "tax",
+   "label": "Taxes",
+   "next": "Get ready for January 15"
+  },
+  {
+   "id": "1099",
+   "label": "1099 forms",
+   "next": "Finish your 1099 season"
+  },
+  {
+   "id": "plan",
+   "label": "Rates and planning",
+   "next": "Plan the next step"
+  },
+  {
+   "id": "meals",
+   "label": "Meals and groceries",
+   "next": "Plan the rest of the week"
+  },
+  {
+   "id": "making",
+   "label": "Makers and trades",
+   "next": "Price the next job"
+  },
+  {
+   "id": "fun",
+   "label": "Party and learning",
+   "next": "Make something else"
+  }
+ ],
+ "dates": [
+  {
+   "date": "2027-01-15",
+   "label": "2026 Q4 estimated tax",
+   "href": "/tools/freelance/safe-harbor/",
+   "cta": "Estimate the payment"
+  },
+  {
+   "date": "2027-02-01",
+   "label": "1099-NEC forms due",
+   "href": "/tools/freelance/1099-checker/",
+   "cta": "Check who should send one"
+  },
+  {
+   "date": "2027-04-15",
+   "label": "2026 return and Q1 2027 estimated tax",
+   "href": "/tools/freelance/tax-calculator/",
+   "cta": "Estimate your tax"
+  },
+  {
+   "date": "2027-06-15",
+   "label": "Q2 2027 estimated tax",
+   "href": "/tools/freelance/safe-harbor/",
+   "cta": "Estimate the payment"
+  },
+  {
+   "date": "2027-09-15",
+   "label": "Q3 2027 estimated tax",
+   "href": "/tools/freelance/safe-harbor/",
+   "cta": "Estimate the payment"
+  }
+ ],
+ "items": [
+  {
+   "id": "get-paid",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Partial payment and reminder",
+   "line": "See the balance still due and copy a polite follow-up.",
+   "href": "/tools/freelance/get-paid/",
+   "art": "/assets/cards/get-paid.svg",
+   "status": "live",
+   "words": "invoice deposit balance unpaid email follow up client",
+   "next": [
+    "get-paid-checklist",
+    "late-fee"
+   ]
+  },
+  {
+   "id": "late-fee",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Late fee and due date",
+   "line": "Due date, days overdue and the fee you can add.",
+   "href": "/tools/freelance/late-fee/",
+   "art": "/assets/cards/late-fee.svg",
+   "status": "live",
+   "words": "invoice interest net 30 net 15 overdue",
+   "next": [
+    "get-paid-checklist",
+    "invoice-aging"
+   ]
+  },
+  {
+   "id": "invoice-aging",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Invoice aging report",
+   "line": "Who owes you, how late, and who to chase first.",
+   "href": "/tools/freelance/invoice-aging/",
+   "art": "/assets/cards/invoice-aging.svg",
+   "status": "live",
+   "words": "accounts receivable overdue 30 60 90 csv",
+   "next": [
+    "get-paid-checklist",
+    "late-fee"
+   ]
+  },
+  {
+   "id": "early-payment",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Early payment discount",
+   "line": "Is 2% off worth getting paid 20 days sooner?",
+   "href": "/tools/freelance/early-payment/",
+   "art": "/assets/cards/early-payment.svg",
+   "status": "live",
+   "words": "2/10 net 30 terms cash flow invoice",
+   "next": [
+    "get-paid-checklist",
+    "late-fee",
+    "hourly-rate"
+   ]
+  },
+  {
+   "id": "revision-fee",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Revision fee",
+   "line": "What extra rounds cost you, and what to charge.",
+   "href": "/tools/freelance/revision-fee/",
+   "art": "/assets/cards/revision-fee.svg",
+   "status": "live",
+   "words": "scope creep change request add on client",
+   "next": [
+    "get-paid-checklist",
+    "hourly-rate",
+    "get-paid"
+   ]
+  },
+  {
+   "id": "hourly-rate",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "plan",
+   "title": "Hourly rate and quote",
+   "line": "The lowest rate that covers costs, tax and unpaid hours.",
+   "href": "/tools/freelance/hourly-rate/",
+   "art": "/assets/cards/hourly-rate.svg",
+   "status": "live",
+   "words": "price project quote billable day rate",
+   "next": [
+    "tracker",
+    "revision-fee",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "tax-calculator",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Tax and take-home pay",
+   "line": "What to set aside each month, and what you keep.",
+   "href": "/tools/freelance/tax-calculator/",
+   "art": "/assets/cards/tax-calculator.svg",
+   "status": "live",
+   "words": "self employment tax quarterly estimated set aside net profit",
+   "next": [
+    "guide",
+    "safe-harbor"
+   ]
+  },
+  {
+   "id": "safe-harbor",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Safe harbor payment",
+   "line": "Estimate the January 15 payment that keeps you in safe harbor.",
+   "href": "/tools/freelance/safe-harbor/",
+   "art": "/assets/cards/safe-harbor.svg",
+   "status": "live",
+   "words": "quarterly estimated tax 110% prior year penalty",
+   "next": [
+    "guide",
+    "underpayment-penalty"
+   ]
+  },
+  {
+   "id": "underpayment-penalty",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Estimated tax penalty",
+   "line": "What a late or missed quarterly payment costs.",
+   "href": "/tools/freelance/underpayment-penalty/",
+   "art": "/assets/cards/underpayment-penalty.svg",
+   "status": "live",
+   "words": "form 2210 interest irs quarterly",
+   "next": [
+    "guide",
+    "safe-harbor"
+   ]
+  },
+  {
+   "id": "mileage-deduction",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Mileage deduction",
+   "line": "2026 has two rates: 72.5¢ to June, 76¢ after.",
+   "href": "/tools/freelance/mileage-deduction/",
+   "art": "/assets/cards/mileage-deduction.svg",
+   "status": "live",
+   "words": "car miles drive business irs rate log",
+   "next": [
+    "tracker",
+    "business-split",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "business-split",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Business and personal split",
+   "line": "Split a phone or internet bill by work use.",
+   "href": "/tools/freelance/business-split/",
+   "art": "/assets/cards/business-split.svg",
+   "status": "live",
+   "words": "home office internet phone percentage deduction",
+   "next": [
+    "tracker",
+    "mileage-deduction",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "se-health-deduction",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Health insurance deduction",
+   "line": "A Form 7206 estimate for self-employed premiums.",
+   "href": "/tools/freelance/se-health-deduction/",
+   "art": "/assets/cards/se-health-deduction.svg",
+   "status": "live",
+   "words": "form 7206 premium schedule 1",
+   "next": [
+    "tracker",
+    "aca-cliff-63840",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "1099-checker",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "1099",
+   "title": "1099-NEC checker",
+   "line": "Which clients should send you a form this year.",
+   "href": "/tools/freelance/1099-checker/",
+   "art": "/assets/cards/1099-checker.svg",
+   "status": "live",
+   "words": "form 1099 nec client january contractor",
+   "next": [
+    "kit-1099",
+    "1099-nec-2000",
+    "1099-k-reconciler"
+   ]
+  },
+  {
+   "id": "1099-nec-2000",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "1099",
+   "title": "1099 threshold: $600 to $2,000",
+   "line": "What changed for 2026 payments, side by side.",
+   "href": "/tools/freelance/1099-nec-2000/",
+   "art": "/assets/cards/1099-nec-2000.svg",
+   "status": "live",
+   "words": "form 1099 nec new threshold 2026 2027 2100",
+   "next": [
+    "kit-1099",
+    "1099-checker",
+    "1099-k-reconciler"
+   ]
+  },
+  {
+   "id": "1099-k-reconciler",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "1099",
+   "title": "1099-K reconciler",
+   "line": "Why the form total is higher than your deposits.",
+   "href": "/tools/freelance/1099-k-reconciler/",
+   "art": "/assets/cards/1099-k-reconciler.svg",
+   "status": "live",
+   "words": "paypal stripe etsy gross fees deposits",
+   "next": [
+    "kit-1099",
+    "1099-checker",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "s-corp-savings",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "plan",
+   "title": "S corp or sole proprietor",
+   "line": "Payroll tax saved, minus what an S corp costs to run.",
+   "href": "/tools/freelance/s-corp-savings/",
+   "art": "/assets/cards/s-corp-savings.svg",
+   "status": "live",
+   "words": "llc election salary payroll",
+   "next": [
+    "guide",
+    "solo-401k-sep",
+    "tax-calculator"
+   ]
+  },
+  {
+   "id": "solo-401k-sep",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "plan",
+   "title": "Solo 401(k) or SEP IRA",
+   "line": "How much each plan lets you put away.",
+   "href": "/tools/freelance/solo-401k-sep/",
+   "art": "/assets/cards/solo-401k-sep.svg",
+   "status": "live",
+   "words": "retirement contribution limit self employed",
+   "next": [
+    "guide",
+    "s-corp-savings",
+    "aca-cliff-63840"
+   ]
+  },
+  {
+   "id": "aca-cliff-63840",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "plan",
+   "title": "ACA subsidy cliff",
+   "line": "How close you are to the 2027 income line.",
+   "href": "/tools/freelance/aca-cliff-63840/",
+   "art": "/assets/cards/aca-cliff-63840.svg",
+   "status": "live",
+   "words": "marketplace premium tax credit magi 400 fpl health",
+   "next": [
+    "guide",
+    "se-health-deduction",
+    "solo-401k-sep"
+   ]
+  },
+  {
+   "id": "takeout-savings",
+   "tab": "tools",
+   "group": "meals",
+   "topic": "meals",
+   "title": "Takeout or cook at home",
+   "line": "What swapping a few nights saves in a year.",
+   "href": "/tools/meals/takeout-savings/",
+   "art": "/assets/cards/takeout-savings.svg",
+   "status": "live",
+   "words": "food delivery dinner cost",
+   "next": [
+    "planner-sample",
+    "no-cook-planner",
+    "grocery-cart"
+   ]
+  },
+  {
+   "id": "no-cook-planner",
+   "tab": "tools",
+   "group": "meals",
+   "topic": "meals",
+   "title": "No-cook dinner planner",
+   "line": "One to five dinners with a single grocery list.",
+   "href": "/tools/meals/no-cook-planner/",
+   "art": "/assets/cards/no-cook-planner.svg",
+   "status": "live",
+   "words": "meal plan summer salad recipes",
+   "next": [
+    "planner-sample",
+    "grocery-cart",
+    "food-waste-cost"
+   ]
+  },
+  {
+   "id": "unit-price",
+   "tab": "tools",
+   "group": "meals",
+   "topic": "meals",
+   "title": "Unit price",
+   "line": "Is the bigger pack really cheaper?",
+   "href": "/tools/meals/unit-price/",
+   "art": "/assets/cards/unit-price.svg",
+   "status": "live",
+   "words": "per ounce pound gram compare grocery",
+   "next": [
+    "planner-sample",
+    "grocery-cart",
+    "food-waste-cost"
+   ]
+  },
+  {
+   "id": "food-waste-cost",
+   "tab": "tools",
+   "group": "meals",
+   "topic": "meals",
+   "title": "Food waste cost",
+   "line": "What this week’s bin cost you, and the yearly pace.",
+   "href": "/tools/meals/food-waste-cost/",
+   "art": "/assets/cards/food-waste-cost.svg",
+   "status": "live",
+   "words": "throw away leftovers fridge",
+   "next": [
+    "planner-sample",
+    "no-cook-planner",
+    "unit-price"
+   ]
+  },
+  {
+   "id": "grocery-cart",
+   "tab": "tools",
+   "group": "meals",
+   "topic": "meals",
+   "title": "Grocery cart total",
+   "line": "Keep a running total and stay under budget.",
+   "href": "/tools/meals/grocery-cart/",
+   "art": "/assets/cards/grocery-cart.svg",
+   "status": "live",
+   "words": "shopping list budget supermarket",
+   "next": [
+    "planner-sample",
+    "unit-price",
+    "takeout-savings"
+   ]
+  },
+  {
+   "id": "craft-fair-break-even",
+   "tab": "tools",
+   "group": "makers",
+   "topic": "making",
+   "title": "Craft fair break-even",
+   "line": "How many pieces cover the booth and the trip.",
+   "href": "/tools/makers/craft-fair-break-even/",
+   "art": "/assets/cards/craft-fair-break-even.svg",
+   "status": "live",
+   "words": "booth fee market stall handmade etsy",
+   "next": [
+    "planner-sample",
+    "craft-fair-breakeven-pricing-calculator",
+    "wholesale-price-calculator"
+   ]
+  },
+  {
+   "id": "wholesale-price-calculator",
+   "tab": "tools",
+   "group": "makers",
+   "topic": "making",
+   "title": "Wholesale price",
+   "line": "The price per piece that keeps your margin.",
+   "href": "/tools/makers/wholesale-price-calculator/",
+   "art": "/assets/cards/wholesale-price-calculator.svg",
+   "status": "live",
+   "words": "bulk order boutique retail margin",
+   "next": [
+    "planner-sample",
+    "craft-fair-breakeven-pricing-calculator",
+    "craft-fair-break-even"
+   ]
+  },
+  {
+   "id": "craft-fair-breakeven-pricing-calculator",
+   "tab": "tools",
+   "group": "makers",
+   "topic": "making",
+   "title": "Price a handmade item",
+   "line": "Unit cost, retail and wholesale tiers, booth fee.",
+   "href": "/tools/makers/craft-fair-breakeven-pricing-calculator/",
+   "art": "/assets/cards/craft-fair-breakeven-pricing-calculator.svg",
+   "status": "live",
+   "words": "candle soap jewelry etsy fees margin",
+   "next": [
+    "planner-sample",
+    "craft-fair-break-even",
+    "wholesale-price-calculator"
+   ]
+  },
+  {
+   "id": "contractor-job-profit-calculator",
+   "tab": "tools",
+   "group": "trades",
+   "topic": "making",
+   "title": "Contractor job profit",
+   "line": "Estimate against actual hours, materials and drive time.",
+   "href": "/tools/trades/contractor-job-profit-calculator/",
+   "art": "/assets/cards/contractor-job-profit-calculator.svg",
+   "status": "live",
+   "words": "plumber electrician handyman estimate actual margin",
+   "next": [
+    "get-paid-checklist",
+    "craft-fair-break-even",
+    "wholesale-price-calculator"
+   ]
+  },
+  {
+   "id": "presentation-night-ideas",
+   "tab": "tools",
+   "group": "party",
+   "topic": "fun",
+   "title": "Presentation night ideas",
+   "line": "A topic for every guest, plus ballots and awards.",
+   "href": "/tools/party/presentation-night-ideas/",
+   "art": "/assets/cards/presentation-night-ideas.svg",
+   "status": "live",
+   "words": "party game friends powerpoint slides funny",
+   "next": [
+    "planner-sample",
+    "hangul-tracing-worksheet"
+   ]
+  },
+  {
+   "id": "hangul-tracing-worksheet",
+   "tab": "tools",
+   "group": "learning",
+   "topic": "fun",
+   "title": "Hangul tracing sheets",
+   "line": "Build a Korean word and print a practice sheet.",
+   "href": "/tools/learning/hangul-tracing-worksheet/",
+   "art": "/assets/cards/hangul-tracing-worksheet.svg",
+   "status": "live",
+   "words": "korean alphabet learn write printable kids",
+   "next": [
+    "planner-sample",
+    "presentation-night-ideas"
+   ]
+  },
+  {
+   "id": "guide",
+   "tab": "books",
+   "kind": "PDF",
+   "pages": 7,
+   "price": "Free",
+   "title": "Freelance finance: a 7-page guide",
+   "line": "A short PDF on tracking income, expenses and tax through the year.",
+   "href": "https://yoolabstudio.gumroad.com/l/gjnfb?utm_source=webtool&utm_medium=referral&utm_campaign=books_guide",
+   "art": "/assets/cards/book-guide.svg",
+   "status": "live",
+   "words": "book pdf income expense tracker",
+   "cta": "Get the free PDF"
+  },
+  {
+   "id": "faq-2027",
+   "tab": "books",
+   "kind": "Read online",
+   "price": "Free",
+   "title": "Freelancer tax questions for early 2027",
+   "line": "Five plain answers on 1099s, deadlines, set-asides and late fees.",
+   "href": "/faq/",
+   "art": "/assets/cards/book-faq.svg",
+   "status": "live",
+   "words": "faq 1099 deadline late fee estimated tax",
+   "cta": "Read it here"
+  },
+  {
+   "id": "kit-1099",
+   "tab": "books",
+   "kind": "E-book",
+   "price": "Not on sale yet",
+   "title": "2027 1099 Tax Survival Kit",
+   "line": "From the first form to the last filing date. Planned for January 15.",
+   "href": "/?want=kit-1099#newsletter",
+   "art": "/assets/cards/book-1099.svg",
+   "status": "soon",
+   "words": "book ebook 1099 nec filing",
+   "cta": "Email me when it is out"
+  },
+  {
+   "id": "get-paid-checklist",
+   "tab": "templates",
+   "kind": "PDF",
+   "pages": 3,
+   "price": "Free",
+   "title": "Get-Paid Checklist",
+   "line": "Three pages for sending an invoice and chasing it without guesswork.",
+   "href": "https://yoolabstudio.gumroad.com/l/get-paid-checklist-for-freelancers?utm_source=webtool&utm_medium=referral&utm_campaign=templates_checklist",
+   "art": "/assets/cards/tpl-get-paid-checklist.svg",
+   "status": "live",
+   "words": "invoice checklist pdf printable",
+   "cta": "Get the free checklist"
+  },
+  {
+   "id": "planner-sample",
+   "tab": "templates",
+   "kind": "PDF",
+   "pages": 7,
+   "price": "Free",
+   "title": "2027 Minimal Planner: 7-page sample",
+   "line": "Print seven real pages and see if the layout suits you.",
+   "href": "https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&utm_medium=referral&utm_campaign=templates_planner",
+   "art": "/assets/cards/tpl-planner.svg",
+   "status": "live",
+   "words": "planner calendar printable budget",
+   "cta": "Get the free sample"
+  },
+  {
+   "id": "tracker",
+   "tab": "templates",
+   "kind": "Workbook",
+   "price": "Not on sale right now",
+   "title": "Income, expense and tax tracker",
+   "line": "A 12-month workbook for Excel and Google Sheets. It is being updated.",
+   "href": "/?want=tracker#newsletter",
+   "art": "/assets/cards/tpl-tracker.svg",
+   "status": "soon",
+   "words": "spreadsheet excel google sheets bookkeeping",
+   "cta": "Email me when it is back"
+  }
+ ]
+}

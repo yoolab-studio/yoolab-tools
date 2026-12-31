@@ -60,13 +60,13 @@ def run_gate(root: Path) -> tuple[int, str, list[dict], list[dict], dict]:
 
 
 class BaselineTests(unittest.TestCase):
-    def test_baseline_passes_seven_checks(self) -> None:
+    def test_baseline_passes_all_checks(self) -> None:
         code, out, violations, checks, stats = run_gate(REPO_ROOT)
         self.assertEqual(code, 0, out)
         self.assertEqual(violations, [])
-        self.assertEqual([c["id"] for c in checks], ["1", "2", "3", "4", "5", "6", "7", "8"])
+        self.assertEqual([c["id"] for c in checks], ["1", "2", "3", "4", "5", "6", "7", "8", "9"])
         self.assertTrue(all(c["pass"] for c in checks), checks)
-        self.assertIn("RESULT: PASS — all 8 checks passed, 0 violations", out)
+        self.assertIn("RESULT: PASS — all 9 checks passed, 0 violations", out)
 
     def test_baseline_b8_counts(self) -> None:
         _, _, _, _, stats = run_gate(REPO_ROOT)
@@ -88,19 +88,17 @@ class BaselineTests(unittest.TestCase):
 
 
 class SitemapCountAndNoindexTests(unittest.TestCase):
-    """Check 8 (CI 200 + canonical for the sitemap URLs) and noindex hubs.
+    """Check 8: the 40 pre-redesign URLs stay live and self-canonical.
 
-    2R pinned 30 URLs; 3R (2026-12-30) added 3 tool pages + 2 hubs that went
-    live with them (makers, party) = 35; 4R (2026-12-30) adds 3 revised tool
-    pages + 2 hubs that went live with their first tools (trades, learning) = 40.
+    New pages may be added freely; none of the 40 may leave the sitemap.
     """
 
-    def test_baseline_sitemap_40_urls_canonical_match(self) -> None:
+    def test_baseline_40_urls_live_and_canonical(self) -> None:
         code, out, violations, checks, stats = run_gate(REPO_ROOT)
         self.assertEqual(code, 0, out)
-        self.assertEqual(stats["sitemap_locs"], 40)
-        self.assertEqual(stats["sitemap_expected_urls"], 40)
-        self.assertEqual(stats["sitemap_canonical_ok"], 40)
+        self.assertEqual(stats["baseline_urls"], 40)
+        self.assertGreaterEqual(stats["sitemap_locs"], 40)
+        self.assertEqual(stats["sitemap_canonical_ok"], stats["sitemap_locs"])
         check8 = next(c for c in checks if c["id"] == "8")
         self.assertTrue(check8["pass"], check8)
 
@@ -108,12 +106,12 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
         pages = qa_check.parse_pages(REPO_ROOT)
         noindex = {p["rel"] for p in pages if p["kind"] == "noindex"}
         stubs = {p["rel"] for p in pages if p["kind"] == "stub"}
-        # 4R: trades went live with its first tool, so no noindex hub skeletons remain
-        self.assertEqual(noindex, set())
+        # the only noindex page is the 404 page
+        self.assertEqual(noindex, {"404.html"})
         self.assertEqual(len(stubs), 14)
         sitemap = (REPO_ROOT / "sitemap.xml").read_text(encoding="utf-8")
         for rel in noindex:
-            self.assertNotIn(f"https://yoolabstudio.com/{rel.rsplit('/', 1)[0]}/", sitemap)
+            self.assertNotIn(rel, sitemap)
         # makers + party (3R) and trades + learning (4R) hubs are live and listed
         for live in ("tools/makers/", "tools/party/", "tools/makers/wholesale-price-calculator/",
                      "tools/makers/craft-fair-break-even/", "tools/party/presentation-night-ideas/",
@@ -122,7 +120,7 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
                      "tools/learning/", "tools/learning/hangul-tracing-worksheet/"):
             self.assertIn(f"https://yoolabstudio.com/{live}", sitemap)
 
-    def test_sitemap_with_39_urls_fails_check_8(self) -> None:
+    def test_dropping_a_baseline_url_fails_check_8(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = copy_checkout(Path(tmp))
             target = root / "sitemap.xml"
@@ -134,7 +132,7 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
             self.assertEqual(code, 1, out)
             check8 = next(c for c in checks if c["id"] == "8")
             self.assertFalse(check8["pass"])
-            self.assertIn("FAIL [8] sitemap URL count", out)
+            self.assertIn("FAIL [8] baseline URL is gone from the sitemap", out)
             self.assertEqual(stats["sitemap_check8_violations"] >= 1, True)
 
     def test_broken_canonical_fails_check_8(self) -> None:
@@ -152,7 +150,27 @@ class SitemapCountAndNoindexTests(unittest.TestCase):
             check8 = next(c for c in checks if c["id"] == "8")
             self.assertFalse(check8["pass"])
             self.assertIn("FAIL [8] sitemap URL canonical mismatch", out)
-            self.assertEqual(stats["sitemap_canonical_ok"], 39)
+            self.assertEqual(stats["sitemap_canonical_ok"], stats["sitemap_locs"] - 1)
+
+
+class SharedPartsTests(unittest.TestCase):
+    """Check 9: a page whose header was edited by hand fails; sync repairs it."""
+
+    def test_hand_edited_header_fails_check_9_and_sync_repairs_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_checkout(Path(tmp))
+            target = root / "tools/meals/unit-price/index.html"
+            good = target.read_text(encoding="utf-8")
+            broken = good.replace(">Tools</a>", ">Our tools</a>", 1)
+            self.assertNotEqual(good, broken)
+            target.write_text(broken, encoding="utf-8")
+            code, out, violations, checks, stats = run_gate(root)
+            self.assertEqual(code, 1, out)
+            self.assertIn("FAIL [9] shared parts are out of date", out)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(qa_check.sync_site.main(["--root", str(root)]), 0)
+            self.assertEqual(target.read_text(encoding="utf-8"), good)
+            self.assertEqual(run_gate(root)[0], 0)
 
 
 class NegativeFixtureTests(unittest.TestCase):

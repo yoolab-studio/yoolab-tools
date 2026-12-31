@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static QA gate for the yoolab-tools site (Python 3 standard library only).
 
-Runs seven local, deterministic checks against the repository's HTML files,
+Runs nine local, deterministic checks against the repository's HTML files,
 sitemap.xml and the inline/script tags. It never touches the network, so it is
 safe to run on every pull request and finishes in about a second.
 
@@ -31,14 +31,13 @@ safe to run on every pull request and finishes in about a second.
                    banner. A page missing either one FAILS. The optional
                    no_events flag is reported as a WARN only and never fails
                    the gate.
-  8. sitemap-count CI 200 + canonical gate: sitemap.xml must list exactly
-                   EXPECTED_SITEMAP_URLS URLs (40 since 4R 2026-12-30: the
-                   3R baseline 35 + 3 revised tool pages + 2 hubs that went live
-                   with their first tools: /tools/trades/ and /tools/learning/).
-                   Every one of them must exist as a real HTML file in the
-                   repo (so GitHub Pages answers HTTP 200) and carry exactly
-                   one <link rel="canonical" href="..."> that equals its own
-                   sitemap URL exactly.
+  8. baseline      The 40 URLs that were indexed before the studio redesign
+                   (data/url-baseline-40.txt, frozen by SHA-256) are all still
+                   in sitemap.xml, and every sitemap URL is a real HTML file
+                   (HTTP 200 on GitHub Pages) whose one canonical is itself.
+  9. shared-parts  Header tabs, right rail, footer, cards, counts and the Next
+                   block on every page match partials/ and data/catalog.json
+                   (same code as scripts/sync_site.py --check).
 
 Page kinds: "page" (indexable content page — must be in sitemap.xml),
 "noindex" (noindex without meta refresh, e.g. a Coming Soon hub — canonical,
@@ -54,6 +53,7 @@ no_events) are printed separately.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import posixpath
@@ -63,6 +63,9 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sync_site  # noqa: E402
 
 SITE = "https://yoolabstudio.com"
 INTERNAL_HOSTS = {"yoolabstudio.com", "www.yoolabstudio.com"}
@@ -822,26 +825,27 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         else:
             b8_banner_pages += 1
 
-    # -- 8. sitemap URL count: file exists (HTTP 200) + self-canonical ------
-    # CI "200 + canonical" gate for every sitemap URL: the sitemap must list
-    # exactly EXPECTED_SITEMAP_URLS URLs, each one must exist as a real HTML
-    # file in the repo (GitHub Pages answers HTTP 200 for it) and its one
-    # <link rel="canonical"> must equal its own sitemap URL exactly.
-    # 2R (2026-12-30) pinned 30; 3R (2026-12-30) added 3 PASS tools
-    # (makers/wholesale-price-calculator, makers/craft-fair-break-even,
-    # party/presentation-night-ideas) and 2 live hubs (makers, party) = 35.
-    # 4R (2026-12-30) adds the 3 revised tools (trades/contractor-job-profit-calculator,
-    # makers/craft-fair-breakeven-pricing-calculator, learning/hangul-tracing-worksheet)
-    # and the 2 hubs that now list their first tools (trades, learning) = 40.
-    # The original 35 URLs are unchanged.
-    EXPECTED_SITEMAP_URLS = 40
+    # -- 8. the 40 URLs of 2026-12-31 stay live, plus self-canonical -----------
+    # data/url-baseline-40.txt lists every indexed URL from before the studio
+    # redesign. The file is frozen (its SHA-256 is pinned here), so a URL can
+    # be added to the site at any time but none of these 40 can move, turn
+    # into a redirect, or drop out of the sitemap without failing the gate.
+    BASELINE_FILE = "data/url-baseline-40.txt"
+    BASELINE_SHA256 = "bcadc3bc18be23076df574b10bbad8c6348b51d63e7ab939695cf4c7f0d8e845"
     sm8_violations = 0
     sitemap_30_canonical_ok = 0
-    if len(sitemap_locs) != EXPECTED_SITEMAP_URLS:
+    baseline_raw = (root / BASELINE_FILE).read_bytes() if (root / BASELINE_FILE).exists() else b""
+    baseline = baseline_raw.decode("utf-8").split()
+    if hashlib.sha256(baseline_raw).hexdigest() != BASELINE_SHA256:
         sm8_violations += 1
         violations.append(violation(
-            "8", sitemap_rel, None, "sitemap URL count",
-            f"expected exactly {EXPECTED_SITEMAP_URLS} sitemap URLs, found {len(sitemap_locs)}",
+            "8", BASELINE_FILE, None, "URL baseline was changed",
+            "this file is frozen; restore it instead of editing it",
+        ))
+    for loc in sorted(set(baseline) - set(sitemap_locs)):
+        sm8_violations += 1
+        violations.append(violation(
+            "8", sitemap_rel, None, "baseline URL is gone from the sitemap", loc,
         ))
     page_by_rel = {p["rel"]: p for p in pages}
     for loc in sitemap_locs:
@@ -876,8 +880,20 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         else:
             sitemap_30_canonical_ok += 1
 
+    # -- 9. shared page parts match partials/ and data/catalog.json --------------
+    synced_pages = 0
+    catalog = sync_site.load(root)
+    for path in sync_site.pages(root):
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8")
+        synced_pages += 1
+        if sync_site.render(catalog, rel, text) != text:
+            violations.append(violation(
+                "9", rel, None, "shared parts are out of date", "run: python3 scripts/sync_site.py",
+            ))
+
     # -- Build summary ------------------------------------------------------
-    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7}
+    order = {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7, "9": 8}
     violations.sort(key=lambda v: (order.get(v["check"], 9), v["file"], v["line"] or 0, v["message"]))
 
     failing = {v["check"] for v in violations}
@@ -894,9 +910,12 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         {"id": "7", "name": "B8 QA guard (?qa=1 path guard + qa-banner.js)",
          "scope": f"{len(content_pages)} pages (guard {b8_guard_pages}, banner {b8_banner_pages}, no_events {b8_no_events_pages})",
          "pass": "7" not in failing},
-        {"id": "8", "name": "sitemap URL count: file exists (HTTP 200) + self-canonical",
-         "scope": f"{len(sitemap_locs)} URLs (canonical match {sitemap_30_canonical_ok}, expected {EXPECTED_SITEMAP_URLS})",
+        {"id": "8", "name": "40 baseline URLs live + self-canonical",
+         "scope": f"{len(baseline)} baseline / {len(sitemap_locs)} URLs (canonical match {sitemap_30_canonical_ok})",
          "pass": "8" not in failing},
+        {"id": "9", "name": "shared header, rail, footer and cards in sync",
+         "scope": f"{synced_pages} pages",
+         "pass": "9" not in failing},
     ]
 
     stats = {
@@ -907,7 +926,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         "redirect_stubs": len(stubs),
         "non_html_files": len(non_html),
         "sitemap_locs": len(sitemap_locs),
-        "sitemap_expected_urls": EXPECTED_SITEMAP_URLS,
+        "baseline_urls": len(baseline),
         "sitemap_canonical_ok": sitemap_30_canonical_ok,
         "sitemap_check8_violations": sm8_violations,
         "checks": checks,
