@@ -31,7 +31,7 @@
   function renderUpdates(cfg) {
     if (!updatesList || !cfg || !Array.isArray(cfg.updates) || !cfg.updates.length) return;
     var frag = document.createDocumentFragment();
-    cfg.updates.slice(0, 4).forEach(function (u) {
+    cfg.updates.slice(0, 3).forEach(function (u) {
       if (!u || typeof u.title !== 'string' || !u.title) return;
       var li = document.createElement('li');
       if (typeof u.href === 'string' && HREF_RE.test(u.href)) {
@@ -43,12 +43,6 @@
         var span = document.createElement('span');
         span.textContent = u.title;
         li.appendChild(span);
-      }
-      if (typeof u.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(u.date)) {
-        var t = document.createElement('time');
-        t.dateTime = u.date;
-        t.textContent = u.date;
-        li.appendChild(t);
       }
       frag.appendChild(li);
     });
@@ -103,8 +97,9 @@
     var frag = document.createDocumentFragment();
     if (!list.length) {
       var li = document.createElement('li');
-      li.className = 'site-rail__empty';
-      li.textContent = 'Tools you open are listed here (saved in this browser only).';
+      var none = document.createElement('span');
+      none.textContent = 'Tools you open show up here, on this device only.';
+      li.appendChild(none);
       frag.appendChild(li);
     } else {
       list.forEach(function (it) {

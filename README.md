@@ -18,6 +18,25 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 Everything runs client-side; no data is uploaded. The paid Freelance Income & Expense Tax Set-Aside Tracker is unpublished as of 2026-12-30, so no page links to it: every toolkit slot is a free waitlist slot that links to the free Kit deadline-reminder form (`10373460`).
 
+## Studio shell (2026-12-31)
+
+One change in one place updates every page:
+
+| What | Where |
+| --- | --- |
+| Tabs, cards, counts, search, right-rail dates, Next block | `data/catalog.json` |
+| Header, right rail, footer, `<head>` links | `partials/*.html` |
+| Colours, type, spacing, cards, folder tabs, dark theme | `studio.css` |
+| Search, next tax date, theme, print | `studio.js` |
+
+After editing any of these, run `python3 scripts/sync_site.py`, then `python3 scripts/qa_check.py`. The gate fails if a page was edited by hand and no longer matches (check 9).
+
+- **Open a room:** a tab appears in the header, footer and search only when its `live` flag in `data/catalog.json` is `true`. Do not switch it on before the room has at least one item a visitor can use.
+- **Add a tool:** add the page, one `items` entry and a 640x400 picture in `assets/cards/`, then the sitemap line. No other page needs a manual edit.
+- **URLs:** `data/url-baseline-40.txt` is frozen. Those 40 addresses must stay live, self-canonical and in the sitemap (check 8).
+- **Fonts:** `assets/fonts/fraunces-studio.woff2` is a 40 KB subset of Fraunces (SIL Open Font License, text next to it). Body text uses the visitor's system font.
+- `header.css`, `footer.css`, `site-rail.css` and `header-menu.js` were replaced by the files above. Older notes below that mention them describe earlier versions.
+
 ## Toolkit waitlist (updated 2026-12-30)
 
 The Freelance Income, Expense & Tax Set-Aside Tracker Gumroad product (`is_published: false`, 2026-12-30) and the two earlier templates are unpublished. As of 2026-12-30 the repository contains **zero** `/l/...` Gumroad product links and no price or discount copy remains in the HTML.

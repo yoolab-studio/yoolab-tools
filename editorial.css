@@ -43,29 +43,6 @@ a{color:var(--terra-700);text-underline-offset:.18em}
 .btn--accent:hover{background:var(--terra-700)}
 .btn--ghost{background:transparent;color:var(--ink-900);border-color:var(--line-strong)}
 .btn--ghost:hover{background:var(--ivory-0)}
-.site-header{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.1) blur(6px)}
-.site-header .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-block:.55rem}
-.wordmark{font:600 1.25rem/1 var(--font-display);color:var(--ink-900);text-decoration:none}
-a.wordmark{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none;line-height:0}
-a.wordmark img{display:block;width:260px;max-width:100%;height:auto}
-/* Mobile: compact single-row scrollable nav link bar */
-.nav{display:flex;width:100%;gap:1.1rem;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding-bottom:.15rem}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:0 0 auto;display:inline-flex;align-items:center;color:var(--ink-900);text-decoration:none;font-weight:500;font-size:.875rem;padding:.4rem .1rem;min-height:36px}
-.nav a.btn{padding:.55rem 1rem;min-height:40px;font-size:.8125rem}
-.nav a:hover{text-decoration:underline}
-.menu-btn{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;background:none;border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
-/* Mobile (<=640px): nav links wrap instead of scrolling sideways and the Deadline
-   reminders CTA moves to its own full-width row, so it is never clipped at 390px/375px
-   (same rule as header.css, 7R mobile header CTA fix). */
-@media (max-width:640px){
-  .site-header .container{gap:.35rem .75rem;padding-block:.5rem .55rem}
-  a.wordmark img{width:210px}
-  .nav{flex-wrap:wrap;overflow-x:visible;white-space:normal;gap:.2rem .85rem;padding-bottom:0}
-  .nav a{font-size:.8125rem;padding:.3rem .05rem;min-height:32px}
-  .nav a.btn{flex:1 1 100%;width:100%;padding:.6rem 1rem;min-height:42px;font-size:.875rem;white-space:nowrap}
-}
-@media (min-width:900px){ .site-header{height:var(--header-h)} .site-header .container{height:100%;flex-wrap:nowrap;gap:1rem;padding-block:0} .nav{display:flex;width:auto;gap:1.5rem;overflow:visible;padding-bottom:0} .nav a{font-size:inherit;padding:.5rem .25rem;min-height:auto} .menu-btn{display:none} }
 section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 .section{padding-block:var(--section-y)}
 .hero{padding-block:clamp(3rem,6vw,5.5rem) var(--section-y)}
@@ -105,35 +82,4 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
 /* Template cards: full-bleed 16:9 product mockup on top (same aspect on every card, no CLS) */
 .price-card--media{overflow:hidden}
 .price-card__media{display:block;width:calc(100% + 2*var(--space-6));max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;margin:calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0;border-bottom:1px solid var(--line);background:var(--ivory-0)}
-.site-footer{border-top:1px solid var(--line);padding-block:var(--space-12) var(--space-8);color:var(--ink-600)}
-.footer-grid{display:grid;grid-template-columns:1fr;gap:var(--space-8)}
-@media (min-width:640px){ .footer-grid{grid-template-columns:repeat(2,1fr)} }
-@media (min-width:1024px){ .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr} }
-.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-.footer-grid a{color:var(--ink-600)}
-.footer-legal{border-top:1px solid var(--line);margin-top:var(--space-10);padding-top:var(--space-6);font-size:var(--text-xs)}
-.footer-featured{margin:var(--space-3) 0 0;font-size:var(--text-xs);color:var(--ink-600)}
-.footer-featured a{color:var(--ink-600);text-decoration:underline;text-underline-offset:.18em}
-.footer-featured a:hover{color:var(--ink-900)}
 
-/* nav CTA contrast: keep white label on sage button (overrides .nav a) */
-.nav a.btn--primary{color:#fff;text-decoration:none}
-.nav a.btn--primary:hover{background:var(--sage-600);text-decoration:none}
-
-/* Mobile header (<=899px): one compact row (56px, single line). The nav and the
-   Deadline reminders CTA move into a dropdown menu opened by the hamburger
-   button (header-menu.js adds the button and the .menu-ready class). Without
-   JS the previous wrapped nav stays visible. Same rule as header.css. */
-.site-header .menu-btn{display:none}
-@media (max-width:899px){
-  .site-header .container{height:56px;flex-wrap:nowrap;gap:.75rem;padding:0;align-items:center}
-  .site-header .wordmark img{width:118px}
-  .site-header .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--ink-900);cursor:pointer}
-  .site-header .menu-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-  .site-header .menu-btn svg{display:block;width:22px;height:22px}
-  .site-header.menu-ready .nav{display:none}
-  .site-header.menu-ready.menu-open .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;width:auto;height:auto;max-height:calc(100vh - 56px);overflow-y:auto;white-space:normal;padding:.15rem 1.25rem 1rem;margin:0;background:var(--ivory-50);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(31,29,26,.14);z-index:60}
-  .site-header.menu-ready.menu-open .nav a{display:flex;align-items:center;width:100%;min-height:44px;padding:.55rem .25rem;font-size:1rem;line-height:1.25;border-bottom:1px solid #EFEAE2;border-radius:0}
-  .site-header.menu-ready.menu-open .nav a:last-child{border-bottom:0}
-  .site-header.menu-ready.menu-open .nav a.btn{flex:none;width:100%;margin-top:.65rem;min-height:44px;padding:.7rem 1rem;font-size:.9375rem;border:1px solid transparent;border-radius:999px;justify-content:center}
-}
