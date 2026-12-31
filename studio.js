@@ -113,9 +113,9 @@
       catalog().then(function (cat) {
         var hit = cat.dates.filter(function (x) { return x.date >= today(); })[0];
         if (!hit) { date.hidden = true; return; }
-        var p = hit.date.split('-'), a = date.querySelector('a');
+        var p = hit.date.split('-'), a = date.querySelector('a:not([download])');
         time.dateTime = hit.date; time.textContent = MONTHS[p[1] - 1] + ' ' + Number(p[2]);
-        date.querySelector('p').textContent = hit.label; a.textContent = hit.cta; a.href = hit.href;
+        date.querySelector('p').textContent = hit.label; if (a) { a.textContent = hit.cta; a.href = hit.href; }
       }).catch(function () { date.hidden = true; });
     }
   }

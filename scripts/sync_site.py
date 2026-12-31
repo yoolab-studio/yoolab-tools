@@ -15,9 +15,10 @@ What it owns, on every page that is not a redirect stub:
   <!-- yl:cards ... --> ... <!-- /yl:cards -->  picture cards (options below)
   <!-- yl:count tools --> 29 <!-- /yl:count --> live item count of a tab or group
   <!-- yl:next --> ... <!-- /yl:next -->        the Next block on a tool page
+  <!-- yl:folders --> ... <!-- /yl:folders -->  one large folder per live tab (home page)
   <script ... data-yl="itemlist:tools">         JSON-LD ItemList of a tab or group
 
-Card options: tab= group= topic= ids=a,b,c limit=6 brief=1 (hide the line on phones)
+Card options: tab= group= topic= ids=a,b,c limit=6 cols=4 brief=1 (hide the line on phones)
 """
 from __future__ import annotations
 
@@ -109,9 +110,24 @@ def card(item: dict, placement: str = "card", eager: bool = False) -> str:
 
 
 def cards(cat: dict, opts: dict, eager_first: int = 0) -> str:
-    css = "yl-cards yl-cards--brief" if opts.get("brief") else "yl-cards"
+    css = "yl-cards" + (" yl-cards--brief" if opts.get("brief") else "") + (" yl-cards--four" if opts.get("cols") == "4" else "")
     rows = [card(i, opts.get("place", "card"), n < int(opts.get("eager", 0))) for n, i in enumerate(pick(cat, opts))]
     return f'<ul class="{css}">\n' + "\n".join(rows) + "\n</ul>"
+
+
+def live_count(cat: dict, key: str) -> int:
+    return sum(1 for i in cat["items"] if key in (i["tab"], i.get("group")) and i["status"] == "live")
+
+
+def folders(cat: dict) -> str:
+    rows = []
+    for t in cat["live_tabs"]:
+        line = t["line"].replace("{n}", str(live_count(cat, t["id"])))
+        rows.append(
+            f'<li><a class="yl-folder" data-tab="{t["id"]}" href="{t["href"]}"><b>{esc(t["label"])}</b>'
+            f'<span><img src="{esc(t["art"])}" alt="" width="640" height="640"><em>{esc(line)}</em></span></a></li>'
+        )
+    return f'<ul class="yl-folders" data-n="{len(rows)}">\n' + "\n".join(rows) + "\n</ul>"
 
 
 def next_block(cat: dict, item: dict) -> str:
@@ -177,7 +193,8 @@ def render(cat: dict, rel: str, text: str) -> str:
         d = next_date(cat, cat["updated"])
         day = dt.date.fromisoformat(d["date"])
         ups = "\n".join(f'      <li><a href="{esc(u["href"])}">{esc(u["title"])}</a></li>' for u in cat["updates"])
-        rail = fill(P["rail-tax"], date_iso=d["date"], date_short=f"{day:%b} {day.day}", date_label=esc(d["label"]), date_href=esc(d["href"]), date_cta=esc(d["cta"]), updates=ups)
+        link = "" if d["href"] == path else f'    <a href="{esc(d["href"])}">{esc(d["cta"])}</a>\n'
+        rail = fill(P["rail-tax"], date_iso=d["date"], date_short=f"{day:%b} {day.day}", date_label=esc(d["label"]), date_link=link, updates=ups)
 
     def swap(pattern: str, repl: str, body: str) -> str:
         return re.sub(pattern, lambda _m: repl, body, count=1, flags=re.S)
@@ -194,11 +211,10 @@ def render(cat: dict, rel: str, text: str) -> str:
     text = re.sub(r"<!-- yl:cards (.*?) -->.*?<!-- /yl:cards -->", cards_block, text, flags=re.S)
 
     def count_block(m: re.Match) -> str:
-        key = m.group(1)
-        n = sum(1 for i in cat["items"] if key in (i["tab"], i.get("group")) and i["status"] == "live")
-        return f"<!-- yl:count {key} -->{n}<!-- /yl:count -->"
+        return f"<!-- yl:count {m.group(1)} -->{live_count(cat, m.group(1))}<!-- /yl:count -->"
 
     text = re.sub(r"<!-- yl:count (\S+) -->.*?<!-- /yl:count -->", count_block, text, flags=re.S)
+    text = swap(r"<!-- yl:folders -->.*?<!-- /yl:folders -->", "<!-- yl:folders -->\n" + folders(cat) + "\n<!-- /yl:folders -->", text)
     item = next((i for i in cat["items"] if i["href"] == path), None)
     if item and item.get("next"):
         text = swap(r"<!-- yl:next -->.*?<!-- /yl:next -->", "<!-- yl:next -->\n" + next_block(cat, item) + "\n<!-- /yl:next -->", text)
