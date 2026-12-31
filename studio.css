@@ -39,6 +39,13 @@ body{margin:0}
   body>.site-header,body>.site-footer,body>.yl-page,body>.page-bar,body>header{grid-column:1/-1}
   body>.site-rail{grid-column:4;grid-row:2/span 4;align-self:start;position:sticky;top:92px}
   body>.page-bar~.site-rail,body>header:not(.site-header)~.site-rail{grid-row:3/span 4}
+  /* QA test-mode banner (qa-banner.js) is inserted as the first body child: let it span the whole row, and move the header and rail down one row so they do not collide with it */
+  body>#qa-test-banner{grid-column:1/-1;grid-row:1}
+  body>#qa-test-banner~.site-header{grid-row:2}
+  body>#qa-test-banner~.site-rail{grid-row:3/span 4}
+  body>#qa-test-banner~.page-bar~.site-rail,body>#qa-test-banner~header:not(.site-header)~.site-rail{grid-row:4/span 4}
+  /* a room page that sits beside the right rail (404) keeps the main column instead of spanning the rail column */
+  body>.yl-page:has(+.site-rail){grid-column:2}
   /* tool pages: let the tool use the whole main column */
   body>.wrap,body>main.wrap,body>main>.wrap,body>main>.container,body>main>section>.container{width:100%;max-width:none;margin-inline:0;padding-inline:0}
   body>main:not(.yl-page){padding-inline:0}
