@@ -7,25 +7,33 @@
    "id": "tools",
    "label": "Tools",
    "href": "/tools/",
-   "live": true
+   "live": true,
+   "art": "/assets/cards/tile-tools.svg",
+   "line": "{n} free calculators and printables"
   },
   {
    "id": "play",
    "label": "Play",
    "href": "/play/",
-   "live": false
+   "live": false,
+   "art": "/assets/play/tile-play.webp",
+   "line": "{n} free game for a short break"
   },
   {
    "id": "books",
    "label": "Books",
    "href": "/books/",
-   "live": true
+   "live": true,
+   "art": "/assets/cards/tile-books.svg",
+   "line": "{n} free guides, one coming"
   },
   {
    "id": "templates",
    "label": "Templates",
    "href": "/templates/",
-   "live": true
+   "live": true,
+   "art": "/assets/cards/tile-templates.svg",
+   "line": "{n} free downloads, one coming"
   }
  ],
  "groups": [
@@ -101,8 +109,8 @@
   {
    "date": "2027-01-15",
    "label": "2026 Q4 estimated tax",
-   "href": "/tools/freelance/safe-harbor/",
-   "cta": "Estimate the payment"
+   "href": "/tools/freelance/pay-estimated-tax/",
+   "cta": "Compare ways to pay"
   },
   {
    "date": "2027-02-01",
@@ -131,6 +139,24 @@
  ],
  "items": [
   {
+   "id": "freelance-payment-law",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "invoicing",
+   "title": "Freelance payment laws",
+   "line": "Check if your state or city protects this invoice.",
+   "href": "/tools/freelance/freelance-payment-law/",
+   "art": "/assets/cards/freelance-payment-law.svg",
+   "status": "live",
+   "words": "freelance isnt free act new york illinois california los angeles nonpayment client wont pay",
+   "next": [
+    "get-paid-checklist",
+    "late-fee",
+    "get-paid"
+   ],
+   "new": true
+  },
+  {
    "id": "get-paid",
    "tab": "tools",
    "group": "freelance",
@@ -143,7 +169,8 @@
    "words": "invoice deposit balance unpaid email follow up client",
    "next": [
     "get-paid-checklist",
-    "late-fee"
+    "late-fee",
+    "freelance-payment-law"
    ]
   },
   {
@@ -159,6 +186,7 @@
    "words": "invoice interest net 30 net 15 overdue",
    "next": [
     "get-paid-checklist",
+    "freelance-payment-law",
     "invoice-aging"
    ]
   },
@@ -175,7 +203,8 @@
    "words": "accounts receivable overdue 30 60 90 csv",
    "next": [
     "get-paid-checklist",
-    "late-fee"
+    "late-fee",
+    "freelance-payment-law"
    ]
   },
   {
@@ -242,8 +271,27 @@
    "words": "self employment tax quarterly estimated set aside net profit",
    "next": [
     "guide",
+    "pay-estimated-tax",
     "safe-harbor"
    ]
+  },
+  {
+   "id": "pay-estimated-tax",
+   "tab": "tools",
+   "group": "freelance",
+   "topic": "tax",
+   "title": "Ways to pay estimated tax",
+   "line": "Bank, debit or credit card: what each one costs.",
+   "href": "/tools/freelance/pay-estimated-tax/",
+   "art": "/assets/cards/pay-estimated-tax.svg",
+   "status": "live",
+   "words": "eftps direct pay irs online account january 15 credit card fee 1040-es",
+   "next": [
+    "guide",
+    "safe-harbor",
+    "underpayment-penalty"
+   ],
+   "new": true
   },
   {
    "id": "safe-harbor",
@@ -258,6 +306,7 @@
    "words": "quarterly estimated tax 110% prior year penalty",
    "next": [
     "guide",
+    "pay-estimated-tax",
     "underpayment-penalty"
    ]
   },
@@ -274,6 +323,7 @@
    "words": "form 2210 interest irs quarterly",
    "next": [
     "guide",
+    "pay-estimated-tax",
     "safe-harbor"
    ]
   },

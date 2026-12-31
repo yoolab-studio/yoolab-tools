@@ -35,6 +35,9 @@ After editing any of these, run `python3 scripts/sync_site.py`, then `python3 sc
 - **Add a tool:** add the page, one `items` entry and a 640x400 picture in `assets/cards/`, then the sitemap line. No other page needs a manual edit.
 - **URLs:** `data/url-baseline-40.txt` is frozen. Those 40 addresses must stay live, self-canonical and in the sitemap (check 8).
 - **Fonts:** `assets/fonts/fraunces-studio.woff2` is a 40 KB subset of Fraunces (SIL Open Font License, text next to it). Body text uses the visitor's system font.
+- **Next block:** each tool page shows one product and two tools right after its calculator. Choose them with the `next` list of that tool in `data/catalog.json`.
+- **Season band:** the January 15 band on the home page hides itself after `data-yl-until`. Replace it with the next date in the same place.
+- `data/featured-tools.json` was removed. The home page and the hubs read `data/catalog.json`.
 - `header.css`, `footer.css`, `site-rail.css` and `header-menu.js` were replaced by the files above. Older notes below that mention them describe earlier versions.
 
 ## Toolkit waitlist (updated 2026-12-30)

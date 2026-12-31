@@ -77,6 +77,9 @@ legend { padding: 0; margin: 0 0 2px; font-size: .875rem; font-weight: 600; }
 
 /* Client lines */
 .clients { margin-top: 4px; border-top: 1px solid var(--rule-soft); }
+/* the rows are drawn by the script: hold their place so nothing jumps */
+.clients:empty { min-height: 856px; }
+@media (min-width: 720px) { .clients:empty { min-height: 280px; } }
 .client { display: grid; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--rule-soft); }
 .client label { display: block; margin-bottom: 2px; font-size: .8125rem; font-weight: 600; }
 input[type="text"], select {
@@ -281,7 +284,7 @@ input[type="text"], select {
             </dl>
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="changed" id="changed" hidden></p>
-            <p class="result-cta" data-kit-status="waitlist"><a href="#kit-reminder" data-cta-tool="1099-checker" data-cta-placement="result_inline" data-cta-campaign="1099_checker_tool" data-kit-status="waitlist" data-yl-event="tracker">Next update + free checklist by email&nbsp;→</a></p>
+            <p class="result-cta" data-kit-status="waitlist"><a href="#yl-next-title" data-cta-tool="1099-checker" data-cta-placement="result_inline" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">What to do next&nbsp;→</a></p>
 
             <div class="copyrow">
               <button type="button" class="btn" id="copyBtn" data-yl-event="copy">Copy checklist</button>
@@ -294,6 +297,19 @@ input[type="text"], select {
       </div>
     </div>
 
+<!-- yl:next -->
+<section class="yl-next" aria-labelledby="yl-next-title">
+  <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><p>Your numbers stay on this device. A PDF is the easiest way to keep them.</p></div>
+  <h2 id="yl-next-title">Finish your 1099 season</h2>
+  <div class="yl-next__grid">
+    <a class="yl-next__main" href="/?want=kit-1099#newsletter" data-cta-tool="kit-1099" data-cta-placement="next_1099-checker" data-cta-campaign="kit-1099"><img src="/assets/cards/book-1099.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>2027 1099 Tax Survival Kit</b><span>From the first form to the last filing date. Planned for January 15.</span><em>Email me when it is out</em></span></a>
+    <ul class="yl-cards">
+<li><a class="yl-card" href="/tools/freelance/1099-nec-2000/"><img src="/assets/cards/1099-nec-2000.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>1099 threshold: $600 to $2,000</b><span>What changed for 2026 payments, side by side.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/1099-k-reconciler/"><img src="/assets/cards/1099-k-reconciler.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>1099-K reconciler</b><span>Why the form total is higher than your deposits.</span></a></li>
+    </ul>
+  </div>
+</section>
+<!-- /yl:next -->
     <section class="kit-reminder" id="kit-reminder" data-tool="1099-checker" aria-labelledby="kit-title-1099-checker">
       <p class="kit-eyebrow">Deadline reminders</p>
       <h2 id="kit-title-1099-checker">A heads-up before every major freelancer tax deadline</h2>
@@ -313,14 +329,7 @@ input[type="text"], select {
     <p class="faq-hint">1099-NEC deadline and the new $2,000 threshold: <a href="/faq/#q1">Read Q1 of the 2027 Q1 FAQ →</a></p>
     <p class="faq-hint">The $600 → $2,000 threshold change, year by year: <a href="/tools/freelance/1099-nec-2000/">Open the 1099-NEC threshold guide →</a></p>
     <p class="faq-hint">Related free tools: <a href="/tools/freelance/1099-k-reconciler/">1099-K Recon</a> · <a href="/tools/freelance/safe-harbor/">Safe Harbor</a> · <a href="/tools/freelance/mileage-deduction/">Mileage</a></p>
-    <section class="cta" id="cta" aria-labelledby="ctaTitle" data-kit-status="waitlist">
-      <div>
-        <h2 id="ctaTitle">Used the free calculator?</h2>
-        <p>The Freelance Income, Expense &amp; Tax Set-Aside Tracker is being updated and is not on sale right now. Join the free deadline-reminder list and we'll email you the next free checklist and a note when it's ready.</p>
-        <p class="first10">Waitlist — free checklist via email</p>
-      </div>
-      <a id="ctaLink" href="#kit-reminder" data-kit-status="waitlist" data-cta-tool="1099-checker" data-cta-placement="result" data-cta-campaign="1099_checker_tool" data-yl-event="tracker">Get the next update by email →</a>
-    </section>
+    
 
     <section class="notes">
       <h2>Questions freelancers ask in January</h2>
@@ -352,7 +361,7 @@ input[type="text"], select {
     <h2 id="rail-date-title">Next tax date</h2>
     <b><time datetime="2027-01-15">Jan 15</time></b>
     <p>2026 Q4 estimated tax</p>
-    <a href="/tools/freelance/safe-harbor/">Estimate the payment</a>
+    <a href="/tools/freelance/pay-estimated-tax/">Compare ways to pay</a>
     <a href="/data/tax-deadlines-2027.ics" download>Add 2027 dates to my calendar</a>
   </section>
   <section aria-labelledby="rail-updates-title">

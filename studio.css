@@ -10,13 +10,15 @@
  * Folder tab each of the four rooms has one colour; the open tab joins the page.
  */
 @font-face{font-family:"Fraunces";src:url("/assets/fonts/fraunces-studio.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A2,U+00A9,U+00B7,U+00D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2212}
-:root{
+:root,html[data-theme="dark"] body>.wrap,html[data-theme="dark"] body>main:not(.yl-page){
   --yl-paper:#FAF8F5;--yl-surface:#FFFFFF;--yl-ink:#1F1D1A;--yl-muted:#5B564E;--yl-line:#E3DCD2;--yl-field:#8A8378;
   --yl-link:#8E3F1F;--yl-focus:#1F5F93;--yl-cta:#A84A2C;--yl-cta-on:#FFFFFF;--yl-cta-hover:#8E3F1F;
   --yl-tools:#2F4238;--yl-tools-on:#FFFFFF;--yl-tools-tint:#DCE6DD;
   --yl-play:#1F5F93;--yl-play-on:#FFFFFF;--yl-play-tint:#D4EBF5;
   --yl-books:#A84A2C;--yl-books-on:#FFFFFF;--yl-books-tint:#F6E4D9;
   --yl-templates:#E8B04A;--yl-templates-on:#1F1D1A;--yl-templates-tint:#FAECCD;
+}
+:root{
   --yl-serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
   --yl-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --yl-shell:1280px;--yl-rail:264px;--yl-gap:40px;--yl-gutter:16px;--yl-r:14px;
@@ -30,6 +32,7 @@
 
 /* ---- shell --------------------------------------------------------------- */
 body{margin:0}
+body>div.wrap{padding-top:20px}
 .yl-body{background:var(--yl-paper);font:400 1.0625rem/1.6 var(--yl-sans)}
 .yl-body *{box-sizing:border-box}
 .yl-shell{box-sizing:border-box;width:100%;max-width:calc(var(--yl-shell) + 2*var(--yl-gutter));margin-inline:auto;padding-inline:var(--yl-gutter)}
@@ -115,7 +118,7 @@ body{margin:0}
 .site-footer .yl-fine{display:grid;gap:10px;margin-top:32px;padding-top:24px;border-top:1px solid var(--yl-line)}
 .site-footer .yl-theme{justify-self:start;height:44px;padding:0 16px;border:1px solid var(--yl-field);border-radius:10px;background:none;color:var(--yl-ink);font:600 .9375rem/1 var(--yl-sans);cursor:pointer}
 .site-footer :focus-visible{outline:3px solid var(--yl-focus);outline-offset:2px;border-radius:4px}
-@media (min-width:760px){.site-footer .yl-foot{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}}
+@media (min-width:760px){.site-footer .yl-foot{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 32px}}
 
 /* ---- studio pages (home, hubs, books, templates, play) ---------------------- */
 .yl-page{display:block;margin:0;color:var(--yl-ink);font:400 1.0625rem/1.6 var(--yl-sans);text-align:left}
@@ -124,12 +127,12 @@ body{margin:0}
 .yl-page h2{font-size:clamp(1.625rem,1.3rem + 1.2vw,2.25rem);line-height:1.15}
 .yl-page h3{margin:0;color:inherit;font:600 1.125rem/1.3 var(--yl-sans);letter-spacing:0}
 .yl-page p{margin:0;max-width:62ch;text-wrap:pretty}
+.yl-page h1+p,.yl-page h2+p{margin-top:10px}
 .yl-page a{color:var(--yl-link);text-underline-offset:.2em}
 .yl-page img{display:block;max-width:100%;height:auto}
 .yl-page section{scroll-margin-top:96px}
 .yl-page :focus-visible,.yl-next :focus-visible{outline:3px solid var(--yl-focus);outline-offset:3px;border-radius:6px}
 .yl-sec{padding-block:40px 0}
-.yl-sec>h2+p,.yl-sec>.yl-shell>h2+p{margin-top:8px}
 .yl-lead{color:var(--yl-muted);font-size:1.125rem;line-height:1.5}
 .yl-with-rail{display:block}
 .yl-band{padding-block:32px;background:var(--yl-tab);color:var(--yl-tab-on)}
@@ -155,7 +158,7 @@ body{margin:0}
 .yl-cards li{margin:0;padding:0}
 .yl-card{position:relative;display:block;height:100%;text-decoration:none}
 .yl-page a.yl-card,.yl-next a.yl-card{color:var(--yl-ink)}
-.yl-card img{width:100%;aspect-ratio:8/5;border-radius:var(--yl-r);background:var(--yl-line);object-fit:cover}
+.yl-card img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:var(--yl-r);background:var(--yl-line);object-fit:cover}
 .yl-card b{display:block;margin-top:10px;font:600 1rem/1.3 var(--yl-sans)}
 .yl-card span{display:block;margin-top:3px;color:var(--yl-muted);font-size:.9375rem;line-height:1.4}
 .yl-card:hover b{text-decoration:underline;text-underline-offset:.2em}
@@ -163,7 +166,64 @@ body{margin:0}
 .yl-card i.is-free{background:var(--yl-tools);color:#FFF}
 .yl-card i.is-soon{background:#1F1D1A;color:#FFF}
 .yl-cards--brief .yl-card span{display:none}
+@media (min-width:1180px){.yl-page .yl-cards--four{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}.yl-page .yl-cards--four .yl-card b{font-size:1.0625rem}}
 @media (min-width:640px){.yl-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}.yl-card b{font-size:1.125rem}.yl-cards--brief .yl-card span{display:block}}
+
+/* home: one folder per room, joined tab and pocket */
+.yl-folders{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:22px 0 0;padding:0}
+.yl-folders li{margin:0}
+.yl-folders[data-n="3"] li:first-child{grid-column:1/-1}
+.yl-folders[data-n="3"] li:first-child img{aspect-ratio:2/1}
+.yl-folder{display:block;text-decoration:none}
+.yl-page a.yl-folder{color:var(--yl-tab-on)}
+.yl-folder b{position:relative;z-index:0;display:inline-flex;align-items:center;height:36px;margin-left:4px;padding:2px 20px 0;font:600 1.0625rem/1 var(--yl-sans)}
+.yl-folder b::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px 11px 0 0;background:var(--yl-tab);transform:perspective(70px) rotateX(9deg);transform-origin:bottom}
+.yl-folder>span{display:block;padding:6px;border-radius:4px 14px 14px 14px;background:var(--yl-tab)}
+.yl-folder img{width:100%;aspect-ratio:1/1;border-radius:9px;object-fit:cover}
+.yl-folder em{display:block;padding:9px 6px 6px;font:500 .9375rem/1.3 var(--yl-sans)}
+.yl-folder:hover em{text-decoration:underline;text-underline-offset:.2em}
+/* pastel folder card (3R 2026-12-31): pale pocket, ink label, art on white */
+.yl-folder>span{background:var(--yl-tab-tint)}
+.yl-folder em{color:var(--yl-ink)}
+.yl-folder img{background:#FFFFFF;padding:4px}
+.yl-folder b{color:var(--yl-tab-on)}
+/* touch: on phones and tablets give the rail and footer links a 44px tall row */
+@media (max-width:1179px){
+  .site-rail li a,.site-rail li>span,.yl-date a{padding:12px 0}
+  .site-footer a{padding:11px 0}
+}
+@media (min-width:760px){
+  .yl-folders{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+  .yl-folders[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .yl-folders[data-n="3"] li:first-child{grid-column:auto}
+  .yl-folders[data-n="3"] img,.yl-folders[data-n="3"] li:first-child img{aspect-ratio:16/11}
+  .yl-folder b{height:42px;padding-inline:26px;font-size:1.1875rem}
+  .yl-folder em{padding:11px 10px 8px;font-size:1.0625rem}
+}
+
+/* Next block on a tool page: keep the result, then one product and two tools */
+.yl-next{container-type:inline-size;clear:both;box-sizing:border-box;width:100%;margin:36px 0;color:var(--yl-ink);font:400 1.0625rem/1.5 var(--yl-sans);text-align:left}
+.yl-next h2{margin:0 0 16px;color:var(--yl-ink);font:600 1.625rem/1.2 var(--yl-serif);letter-spacing:-.01em}
+.yl-next__keep{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 32px}
+.yl-next__keep p{flex:1 1 220px;max-width:52ch;margin:0;color:var(--yl-muted);font-size:.9375rem}
+.yl-next button.yl-btn--line{background:none;color:var(--yl-ink)}
+.yl-next button.yl-btn--line:hover{background:var(--yl-ink);color:var(--yl-paper)}
+.yl-next__main{display:block;overflow:hidden;border-radius:var(--yl-r);background:var(--yl-templates-tint);text-decoration:none}
+.yl-next a.yl-next__main{color:var(--yl-ink)}
+.yl-next__main img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.yl-next__main>span{display:block;padding:18px 20px 22px}
+.yl-next__main b{display:block;font:600 1.375rem/1.2 var(--yl-serif)}
+.yl-next__main span span{display:block;margin:8px 0 16px}
+.yl-next__main em{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:10px;background:var(--yl-cta);color:var(--yl-cta-on);font:600 1.0625rem/1.2 var(--yl-sans)}
+.yl-next__main:hover em{background:var(--yl-cta-hover)}
+.yl-next .yl-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0}
+@container (min-width:640px){
+  .yl-next__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:center}
+  .yl-next .yl-cards{grid-template-columns:1fr;gap:20px;margin:0}
+  .yl-next .yl-card{display:grid;grid-template-columns:148px 1fr;column-gap:16px;align-content:center}
+  .yl-next .yl-card img{grid-row:1/3;align-self:center}
+  .yl-next .yl-card b{align-self:end;margin:0;font-size:1.0625rem}
+}
 
 /* shelf rows: one product per row, picture left */
 .yl-shelf{list-style:none;margin:16px 0 0;padding:0}

@@ -1,117 +1,285 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Tools Directory | YooLab Studio</title>
-<meta name="description" content="Every free YooLab Studio tool in one place — browser calculators for freelance taxes, invoices, rates and more. Free, no sign-up, nothing uploaded.">
+<meta name="description" content="31 free browser tools with one job each: invoices, late fees, hourly rates, taxes, 1099s, groceries, craft fair pricing and more. No account, nothing uploaded.">
 <link rel="canonical" href="https://yoolabstudio.com/tools/">
 <meta name="robots" content="index,follow">
 <meta name="author" content="YooLab Studio">
 <meta name="theme-color" content="#FAF8F5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YooLab Studio">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Free Tools Directory | YooLab Studio">
-<meta property="og:description" content="Every free YooLab Studio tool in one place — browser calculators for freelance taxes, invoices, rates and more. Free, no sign-up, nothing uploaded.">
+<meta property="og:description" content="31 free browser tools with one job each: invoices, late fees, hourly rates, taxes, 1099s, groceries, craft fair pricing and more. No account, nothing uploaded.">
 <meta property="og:url" content="https://yoolabstudio.com/tools/">
 <meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
-<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YooLab Studio free freelance calculators">
+<meta property="og:image:alt" content="YooLab Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Tools Directory | YooLab Studio">
-<meta name="twitter:description" content="Every free YooLab Studio tool in one place — browser calculators for freelance taxes, invoices, rates and more. Free, no sign-up, nothing uploaded.">
+<meta name="twitter:description" content="31 free browser tools with one job each: invoices, late fees, hourly rates, taxes, 1099s, groceries, craft fair pricing and more. No account, nothing uploaded.">
 <meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
-<link rel="stylesheet" href="/editorial.css">
-<style>
-/* /tools/ hub — minimal directory skeleton on the shared Warm Ivory tokens (7R) */
-.th-top{padding-block:clamp(2.75rem,5vw,4.25rem) var(--space-8)}
-.th-top h1{max-width:22ch}
-.th-top .lead{max-width:62ch}
-.th-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:var(--space-6) 0 0;padding:0;list-style:none}
-.th-chip{display:inline-flex;align-items:center;min-height:38px;padding:.45rem .85rem;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--ivory-0);color:var(--ink-900);font:500 .84rem/1.2 var(--font-sans);cursor:pointer}
-.th-chip:hover{border-color:var(--sage-700)}
-.th-chip[aria-pressed="true"]{background:var(--sage-700);border-color:var(--sage-700);color:#fff}
-.th-chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.th-grid{display:grid;grid-template-columns:1fr;gap:var(--space-4);margin-top:var(--space-6)}
-@media (min-width:640px){.th-grid{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1024px){.th-grid{grid-template-columns:repeat(3,1fr)}}
-.th-card{display:flex;flex-direction:column;gap:var(--space-3);background:var(--ivory-0);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-5);text-decoration:none;color:inherit;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-.th-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover)}
-.th-card[hidden]{display:none!important}
-.th-chip-label{align-self:flex-start;font:600 .6875rem/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sage-700);background:var(--sage-100);padding:.375rem .5rem;border-radius:var(--radius-sm)}
-.th-chip-label--new{color:var(--terra-700);background:var(--terra-100)}
-.th-card h2{font-size:1.25rem;line-height:1.25;margin:0}
-.th-card p{margin:0;font-size:.94rem;color:var(--ink-600);max-width:none}
-.th-card__cta{margin-top:auto;font-weight:600;color:var(--sage-700)}
-.th-empty{margin:var(--space-5) 0 0;color:var(--ink-600);font-size:.95rem}
-.th-note{margin-top:var(--space-8);font-size:.85rem;color:var(--ink-600)}
-</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Free Tools Directory | YooLab Studio",
-  "url": "https://yoolabstudio.com/tools/",
-  "description": "Every free YooLab Studio tool in one place — browser calculators for freelance taxes, invoices, rates and more. Free, no sign-up, nothing uploaded.",
-  "inLanguage": "en-US",
-  "isPartOf": { "@type": "WebSite", "name": "YooLab Studio", "url": "https://yoolabstudio.com/" },
-  "publisher": { "@type": "Organization", "name": "YooLab Studio", "url": "https://yoolabstudio.com/" },
-  "mainEntity": {
-    "@type": "ItemList",
-    "numberOfItems": 29,
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "1099-NEC threshold 2026: $600 → $2,000", "url": "https://yoolabstudio.com/tools/freelance/1099-nec-2000/" },
-      { "@type": "ListItem", "position": 2, "name": "ACA subsidy cliff 2027: $63,840 line", "url": "https://yoolabstudio.com/tools/freelance/aca-cliff-63840/" },
-      { "@type": "ListItem", "position": 3, "name": "Self-employed health insurance deduction (Form 7206)", "url": "https://yoolabstudio.com/tools/freelance/se-health-deduction/" },
-      { "@type": "ListItem", "position": 4, "name": "Estimated tax underpayment penalty calculator (2026)", "url": "https://yoolabstudio.com/tools/freelance/underpayment-penalty/" },
-      { "@type": "ListItem", "position": 5, "name": "Invoice aging report: 30, 60, 90 days overdue", "url": "https://yoolabstudio.com/tools/freelance/invoice-aging/" },
-      { "@type": "ListItem", "position": 6, "name": "Partial payment & invoice reminder", "url": "https://yoolabstudio.com/tools/freelance/get-paid/" },
-      { "@type": "ListItem", "position": 7, "name": "Late fee & due date calculator", "url": "https://yoolabstudio.com/tools/freelance/late-fee/" },
-      { "@type": "ListItem", "position": 8, "name": "Tax & take-home calculator", "url": "https://yoolabstudio.com/tools/freelance/tax-calculator/" },
-      { "@type": "ListItem", "position": 9, "name": "Hourly rate & quote calculator", "url": "https://yoolabstudio.com/tools/freelance/hourly-rate/" },
-      { "@type": "ListItem", "position": 10, "name": "1099-NEC checker", "url": "https://yoolabstudio.com/tools/freelance/1099-checker/" },
-      { "@type": "ListItem", "position": 11, "name": "Safe harbor estimated tax calculator", "url": "https://yoolabstudio.com/tools/freelance/safe-harbor/" },
-      { "@type": "ListItem", "position": 12, "name": "1099-K vs bank deposits reconciler", "url": "https://yoolabstudio.com/tools/freelance/1099-k-reconciler/" },
-      { "@type": "ListItem", "position": 13, "name": "2026 mileage deduction calculator", "url": "https://yoolabstudio.com/tools/freelance/mileage-deduction/" },
-      { "@type": "ListItem", "position": 14, "name": "Revision fee calculator", "url": "https://yoolabstudio.com/tools/freelance/revision-fee/" },
-      { "@type": "ListItem", "position": 15, "name": "Takeout vs. cooking at home calculator", "url": "https://yoolabstudio.com/tools/meals/takeout-savings/" },
-      { "@type": "ListItem", "position": 16, "name": "No-cook dinner planner", "url": "https://yoolabstudio.com/tools/meals/no-cook-planner/" },
-      { "@type": "ListItem", "position": 17, "name": "Unit price calculator: is the bigger pack cheaper?", "url": "https://yoolabstudio.com/tools/meals/unit-price/" },
-      { "@type": "ListItem", "position": 18, "name": "Food waste cost calculator", "url": "https://yoolabstudio.com/tools/meals/food-waste-cost/" },
-      { "@type": "ListItem", "position": 19, "name": "Grocery cart calculator: stay under your budget", "url": "https://yoolabstudio.com/tools/meals/grocery-cart/" },
-      { "@type": "ListItem", "position": 20, "name": "Business and personal expense split calculator", "url": "https://yoolabstudio.com/tools/freelance/business-split/" },
-      { "@type": "ListItem", "position": 21, "name": "Early payment discount calculator", "url": "https://yoolabstudio.com/tools/freelance/early-payment/" },
-      { "@type": "ListItem", "position": 22, "name": "S-corp vs. sole proprietor tax calculator", "url": "https://yoolabstudio.com/tools/freelance/s-corp-savings/" },
-      { "@type": "ListItem", "position": 23, "name": "Solo 401(k) vs. SEP IRA calculator (2026 & 2027)", "url": "https://yoolabstudio.com/tools/freelance/solo-401k-sep/" },
-      { "@type": "ListItem", "position": 24, "name": "Craft Fair Break-Even Calculator", "url": "https://yoolabstudio.com/tools/makers/craft-fair-break-even/" },
-      { "@type": "ListItem", "position": 25, "name": "Wholesale Price Calculator", "url": "https://yoolabstudio.com/tools/makers/wholesale-price-calculator/" },
-      { "@type": "ListItem", "position": 26, "name": "Presentation Night Idea Generator", "url": "https://yoolabstudio.com/tools/party/presentation-night-ideas/" },
-      { "@type": "ListItem", "position": 27, "name": "Contractor Job Profit & Estimate-vs-Actual Calculator", "url": "https://yoolabstudio.com/tools/trades/contractor-job-profit-calculator/" },
-      { "@type": "ListItem", "position": 28, "name": "Maker & Craft Fair Break-Even & Pricing Calculator", "url": "https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/" },
-      { "@type": "ListItem", "position": 29, "name": "Hangul Tracing Worksheet Maker", "url": "https://yoolabstudio.com/tools/learning/hangul-tracing-worksheet/" }
-    ]
-  }
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Free browser tools | YooLab Studio",
+ "url": "https://yoolabstudio.com/tools/",
+ "description": "31 free browser tools with one job each: invoices, late fees, hourly rates, taxes, 1099s, groceries, craft fair pricing and more. No account, nothing uploaded.",
+ "inLanguage": "en-US",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "YooLab Studio",
+  "url": "https://yoolabstudio.com/"
+ }
 }
 </script>
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://yoolabstudio.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Tools",
+   "item": "https://yoolabstudio.com/tools/"
+  }
+ ]
+}
+</script>
 <script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json" data-yl="itemlist:tools">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "numberOfItems": 31,
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Freelance payment laws",
+   "url": "https://yoolabstudio.com/tools/freelance/freelance-payment-law/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Partial payment and reminder",
+   "url": "https://yoolabstudio.com/tools/freelance/get-paid/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Late fee and due date",
+   "url": "https://yoolabstudio.com/tools/freelance/late-fee/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "Invoice aging report",
+   "url": "https://yoolabstudio.com/tools/freelance/invoice-aging/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "name": "Early payment discount",
+   "url": "https://yoolabstudio.com/tools/freelance/early-payment/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 6,
+   "name": "Revision fee",
+   "url": "https://yoolabstudio.com/tools/freelance/revision-fee/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 7,
+   "name": "Hourly rate and quote",
+   "url": "https://yoolabstudio.com/tools/freelance/hourly-rate/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 8,
+   "name": "Tax and take-home pay",
+   "url": "https://yoolabstudio.com/tools/freelance/tax-calculator/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 9,
+   "name": "Ways to pay estimated tax",
+   "url": "https://yoolabstudio.com/tools/freelance/pay-estimated-tax/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 10,
+   "name": "Safe harbor payment",
+   "url": "https://yoolabstudio.com/tools/freelance/safe-harbor/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 11,
+   "name": "Estimated tax penalty",
+   "url": "https://yoolabstudio.com/tools/freelance/underpayment-penalty/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 12,
+   "name": "Mileage deduction",
+   "url": "https://yoolabstudio.com/tools/freelance/mileage-deduction/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 13,
+   "name": "Business and personal split",
+   "url": "https://yoolabstudio.com/tools/freelance/business-split/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 14,
+   "name": "Health insurance deduction",
+   "url": "https://yoolabstudio.com/tools/freelance/se-health-deduction/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 15,
+   "name": "1099-NEC checker",
+   "url": "https://yoolabstudio.com/tools/freelance/1099-checker/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 16,
+   "name": "1099 threshold: $600 to $2,000",
+   "url": "https://yoolabstudio.com/tools/freelance/1099-nec-2000/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 17,
+   "name": "1099-K reconciler",
+   "url": "https://yoolabstudio.com/tools/freelance/1099-k-reconciler/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 18,
+   "name": "S corp or sole proprietor",
+   "url": "https://yoolabstudio.com/tools/freelance/s-corp-savings/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 19,
+   "name": "Solo 401(k) or SEP IRA",
+   "url": "https://yoolabstudio.com/tools/freelance/solo-401k-sep/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 20,
+   "name": "ACA subsidy cliff",
+   "url": "https://yoolabstudio.com/tools/freelance/aca-cliff-63840/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 21,
+   "name": "Takeout or cook at home",
+   "url": "https://yoolabstudio.com/tools/meals/takeout-savings/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 22,
+   "name": "No-cook dinner planner",
+   "url": "https://yoolabstudio.com/tools/meals/no-cook-planner/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 23,
+   "name": "Unit price",
+   "url": "https://yoolabstudio.com/tools/meals/unit-price/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 24,
+   "name": "Food waste cost",
+   "url": "https://yoolabstudio.com/tools/meals/food-waste-cost/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 25,
+   "name": "Grocery cart total",
+   "url": "https://yoolabstudio.com/tools/meals/grocery-cart/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 26,
+   "name": "Craft fair break-even",
+   "url": "https://yoolabstudio.com/tools/makers/craft-fair-break-even/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 27,
+   "name": "Wholesale price",
+   "url": "https://yoolabstudio.com/tools/makers/wholesale-price-calculator/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 28,
+   "name": "Price a handmade item",
+   "url": "https://yoolabstudio.com/tools/makers/craft-fair-breakeven-pricing-calculator/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 29,
+   "name": "Contractor job profit",
+   "url": "https://yoolabstudio.com/tools/trades/contractor-job-profit-calculator/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 30,
+   "name": "Presentation night ideas",
+   "url": "https://yoolabstudio.com/tools/party/presentation-night-ideas/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 31,
+   "name": "Hangul tracing sheets",
+   "url": "https://yoolabstudio.com/tools/learning/hangul-tracing-worksheet/"
+  }
+ ]
+}
+</script>
+<style>
+.th-in{display:grid;gap:18px}
+.th-in .yl-search svg{color:#5B564E}
+.yl-page .th-in input{border-color:transparent;background:#FFF;color:#1F1D1A}
+.th-jump{list-style:none;display:flex;gap:8px;margin:0;padding:20px 0 0;overflow-x:auto;scrollbar-width:none}
+.th-jump::-webkit-scrollbar{display:none}
+.yl-page .th-jump a{display:block;padding:11px 16px;border-radius:10px;background:var(--yl-tools-tint);color:var(--yl-ink);font-size:1rem;font-weight:600;line-height:1.25;white-space:nowrap;text-decoration:none}
+.yl-page .th-jump a:hover{text-decoration:underline}
+.th-set{padding-top:36px}
+.th-set h2{font-size:1.5rem}
+@media (min-width:900px){.th-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}.th-jump{flex-wrap:wrap;padding-top:28px}.th-set{padding-top:48px}.th-set h2{font-size:1.75rem}}
+</style>
 <!-- yl:head -->
 <script>try{if(localStorage.getItem("yoolab_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/fraunces-studio.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/studio.css">
 <!-- /yl:head -->
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-tab="tools">
+<body class="yl-body">
+<a class="yl-skip" href="#main">Skip to content</a>
+<header class="site-header" data-tab="tools">
   <div class="yl-shell yl-head">
     <a class="yl-logo" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="153" height="56"></a>
     <nav class="yl-tabs" aria-label="Studio">
@@ -122,222 +290,114 @@
     <a class="yl-find" href="/tools/" data-yl-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a>
   </div>
 </header>
-
-  <main id="main">
-    <section class="container th-top" aria-labelledby="th-title">
-      <p class="eyebrow">Tools</p>
-      <h1 id="th-title">Free browser tools, one job each</h1>
-      <p class="lead">Every YooLab Studio tool runs in your browser — free, no sign-up, nothing uploaded. Start with the field you need; new tools are added regularly.</p>
-      <ul class="th-chips" id="th-chips" role="group" aria-label="Filter tools by field">
-        <li><button type="button" class="th-chip" data-filter="all" aria-pressed="true">All fields</button></li>
-        <li><button type="button" class="th-chip" data-filter="freelance-taxes" aria-pressed="false">Freelance &amp; taxes</button></li>
-        <li><button type="button" class="th-chip" data-filter="personal-finance" aria-pressed="false">Personal finance</button></li>
-        <li><button type="button" class="th-chip" data-filter="creators-sellers" aria-pressed="false">Creators &amp; sellers</button></li>
-        <li><button type="button" class="th-chip" data-filter="work-productivity" aria-pressed="false">Work &amp; productivity</button></li>
-        <li><button type="button" class="th-chip" data-filter="health-diet" aria-pressed="false">Meals &amp; groceries</button></li>
-        <li><button type="button" class="th-chip" data-filter="home-living" aria-pressed="false">Home &amp; living</button></li>
-        <li><button type="button" class="th-chip" data-filter="marketing-web" aria-pressed="false">Marketing &amp; web</button></li>
-        <li><button type="button" class="th-chip" data-filter="travel-time" aria-pressed="false">Travel &amp; time zones</button></li>
-        <li><button type="button" class="th-chip" data-filter="pets-kids-learning" aria-pressed="false">Pets, kids &amp; learning</button></li>
-        <li><button type="button" class="th-chip" data-filter="text-documents" aria-pressed="false">Text &amp; documents</button></li>
-      </ul>
-    </section>
-
-    <section class="container" aria-labelledby="th-list-title">
-      <h2 id="th-list-title" class="vh">All free tools</h2>
-      <div class="th-grid" id="th-grid">
-        <a class="th-card" href="/tools/trades/contractor-job-profit-calculator/" data-cat="work-productivity">
-          <span class="th-chip-label th-chip-label--new">New · Job profit</span>
-          <h2>Contractor Job Profit Calculator (Estimate vs Actual)</h2>
-          <p>Quote a job, then log real hours, materials and drive time to see your true net profit, real hourly rate and margin after owner pay.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/makers/craft-fair-breakeven-pricing-calculator/" data-cat="creators-sellers">
-          <span class="th-chip-label th-chip-label--new">New · Pricing &amp; break-even</span>
-          <h2>Maker &amp; Craft Fair Break-Even &amp; Pricing Calculator</h2>
-          <p>Unit cost, retail vs. wholesale tiers, selling fees and how many items you must sell to clear your booth fee.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/learning/hangul-tracing-worksheet/" data-cat="pets-kids-learning">
-          <span class="th-chip-label th-chip-label--new">New · Hangul practice</span>
-          <h2>Hangul Tracing Worksheet Maker</h2>
-          <p>Pick a starter set or build any Korean word, choose box size and trace style, then print or save a clean tracing worksheet as a PDF.</p>
-          <span class="th-card__cta">Open the generator →</span>
-        </a>
-        <a class="th-card" href="/tools/makers/craft-fair-break-even/" data-cat="creators-sellers">
-          <span class="th-chip-label th-chip-label--new">New · Craft fair</span>
-          <h2>Craft Fair Break-Even Calculator</h2>
-          <p>How many pieces will cover your booth, travel and production costs? See break-even units and the units for your profit goal.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/makers/wholesale-price-calculator/" data-cat="creators-sellers">
-          <span class="th-chip-label th-chip-label--new">New · Wholesale</span>
-          <h2>Wholesale Price Calculator</h2>
-          <p>Check the profit on a bulk order and find the price per piece that covers your target margin after fees.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/party/presentation-night-ideas/" data-cat="home-living">
-          <span class="th-chip-label th-chip-label--new">New · Presentation night</span>
-          <h2>Presentation Night Idea Generator</h2>
-          <p>Funny, kind topics for every guest, plus a five-slide outline, printable ballots, awards and a talk timer.</p>
-          <span class="th-card__cta">Open the generator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/1099-nec-2000/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · 1099-NEC 2026</span>
-          <h2>1099-NEC threshold 2026: $600 → $2,000</h2>
-          <p>What changed for 2026 payments, the 2025 / 2026 / 2027 thresholds side by side, and a one-recipient check with the backup withholding exception.</p>
-          <span class="th-card__cta">Open the guide →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/aca-cliff-63840/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · ACA cliff 2027</span>
-          <h2>ACA subsidy cliff 2027: $63,840 line</h2>
-          <p>Check your household’s 400% FPL line for 2027 coverage and how Solo 401(k), HSA or traditional IRA moves lower MAGI.</p>
-          <span class="th-card__cta">Open the simulator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/se-health-deduction/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Form 7206</span>
-          <h2>Self-employed health insurance deduction (Form 7206)</h2>
-          <p>Enter your monthly premium and net profit to estimate your Schedule 1, line 17 deduction, tax savings and room to the ACA 400% FPL line.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/underpayment-penalty/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Jan 15 penalty</span>
-          <h2>Estimated tax underpayment penalty calculator (2026)</h2>
-          <p>See what a late or missed 2026 quarterly payment costs at the 6%, 7% and 8% IRS rates — and how much catching up on January 15 saves.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/invoice-aging/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Invoice aging</span>
-          <h2>Invoice aging report: 30, 60, 90 days overdue</h2>
-          <p>Enter due dates and unpaid balances to see overdue totals by aging band, which invoice to chase first and a CSV export.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/business-split/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Expense split</span>
-          <h2>Business vs. personal expense split calculator</h2>
-          <p>Split a recurring bill into business and personal amounts. Enter a monthly cost, the months paid and your work-use percentage.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/early-payment/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Early payment</span>
-          <h2>Early payment discount calculator</h2>
-          <p>Compare a 2/10 net 30 early-payment discount with the full invoice. See the dollar cost and how many days sooner the cash arrives.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/s-corp-savings/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · S-corp</span>
-          <h2>S-corp vs. sole proprietor tax calculator</h2>
-          <p>Enter your profit and the salary you would pay yourself. See the payroll tax saved, minus running costs and the income tax you give back.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/solo-401k-sep/" data-cat="freelance-taxes">
-          <span class="th-chip-label th-chip-label--new">New · Retirement</span>
-          <h2>Solo 401(k) vs. SEP IRA calculator (2026 &amp; 2027)</h2>
-          <p>Enter your profit to see the most each plan lets you put away, with catch-up amounts and the deadlines.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/get-paid/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Partial payment &amp; invoice reminder</h2>
-          <p>See the balance still due on an invoice and copy a polite follow-up email that fits it.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/late-fee/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Late fee &amp; due date calculator</h2>
-          <p>Add Net 7/15/30/60 terms, see the due date, days overdue, the late fee and total due.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/tax-calculator/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Tax &amp; take-home calculator</h2>
-          <p>Estimate net profit, quarterly estimated tax, monthly set-aside and take-home pay.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/hourly-rate/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Hourly rate &amp; quote calculator</h2>
-          <p>Work out a minimum hourly rate that covers costs and tax, then turn it into a quote.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/1099-checker/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>1099-NEC checker</h2>
-          <p>List what each client paid you in 2026 and see who should send a 1099-NEC at $2,000.</p>
-          <span class="th-card__cta">Open the checker →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/safe-harbor/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Safe harbor estimated tax calculator</h2>
-          <p>Estimate your remaining 2026 safe harbor payment for January 15, 2027.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/1099-k-reconciler/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>1099-K vs bank deposits reconciler</h2>
-          <p>Explain the gap between a 1099-K gross total and your bank deposits.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/mileage-deduction/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>2026 mileage deduction calculator</h2>
-          <p>Use the split 72.5¢ (Jan–Jun) and 76¢ (Jul–Dec) IRS mileage rates.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/freelance/revision-fee/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Freelance &amp; taxes</span>
-          <h2>Revision fee calculator</h2>
-          <p>See what extra revisions cost your hourly rate and get a suggested add-on fee.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/meals/takeout-savings/" data-cat="health-diet">
-          <span class="th-chip-label">Meals &amp; groceries</span>
-          <h2>Takeout vs. cooking at home calculator</h2>
-          <p>Pick the nights you'd swap and see the weekly, monthly and yearly difference.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/meals/no-cook-planner/" data-cat="health-diet">
-          <span class="th-chip-label">Meals &amp; groceries</span>
-          <h2>No-cook dinner planner</h2>
-          <p>Get one, three or five no-cook dinners with a single grocery checklist.</p>
-          <span class="th-card__cta">Open the planner →</span>
-        </a>
-        <a class="th-card" href="/tools/meals/unit-price/" data-cat="health-diet">
-          <span class="th-chip-label th-chip-label--new">New · Unit price</span>
-          <h2>Unit price calculator: is the bigger pack cheaper?</h2>
-          <p>Type the price and size of up to 5 packs. See the price per ounce, pound, gram or item and how much the cheapest one saves.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/meals/food-waste-cost/" data-cat="health-diet">
-          <span class="th-chip-label th-chip-label--new">New · Food waste</span>
-          <h2>Food waste cost calculator</h2>
-          <p>Log the food you threw out this week and see your weekly total, yearly pace and how you compare with the average family.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/tools/meals/grocery-cart/" data-cat="health-diet">
-          <span class="th-chip-label th-chip-label--new">New · Grocery cart</span>
-          <h2>Grocery cart calculator: stay under your budget</h2>
-          <p>Add grocery prices and quantities to see your running total and money left before checkout. Set any dollar budget and save the list on this device.</p>
-          <span class="th-card__cta">Open the calculator →</span>
-        </a>
-        <a class="th-card" href="/faq/" data-cat="freelance-taxes">
-          <span class="th-chip-label">Reference</span>
-          <h2>2027 Q1 freelancer FAQ</h2>
-          <p>1099-NEC deadline, the $2,000 threshold, estimated tax dates and late fees.</p>
-          <span class="th-card__cta">Read the FAQ →</span>
-        </a>
+<main id="main" class="yl-page" data-tab="tools">
+  <div class="yl-band">
+    <div class="yl-shell th-in">
+      <div>
+        <h1><!-- yl:count tools -->31<!-- /yl:count --> free tools, one job each</h1>
+        <p>They run in your browser. No account, nothing uploaded.</p>
       </div>
-      <p class="th-empty" id="th-empty" hidden>No tools in this field yet — new tools are added regularly. <button type="button" class="th-chip" id="th-reset">Show all fields</button></p>
-      <p class="th-note">Looking for the original tools grid? It is also on the <a href="/#tools">YooLab Studio home page</a>. Browse all <a href="/tools/freelance/">freelance, tax &amp; invoicing tools</a>, <a href="/tools/makers/">makers tools</a>, <a href="/tools/trades/">trades tools</a>, <a href="/tools/party/">party &amp; game night tools</a>, <a href="/tools/learning/">learning &amp; printables tools</a> or <a href="/tools/meals/">meals &amp; groceries tools</a>. Estimates only — not tax, legal or financial advice.</p>
-    </section>
-  </main>
-
+      <form class="yl-search" role="search" action="/tools/" data-yl-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" autocomplete="off" spellcheck="false" aria-label="Search the studio" placeholder="Late fee, 1099, unit price"></form>
+    </div>
+  </div>
+  <div class="yl-shell yl-with-rail">
+    <div>
+      <ul class="th-jump" aria-label="Jump to a kind of tool">
+        <li><a href="#invoicing">Get paid</a></li>
+        <li><a href="#tax">Taxes</a></li>
+        <li><a href="#1099">1099 forms</a></li>
+        <li><a href="#plan">Rates and planning</a></li>
+        <li><a href="#meals">Meals and groceries</a></li>
+        <li><a href="#making">Makers and trades</a></li>
+        <li><a href="#fun">Party and learning</a></li>
+      </ul>
+        <section class="th-set" id="invoicing" aria-labelledby="set-invoicing">
+          <h2 id="set-invoicing">Get paid</h2>
+          <!-- yl:cards topic=invoicing cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/freelance/freelance-payment-law/"><img src="/assets/cards/freelance-payment-law.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><i>New</i><b>Freelance payment laws</b><span>Check if your state or city protects this invoice.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/get-paid/"><img src="/assets/cards/get-paid.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Partial payment and reminder</b><span>See the balance still due and copy a polite follow-up.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/late-fee/"><img src="/assets/cards/late-fee.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Late fee and due date</b><span>Due date, days overdue and the fee you can add.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/invoice-aging/"><img src="/assets/cards/invoice-aging.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Invoice aging report</b><span>Who owes you, how late, and who to chase first.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/early-payment/"><img src="/assets/cards/early-payment.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Early payment discount</b><span>Is 2% off worth getting paid 20 days sooner?</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/revision-fee/"><img src="/assets/cards/revision-fee.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Revision fee</b><span>What extra rounds cost you, and what to charge.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="tax" aria-labelledby="set-tax">
+          <h2 id="set-tax">Taxes</h2>
+          <!-- yl:cards topic=tax cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/freelance/tax-calculator/"><img src="/assets/cards/tax-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Tax and take-home pay</b><span>What to set aside each month, and what you keep.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/pay-estimated-tax/"><img src="/assets/cards/pay-estimated-tax.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><i>New</i><b>Ways to pay estimated tax</b><span>Bank, debit or credit card: what each one costs.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/safe-harbor/"><img src="/assets/cards/safe-harbor.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Safe harbor payment</b><span>Estimate the January 15 payment that keeps you in safe harbor.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/underpayment-penalty/"><img src="/assets/cards/underpayment-penalty.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Estimated tax penalty</b><span>What a late or missed quarterly payment costs.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/mileage-deduction/"><img src="/assets/cards/mileage-deduction.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Mileage deduction</b><span>2026 has two rates: 72.5¢ to June, 76¢ after.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/business-split/"><img src="/assets/cards/business-split.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Business and personal split</b><span>Split a phone or internet bill by work use.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/se-health-deduction/"><img src="/assets/cards/se-health-deduction.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Health insurance deduction</b><span>A Form 7206 estimate for self-employed premiums.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="1099" aria-labelledby="set-1099">
+          <h2 id="set-1099">1099 forms</h2>
+          <!-- yl:cards topic=1099 cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/freelance/1099-checker/"><img src="/assets/cards/1099-checker.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>1099-NEC checker</b><span>Which clients should send you a form this year.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/1099-nec-2000/"><img src="/assets/cards/1099-nec-2000.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>1099 threshold: $600 to $2,000</b><span>What changed for 2026 payments, side by side.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/1099-k-reconciler/"><img src="/assets/cards/1099-k-reconciler.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>1099-K reconciler</b><span>Why the form total is higher than your deposits.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="plan" aria-labelledby="set-plan">
+          <h2 id="set-plan">Rates and planning</h2>
+          <!-- yl:cards topic=plan cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/freelance/hourly-rate/"><img src="/assets/cards/hourly-rate.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Hourly rate and quote</b><span>The lowest rate that covers costs, tax and unpaid hours.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/s-corp-savings/"><img src="/assets/cards/s-corp-savings.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>S corp or sole proprietor</b><span>Payroll tax saved, minus what an S corp costs to run.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/solo-401k-sep/"><img src="/assets/cards/solo-401k-sep.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Solo 401(k) or SEP IRA</b><span>How much each plan lets you put away.</span></a></li>
+<li><a class="yl-card" href="/tools/freelance/aca-cliff-63840/"><img src="/assets/cards/aca-cliff-63840.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>ACA subsidy cliff</b><span>How close you are to the 2027 income line.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="meals" aria-labelledby="set-meals">
+          <h2 id="set-meals">Meals and groceries</h2>
+          <!-- yl:cards topic=meals cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/meals/takeout-savings/"><img src="/assets/cards/takeout-savings.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Takeout or cook at home</b><span>What swapping a few nights saves in a year.</span></a></li>
+<li><a class="yl-card" href="/tools/meals/no-cook-planner/"><img src="/assets/cards/no-cook-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>No-cook dinner planner</b><span>One to five dinners with a single grocery list.</span></a></li>
+<li><a class="yl-card" href="/tools/meals/unit-price/"><img src="/assets/cards/unit-price.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Unit price</b><span>Is the bigger pack really cheaper?</span></a></li>
+<li><a class="yl-card" href="/tools/meals/food-waste-cost/"><img src="/assets/cards/food-waste-cost.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Food waste cost</b><span>What this week’s bin cost you, and the yearly pace.</span></a></li>
+<li><a class="yl-card" href="/tools/meals/grocery-cart/"><img src="/assets/cards/grocery-cart.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Grocery cart total</b><span>Keep a running total and stay under budget.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="making" aria-labelledby="set-making">
+          <h2 id="set-making">Makers and trades</h2>
+          <!-- yl:cards topic=making cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/makers/craft-fair-break-even/"><img src="/assets/cards/craft-fair-break-even.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Craft fair break-even</b><span>How many pieces cover the booth and the trip.</span></a></li>
+<li><a class="yl-card" href="/tools/makers/wholesale-price-calculator/"><img src="/assets/cards/wholesale-price-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Wholesale price</b><span>The price per piece that keeps your margin.</span></a></li>
+<li><a class="yl-card" href="/tools/makers/craft-fair-breakeven-pricing-calculator/"><img src="/assets/cards/craft-fair-breakeven-pricing-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Price a handmade item</b><span>Unit cost, retail and wholesale tiers, booth fee.</span></a></li>
+<li><a class="yl-card" href="/tools/trades/contractor-job-profit-calculator/"><img src="/assets/cards/contractor-job-profit-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Contractor job profit</b><span>Estimate against actual hours, materials and drive time.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+        <section class="th-set" id="fun" aria-labelledby="set-fun">
+          <h2 id="set-fun">Party and learning</h2>
+          <!-- yl:cards topic=fun cols=4 brief=1 -->
+<ul class="yl-cards yl-cards--brief yl-cards--four">
+<li><a class="yl-card" href="/tools/party/presentation-night-ideas/"><img src="/assets/cards/presentation-night-ideas.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Presentation night ideas</b><span>A topic for every guest, plus ballots and awards.</span></a></li>
+<li><a class="yl-card" href="/tools/learning/hangul-tracing-worksheet/"><img src="/assets/cards/hangul-tracing-worksheet.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Hangul tracing sheets</b><span>Build a Korean word and print a practice sheet.</span></a></li>
+</ul>
+<!-- /yl:cards -->
+        </section>
+    </div>
 <aside class="site-rail" id="site-rail" data-site-rail aria-label="Dates, rule changes and recent tools">
   <section class="yl-date" data-yl-date aria-labelledby="rail-date-title">
     <h2 id="rail-date-title">Next tax date</h2>
     <b><time datetime="2027-01-15">Jan 15</time></b>
     <p>2026 Q4 estimated tax</p>
-    <a href="/tools/freelance/safe-harbor/">Estimate the payment</a>
+    <a href="/tools/freelance/pay-estimated-tax/">Compare ways to pay</a>
     <a href="/data/tax-deadlines-2027.ics" download>Add 2027 dates to my calendar</a>
   </section>
   <section aria-labelledby="rail-updates-title">
@@ -355,6 +415,8 @@
     </ul>
   </section>
 </aside>
+  </div>
+</main>
 <footer class="site-footer">
   <div class="yl-shell">
     <div class="yl-foot">
@@ -406,33 +468,7 @@
     </div>
   </div>
 </footer>
-
 <script src="/cta-track.js" defer></script>
-<script>
-(function () {
-  'use strict';
-  var chips = Array.prototype.slice.call(document.querySelectorAll('#th-chips .th-chip'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#th-grid .th-card'));
-  var empty = document.getElementById('th-empty');
-  var reset = document.getElementById('th-reset');
-  function apply(filter) {
-    var shown = 0;
-    chips.forEach(function (c) {
-      c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === filter));
-    });
-    cards.forEach(function (card) {
-      var match = filter === 'all' || card.getAttribute('data-cat') === filter;
-      card.hidden = !match;
-      if (match) shown += 1;
-    });
-    empty.hidden = shown > 0;
-  }
-  chips.forEach(function (c) {
-    c.addEventListener('click', function () { apply(c.getAttribute('data-filter')); });
-  });
-  if (reset) reset.addEventListener('click', function () { apply('all'); });
-})();
-</script>
 <script src="/studio.js" defer></script>
 <script src="/site-rail.js" defer></script>
 <script src="/qa-banner.js" defer></script>
