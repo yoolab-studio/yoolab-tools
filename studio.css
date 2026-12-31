@@ -64,6 +64,7 @@ body>div.wrap{padding-top:20px}
 .site-header .yl-find{grid-area:1/2;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--yl-ink);font:600 .9375rem/1 var(--yl-sans);text-decoration:none;cursor:pointer}
 .site-header .yl-find svg{width:22px;height:22px}
 .site-header .yl-find span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.site-header .yl-kbd{display:none}
 .site-header .yl-tabs{grid-area:2/1/auto/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:4px;width:auto;height:auto;margin:0;padding:0;overflow:visible;background:none;border:0}
 .site-header .yl-tab{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:44px;margin:0;padding:0 6px;color:var(--yl-ink);font:600 .9375rem/1 var(--yl-sans);letter-spacing:0;text-decoration:none;white-space:nowrap}
 .site-header .yl-tab::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:11px 11px 0 0;background:var(--yl-tab-tint);transform:perspective(70px) rotateX(9deg);transform-origin:bottom}
@@ -84,6 +85,7 @@ body>div.wrap{padding-top:20px}
   .site-header .yl-tab svg{display:block}
   .site-header .yl-find{grid-area:1/3;align-self:center;border:1px solid var(--yl-field);padding:0 16px 0 12px;background:var(--yl-surface)}
   .site-header .yl-find span{position:static;clip-path:none;width:auto;height:auto}
+  .site-header .yl-kbd{display:inline-block;padding:2px 7px;border:1px solid var(--yl-line);border-radius:6px;background:var(--yl-paper);color:var(--yl-muted);font:600 .8125rem/1.4 var(--yl-sans);letter-spacing:.02em;white-space:nowrap}
 }
 
 /* ---- right rail ----------------------------------------------------------- */
@@ -201,11 +203,17 @@ body>div.wrap{padding-top:20px}
   .yl-folder em{padding:11px 10px 8px;font-size:1.0625rem}
 }
 
-/* Next block on a tool page: keep the result, then one product and two tools */
-.yl-next{container-type:inline-size;clear:both;box-sizing:border-box;width:100%;margin:36px 0;color:var(--yl-ink);font:400 1.0625rem/1.5 var(--yl-sans);text-align:left}
+/* Next block on a tool page: step 1 save the result, step 2 one product and two tools */
+.yl-next{container-type:inline-size;clear:both;box-sizing:border-box;width:100%;margin:36px 0;color:var(--yl-ink);font:400 1.0625rem/1.5 var(--yl-sans);text-align:left;scroll-margin-top:96px}
 .yl-next h2{margin:0 0 16px;color:var(--yl-ink);font:600 1.625rem/1.2 var(--yl-serif);letter-spacing:-.01em}
-.yl-next__keep{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 32px}
+.yl-next__step+.yl-next__step{margin-top:32px;padding-top:28px;border-top:1px solid var(--yl-line)}
+.yl-next__label{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--yl-muted);font:600 .8125rem/1.2 var(--yl-sans);letter-spacing:.08em;text-transform:uppercase}
+.yl-next__label span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--yl-ink);color:var(--yl-paper);font:700 .875rem/1 var(--yl-sans);letter-spacing:0}
+.yl-next__keep{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0}
 .yl-next__keep p{flex:1 1 220px;max-width:52ch;margin:0;color:var(--yl-muted);font-size:.9375rem}
+.yl-next__status{font:600 .9375rem/1.3 var(--yl-sans);color:var(--yl-ink)}
+.yl-next__more{margin:16px 0 0;color:var(--yl-muted);font-size:.9375rem}
+.yl-next__more a{color:var(--yl-link);font-weight:600;text-underline-offset:.2em}
 .yl-next button.yl-btn--line{background:none;color:var(--yl-ink)}
 .yl-next button.yl-btn--line:hover{background:var(--yl-ink);color:var(--yl-paper)}
 .yl-next__main{display:block;overflow:hidden;border-radius:var(--yl-r);background:var(--yl-templates-tint);text-decoration:none}
@@ -224,6 +232,18 @@ body>div.wrap{padding-top:20px}
   .yl-next .yl-card img{grid-row:1/3;align-self:center}
   .yl-next .yl-card b{align-self:end;margin:0;font-size:1.0625rem}
 }
+
+/* Related tools & guides (4R): contextual crosslinks on tool pages and hubs */
+.yl-related{clear:both;box-sizing:border-box;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--yl-line);color:var(--yl-ink);font:400 1rem/1.5 var(--yl-sans);text-align:left}
+.yl-related h2{margin:0;color:var(--yl-ink);font:600 1.5rem/1.2 var(--yl-serif);letter-spacing:-.01em}
+.yl-related__list{list-style:none;display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0;padding:0}
+.yl-related__list li{margin:0;padding:0}
+.yl-related__list a{display:block;min-height:44px;padding:12px 14px;border:1px solid var(--yl-line);border-radius:12px;background:var(--yl-surface);color:var(--yl-ink);text-decoration:none}
+.yl-related__list a:hover{border-color:var(--yl-field);text-decoration:underline;text-underline-offset:.2em}
+.yl-related__list a:focus-visible{outline:3px solid var(--yl-focus);outline-offset:2px}
+.yl-related__list b{display:block;font:600 1.0625rem/1.3 var(--yl-sans)}
+.yl-related__list span{display:block;margin-top:2px;color:var(--yl-muted);font-size:.9375rem;line-height:1.4}
+@media (min-width:640px){.yl-related__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}}
 
 /* shelf rows: one product per row, picture left */
 .yl-shelf{list-style:none;margin:16px 0 0;padding:0}

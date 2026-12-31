@@ -43,11 +43,6 @@
    "href": "/tools/freelance/"
   },
   {
-   "id": "meals",
-   "label": "Meals",
-   "href": "/tools/meals/"
-  },
-  {
    "id": "makers",
    "label": "Makers",
    "href": "/tools/makers/"
@@ -66,6 +61,11 @@
    "id": "learning",
    "label": "Learning",
    "href": "/tools/learning/"
+  },
+  {
+   "id": "meals",
+   "label": "Meals",
+   "href": "/tools/meals/"
   }
  ],
  "topics": [
@@ -91,7 +91,7 @@
   },
   {
    "id": "meals",
-   "label": "Meals and groceries",
+   "label": "Meals",
    "next": "Plan the rest of the week"
   },
   {
@@ -154,7 +154,15 @@
     "late-fee",
     "get-paid"
    ],
-   "new": true
+   "new": true,
+   "related": [
+    "/tools/freelance/late-fee/",
+    "/tools/freelance/get-paid/",
+    "/tools/freelance/invoice-aging/",
+    "/tools/freelance/early-payment/",
+    "/faq/"
+   ],
+   "copy": ".answer"
   },
   {
    "id": "get-paid",
@@ -171,7 +179,15 @@
     "get-paid-checklist",
     "late-fee",
     "freelance-payment-law"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/late-fee/",
+    "/tools/freelance/invoice-aging/",
+    "/tools/freelance/freelance-payment-law/",
+    "/tools/freelance/early-payment/",
+    "/templates/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "late-fee",
@@ -188,7 +204,15 @@
     "get-paid-checklist",
     "freelance-payment-law",
     "invoice-aging"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/get-paid/",
+    "/tools/freelance/invoice-aging/",
+    "/tools/freelance/freelance-payment-law/",
+    "/tools/freelance/early-payment/",
+    "/faq/"
+   ],
+   "copy": ".ledger"
   },
   {
    "id": "invoice-aging",
@@ -205,7 +229,15 @@
     "get-paid-checklist",
     "late-fee",
     "freelance-payment-law"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/get-paid/",
+    "/tools/freelance/late-fee/",
+    "/tools/freelance/early-payment/",
+    "/tools/freelance/freelance-payment-law/",
+    "/templates/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "early-payment",
@@ -222,7 +254,14 @@
     "get-paid-checklist",
     "late-fee",
     "hourly-rate"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/get-paid/",
+    "/tools/freelance/late-fee/",
+    "/tools/freelance/invoice-aging/",
+    "/tools/freelance/revision-fee/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "revision-fee",
@@ -239,7 +278,14 @@
     "get-paid-checklist",
     "hourly-rate",
     "get-paid"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/hourly-rate/",
+    "/tools/freelance/early-payment/",
+    "/tools/freelance/get-paid/",
+    "/tools/freelance/invoice-aging/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "hourly-rate",
@@ -256,7 +302,14 @@
     "tracker",
     "revision-fee",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/revision-fee/",
+    "/tools/freelance/early-payment/",
+    "/tools/freelance/s-corp-savings/"
+   ],
+   "copy": "#results"
   },
   {
    "id": "tax-calculator",
@@ -273,7 +326,15 @@
     "guide",
     "pay-estimated-tax",
     "safe-harbor"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/pay-estimated-tax/",
+    "/tools/freelance/safe-harbor/",
+    "/tools/freelance/underpayment-penalty/",
+    "/tools/freelance/se-health-deduction/",
+    "/faq/"
+   ],
+   "copy": ".primary-metric, .metrics-grid"
   },
   {
    "id": "pay-estimated-tax",
@@ -291,7 +352,15 @@
     "safe-harbor",
     "underpayment-penalty"
    ],
-   "new": true
+   "new": true,
+   "related": [
+    "/tools/freelance/safe-harbor/",
+    "/tools/freelance/underpayment-penalty/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/mileage-deduction/",
+    "/faq/"
+   ],
+   "copy": ".answer"
   },
   {
    "id": "safe-harbor",
@@ -308,7 +377,14 @@
     "guide",
     "pay-estimated-tax",
     "underpayment-penalty"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/pay-estimated-tax/",
+    "/tools/freelance/underpayment-penalty/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/1099-nec-2000/"
+   ],
+   "copy": ".summary-inner"
   },
   {
    "id": "underpayment-penalty",
@@ -325,7 +401,14 @@
     "guide",
     "pay-estimated-tax",
     "safe-harbor"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/pay-estimated-tax/",
+    "/tools/freelance/safe-harbor/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/1099-checker/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "mileage-deduction",
@@ -342,7 +425,14 @@
     "tracker",
     "business-split",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/business-split/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/se-health-deduction/",
+    "/tools/freelance/pay-estimated-tax/"
+   ],
+   "copy": ".summary-box"
   },
   {
    "id": "business-split",
@@ -359,7 +449,14 @@
     "tracker",
     "mileage-deduction",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/mileage-deduction/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/se-health-deduction/",
+    "/tools/freelance/s-corp-savings/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "se-health-deduction",
@@ -376,7 +473,14 @@
     "tracker",
     "aca-cliff-63840",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/aca-cliff-63840/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/mileage-deduction/",
+    "/tools/freelance/business-split/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "1099-checker",
@@ -393,7 +497,15 @@
     "kit-1099",
     "1099-nec-2000",
     "1099-k-reconciler"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/1099-nec-2000/",
+    "/tools/freelance/1099-k-reconciler/",
+    "/tools/freelance/safe-harbor/",
+    "/tools/freelance/mileage-deduction/",
+    "/faq/"
+   ],
+   "copy": ".summary-inner"
   },
   {
    "id": "1099-nec-2000",
@@ -410,7 +522,15 @@
     "kit-1099",
     "1099-checker",
     "1099-k-reconciler"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/1099-checker/",
+    "/tools/freelance/1099-k-reconciler/",
+    "/tools/freelance/safe-harbor/",
+    "/tools/freelance/pay-estimated-tax/",
+    "/faq/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "1099-k-reconciler",
@@ -427,7 +547,14 @@
     "kit-1099",
     "1099-checker",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/1099-checker/",
+    "/tools/freelance/1099-nec-2000/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/mileage-deduction/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "s-corp-savings",
@@ -444,7 +571,14 @@
     "guide",
     "solo-401k-sep",
     "tax-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/solo-401k-sep/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/business-split/",
+    "/tools/freelance/se-health-deduction/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "solo-401k-sep",
@@ -461,7 +595,14 @@
     "guide",
     "s-corp-savings",
     "aca-cliff-63840"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/s-corp-savings/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/aca-cliff-63840/",
+    "/tools/freelance/se-health-deduction/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "aca-cliff-63840",
@@ -478,7 +619,14 @@
     "guide",
     "se-health-deduction",
     "solo-401k-sep"
-   ]
+   ],
+   "related": [
+    "/tools/freelance/se-health-deduction/",
+    "/tools/freelance/solo-401k-sep/",
+    "/tools/freelance/tax-calculator/",
+    "/tools/freelance/s-corp-savings/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "takeout-savings",
@@ -495,7 +643,14 @@
     "planner-sample",
     "no-cook-planner",
     "grocery-cart"
-   ]
+   ],
+   "related": [
+    "/tools/meals/no-cook-planner/",
+    "/tools/meals/grocery-cart/",
+    "/tools/meals/food-waste-cost/",
+    "/tools/meals/unit-price/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "no-cook-planner",
@@ -512,7 +667,14 @@
     "planner-sample",
     "grocery-cart",
     "food-waste-cost"
-   ]
+   ],
+   "related": [
+    "/tools/meals/grocery-cart/",
+    "/tools/meals/takeout-savings/",
+    "/tools/meals/food-waste-cost/",
+    "/tools/meals/unit-price/"
+   ],
+   "copy": "#summary"
   },
   {
    "id": "unit-price",
@@ -529,7 +691,14 @@
     "planner-sample",
     "grocery-cart",
     "food-waste-cost"
-   ]
+   ],
+   "related": [
+    "/tools/meals/grocery-cart/",
+    "/tools/meals/food-waste-cost/",
+    "/tools/meals/takeout-savings/",
+    "/tools/meals/no-cook-planner/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "food-waste-cost",
@@ -546,7 +715,14 @@
     "planner-sample",
     "no-cook-planner",
     "unit-price"
-   ]
+   ],
+   "related": [
+    "/tools/meals/grocery-cart/",
+    "/tools/meals/unit-price/",
+    "/tools/meals/takeout-savings/",
+    "/tools/meals/no-cook-planner/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "grocery-cart",
@@ -563,7 +739,15 @@
     "planner-sample",
     "unit-price",
     "takeout-savings"
-   ]
+   ],
+   "related": [
+    "/tools/meals/unit-price/",
+    "/tools/meals/food-waste-cost/",
+    "/tools/meals/takeout-savings/",
+    "/tools/meals/no-cook-planner/",
+    "/templates/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "craft-fair-break-even",
@@ -580,7 +764,14 @@
     "planner-sample",
     "craft-fair-breakeven-pricing-calculator",
     "wholesale-price-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/makers/wholesale-price-calculator/",
+    "/tools/makers/craft-fair-breakeven-pricing-calculator/",
+    "/tools/trades/contractor-job-profit-calculator/",
+    "/templates/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "wholesale-price-calculator",
@@ -597,7 +788,13 @@
     "planner-sample",
     "craft-fair-breakeven-pricing-calculator",
     "craft-fair-break-even"
-   ]
+   ],
+   "related": [
+    "/tools/makers/craft-fair-break-even/",
+    "/tools/makers/craft-fair-breakeven-pricing-calculator/",
+    "/tools/trades/contractor-job-profit-calculator/"
+   ],
+   "copy": "#result"
   },
   {
    "id": "craft-fair-breakeven-pricing-calculator",
@@ -614,7 +811,13 @@
     "planner-sample",
     "craft-fair-break-even",
     "wholesale-price-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/makers/craft-fair-break-even/",
+    "/tools/makers/wholesale-price-calculator/",
+    "/tools/trades/contractor-job-profit-calculator/"
+   ],
+   "copy": "#scorecard"
   },
   {
    "id": "contractor-job-profit-calculator",
@@ -631,7 +834,14 @@
     "get-paid-checklist",
     "craft-fair-break-even",
     "wholesale-price-calculator"
-   ]
+   ],
+   "related": [
+    "/tools/makers/craft-fair-breakeven-pricing-calculator/",
+    "/tools/makers/wholesale-price-calculator/",
+    "/tools/makers/craft-fair-break-even/",
+    "/tools/freelance/hourly-rate/"
+   ],
+   "copy": "#scorecard"
   },
   {
    "id": "presentation-night-ideas",
@@ -647,7 +857,13 @@
    "next": [
     "planner-sample",
     "hangul-tracing-worksheet"
-   ]
+   ],
+   "related": [
+    "/tools/learning/hangul-tracing-worksheet/",
+    "/templates/",
+    "/books/"
+   ],
+   "copy": "#summary"
   },
   {
    "id": "hangul-tracing-worksheet",
@@ -663,7 +879,13 @@
    "next": [
     "planner-sample",
     "presentation-night-ideas"
-   ]
+   ],
+   "related": [
+    "/tools/party/presentation-night-ideas/",
+    "/templates/",
+    "/books/"
+   ],
+   "copy": "#status, #sheet"
   },
   {
    "id": "guide",
@@ -746,5 +968,90 @@
    "words": "spreadsheet excel google sheets bookkeeping",
    "cta": "Email me when it is back"
   }
- ]
+ ],
+ "hub_related": {
+  "/tools/": [
+   "/tools/freelance/",
+   "/tools/makers/",
+   "/tools/trades/",
+   "/tools/party/",
+   "/tools/learning/",
+   "/tools/meals/",
+   "/books/",
+   "/templates/"
+  ],
+  "/tools/freelance/": [
+   "/tools/freelance/late-fee/",
+   "/tools/freelance/1099-checker/",
+   "/tools/freelance/tax-calculator/",
+   "/books/",
+   "/templates/",
+   "/faq/"
+  ],
+  "/tools/makers/": [
+   "/tools/trades/",
+   "/tools/makers/craft-fair-breakeven-pricing-calculator/",
+   "/tools/makers/wholesale-price-calculator/",
+   "/tools/",
+   "/templates/"
+  ],
+  "/tools/trades/": [
+   "/tools/makers/",
+   "/tools/trades/contractor-job-profit-calculator/",
+   "/tools/freelance/hourly-rate/",
+   "/tools/",
+   "/books/"
+  ],
+  "/tools/party/": [
+   "/tools/learning/",
+   "/tools/party/presentation-night-ideas/",
+   "/tools/",
+   "/templates/"
+  ],
+  "/tools/learning/": [
+   "/tools/party/",
+   "/tools/learning/hangul-tracing-worksheet/",
+   "/tools/",
+   "/templates/"
+  ],
+  "/tools/meals/": [
+   "/tools/meals/grocery-cart/",
+   "/tools/meals/unit-price/",
+   "/tools/meals/no-cook-planner/",
+   "/tools/",
+   "/templates/"
+  ],
+  "/books/": [
+   "/templates/",
+   "/faq/",
+   "/tools/freelance/"
+  ],
+  "/templates/": [
+   "/books/",
+   "/faq/",
+   "/tools/freelance/"
+  ]
+ },
+ "related_labels": {
+  "/": {
+   "title": "YooLab Studio",
+   "line": "Free tools, books and templates for people who work for themselves."
+  },
+  "/tools/": {
+   "title": "All free tools",
+   "line": "Every calculator and printable in one place."
+  },
+  "/books/": {
+   "title": "Books & short guides",
+   "line": "Free guides for freelancers, and one on the way."
+  },
+  "/templates/": {
+   "title": "Templates & checklists",
+   "line": "Free downloads to print or keep."
+  },
+  "/faq/": {
+   "title": "2027 Q1 freelancer tax FAQ",
+   "line": "Five plain answers on 1099s, deadlines and late fees."
+  }
+ }
 }

@@ -14,7 +14,8 @@ What it owns, on every page that is not a redirect stub:
   <footer class="site-footer">...</footer>      partials/footer.html
   <!-- yl:cards ... --> ... <!-- /yl:cards -->  picture cards (options below)
   <!-- yl:count tools --> 29 <!-- /yl:count --> live item count of a tab or group
-  <!-- yl:next --> ... <!-- /yl:next -->        the Next block on a tool page
+  <!-- yl:next --> ... <!-- /yl:next -->        the two-step Next block on a tool page
+  <!-- yl:related --> ... <!-- /yl:related --> the Related tools & guides section (tools, hubs)
   <!-- yl:folders --> ... <!-- /yl:folders -->  one large folder per live tab (home page)
   <script ... data-yl="itemlist:tools">         JSON-LD ItemList of a tab or group
 
@@ -59,6 +60,34 @@ def load(root: Path) -> dict:
                 raise SystemExit(f"catalog: {item['id']} points to unknown item {ref}")
         if not (root / item["art"].lstrip("/")).exists():
             raise SystemExit(f"catalog: missing picture {item['art']}")
+    # Related tools & guides matrix (4R): every ref must be a live internal page,
+    # never an external URL, never the page itself and never across the freelance<->meals silo.
+    labels = cat.get("related_labels", {})
+    valid_paths = {i["href"] for i in cat["items"] if i["href"].startswith("/") and i["status"] == "live"}
+    valid_paths |= {g["href"] for g in cat["groups"]}
+    valid_paths |= {p for p in labels if p != "/"}
+
+    def check_refs(owner: str, refs: list, source: str, self_path: str) -> None:
+        for ref in refs:
+            if not isinstance(ref, str) or not ref.startswith("/") or ref not in valid_paths:
+                raise SystemExit(f"catalog: {owner} related path is not a live internal page: {ref}")
+            if ref == self_path:
+                raise SystemExit(f"catalog: {owner} related points to itself: {ref}")
+            if source.startswith("/tools/freelance/") and ref.startswith("/tools/meals/"):
+                raise SystemExit(f"catalog: silo violation {owner} -> {ref}")
+            if source.startswith("/tools/meals/") and ref.startswith("/tools/freelance/"):
+                raise SystemExit(f"catalog: silo violation {owner} -> {ref}")
+
+    for item in cat["items"]:
+        check_refs(item["id"], item.get("related", []), item["href"], item["href"])
+        sel = item.get("copy")
+        if sel is not None and (not sel.strip() or any(ch in sel for ch in "\"'<>")):
+            raise SystemExit(f"catalog: {item['id']} copy selector is not attribute-safe: {sel!r}")
+    for hub_path, refs in cat.get("hub_related", {}).items():
+        if hub_path not in valid_paths:
+            raise SystemExit(f"catalog: hub_related key is not a live page: {hub_path}")
+        check_refs("hub " + hub_path, refs, hub_path, hub_path)
+
     updates = json.loads((root / "data/tax_updates.json").read_text(encoding="utf-8"))["updates"]
     cat["updates"] = updates[:3]
     cat["partials"] = {p.stem: p.read_text(encoding="utf-8").rstrip("\n") for p in (root / "partials").glob("*.html")}
@@ -134,13 +163,60 @@ def next_block(cat: dict, item: dict) -> str:
     topic = next(t for t in cat["topics"] if t["id"] == item["topic"])
     first, *rest = [cat["by_id"][i] for i in item["next"]]
     more = "\n".join(card(i, "next") for i in rest)
+    copy_sel = item.get("copy") or "#result, #results, #summary, #answer, #scorecard, #total"
     return (
-        '<section class="yl-next" aria-labelledby="yl-next-title">\n'
-        f'  <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><p>Your numbers stay on this device. A PDF is the easiest way to keep them.</p></div>\n'
-        f'  <h2 id="yl-next-title">{esc(topic["next"])}</h2>\n'
-        f'  <div class="yl-next__grid">\n'
-        f'    <a class="yl-next__main" {link_attrs(first, "next_" + item["id"])}><img src="{esc(first["art"])}" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>{esc(first["title"])}</b><span>{esc(first["line"])}</span><em>{esc(first["cta"])}</em></span></a>\n'
-        f'    <ul class="yl-cards">\n{more}\n    </ul>\n  </div>\n</section>'
+        '<section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">\n'
+        '  <div class="yl-next__step yl-next__step--save">\n'
+        '    <p class="yl-next__label"><span aria-hidden="true">1</span>Save your result</p>\n'
+        '    <div class="yl-next__keep">'
+        '<button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button>'
+        f'<button class="yl-btn yl-btn--line" type="button" data-yl-copy-summary data-yl-copy="{esc(copy_sel)}" data-yl-event="copy_summary">Copy summary</button>'
+        '<span class="yl-next__status" role="status" aria-live="polite"></span>'
+        '<p>Your numbers stay on this device. Copy a summary or save a PDF to keep them.</p></div>\n'
+        '  </div>\n'
+        '  <div class="yl-next__step yl-next__step--next">\n'
+        '    <p class="yl-next__label"><span aria-hidden="true">2</span>Related products &amp; guides</p>\n'
+        f'    <h2 id="yl-next-title">{esc(topic["next"])}</h2>\n'
+        f'    <div class="yl-next__grid">\n'
+        f'      <a class="yl-next__main" {link_attrs(first, "next_" + item["id"])}><img src="{esc(first["art"])}" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>{esc(first["title"])}</b><span>{esc(first["line"])}</span><em>{esc(first["cta"])}</em></span></a>\n'
+        f'      <ul class="yl-cards">\n{more}\n      </ul>\n'
+        '    </div>\n'
+        '    <p class="yl-next__more"><a href="/books/">Books &amp; guides</a> · <a href="/templates/">Templates</a> · <a href="/tools/">All tools</a></p>\n'
+        '  </div>\n'
+        '</section>'
+    )
+
+
+def related_info(cat: dict, ref: str) -> tuple[str, str]:
+    item = next((i for i in cat["items"] if i["href"] == ref), None)
+    if item:
+        return item["title"], item["line"]
+    for g in cat["groups"]:
+        if g["href"] == ref:
+            return g["label"], f"{live_count(cat, g['id'])} free tools"
+    lab = cat.get("related_labels", {}).get(ref)
+    if lab:
+        return lab["title"], lab["line"]
+    raise SystemExit("related: no label for " + ref)
+
+
+def related_block(cat: dict, path: str) -> str:
+    item = next((i for i in cat["items"] if i["href"] == path), None)
+    if item and item.get("related"):
+        refs = item["related"]
+    elif path in cat.get("hub_related", {}):
+        refs = cat["hub_related"][path]
+    else:
+        return ""
+    rows = []
+    for ref in refs:
+        title, line = related_info(cat, ref)
+        rows.append(f'  <li><a href="{esc(ref)}"><b>{esc(title)}</b><span>{esc(line)}</span></a></li>')
+    return (
+        '<section class="yl-related" aria-labelledby="yl-related-title">\n'
+        '  <h2 id="yl-related-title">Related tools &amp; guides</h2>\n'
+        '  <ul class="yl-related__list">\n' + "\n".join(rows) + "\n  </ul>\n"
+        '</section>'
     )
 
 
@@ -218,6 +294,11 @@ def render(cat: dict, rel: str, text: str) -> str:
     item = next((i for i in cat["items"] if i["href"] == path), None)
     if item and item.get("next"):
         text = swap(r"<!-- yl:next -->.*?<!-- /yl:next -->", "<!-- yl:next -->\n" + next_block(cat, item) + "\n<!-- /yl:next -->", text)
+    if "<!-- yl:related -->" in text:
+        rel = related_block(cat, path)
+        if not rel:
+            raise SystemExit(f"related: {path} has a marker but no related refs")
+        text = swap(r"<!-- yl:related -->.*?<!-- /yl:related -->", "<!-- yl:related -->\n" + rel + "\n<!-- /yl:related -->", text)
     text = re.sub(
         r'(<script type="application/ld\+json" data-yl="itemlist:(\w+)">).*?(</script>)',
         lambda m: m.group(1) + "\n" + item_list(cat, m.group(2)) + "\n" + m.group(3), text, flags=re.S)

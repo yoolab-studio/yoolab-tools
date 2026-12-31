@@ -15,15 +15,15 @@
 <meta property="og:title" content="Craft Fair Break-Even Calculator | YooLab Studio">
 <meta property="og:description" content="How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.">
 <meta property="og:url" content="https://yoolabstudio.com/tools/makers/craft-fair-break-even/">
-<meta property="og:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta property="og:image" content="https://yoolabstudio.com/og-studio.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YooLab Studio free tools">
+<meta property="og:image:alt" content="YooLab Studio: free tools, books and templates, with Play coming soon">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Craft Fair Break-Even Calculator | YooLab Studio">
 <meta name="twitter:description" content="How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.">
-<meta name="twitter:image" content="https://yoolabstudio.com/og-yoolab-tools.png">
+<meta name="twitter:image" content="https://yoolabstudio.com/og-studio.png?v=2">
 <link rel="canonical" href="https://yoolabstudio.com/tools/makers/craft-fair-break-even/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Craft Fair Break-Even Calculator","url":"https://yoolabstudio.com/tools/makers/craft-fair-break-even/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"How many pieces will cover your booth, travel and production costs? Free USD calculator with a printable summary and CSV export.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Makers","item":"https://yoolabstudio.com/tools/makers/"},{"@type":"ListItem","position":3,"name":"Craft fair break-even calculator","item":"https://yoolabstudio.com/tools/makers/craft-fair-break-even/"}]}</script>
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:18px;table-l
       <a class="yl-tab" data-tab="books" href="/books/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8.200 3.700 5.500 3.300 2.500 3.500v11.700c3-.2 5.700.2 7.500 1.500 1.800-1.300 4.500-1.700 7.500-1.500V3.500c-3-.2-5.700.2-7.500 1.500zM10 5v11.700"/></svg>Books</a>
       <a class="yl-tab" data-tab="templates" href="/templates/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 10.500l1.300 1.300 2.700-2.900M7.500 14.700h5"/></svg>Templates</a>
     </nav>
-    <a class="yl-find" href="/tools/" data-yl-find><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></a>
+    <a class="yl-find" href="/tools/" data-yl-find aria-label="Search the studio (Cmd or Ctrl + K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd class="yl-kbd" data-yl-kbd aria-hidden="true">⌘K</kbd></a>
   </div>
 </header>
 <main id="main">
@@ -81,18 +81,36 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:18px;table-l
 <div class="actions"><button id="keep">Compare changes</button><button id="csv">Save CSV</button><button id="print">Print</button></div></aside></div>
 <div class="tip"><b>Try this</b><p>The sample booth costs $120 in total. Each $25 sale contributes $15, so eight sales cover the event. Try a $130 booth fee.</p>Use “Compare changes” to hold the current profit in this tab, then edit one number. Reloading clears the comparison.</div>
 <!-- yl:next -->
-<section class="yl-next" aria-labelledby="yl-next-title">
-  <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><p>Your numbers stay on this device. A PDF is the easiest way to keep them.</p></div>
-  <h2 id="yl-next-title">Price the next job</h2>
-  <div class="yl-next__grid">
-    <a class="yl-next__main" href="https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_planner" rel="noopener" target="_blank" data-cta-tool="planner-sample" data-cta-placement="next_craft-fair-break-even" data-cta-campaign="planner-sample"><img src="/assets/cards/tpl-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>2027 Minimal Planner: 7-page sample</b><span>Print seven real pages and see if the layout suits you.</span><em>Get the free sample</em></span></a>
-    <ul class="yl-cards">
+<section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
+  <div class="yl-next__step yl-next__step--save">
+    <p class="yl-next__label"><span aria-hidden="true">1</span>Save your result</p>
+    <div class="yl-next__keep"><button class="yl-btn yl-btn--line" type="button" data-yl-print data-yl-event="print">Print or save as PDF</button><button class="yl-btn yl-btn--line" type="button" data-yl-copy-summary data-yl-copy="#result" data-yl-event="copy_summary">Copy summary</button><span class="yl-next__status" role="status" aria-live="polite"></span><p>Your numbers stay on this device. Copy a summary or save a PDF to keep them.</p></div>
+  </div>
+  <div class="yl-next__step yl-next__step--next">
+    <p class="yl-next__label"><span aria-hidden="true">2</span>Related products &amp; guides</p>
+    <h2 id="yl-next-title">Price the next job</h2>
+    <div class="yl-next__grid">
+      <a class="yl-next__main" href="https://yoolabstudio.gumroad.com/l/byutkg?utm_source=webtool&amp;utm_medium=referral&amp;utm_campaign=templates_planner" rel="noopener" target="_blank" data-cta-tool="planner-sample" data-cta-placement="next_craft-fair-break-even" data-cta-campaign="planner-sample"><img src="/assets/cards/tpl-planner.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><span><b>2027 Minimal Planner: 7-page sample</b><span>Print seven real pages and see if the layout suits you.</span><em>Get the free sample</em></span></a>
+      <ul class="yl-cards">
 <li><a class="yl-card" href="/tools/makers/craft-fair-breakeven-pricing-calculator/"><img src="/assets/cards/craft-fair-breakeven-pricing-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Price a handmade item</b><span>Unit cost, retail and wholesale tiers, booth fee.</span></a></li>
 <li><a class="yl-card" href="/tools/makers/wholesale-price-calculator/"><img src="/assets/cards/wholesale-price-calculator.svg" alt="" width="640" height="400" loading="lazy" decoding="async"><b>Wholesale price</b><span>The price per piece that keeps your margin.</span></a></li>
-    </ul>
+      </ul>
+    </div>
+    <p class="yl-next__more"><a href="/books/">Books &amp; guides</a> · <a href="/templates/">Templates</a> · <a href="/tools/">All tools</a></p>
   </div>
 </section>
 <!-- /yl:next -->
+<!-- yl:related -->
+<section class="yl-related" aria-labelledby="yl-related-title">
+  <h2 id="yl-related-title">Related tools &amp; guides</h2>
+  <ul class="yl-related__list">
+  <li><a href="/tools/makers/wholesale-price-calculator/"><b>Wholesale price</b><span>The price per piece that keeps your margin.</span></a></li>
+  <li><a href="/tools/makers/craft-fair-breakeven-pricing-calculator/"><b>Price a handmade item</b><span>Unit cost, retail and wholesale tiers, booth fee.</span></a></li>
+  <li><a href="/tools/trades/contractor-job-profit-calculator/"><b>Contractor job profit</b><span>Estimate against actual hours, materials and drive time.</span></a></li>
+  <li><a href="/templates/"><b>Templates &amp; checklists</b><span>Free downloads to print or keep.</span></a></li>
+  </ul>
+</section>
+<!-- /yl:related -->
 <details id="sample"><summary>Compare two craft fairs · worked example</summary><p>This fixed example is separate from your numbers.</p><table><tr><th>Market</th><th>Fixed costs</th><th>Units sold</th><th>Profit</th></tr><tr><td>Saturday</td><td>$120</td><td>16</td><td>$120</td></tr><tr><td>Sunday</td><td>$180</td><td>19</td><td>$105</td></tr></table><p>With $15 left per sale, Sunday earns $15 less despite three extra sales. Which market is worth repeating?</p></details><details open><summary>How the estimate works</summary><p>Break-even units equal fixed costs divided by the amount left per sale, rounded up. For the profit target, add your goal to fixed costs first. Fees round to the nearest cent per item. This assumes one product or a representative average. Unsold stock is reusable.</p>Include labor and packaging in your costs. Use pre-tax prices. Fees are estimates. Enter extra charges once and exclude any costs already counted. This worksheet does not calculate taxes.</details></main>
 
 <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent tools and more from the studio">
@@ -118,11 +136,11 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:18px;table-l
         <h2>Tools</h2>
         <ul>
           <li><a href="/tools/freelance/">Freelance and tax</a></li>
-          <li><a href="/tools/meals/">Meals</a></li>
           <li><a href="/tools/makers/">Makers</a></li>
           <li><a href="/tools/trades/">Trades</a></li>
           <li><a href="/tools/party/">Party</a></li>
           <li><a href="/tools/learning/">Learning</a></li>
+          <li><a href="/tools/meals/">Meals</a></li>
         </ul>
       </div>
       <div>
