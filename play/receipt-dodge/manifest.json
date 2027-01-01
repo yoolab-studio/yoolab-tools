@@ -1,0 +1,33 @@
+{
+ "name": "Receipt Dodge · YooLab Studio",
+ "short_name": "Receipt Dodge",
+ "description": "Dodge flying receipts, grab the payment coins and see how long you last. A free pixel-art browser game from YooLab Studio.",
+ "start_url": "/play/receipt-dodge/",
+ "scope": "/play/receipt-dodge/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#64d4fb",
+ "theme_color": "#1F5F93",
+ "lang": "en",
+ "categories": ["games"],
+ "icons": [
+  {
+   "src": "/play/receipt-dodge/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/play/receipt-dodge/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/play/receipt-dodge/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
