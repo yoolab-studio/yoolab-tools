@@ -164,7 +164,7 @@ summary{padding:12px 0;font-weight:600;cursor:pointer}
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/tools/">Tools</a> / <a href="/tools/freelance/">Freelance and tax</a></p>
 <h1>What does it cost to pay your estimated tax?</h1>
-<p class="lead">Compare every online way to pay the IRS before the January 15, 2027 deadline. Bank payments are free. Cards are not.</p>
+<p class="lead">Compare every online way to pay the IRS before the January 15, 2027 deadline. IRS Online Account and IRS Direct Pay take money from your bank for $0. Card payments run through IRS-authorized third-party processors (Pay1040, ACI Payments), which charge a fee.</p>
 <div class="desk">
   <form class="panel in" id="f" autocomplete="off">
     <h2>Your payment</h2>
@@ -234,7 +234,7 @@ summary{padding:12px 0;font-weight:600;cursor:pointer}
   </section>
   <section><h2>I used to pay with EFTPS</h2><p>The IRS says individuals can no longer make payments through EFTPS as of November 12, 2026. If you scheduled a payment there earlier, you can still sign in and cancel it up to two business days before its date. Use your IRS Online Account or Direct Pay instead.</p></section>
   <section><h2>Online Account or Direct Pay?</h2><p>Both are free and take money from a bank account. Online Account needs a sign-in and shows every payment you made. Direct Pay needs no sign-in, but the IRS says it will not work if you have never filed or have not filed in over six years.</p></section>
-  <section><h2>How the card math works</h2><p>The card fee is the higher of the percentage or the $2.50 minimum. Rewards are counted on the tax amount only. Interest assumes equal monthly payments on the tax plus the fee. General estimate, not tax or financial advice.</p>
+  <section><h2>How the card math works</h2><p>Pay1040 and ACI Payments are IRS-authorized third-party payment processors, not IRS services: the card fee is theirs, not the IRS's. IRS Online Account and IRS Direct Pay are the IRS's own bank-account options and cost $0. The card fee is the higher of the percentage or the $2.50 minimum. Rewards are counted on the tax amount only. Interest assumes equal monthly payments on the tax plus the fee. General estimate, not tax or financial advice.</p>
   <p>Fees and rules come from the IRS pages on <a href="https://www.irs.gov/payments/pay-your-taxes-by-debit-or-credit-card" rel="noopener" target="_blank">cards</a> (reviewed October 22, 2026), <a href="https://www.irs.gov/payments/direct-pay-with-bank-account" rel="noopener" target="_blank">Direct Pay</a> and <a href="https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system" rel="noopener" target="_blank">EFTPS</a> (reviewed December 18, 2026). We read them on December 31, 2026.</p></section>
 </div>
 </main>
@@ -313,7 +313,7 @@ summary{padding:12px 0;font-weight:600;cursor:pointer}
     <div class="yl-fine">
       <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
       <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
-      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <p>The numbers you type stay in this browser. © 2027 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
     </div>
   </div>
 </footer>
@@ -343,10 +343,10 @@ summary{padding:12px 0;font-weight:600;cursor:pointer}
     $('loan').hidden = !o.carry;
     var wide = Math.max(r.fee2, 1);
     $('ways').innerHTML =
-      row('free', 'IRS Online Account', '$0', 'From your bank. Needs a sign-in and keeps your payment history.', 0) +
-      row('free', 'IRS Direct Pay', '$0', 'From your bank. No sign-in. Schedule up to 365 days ahead.', 0) +
-      row('', 'Debit card', '$2.10', 'Flat fee: ACI Payments $2.10, Pay1040 $2.15.', on ? Math.min(100, 2.1 / wide * 100) : 0) +
-      row('', o.biz ? 'Business card' : 'Credit card', on ? usd(r.fee) : pct(r.rates[0][1]), 'Pay1040 ' + pct(r.rates[0][1]) + (on ? ' is ' + usd(r.fee) : '') + ', ACI Payments ' + pct(r.rates[1][1]) + (on ? ' is ' + usd(r.fee2) : '') + '. $2.50 minimum.', on ? Math.min(100, r.fee / wide * 100) : 0);
+      row('free', 'IRS Online Account', '$0', 'IRS service. From your bank. Needs a sign-in and keeps your payment history.', 0) +
+      row('free', 'IRS Direct Pay', '$0', 'IRS service. From your bank. No sign-in. Schedule up to 365 days ahead.', 0) +
+      row('', 'Debit card', '$2.10', 'Third-party processors: ACI Payments $2.10, Pay1040 $2.15. Not an IRS service.', on ? Math.min(100, 2.1 / wide * 100) : 0) +
+      row('', o.biz ? 'Business card' : 'Credit card', on ? usd(r.fee) : pct(r.rates[0][1]), 'Third-party processors: Pay1040 ' + pct(r.rates[0][1]) + (on ? ' is ' + usd(r.fee) : '') + ', ACI Payments ' + pct(r.rates[1][1]) + (on ? ' is ' + usd(r.fee2) : '') + '. $2.50 minimum.', on ? Math.min(100, r.fee / wide * 100) : 0);
     $('ways').className = on ? 'ways' : 'ways idle';
     var extra = on && $('card').open && (r.rewards || r.bonus || r.interest);
     if (!on) { $('big').textContent = '$0'; $('say').textContent = 'Paying from your bank account is free. Type an amount to see what a card adds.'; }

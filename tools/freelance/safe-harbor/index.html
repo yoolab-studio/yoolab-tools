@@ -338,7 +338,7 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
             <p class="takeaway" id="takeaway" hidden></p>
             <p class="after" id="after" hidden></p>
             <p class="countdown" id="countdown" hidden></p>
-            <p class="result-cta" data-kit-status="waitlist"><a href="#yl-next" data-cta-tool="safe-harbor" data-cta-placement="result_inline" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+            <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="safe-harbor" data-cta-placement="result_inline" data-cta-campaign="safe_harbor_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
 
             <div class="chart-box" id="chartBox">
               <p class="chart-title" id="chartTitle">Your safe harbor target</p>
@@ -364,6 +364,21 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
       </div>
     </div>
 
+<section class="kit-reminder" id="kit-reminder" data-tool="safe-harbor" aria-labelledby="kit-title-safe-harbor">
+  <p class="kit-eyebrow">Deadline reminders</p>
+  <h2 id="kit-title-safe-harbor">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
+  <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
+  <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+    <label for="kit-email-safe-harbor">Email address</label>
+    <div class="kit-form__row">
+      <input id="kit-email-safe-harbor" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <button type="submit">Send me the one-pager</button>
+    </div>
+    <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-safe-harbor" value="safe-harbor">
+    <input type="hidden" name="fields[src]" id="kit-src-safe-harbor" value="freelance_safe-harbor">
+  </form>
+  <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+</section>
 <!-- yl:next -->
 <section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
   <div class="yl-next__step yl-next__step--save">
@@ -395,21 +410,6 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
   </ul>
 </section>
 <!-- /yl:related -->
-    <section class="kit-reminder" id="kit-reminder" data-tool="safe-harbor" aria-labelledby="kit-title-safe-harbor">
-      <p class="kit-eyebrow">Deadline reminders</p>
-      <h2 id="kit-title-safe-harbor">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
-      <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
-      <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
-        <label for="kit-email-safe-harbor">Email address</label>
-        <div class="kit-form__row">
-          <input id="kit-email-safe-harbor" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-          <button type="submit">Send me the one-pager</button>
-        </div>
-        <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-safe-harbor" value="safe-harbor">
-        <input type="hidden" name="fields[src]" id="kit-src-safe-harbor" value="freelance_safe-harbor">
-      </form>
-      <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
-    </section>
 
     
 
@@ -529,7 +529,7 @@ legend { padding: 0; margin: 0 0 6px; font-size: .9375rem; font-weight: 600; }
     <div class="yl-fine">
       <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
       <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
-      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <p>The numbers you type stay in this browser. © 2027 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
     </div>
   </div>
 </footer>
@@ -743,6 +743,7 @@ const PLANS = {
       $('targetNote').textContent = "Enter last year's tax or this year's estimate to start.";
       $('coveredNote').textContent = '';
       takeaway.hidden = after.hidden = countdown.hidden = true;
+      $('resultCta').hidden = true;
     } else {
       var max = Math.max(r.testCur || 0, r.testPrior || 0);
       setTest('testCur', curName, r.testCur, max, r.basis === 'cur');
@@ -761,6 +762,7 @@ const PLANS = {
       $('dueOut').textContent = money.format(r.due);
 
       takeaway.hidden = false;
+      $('resultCta').hidden = false;
       takeaway.textContent = takeawayText(r, p, first);
       var afterMsg = afterText(r, p, first);
       after.hidden = !afterMsg;

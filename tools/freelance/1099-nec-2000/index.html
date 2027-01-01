@@ -334,7 +334,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <output class="nt-figure" id="verdict">Enter an amount</output>
             <p id="verdictSub">Enter what one client paid you for services this year.</p>
           </div>
-          <p class="result-cta" data-kit-status="waitlist"><a href="#yl-next" data-cta-tool="1099-nec-2000" data-cta-placement="result_inline" data-cta-campaign="1099_nec_2000_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+          <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="1099-nec-2000" data-cta-placement="result_inline" data-cta-campaign="1099_nec_2000_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
           <div class="nt-result">
             <dl class="nt-ledger">
               <div class="nt-row"><dt>Threshold (per client, per year)</dt><dd id="oThreshold">$2,000</dd></div>
@@ -361,6 +361,21 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <p class="nt-notice" role="note"><strong>Estimate only, not tax advice.</strong> Applies the general U.S. federal 1099-NEC rule to payments made in 2026 — one recipient, calendar-year total, based on the date each payment was made. Some states and special cases differ, and exceptions apply (for example payments to corporations, attorneys' fees, backup withholding, and card or payment-app payments reported on Form 1099-K). Check the IRS instructions or a tax professional before filing or paying.</p>
     </div>
 
+<section class="kit-reminder" id="kit-reminder" data-tool="1099-nec-2000" aria-labelledby="kit-title-1099-nec-2000">
+  <p class="kit-eyebrow">Deadline reminders</p>
+  <h2 id="kit-title-1099-nec-2000">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
+  <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
+  <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+    <label for="kit-email-1099-nec-2000">Email address</label>
+    <div class="kit-form__row">
+      <input id="kit-email-1099-nec-2000" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <button type="submit">Send me the one-pager</button>
+    </div>
+    <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-nec-2000" value="1099-nec-2000">
+    <input type="hidden" name="fields[src]" id="kit-src-1099-nec-2000" value="freelance_1099-nec-2000">
+  </form>
+  <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+</section>
 <!-- yl:next -->
 <section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
   <div class="yl-next__step yl-next__step--save">
@@ -497,21 +512,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     </section>
 
     <div class="container">
-      <section class="kit-reminder" id="kit-reminder" data-tool="1099-nec-2000" aria-labelledby="kit-title-1099-nec-2000">
-        <p class="kit-eyebrow">Deadline reminders</p>
-        <h2 id="kit-title-1099-nec-2000">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
-        <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
-        <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
-          <label for="kit-email-1099-nec-2000">Email address</label>
-          <div class="kit-form__row">
-            <input id="kit-email-1099-nec-2000" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-            <button type="submit">Send me the one-pager</button>
-          </div>
-          <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-nec-2000" value="1099-nec-2000">
-          <input type="hidden" name="fields[src]" id="kit-src-1099-nec-2000" value="freelance_1099-nec-2000">
-        </form>
-        <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
-      </section>
     </div>
 
     <section class="container nt-sec nt-related" aria-labelledby="relTitle">
@@ -605,7 +605,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
     <div class="yl-fine">
       <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
       <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
-      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <p>The numbers you type stay in this browser. © 2027 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
     </div>
   </div>
 </footer>
@@ -681,6 +681,7 @@ function update() {
     $('oOld').className = '';
     $('oIncome').textContent = '—';
     $('copy').disabled = true;
+    $('resultCta').hidden = true;
     return;
   }
   $('copy').disabled = false;
@@ -737,6 +738,7 @@ function update() {
   $('verdict').textContent = verdict;
   $('verdictSub').textContent = sub;
   take.hidden = false;
+  $('resultCta').hidden = false;
   take.className = 'nt-takeaway' + (noteWarn ? ' warn' : '');
   const b = document.createElement('b');
   b.textContent = 'What this means';

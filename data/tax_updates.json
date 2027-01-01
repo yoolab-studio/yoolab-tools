@@ -10,7 +10,7 @@
       "effective_date": "2027-01-01",
       "category": "Mileage",
       "title": "2027 business mileage rate: 76.5\u00a2 per mile from Jan 1",
-      "summary": "IRS Notice 2027-2 sets the 2027 standard business mileage rate at 76.5\u00a2 per mile (2026: 72.5\u00a2 for Jan\u2013Jun, 76\u00a2 for Jul\u2013Dec).",
+      "summary": "IRS IR-2026-155 and Notice 2027-2 set the 2027 standard business mileage rate at 76.5\u00a2 per mile (2026: 72.5\u00a2 for Jan\u2013Jun, 76\u00a2 for Jul\u2013Dec).",
       "value": "0.765 USD per mile",
       "source": {
         "name": "IRS Notice 2027-2 (IR-2026-155, 2026-12-28)",

@@ -136,7 +136,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     <svg class="motif" viewBox="0 0 198 159" aria-hidden="true" fill="none" stroke="#77b9dc" opacity=".16"><g transform="rotate(-16 155 135)"><rect x="65" y="95" width="141" height="133" rx="14"/><rect x="76" y="84" width="145" height="133" rx="14"/><rect x="87" y="73" width="148" height="135" rx="14"/><rect x="98" y="62" width="152" height="137" rx="14"/><rect x="109" y="51" width="155" height="140" rx="14"/><path d="M128 85h70m-70 14h22m-22 20h70m-70 14h70" stroke-width="3" stroke-linecap="round"/></g></svg>
     <div class="labelrow"><h2>Unexplained difference</h2><div class="pill"><svg aria-hidden="true" class="icon"><use href="#check" id="stateIcon"/></svg><span id="state">Balanced</span></div></div>
     <div aria-live="polite" aria-atomic="true"><output id="delta">$0.00</output><p id="explain">All $800.00 of the gap is explained.</p></div>
-    <p class="result-cta" data-kit-status="waitlist"><a href="#yl-next" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+    <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
    </div>
    <div class="ledger">
     <div class="flex"><h3>Where the money went</h3><span id="tag" class="small">Example</span></div>
@@ -156,6 +156,21 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
    </div>
   </section>
  </div>
+<section class="kit-reminder" id="kit-reminder" data-tool="1099-k-reconciler" aria-labelledby="kit-title-1099-k-reconciler">
+  <p class="kit-eyebrow">Deadline reminders</p>
+  <h2 id="kit-title-1099-k-reconciler">A heads-up before every major freelancer tax deadline</h2>
+  <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
+  <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+    <label for="kit-email-1099-k-reconciler">Email address</label>
+    <div class="kit-form__row">
+      <input id="kit-email-1099-k-reconciler" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <button type="submit">Subscribe</button>
+    </div>
+    <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-k-reconciler" value="1099-k-reconciler">
+    <input type="hidden" name="fields[src]" id="kit-src-1099-k-reconciler" value="freelance_1099-k-reconciler">
+  </form>
+  <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
+</section>
 <!-- yl:next -->
 <section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
   <div class="yl-next__step yl-next__step--save">
@@ -187,21 +202,6 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
   </ul>
 </section>
 <!-- /yl:related -->
- <section class="kit-reminder" id="kit-reminder" data-tool="1099-k-reconciler" aria-labelledby="kit-title-1099-k-reconciler">
-   <p class="kit-eyebrow">Deadline reminders</p>
-   <h2 id="kit-title-1099-k-reconciler">A heads-up before every major freelancer tax deadline</h2>
-   <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
-   <form class="kit-form" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
-     <label for="kit-email-1099-k-reconciler">Email address</label>
-     <div class="kit-form__row">
-       <input id="kit-email-1099-k-reconciler" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-       <button type="submit">Subscribe</button>
-     </div>
-     <input type="hidden" name="fields[utm_campaign]" id="kit-utm-campaign-1099-k-reconciler" value="1099-k-reconciler">
-     <input type="hidden" name="fields[src]" id="kit-src-1099-k-reconciler" value="freelance_1099-k-reconciler">
-   </form>
-   <p class="kit-microcopy">Only deadline reminders and new free tools. Unsubscribe anytime. Your email is stored with Kit — see our <a href="/privacy/">Privacy</a> note. <span class="kit-credit">Built with <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic" rel="nofollow noopener" target="_blank">Kit</a></span></p>
- </section>
  <section class="guide" aria-label="How it works">
   <details><summary>How do I find the $800 difference in the example?</summary><p>Start with $10,000 in gross payments. Subtract $300 in fees and $200 in refunds. Another $300 was still waiting to reach the bank on December 31. That leaves $9,200 in expected deposits. If your bank shows $9,125 instead, you still have $75 to investigate.</p></details>
   <details><summary>What if a December payment arrived in January?</summary><p>Use one processor, one currency and one consistent reporting period. Add the unpaid net balance at the start of 2026. Subtract the net balance that had yet to reach your bank at the end of 2026. Include pending transfers once, even if they have already left the processor. Don’t subtract a bank fee or refund twice. If you have a negative balance, several currencies or unrelated transfers, reconcile the individual transactions separately.</p></details>
@@ -288,7 +288,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     <div class="yl-fine">
       <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
       <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
-      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <p>The numbers you type stay in this browser. © 2027 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
     </div>
   </div>
 </footer>
@@ -376,6 +376,7 @@ function recalc(blur=false){
  else if(ready)explanation=r.delta<0?'Your bank received less than expected.':'Your bank received more than expected.';
  say('explain',explanation);
  $('next').hidden=!valid||balanced;
+ $('resultCta').hidden=!ready;
  say('next',!valid||balanced?'':negative?'Check for duplicate reductions or an omitted opening balance. Negative payouts need a separate review.':r.delta<0?'Check for unrecorded fees, refunds or transfers still in transit.':'Look for prior-year balances or payouts from another processor.');
  draw(v,r);$('copy').disabled=!ready;$('csv').disabled=!ready;
  $('manual').hidden=true;$('copytext').value='';notify('');
