@@ -31,6 +31,12 @@ Everything runs client-side; no data is uploaded. The paid Freelance Income & Ex
 - **`studio.css?v=2`** (from `partials/head.html`) carries the Play hub/wrapper styles and the new logo sizes.
 - Not touched: tool pages' behaviour, canonical URLs and internal links; the non-blocking audit items (touch targets under 44px, type under 12px, grocery-cart robots) stay for a later PR.
 
+## PR3.1 2027-01-01 — Play tab English-only copy and cover-image link (hotfix)
+
+- **Korean removed from the Play tab**: the game title is `Receipt Dodge` everywhere (catalog item, `/play/` hub heading and ItemList, `/play/receipt-dodge/` title, OG/Twitter, `WebApplication` JSON-LD, footer Play column on all 47 pages, Related blocks). Descriptions say `English` only; the wrapper's `inLanguage` is `en-US` and its How-to-play line now mentions only the sound toggle (`EN / KO` wording dropped). `game.html` is untouched (hash unchanged) and still shows its own toggle until the next game patch.
+- **Hub cover image click target**: the `/play/` card's cover `<img>` is wrapped in `<a class="pl-cover-link" href="/play/receipt-dodge/" aria-label="Play Receipt Dodge" tabindex="-1">` so picture and button both open the game at once. The cover link is out of the tab order (one keyboard stop, the `Play Receipt Dodge` button) and gets a visible focus ring; `.pl-cover-link` styles live in `studio.css?v=3` (`partials/head.html`).
+- Not touched: `sitemap.xml` (46 URLs) and the 44 URL behaviour/canonicals; `hangul-tracing-worksheet` keeps its Korean content (it is a Korean alphabet practice tool).
+
 ## 4R 2026-12-31 — studio polish (⌘K, crosslinks, 2-step CTA, OG v2, chip order)
 
 - **⌘K / Ctrl+K search**: `studio.js` focuses the existing search (the visible inline search on `/` and `/tools/`, otherwise the header search dialog — no second search box). `Escape` hides the popover and blurs the field. The desktop header button shows a `⌘K` / `Ctrl K` hint (`kbd.yl-kbd`, hidden below 900px).
