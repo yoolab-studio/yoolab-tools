@@ -18,6 +18,14 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 Everything runs client-side; no data is uploaded. The paid Freelance Income & Expense Tax Set-Aside Tracker is unpublished as of 2026-12-30, so no page links to it: every toolkit slot is a free waitlist slot that links to the free Kit deadline-reminder form (`10373460`).
 
+## PR3.2 2027-01-01 — Receipt Dodge v1.3.2 (EN-Only) and the 100dvh full-screen wrapper
+
+- **`play/receipt-dodge/game.html` is the v1.3.2 canonical build, byte-identical**: `receipt_dodge_built_v1_3_2.html` `104,695 B`, SHA-256 `ce0ab5441840e87f9773067cd623e438b226331661ee38471a62227ba4336486` (independent #품질팀 QA PASS, 100/100). EN-Only (no EN/KO toggle), hearts 3/2/1 with 1.2 s invulnerability, `$` coins, a single `← HOME` exit.
+- **`/play/receipt-dodge/` is a 100dvh full-screen stage**: `<body class="yl-body pl-full">` hides the site header and footer on this page only; `.pl-bar` (duplicate `← Play` / `Full screen` bar) is removed — the game's own `← HOME` (top-left, pauses the game) is the single way back. The relay script forwards the game's `{ev:'home'}` postMessage to `/play/` (`window.location.href`) instead of counting it. The How-to-play line now says the game fills the screen.
+- **`studio.css?v=4`**: PR3.2 rules appended (`body.pl-full>.site-header,body.pl-full>.site-footer{display:none}`, `.pl-game{--pl-hdr:0px}`, `.pl-stage{display:block;max-width:none;height:100dvh;min-height:0}`, `.pl-bar{display:none}`, `.pl-frame{height:100dvh}`); `partials/head.html` moved to `?v=4` and all 47 synced pages were regenerated.
+- **New v1.3.2 cover art and English-only Play tile**: `assets/play/receipt-dodge-cover.png` (960×540, EN-Only start screen, no EN/KO toggle) on `/play/` with `?v=2`, and `assets/play/tile-play.webp` (640×640) redrawn from the same screen with the subtitle `Free browser game · English` (`?v=2` on the home folder tile via `data/catalog.json`).
+- Not touched: `sitemap.xml` (46 URLs), tool pages' behaviour, canonical URLs and internal links.
+
 ## PR3 2027-01-01 — Play tab, Receipt Dodge v1.3.1 and the logo A mark
 
 - **4-tab header**: `Tools · Play · Books · Templates` on all 47 synced pages (`data/catalog.json` play tab `live: true`); the home page shows four folder tiles (Play tile `assets/play/tile-play.webp`, 640×640), the footer gains a Play column and the search picks up the game — all from `scripts/sync_site.py`.

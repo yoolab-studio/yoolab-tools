@@ -29,9 +29,6 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 #topright{position:absolute;top:var(--top);right:var(--right);display:flex;align-items:center;gap:5px;z-index:8}
 #topright button{width:48px;height:48px;min-height:48px;--edge:3px;--depth:3px;padding:0 0 3px}
 #sound canvas{width:24px;height:24px;image-rendering:pixelated}
-#topright #lang{width:66px;font-size:12px;letter-spacing:0;gap:2px;padding:0 3px 3px}
-#topright #lang .sep{opacity:.45;font-weight:800}
-#topright #lang .off{opacity:.38}
 .picon{display:block;width:14px;height:16px;border-left:5px solid var(--ink);border-right:5px solid var(--ink)}
 #rule,#launch{position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;margin:0}
 #rule{font-weight:800;letter-spacing:-.04em;text-shadow:0 2px #ffffffaa}
@@ -42,6 +39,12 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 #hud div{display:flex;gap:4px;align-items:center}
 #hud canvas{width:1.3em;height:1.3em;image-rendering:pixelated}
 #hud b{font-size:max(12px,.92em)}#hud i{height:17px;width:2px;background:#c2d6da}
+/* v1.3.2: lives hearts (3 / 2 / 1 / 0) inside the HUD */
+#hud #hearts{display:flex;align-items:center;gap:2px}
+#hud .heart{display:block;width:14px;height:12px;line-height:0}
+#hud .heart svg{display:block;width:100%;height:100%}
+#hud .heart path{fill:#e5453b;stroke:#142744;stroke-width:.4}
+#hud .heart.off path{fill:#c3d0da;stroke:#7e93a6}
 #end,#pause{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b214980;gap:clamp(8px,1.7vh,18px);padding:var(--top) 0 max(12px,env(safe-area-inset-bottom))}
 #overMsg{margin:0;color:#fff;font-weight:900;font-size:clamp(15px,4.2vw,20px);text-shadow:0 2px #0b2149;text-align:center;letter-spacing:-.02em}
 #cardWrap{position:relative;width:min(88vw,396px,54dvh);line-height:0;filter:drop-shadow(0 7px #0a183866)}
@@ -72,18 +75,18 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 /* v1.3.1 ⑯: always-on slim horizontal picture guide on the title screen (pointer-events:none) */
 #guide{position:absolute;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:row;align-items:center;gap:6px;padding:3px 10px 3px 6px;background:#fffdf0f2;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #10244342;pointer-events:none;max-width:calc(100vw - 12px);white-space:nowrap}
 #guide svg{display:block;height:clamp(24px,3.2vh,32px);width:auto;flex:0 0 auto}
-#guideCap{margin:0;font-weight:900;font-size:clamp(9px,2.7vw,13px);white-space:nowrap;letter-spacing:-.03em;line-height:1.15}
+#guideCap{margin:0;font-weight:900;font-size:clamp(12px,2.9vw,13px);white-space:nowrap;letter-spacing:-.03em;line-height:1.15}
 /* v1.2 P1-1 A1: ?beat= challenge chips */
 #homeBeat,#hudBeat,#endBeat{white-space:nowrap;margin:0;font-weight:900;letter-spacing:-.02em;color:#fffdf0;background:var(--ink);border-radius:999px;padding:3px 10px;pointer-events:none}
-#homeBeat{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:6;font-size:clamp(11px,3.1vw,14px)}
-#hudBeat{position:absolute;top:calc(var(--top) + 84px);left:max(10px,env(safe-area-inset-left));z-index:5;font-size:clamp(11px,3vw,13px)}
+#homeBeat{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:6;font-size:clamp(12px,3.1vw,14px)}
+#hudBeat{position:absolute;top:calc(var(--top) + 84px);left:max(10px,env(safe-area-inset-left));z-index:5;font-size:clamp(12px,3vw,13px)}
 #endBeat{font-size:clamp(12px,3.4vw,15px);padding:5px 12px}
 #endBeat.win{background:#ffdf39;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 /* v1.2 P1-3 C21: always-on home link (top-left, avoids #topright HUD and #toast) */
 #homeLink{position:static;flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;background:#fffdf0;border:3px solid var(--ink);box-shadow:0 3px 0 #10244342;color:var(--ink);font-weight:900;font-size:13px;text-decoration:none;line-height:1}
 #homeLink:active{transform:translateY(2px);box-shadow:0 1px 0 #10244342}
 /* v1.2 P1-4 C19: in-app browser escape banner (shown only in in-app UA) */
-#inAppNote{margin:0;max-width:min(92vw,360px);text-align:center;font-weight:800;font-size:clamp(11px,3vw,13px);color:#fff;text-shadow:0 1px #0b2149;line-height:1.25}
+#inAppNote{margin:0;max-width:min(92vw,360px);text-align:center;font-weight:800;font-size:clamp(12px,3vw,13px);color:#fff;text-shadow:0 1px #0b2149;line-height:1.25}
 #inAppLink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;margin-top:2px;border-radius:999px;background:#ffdf39;border:3px solid var(--ink);color:var(--ink);font-weight:900;font-size:clamp(12px,3.2vw,14px);text-decoration:none;text-shadow:none;box-shadow:0 3px 0 #10244342}
 #end.inapp{gap:clamp(6px,1.2vh,12px)}
 #end.inapp #cardWrap{width:min(84vw,396px,54dvh)}
@@ -96,7 +99,7 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 /* v1.2 A2: S/A/B grade badge (letter + color, v1.4.1) */
 #gradeBadge{display:inline-flex;align-items:center;gap:6px;margin:0;padding:3px 12px 3px 5px;border:3px solid var(--ink);border-radius:999px;background:#fffdf0;color:var(--ink);font-weight:900;box-shadow:0 3px 0 #10244342;line-height:1}
 #gradeBadge b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fffdf0;font-size:18px;line-height:1}
-#gradeBadge span{font-size:clamp(11px,3vw,13px);letter-spacing:-.02em}
+#gradeBadge span{font-size:clamp(12px,3vw,13px);letter-spacing:-.02em}
 #gradeBadge.g-S{background:#ffdf39}
 #gradeBadge.g-A{background:#a9efff}
 #gradeBadge.g-B{background:#fffdf0}
@@ -105,7 +108,7 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 #topleft{position:absolute;top:var(--top);left:max(10px,env(safe-area-inset-left));display:flex;align-items:center;gap:6px;z-index:7;max-width:calc(100% - max(10px,env(safe-area-inset-left)) - var(--right) - 176px);pointer-events:none}
 #topleft>#homeLink{pointer-events:auto}
 #spaceHint{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:999px;background:#fffdf0;border:3px solid var(--ink);box-shadow:0 3px 0 #10244342;color:var(--ink);font-weight:900;font-size:12px;white-space:nowrap}
-#fatigue{position:absolute;top:calc(var(--top) + 52px);left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));z-index:6;display:flex;align-items:center;gap:6px;pointer-events:none;font-weight:900;font-size:clamp(11px,3vw,13px);color:#fff}
+#fatigue{position:absolute;top:calc(var(--top) + 52px);left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));z-index:6;display:flex;align-items:center;gap:6px;pointer-events:none;font-weight:900;font-size:clamp(12px,3vw,13px);color:#fff}
 #fatigue .fLabel{flex:0 0 auto;white-space:nowrap;background:#142744e0;color:#fffdf0;padding:3px 9px;border-radius:999px;line-height:1}
 #fatigue .fTrack{flex:1 1 auto;height:16px;background:#122742cc;border:2px solid #142744;border-radius:999px;overflow:hidden;box-shadow:0 2px 0 #10244342}
 #fatigue .fFill{display:block;height:100%;width:0%;background:#4fd66a;border-radius:999px}
@@ -119,16 +122,16 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 .modeCard{flex:1 1 0;min-width:0;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:3px 2px 5px;border:3px solid var(--ink);border-radius:11px;background:#fffdf0;box-shadow:0 3px 0 #10244342;color:var(--ink);font-weight:900;line-height:1.12;position:relative}
 .modeCard[aria-pressed=true]{background:#ffdf39;transform:translateY(-2px);box-shadow:0 5px 0 #10244342}
 .modeCard .mName{font-size:clamp(12px,3.5vw,16px);white-space:nowrap}
-.modeCard .mSub{font-size:clamp(8px,2.4vw,10px);font-weight:800;letter-spacing:.02em;opacity:.68}
-.modeCard .mBest{font-size:clamp(9px,2.5vw,11px);font-weight:800;color:#1f5fae;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.modeCard .mTag{position:absolute;top:-7px;right:-2px;background:#e5453b;color:#fff;font-size:9px;padding:1px 6px;border-radius:999px;border:2px solid var(--ink);line-height:1.15}
-#modeDesc{position:absolute;left:50%;transform:translateX(-50%);margin:0;color:#fff;font-weight:800;font-size:clamp(11px,3.1vw,14px);text-shadow:0 1px #0b2149;white-space:nowrap;z-index:5;pointer-events:none}
+.modeCard .mSub{font-size:clamp(12px,2.9vw,13px);font-weight:800;letter-spacing:.02em;opacity:.68}
+.modeCard .mBest{font-size:clamp(12px,2.6vw,13px);font-weight:800;color:#1f5fae;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.modeCard .mTag{position:absolute;top:-7px;right:-2px;background:#e5453b;color:#fff;font-size:12px;padding:1px 6px;border-radius:999px;border:2px solid var(--ink);line-height:1.15}
+#modeDesc{position:absolute;left:50%;transform:translateX(-50%);margin:0;color:#fffdf0;background:#142744;border-radius:999px;padding:3px 11px;font-weight:900;font-size:clamp(12px,3.2vw,14px);line-height:1.2;box-shadow:0 2px 0 #10244342;white-space:nowrap;z-index:5;pointer-events:none}
 #jumpBtn{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:7;width:64px;height:64px;min-height:64px;padding:0;border-radius:50%;border:3px solid var(--ink);background:#ffdf39;box-shadow:0 4px 0 #10244342;color:var(--ink);font-weight:900;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05;touch-action:none}
 #jumpBtn span:first-child{font-size:20px}
 #jumpBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #10244342}
 /* v1.3.1 ⑰: bottom-left mode badge (shown during play) */
 #modeBadge{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;pointer-events:none}
-#modeBadge b{display:inline-block;padding:3px 10px 2px;border-radius:999px;border:2px solid var(--ink);font-weight:900;font-size:clamp(11px,3vw,13px);line-height:1.2;white-space:nowrap;box-shadow:0 2px 0 #10244342}
+#modeBadge b{display:inline-block;padding:3px 10px 2px;border-radius:999px;border:2px solid var(--ink);font-weight:900;font-size:clamp(12px,3vw,13px);line-height:1.2;white-space:nowrap;box-shadow:0 2px 0 #10244342}
 #modeBadge[data-mode=normal] b{background:#ffdf39;color:#142744}
 #modeBadge[data-mode=hardcore] b{background:#ffa23c;color:#142744}
 #modeBadge[data-mode=hell] b{background:#e5453b;color:#fffdf0}
@@ -140,19 +143,19 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 .modeCard.locked .mName{opacity:.72}
 .modeCard.locked .mSub{opacity:.5}
 .modeCard.locked .mBest{color:#3d4d63;opacity:.9}
-.modeCard .mTag.lock{background:#3d4d63;color:#fffdf0;font-size:11px;padding:1px 4px;right:-3px}
-/* v1.3.1 ⑭: on narrow phones the ← 홈 link collapses to the arrow while playing so the HUD fits beside it */
+.modeCard .mTag.lock{background:#3d4d63;color:#fffdf0;font-size:12px;padding:1px 4px;right:-5px}
+/* v1.3.2: on narrow phones the ← HOME label collapses to the arrow while playing so the full HUD (hearts, clock, coins, score) fits beside it */
 @media(max-width:430px){
  body.playing #homeLinkLabel{display:none}
  body.playing #homeLink{padding:0 12px}
- body.playing #topleft{gap:4px;max-width:calc(100% - max(10px,env(safe-area-inset-left)) - var(--right) - 164px)}
+ body.playing #topleft{gap:4px;max-width:calc(100% - max(10px,env(safe-area-inset-left)) - var(--right) - 104px)}
  body.playing #topright{gap:4px}
- body.playing #topright #lang{width:56px;font-size:11px;padding:0 2px 3px}
- body.playing #hud{font-size:10px;padding:0 2px 3px}
+ body.playing #hud{font-size:12px;padding:0 2px 3px;width:min(330px,50vw)}
  body.playing #hud div{gap:2px}
- body.playing #hud canvas{width:1.15em;height:1.15em}
+ body.playing #hud canvas{width:1.25em;height:1.25em}
  body.playing #hud i{width:1px;height:12px}
- body.playing #clock,body.playing #cash{display:none}
+ body.playing #hud #hearts{gap:1px}
+ body.playing #hud .heart{width:12px;height:11px}
 }
 #end.clear{background:radial-gradient(circle at 50% 38%,#ffdf39cc 0%,#0b2149ee 72%);gap:clamp(6px,1.3vh,12px)}
 #end.clear #overMsg{font-size:clamp(19px,5.2vw,28px);text-shadow:0 3px 0 #7a2b00}
@@ -194,8 +197,9 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 </div>
 </section>
 <div id="topleft">
-<a id="homeLink" href="https://yoolabstudio.com/play/" target="_blank" rel="noopener"><span aria-hidden="true">←</span><span id="homeLinkLabel">HOME</span></a>
+<a id="homeLink" href="https://yoolabstudio.com/play/" rel="noopener"><span aria-hidden="true">←</span><span id="homeLinkLabel">HOME</span></a>
 <div id="hud" class="pixel white" hidden>
+<div id="hearts" role="img" aria-label="Lives 3 of 3"><span class="heart"><svg viewBox="0 0 7 6" aria-hidden="true" focusable="false"><path d="M1 0h2v1h1V0h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z"/></svg></span><span class="heart"><svg viewBox="0 0 7 6" aria-hidden="true" focusable="false"><path d="M1 0h2v1h1V0h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z"/></svg></span><span class="heart"><svg viewBox="0 0 7 6" aria-hidden="true" focusable="false"><path d="M1 0h2v1h1V0h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1z"/></svg></span></div><i></i>
 <div><canvas id="clock" width="17" height="17" aria-label="Survival time"></canvas><span id="time">0.0s</span></div><i></i>
 <div><canvas id="cash" width="17" height="17" aria-label="Payment coins"></canvas><span id="count">0</span></div><i></i>
 <div><b id="scoreLabel">SCORE</b><span id="points">0</span></div>
@@ -215,19 +219,18 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 <p id="overMsg"></p>
 <p id="gradeBadge" hidden><b id="gradeLetter">B</b><span id="gradeLabel">GRADE</span></p>
 <p id="endBeat" hidden></p>
-<div id="cardWrap"><canvas id="card" width="1080" height="1350" role="img" aria-live="polite"></canvas><a id="cardLink" href="https://yoolabstudio.com/play/" target="_blank" rel="noopener" aria-label="All YooLab games"></a></div>
+<div id="cardWrap"><canvas id="card" width="1080" height="1350" role="img" aria-live="polite"></canvas><a id="cardLink" href="https://yoolabstudio.com/play/" rel="noopener" aria-label="All YooLab games"></a></div>
 <div class="actions">
 <button class="pixel" id="nextBtn" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h5v2h3v2h3v2h3v2h2v2h-2v2h-3v2h-3v2H9v2H4z"/></svg><span id="nextBtnLabel"></span></button>
 <button class="pixel" id="restart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h3v3h2V4h3V3h6v2h3v3h2v9h-2v3h-3v2H8v-2H5v-3H3v-3h4v2h2v2h7v-2h2V9h-2V7h-5v1H9v2h3v3H3z"/></svg><span id="restartLabel">RETRY</span></button>
 <button class="pixel white" id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4v2h2v2h2v2h2v3h-4V9h-2v7h-4V9H8v2H4V8h2V6h2V4h2zM2 14h4v5h12v-5h4v8H2z"/></svg><span id="shareLabel">SHARE</span></button>
 <button class="pixel white" id="titleBtn"><span id="titleBtnLabel">↩ Title</span></button>
 </div>
-<p id="inAppNote" hidden><span id="inAppMsg"></span><br><a id="inAppLink" href="https://yoolabstudio.com/play/" target="_blank" rel="noopener"><span id="inAppLinkLabel"></span></a></p>
+<p id="inAppNote" hidden><span id="inAppMsg"></span><br><a id="inAppLink" href="https://yoolabstudio.com/play/" rel="noopener"><span id="inAppLinkLabel"></span></a></p>
 </section>
 <button id="jumpBtn" type="button" hidden aria-label="Jump"><span aria-hidden="true">↑</span><span id="jumpBtnLabel">JUMP</span></button>
 <div id="topright">
 <span id="spaceHint" hidden>[Space] Pause</span>
-<button id="lang" class="pixel white" aria-label="한국어로 전환"><span id="langEn">EN</span><span class="sep">/</span><span id="langKo" class="off">KO</span></button>
 <button id="pauseBtn" class="pixel white" aria-label="Pause" hidden><span class="picon"></span></button>
 <button id="sound" class="pixel white" aria-label="Sound settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><canvas width="17" height="17"></canvas></button>
 </div>
@@ -271,79 +274,10 @@ const unlocked={normal:true,hardcore:false,hell:false};
 try{const o=JSON.parse(localStorage.getItem(keyUnlock)||'null');if(o&&typeof o==='object'){unlocked.hardcore=!!o.hardcore;unlocked.hell=!!o.hell}}catch{}
 function saveUnlock(){try{localStorage.setItem(keyUnlock,JSON.stringify({hardcore:!!unlocked.hardcore,hell:!!unlocked.hell}))}catch{}}
 const isLocked=m=>m!=='normal'&&!unlocked[m];
-/* v1.3.1 ⑭: language persisted (localStorage try/catch) so reload/back keeps KO instead of falling back to EN */
-const keyLang='yoolab.receiptDodge.lang.v1';
-let LANG='en';
-try{const l=localStorage.getItem(keyLang);if(l==='ko'||l==='en')LANG=l}catch{}
 
 
 /* ================= i18n ================= */
 const I18N={
- ko:{
-  htmlLang:'ko',title:'영수증 피하기',
-  canvasAria:'영수증과 세금계산서, 추가 요청을 피하고 입금 코인과 금덩이를 모으세요. 방향키, A와 D, 마우스, 터치로 이동하고 ↑, W, 클릭, 위로 튕기기로 점프합니다.',
-  rule:'영수증은 피하고, 입금 코인은 챙기세요!',
-  start:'시작',startAria:'게임 시작',
-  timeUnit:'초',scoreLabel:'점수',timeAria:'생존 시간',coinAria:'입금 코인',
-  pauseBtn:'일시정지',pauseTitle:'잠깐 멈췄어요',resume:'계속하기',
-  restart:'다시 하기',share:'친구에게 공유',
-  soundOff:'효과음 끄기',soundOn:'효과음 켜기',
-  settingsAria:'소리 설정',settingsLabel:'소리 설정',
-  bgmName:'BGM',bgmAria:'배경음 볼륨',sfxName:'효과음',sfxAria:'효과음 볼륨',
-  muteAll:'전체 소리 끄기',muteAllOn:'전체 소리 켜기',
-  dimOn:'어두운 화면: 켜짐',dimOff:'어두운 화면: 꺼짐',grade:'등급',gradeNew:'등급 · 신기록!',cardGrade:'등급',
-  guideCap:'드래그: 회피·코인 / 위로 톡: 점프!',
-  helpTitlePc:'←/→ 이동 · ↑/W/클릭 점프 · Space 일시정지',helpTitleMobile:'드래그 이동 · 위로 톡 점프',
-  toTitle:'↩ 첫 화면',toTitleAria:'이 게임 첫 화면으로 돌아가기',
-  lockBest:{hardcore:'1단계 클리어 해금',hell:'2단계 클리어 해금'},
-  modeLockedAria:m=>'잠긴 모드: '+({hardcore:'야근각 — 1단계(정시퇴근) 클리어 후 해금',hell:'무한야근 — 2단계(야근각) 클리어 후 해금'})[m],
-  lockQueryNotice:m=>m==='hell'?'🔒 무한야근은 2단계(야근각) 클리어 후 열려요!':'🔒 야근각은 1단계(정시퇴근) 클리어 후 열려요!',
-  beatChip:n=>'도전: '+n+'점 깨기',beatWin:n=>'🎉 도전 성공! '+n+'점 돌파!',
-  homeLink:'홈',homeLinkAria:'전체 게임 목록으로 이동',
-  inAppMsg:'브라우저에서 열면 저장·공유가 쉬워요',inAppLink:'더 많은 게임 보기 →',
-  langBtn:'EN/KO',langAria:'Switch to English',
-  copyAria:'공유 문구',
-  lines:['출근! 영수증 주의보 발령','세금계산서 등장!','“이것만 살짝요~” 추가요청','월말 정산 러시 시작','부가세 신고 기간입니다','“내일까지 되죠?” 폭주','종합소득세 시즌 돌입','카드값 결제일 임박','연말정산 지옥문 오픈','혹시… 회계팀이세요?','영수증이 포기를 몰라요','통장은 웃고 있어요','이쯤 되면 전설이에요','국세청도 박수 치는 중'],
-  waveIntro:(n,line)=>n+'차  ·  '+line,
-  waveNum:n=>n+'차',
-  waveBottom:(n,b)=>n+'차  ·  최고 '+b+'점',
-  helpTouch:'드래그: 좌우 이동 · 위로 톡: 점프',helpKeys:'← → / A·D 이동   ↑ / W / 클릭: 점프',
-  extraAsk:'추가 요청',tax1:'세금',tax2:'계산서',
-  payFloat:'입금 +50',
-  overMsg:{receipt:'영수증에 딱 걸렸어요!',invoice:'세금계산서가 도착했어요!',bubble:'추가요청을 수락해 버렸어요!',asleep:'잠들어버렸어요! (ZZZ)'},
-  shareToastCopied:'카드 다운로드 요청 완료! 문구와 링크도 복사했어요.',
-  shareToastManual:'카드 다운로드를 요청했어요. 문구를 직접 복사해 주세요.',
-  copyDone:'공유 문구를 복사하고 카드를 저장했어요.',
-  copyDone2:'카드를 저장했어요.',
-  longPress:' 저장이 안 보이면 카드를 길게 누르세요',
-  shareText:(tier,time,coins,score,mode)=>'[영수증 피하기 · '+mode+'] 나는 "'+tier+'"! '+time+'초 생존, 입금 '+coins+'개, '+score+'점. 너는 몇 초 버틸 수 있어?',
-  tiers:[
-   {min:0,name:'영수증 자석',quip:'영수증이 먼저 알아보고 달려오는 타입'},
-   {min:120,name:'칼퇴 미수범',quip:'퇴근 버튼 누르기 직전에 붙잡혔어요'},
-   {min:300,name:'견적서 곡예사',quip:'수정 요청 사이를 요리조리, 제법인데요?'},
-   {min:600,name:'영수증 지옥 생존자',quip:'월말 정산 러시에서 살아 돌아왔어요'},
-   {min:1000,name:'국세청 회피 장인',quip:'게임에서만요. 세금은 성실하게!'},
-   {min:1600,name:'전설의 입금 요정',quip:'영수증은 못 따라오고 입금만 따라와요'}
-  ],
-  cardTitle:'영수증 피하기',cardStamp:'생존 인증',cardTierLabel:'오늘의 칭호',
-  cardItem:'항목',cardRecord:'기록',cardPoints:'점수',cardRowTime:'생존 시간',cardRowCoin:'입금 코인',cardTotal:'합계 점수',
-  cardBestNew:s=>'신기록!  최고 '+s+'점',cardBest:s=>'내 최고 기록 '+s+'점',
-  cardWave:w=>'웨이브 '+w+' 도달',cardCta:'너는 몇 초 버틸 수 있어?',
-  cardAria:s=>'업무 종료. '+s,
-  spaceHint:'[Space] 일시정지',
-  fatigueLabel:'피로도',fatigueAria:'피로도',
-  clearMsg:{normal:'🎉 14차 완주! 정시퇴근 성공!',hardcore:'🎉 14차 완주! 야근각 클리어!'},
-  nextMode:{normal:'야근각 도전!',hardcore:'무한야근 도전!'},
-  modeNames:{normal:'정시퇴근',hardcore:'야근각',hell:'무한야근'},
-  modeDesc:{normal:'1~14차 완주 · 추천!',hardcore:'1~14차 완주 · 강화 난이도',hell:'엔딩 없는 무한 서바이벌'},
-  modeCardAria:m=>'모드: '+({normal:'정시퇴근 — 1~14차 완주, 추천',hardcore:'야근각 — 1~14차 완주, 강화 난이도',hell:'무한야근 — 엔딩 없는 무한 서바이벌'})[m],
-  modeTag:'추천',modeAria:'난이도 모드 선택',
-  bestLabel:(b,g)=>b>0?'Best '+fmt(b)+' · '+g:'Best –',
-  goldFloat:'금덩이 +250',jumpBtnLabel:'점프',jumpBtnAria:'점프',
-  urlLinkAria:'유랩 미니게임 전체 보기',
-  timeFmt:v=>v+'초',coinQty:c=>c+'개',scoreUnit:'점'
- },
- en:{
   htmlLang:'en',title:'Receipt Dodge',
   canvasAria:'Dodge receipts and tax invoices, avoid extra requests, and collect payment coins and gold bars. Move with arrow keys, A and D, mouse, or touch. Jump with Up, W, a click, or a flick up.',
   rule:'Dodge receipts, grab the cash!',
@@ -357,7 +291,7 @@ const I18N={
   muteAll:'Mute all sound',muteAllOn:'Unmute all sound',
   dimOn:'Dark screen: on',dimOff:'Dark screen: off',grade:'GRADE',gradeNew:'GRADE · NEW BEST!',cardGrade:'GRADE',
   guideCap:'Drag: dodge & collect · flick up: jump!',
-  helpTitlePc:'←/→ move · ↑/W/click jump · Space pause',helpTitleMobile:'Drag move · flick up jump',
+  helpTitlePc:'←/→ move · ↑/W/click jump · Space pause',helpTitleMobile:'Drag · flick up: jump · top sky tap: pause',
   toTitle:'↩ Title',toTitleAria:'Back to this game’s title screen',
   lockBest:{hardcore:'Clear Stage 1',hell:'Clear Stage 2'},
   modeLockedAria:m=>'Locked mode: '+({hardcore:'Overtime — unlocks after clearing Stage 1 (Clock-Out)',hell:'Endless Hell — unlocks after clearing Stage 2 (Overtime)'})[m],
@@ -365,7 +299,6 @@ const I18N={
   beatChip:n=>'Challenge: beat '+n,beatWin:n=>'🎉 Challenge cleared! '+n+'+ pts',
   homeLink:'HOME',homeLinkAria:'Back to all games',
   inAppMsg:'Open in browser to save & share',inAppLink:'More games →',
-  langBtn:'EN/KO',langAria:'한국어로 전환',
   copyAria:'Share caption',
   lines:['Morning rush! Receipt alert issued','Tax invoices incoming!','“Just a tiny favor~” extra requests','Month-end closing rush begins','VAT filing season is here','“Can you finish by tomorrow?” swarm','Income tax season starts','Card payment due date approaching','Year-end tax hell gate opens','Wait… are you from accounting?','Receipts never give up','Your bank account is smiling','At this point you are legendary','Even the tax office is clapping'],
   waveIntro:(n,line)=>'Wave '+n+'  ·  '+line,
@@ -373,7 +306,7 @@ const I18N={
   waveBottom:(n,b)=>'Wave '+n+'  ·  Best '+b,
   helpTouch:'Drag left/right · flick up: jump',helpKeys:'← → / A·D move   ↑ / W / click: jump',
   extraAsk:'Extra ask',tax1:'TAX',tax2:'INVOICE',
-  payFloat:'+50',
+  payFloat:'+$50',heartsAria:n=>'Lives '+n+' of 3',
   overMsg:{receipt:'Hit by a receipt!',invoice:'A tax invoice arrived!',bubble:'You accepted an extra request!',asleep:'Fell Asleep! (ZZZ)'},
   shareToastCopied:'Card download started! The caption and link were copied too.',
   shareToastManual:'Card download requested. Please copy the caption below.',
@@ -403,13 +336,12 @@ const I18N={
   modeCardAria:m=>'Mode: '+({normal:'Clock-Out — clear waves 1~14, recommended',hardcore:'Overtime — clear waves 1~14, harder',hell:'Endless Hell — endless survival, no ending'})[m],
   modeTag:'PICK',modeAria:'Difficulty mode',
   bestLabel:(b,g)=>b>0?'Best '+fmt(b)+' · '+g:'Best –',
-  goldFloat:'GOLD +250',jumpBtnLabel:'JUMP',jumpBtnAria:'Jump',
+  goldFloat:'GOLD +$250',jumpBtnLabel:'JUMP',jumpBtnAria:'Jump',
   urlLinkAria:'Open all YooLab games',
   timeFmt:v=>v+'s',coinQty:c=>c===1?'1 coin':c+' coins',scoreUnit:'pts'
- }
 };
-const S=()=>I18N[LANG];
-const fmt=n=>{try{return Number(n).toLocaleString(LANG==='ko'?'ko-KR':'en-US')}catch{return String(n)}};
+const S=()=>I18N;
+const fmt=n=>{try{return Number(n).toLocaleString('en-US')}catch{return String(n)}};
 const numStr=n=>{try{return Number(n).toLocaleString('en-US')}catch{return String(n)}};
 const secs=()=>(Math.floor(t*10)/10).toFixed(1);
 const score=()=>Math.floor(t*10)+coins*COIN_SCORE+goldCount*(GOLD_SCORE-COIN_SCORE);
@@ -444,35 +376,7 @@ function stamp(c,img,x,y,w,h=w*img.height/img.width){
 function star(c,x,y,s,col=white){
  box(c,x-s,y-s*3,s*2,s*6,col);box(c,x-s*3,y-s,s*6,s*2,col);box(c,x-2*s,y-2*s,s*4,s*4,col)
 }
-/* ================= pixel logos (KO glyphs + EN pixel font) ================= */
-function logo(word){
- const mask=sheet(word.length*22+6,31),c=mask.getContext('2d');
- let x=3;const yellow=word.includes('피');
- for(const ch of word){
-  const b=(a,d,w,h)=>box(c,x+a,3+d,w,h,white);
-  function oval(a,d,w,h){
-   pix(c,x+a,3+d,w,h,2,white);c.clearRect(x+a+4,3+d+3,w-8,h-6)
-  }
-  if(ch==='영'){oval(0,0,10,11);b(15,0,4,12);b(12,1,4,3);b(12,7,4,3);oval(2,12,17,9)}
-  if(ch==='수'){b(7,0,5,5);for(let i=0;i<4;i++){b(6-2*i,3+i*2,5,3);b(8+2*i,3+i*2,5,3)}b(0,13,19,4);b(7,16,5,5)}
-  if(ch==='증'){b(1,0,17,3);b(6,2,7,2);b(4,4,5,2);b(10,4,5,2);b(1,5,6,2);b(12,5,6,2);b(0,8,19,3);oval(1,12,17,9)}
-  if(ch==='피'){b(0,1,13,4);b(1,5,4,10);b(8,5,4,10);b(0,15,13,4);b(15,0,4,21)}
-  if(ch==='하'){b(4,0,6,3);b(0,4,13,3);oval(0,8,13,12);b(14,0,4,21);b(17,8,4,4)}
-  if(ch==='기'){b(0,1,13,4);b(9,5,4,14);b(15,0,4,21)}
-  x+=22
- }
- const out=sheet(mask.width,31),o=out.getContext('2d');
- function paint(color,dy,r){
-  const a=sheet(mask.width,31),t=a.getContext('2d');t.drawImage(mask,0,0);t.globalCompositeOperation='source-in';t.fillStyle=color;t.fillRect(0,0,a.width,31);
-  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(Math.abs(i)+Math.abs(j)<=r+1)o.drawImage(a,i,dy+j)
- }
- paint(ink,4,2);paint(ink,2,2);paint('#365080',3,1);paint(ink,0,2);
- const g=o.createLinearGradient(0,3,0,24);
- const colors=yellow?['#fff69b','#ffe447','#ffc423','#ff911b']:['#ffffff','#ffffff','#e2f6ff','#9bd8fa'];
- [0,.44,.45,.94].forEach((v,i)=>g.addColorStop(v,colors[i]));
- paint(yellow?'#ba5318':'#547eae',1,0);paint(g,0,0);
- return out
-}
+/* ================= EN pixel logo ================= */
 const PIXFONT={
  R:['1111.','1...1','1...1','1111.','1.1..','1..1.','1...1'],
  E:['11111','1....','1....','1111.','1....','1....','11111'],
@@ -504,9 +408,9 @@ function logoEn(word){
  paint(yellow?'#ba5318':'#547eae',1,0);paint(g,0,0);
  return out
 }
-const TITLES={ko:[logo('영수증'),logo('피하기')],en:[logoEn('RECEIPT'),logoEn('DODGE')]};
+const TITLES=[logoEn('RECEIPT'),logoEn('DODGE')];
 function titles(c,x,y,gap,width,stack){
- const T=TITLES[LANG];
+ const T=TITLES;
  if(stack){stamp(c,T[0],x,y-gap/2,width);stamp(c,T[1],x,y+gap/2,width)}
  else{stamp(c,T[0],x-(width+gap)/2,y,width);stamp(c,T[1],x+(width+gap)/2,y,width)}
 }
@@ -582,7 +486,8 @@ function coin(){
  for(const [m,col] of [[0,ink],[1,'#d16a12'],[2,'#ffcf23'],[3,'#fff37d'],[4,'#e7810d'],[5,'#f39711']]){
   const k=19-2*m;for(let j=0;j<k;j++)for(let i=0;i<k;i++)if(Math.hypot(j-(k-1)/2,i-(k-1)/2)<k/2)box(c,m+i,m+j,1,1,col)
  }
- tiles(c,['w...w...w','w...w...w','wwwwwwwww','.w.w.w.w.','.w.w.w.w.','..w...w..','..w...w..'],5,6);
+ /* v1.3.2: coin face is a pixel $ (was the won mark) */
+ tiles(c,['....w....','....w....','..wwwww..','.w..w....','.w..w....','..wwwww..','....w..w.','....w..w.','..wwwww..','....w....','....w....'],5,4);
  box(c,4,3,4,1,white);box(c,3,4,2,2,white);box(c,12,15,3,1,'#fff482');return o
 }
 const money=coin();
@@ -731,6 +636,8 @@ function buildBG(gw,gh,floor){
 /* ================= state ================= */
 let W,H,U,F,unit,heroY,topY,actor,BG=[],cardBlob,shareData,lastResult=null,mode='home',muted=false;
 let t=0,coins=0,goldCount=0,fatigue=0,wave=0,items=[],effects=[],next=0,pay=0,goldNext=0,airNext=0,serial=0,dir=1,walking=0,joyT=0,danger=false,lastCause='receipt';
+/* v1.3.2: 3 lives, 1.2s of invulnerability after every non-fatal hit */
+const MAX_HEARTS=3,INVULN_S=1.2;let hearts=MAX_HEARTS,invuln=0,hitFlash=0;
 let jy=0,jv=0,airborne=false,landT=0,wt=0,nowMs=0;
 let stageIdx=0,bgPrev=0,bgCur=0,bgMix=1;
 let selectedMode='normal',modeKey='normal',bestMap={normal:0,hardcore:0,hell:0};
@@ -922,7 +829,7 @@ function speaker(){
  const s=S(),m=$('muteBtn');m.textContent=muted?s.muteAllOn:s.muteAll;m.setAttribute('aria-pressed',String(muted))
 }
 /* ================= layout ================= */
-let guideH=40,homeGeom=null;
+let guideH=40,homeGeom=null,skyTapY=0;
 function resize(){
  W=screen.clientWidth;H=screen.clientHeight;if(!W||!H)return;
  const D=Math.min(3,devicePixelRatio||1);screen.width=round(W*D);screen.height=round(H*D);ctx.setTransform(D,0,0,D,0,0);ctx.imageSmoothingEnabled=false;
@@ -933,10 +840,10 @@ function resize(){
  buildBG(gw,gh,Fpre);
  F=Fpre*H/gh;
  unit=clamp(Math.min(W/208,H/329),1.14,2.65);
- heroY=F-18.4*unit;topY=$('sound').getBoundingClientRect().bottom+clamp(H*.062,34,58);
+ heroY=F-18.4*unit;topY=$('sound').getBoundingClientRect().bottom+clamp(H*.062,34,58);skyTapY=topY;
  const a=Math.min(stack?W*.59:W*.393,H*(stack?.301:.405));
- const gap=stack?a*(LANG==='en'?.47:.404):a*.055;
- const ar=LANG==='ko'?.4306:.4186; /* logo height/width for title block bounds */
+ const gap=stack?a*.47:a*.055;
+ const ar=.4186; /* logo height/width for title block bounds */
  const topInset=70;
  const ly=stack?round(topInset+gap/2+a*ar/2):Math.max(round(H*.19),round(topInset+a*ar/2));
  const ry=ly+(stack?.452:.24)*a+Math.min(22,H*.026);
@@ -955,7 +862,7 @@ function layoutHome(){
  const modeH=64,modesTop=round(by-bh/2-10-modeH);
  Object.assign($('homeModes').style,{top:modesTop+'px'});
  const descFs=parseFloat(getComputedStyle($('modeDesc')).fontSize)||12;
- const descH=Math.ceil(descFs*1.25);
+ const descH=$('modeDesc').offsetHeight||Math.ceil(descFs*1.25)+8; /* v1.3.2: pill height includes its padding */
  const descTop=round(modesTop-4-descH);
  Object.assign($('modeDesc').style,{top:descTop+'px'});
  if(beat>0)Object.assign($('homeBeat').style,{top:(descTop-12)+'px'});
@@ -1159,6 +1066,11 @@ function airCoin(){
  spawnAt(3,x,0,{air:true,endY:rnd(.83,.88)});
  airNext=t+rnd(6,10)
 }
+function heartsUi(){
+ const h=$('hearts');if(!h)return;
+ h.setAttribute('aria-label',S().heartsAria(hearts));h.dataset.hearts=String(hearts);
+ for(let i=0;i<h.children.length;i++)h.children[i].classList.toggle('off',i>=hearts)
+}
 function hud(){
  const sv=S(),v=[secs()+sv.timeUnit,String(coins),fmt(score())];
  ['time','count','points'].forEach((id,k)=>{const e=$(id);if(e.textContent!==v[k])e.textContent=v[k]});
@@ -1184,6 +1096,9 @@ function advance(dt){
  if(mode!=='play')return;
  const conf=modeInfo();
  t+=dt;
+ /* v1.3.2: invulnerability window (1.2s) and red hit-flash timers run on game time (frozen while paused) */
+ if(invuln>0){invuln=Math.max(0,invuln-dt);if(invuln===0)document.body.classList.remove('invuln')}
+ if(hitFlash>0)hitFlash=Math.max(0,hitFlash-dt);
  if(t>=60)track('play_1m');if(t>=180)track('play_3m');if(t>=300)track('play_5m');
  if(conf.waveEnd&&t>=conf.waveEnd){finish('clear');return}
  waveChange();
@@ -1224,7 +1139,14 @@ function advance(dt){
    }
    if(o.air&&o.y>o.endY){items.splice(i,1);continue}
   }else{
-   if(dy<14+[12,15,8][o.type]&&dx<9+o.r-2){lastCause=o.type===0?'receipt':o.type===1?'invoice':'bubble';finish(lastCause);return}
+   if(dy<14+[12,15,8][o.type]&&dx<9+o.r-2){
+    if(invuln>0)continue; /* v1.3.2: no double damage during the 1.2s window */
+    lastCause=o.type===0?'receipt':o.type===1?'invoice':'bubble';
+    hearts=Math.max(0,hearts-1);heartsUi();
+    if(hearts<=0){finish(lastCause);return}
+    invuln=INVULN_S;hitFlash=1;document.body.classList.add('invuln');sfx.hit();buzz(65);
+    continue
+   }
    if(fallY(o)<heroCy&&(heroCy-fallY(o))/unit<64&&dx<34)dng=true;
   }
   if(fallY(o)>F+unit*18)items.splice(i,1)
@@ -1272,6 +1194,8 @@ function playfield(){
  const x=px*W;
  const shw=32*u*(1-.32*clamp(jy/40,0,1));
  box(c,x-shw/2,F-2*u,shw,2*u,'#24436985');
+ const blink=invuln>0&&Math.floor(invuln*16)%2===0; /* v1.3.2: blink while invulnerable */
+ if(!blink){
  c.save();c.translate(x,F);c.scale(dir,1);
  const step=walking?Math.floor(walking*10)%2:1,hop=airborne?0:(walking?step*2:Math.sin(t*5)*.55);
  const hy=-(20+hop+jy)*u;
@@ -1279,6 +1203,7 @@ function playfield(){
  const mood=(mode==='hit'||mode==='over')?'dead':joyT>0?'joy':danger?'scared':'idle';
  faceOverlay(c,-2*u,hy,44*u,mood,t);
  c.restore();
+ }
  for(let e of effects){
   const left=clamp(e.x*W,2.4*clamp(u*9,14,24),W-2.4*clamp(u*9,14,24)),b=heroY-u*(25+e.age*40);
   c.save();c.globalAlpha=Math.min(1,(.68-e.age)*4);
@@ -1288,15 +1213,17 @@ function playfield(){
   pix(c,left-fw/2,b-s*.85,fw,s*1.65,4,ink);label(c,fl,left,b,s,e.gold?'#ffe95c':gold,fw-8);c.restore()
  }
  c.restore();
+ if(hitFlash>0&&mode==='play')box(c,0,0,W,H,'rgba(255,86,55,'+(hitFlash*.4).toFixed(3)+')');
  const help=COARSE?sv.helpTouch:sv.helpKeys;
  const msg=t<5?help:sv.waveBottom(wave+1,fmt(Math.max(bestOf(modeKey),score())));
  const bottomSpace=H-F;
- if(bottomSpace>=40){
+ /* v1.3.2 (fix of v1.3.1 deduction 4): never draw the bottom line behind the game-over / clear buttons */
+ if((mode==='play'||mode==='hit')&&bottomSpace>=40){
   const s=clamp(bottomSpace*.25,12,17);
   c.font='700 '+s+'px '+family;
-  /* v1.3.1 ⑰: keep the bottom line clear of the mode badge (bottom-left) and the jump button (bottom-right) */
-  const bz=COARSE?($('modeBadge').offsetWidth+12):0,jmp=COARSE?76:0;
-  const left=COARSE?bz:0,right=COARSE?jmp:0;
+  /* v1.3.2 (fix of v1.3.1 deduction 5): 10px clear gap between the bottom guide pill and the mode badge / jump button */
+  const mb=$('modeBadge').getBoundingClientRect(),jb=$('jumpBtn').getBoundingClientRect();
+  const left=COARSE&&mb.width?Math.ceil(mb.right)+10:0,right=COARSE&&jb.width?Math.ceil(W-jb.left)+10:0;
   const avail=Math.max(110,W-left-right-8),cx=COARSE?left+avail/2:W/2;
   const tw=Math.min(Math.max(c.measureText(msg).width+22,Math.min(W*0.3,avail)),avail);
   const width=Math.max(tw,Math.min(150,avail));
@@ -1442,7 +1369,7 @@ function applyNextUi(){
 function applyBeatUi(){
  const sv=S(),on=beat>0;
  $('homeBeat').hidden=!on;$('hudBeat').hidden=!(on&&mode==='play');$('endBeat').hidden=!(on&&mode==='over');
- $('homeLink').hidden=false;/* v1.3.1 ⑭: ← 홈 stays visible during play; clicking it auto-pauses + opens a new tab */
+ $('homeLink').hidden=false;/* v1.3.2: the single ← HOME link stays visible during play; clicking it pauses and leaves for /play/ */
  if(on){const t=sv.beatChip(fmt(beat)),won=!!(lastResult&&lastResult.won);
   $('homeBeat').textContent=t;$('hudBeat').textContent=t;
   $('endBeat').textContent=won?sv.beatWin(fmt(lastResult.score)):t;$('endBeat').classList.toggle('win',won)}
@@ -1478,7 +1405,7 @@ function showEnd(){
 }
 function finish(cause){
  if(mode!=='play')return;
- clearInput();
+ clearInput();document.body.classList.remove('invuln');
  $('waveBanner').classList.remove('show');clearTimeout(bannerTimer);
  death=performance.now();
  const pm=modeKey,sc=score(),prev=bestOf(pm),record=sc>prev,cleared=cause==='clear';
@@ -1559,6 +1486,7 @@ function start(){
  stageIdx=st0;bgPrev=st0;bgCur=st0;bgMix=1;sfx.bgmStart(st0);
  clearInput();setSettingsOpen(false);
  px=.5;t=0;coins=0;goldCount=0;fatigue=0;jy=0;jv=0;airborne=false;landT=0;wave=0;items=[];effects=[];dir=1;serial=0;next=0;pay=.47;goldNext=rnd(10,14);airNext=rnd(4,7);joyT=0;danger=false;lastCause='receipt';
+ hearts=MAX_HEARTS;invuln=0;hitFlash=0;document.body.classList.remove('invuln');heartsUi();
  lastResult=null;shareData=null;cardBlob=null;
  mode='play';last=performance.now();
  $('end').hidden=true;$('pause').hidden=true;$('toast').hidden=true;
@@ -1581,7 +1509,7 @@ $('resume').onclick=resume;
 $('titleBtnPause').onclick=()=>{goTitle();$('titleBtnPause').blur()};
 $('titleBtn').onclick=()=>{goTitle();$('titleBtn').blur()};
 function goTitle(){
- clearInput();
+ clearInput();document.body.classList.remove('invuln');
  try{sfx.bgmStop()}catch{}
  $('waveBanner').classList.remove('show');clearTimeout(bannerTimer);confetti(false);
  $('end').hidden=true;$('pause').hidden=true;$('toast').hidden=true;setSettingsOpen(false);
@@ -1661,26 +1589,19 @@ $('bgmRange').addEventListener('change',e=>onVol('bgm',e.target.value));
 $('sfxRange').addEventListener('change',e=>onVol('sfx',e.target.value));
 ['touchstart','touchmove','pointerdown','pointermove','pointerup','mousedown','click'].forEach(ev=>$('settings').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 addEventListener('pointerdown',e=>{if(settingsOpen&&!(e.target instanceof Element&&(e.target.closest('#settings')||e.target.closest('#sound'))))setSettingsOpen(false)},{passive:true});
-$('lang').onclick=()=>{
- LANG=LANG==='ko'?'en':'ko';
- try{localStorage.setItem(keyLang,LANG)}catch{}
- applyLang();sfx.unlock();sfx.tap();buzz(15);$('lang').blur()
-};
 function applyPauseText(){$('pauseTitle').textContent=S().pauseTitle}
-function applyLang(){
+function applyCopy(){
  const sv=S();
  document.documentElement.lang=sv.htmlLang;document.title=sv.title;
  $('titleH1').textContent=sv.title;
  $('rule').textContent=sv.rule;
  $('startLabel').textContent=sv.start;$('start').setAttribute('aria-label',sv.startAria);
  $('screen').setAttribute('aria-label',sv.canvasAria);
- $('time').setAttribute('aria-label',sv.timeAria);$('cash').setAttribute('aria-label',sv.coinAria);
+ $('time').setAttribute('aria-label',sv.timeAria);$('cash').setAttribute('aria-label',sv.coinAria);heartsUi();
  $('scoreLabel').textContent=sv.scoreLabel;
  $('pauseTitle').textContent=sv.pauseTitle;$('pauseBtn').setAttribute('aria-label',sv.pauseBtn);
  $('resumeLabel').textContent=sv.resume;
  $('restartLabel').textContent=sv.restart;$('shareLabel').textContent=sv.share;
- $('langEn').classList.toggle('off',LANG!=='en');$('langKo').classList.toggle('off',LANG!=='ko');
- $('lang').setAttribute('aria-label',sv.langAria);
  $('copy').setAttribute('aria-label',sv.copyAria);
  $('sound').setAttribute('aria-label',sv.settingsAria);
  $('homeLinkLabel').textContent=sv.homeLink;$('homeLink').setAttribute('aria-label',sv.homeLinkAria);
@@ -1718,6 +1639,8 @@ addEventListener('keyup',e=>keys.delete(e.code));
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!muted)sfx.unlock()},{passive:true}));
 screen.addEventListener('pointerdown',e=>{
  if(mode!=='play'||e.isPrimary===false)return;
+ /* v1.3.2: a single touch/pen tap on the empty sky band at the top (above the spawn line) pauses; mouse keeps click-jump */
+ if(e.pointerType!=='mouse'&&e.clientY<skyTapY){e.preventDefault();pause();return}
  hold=e.pointerId;target=e.clientX/W;
  if(e.pointerType==='mouse')tryJump();
  else swipe={id:e.pointerId,y:e.clientY};
@@ -1757,12 +1680,29 @@ function frame(now){
 }
 addEventListener('resize',()=>{resize();if(mode==='home')drawHome(last);else playfield()});
 $('homeLink').href=HOME_URL;$('inAppLink').href=HOME_URL;$('cardLink').href=HOME_URL;
-/* v1.3.1 ⑭: external links open in a new tab (target=_blank rel=noopener); clicking while playing auto-pauses this tab so progress is kept */
-['homeLink','inAppLink','cardLink'].forEach(id=>$(id).addEventListener('click',()=>{if(mode==='play')pause();track('more_games')}));
+/* v1.3.2: one ← HOME exit path for standalone and iframe. A click pauses at once, then leaves for /play/:
+ *  - standalone tab: same-tab location.href = HOME_URL
+ *  - inside the PR3.2 wrapper iframe (same origin): postMessage {source,ev:'home'} so the wrapper registers it,
+ *    and the top window navigates to /play/ (falls back to this frame when the host is cross-origin) */
+let homeTimer=0;
+function goHome(e){
+ if(e)e.preventDefault();
+ if(mode==='play')pause();
+ clearTimeout(homeTimer);
+ homeTimer=setTimeout(()=>{
+  track('more_games');
+  let inFrame=false;try{inFrame=window.top!==window}catch{inFrame=true}
+  if(!inFrame){location.href=HOME_URL;return}
+  try{window.parent.postMessage({source:'yoolab-receipt-dodge',ev:'home',href:HOME_URL},'*')}catch{}
+  try{window.top.location.href=HOME_URL;return}catch{}
+  try{location.href=HOME_URL}catch{}
+ },120);
+}
+['homeLink','inAppLink','cardLink'].forEach(id=>$(id).addEventListener('click',goHome));
 $('end').classList.toggle('inapp',INAPP);$('inAppNote').hidden=!INAPP;
 /* v1.3.1 ⑫: a locked ?mode= is blocked and falls back to normal with a small notice */
 if(beatMode&&MODE_KEYS.includes(beatMode)){if(isLocked(beatMode))lockedQuery=beatMode;else{selectedMode=beatMode;modeKey=beatMode}}
-resize();applyLang();applyModeUi();syncChrome();if(lockedQuery)notice(S().lockQueryNotice(lockedQuery),'',4000);requestAnimationFrame(frame)
+resize();applyCopy();applyModeUi();syncChrome();if(lockedQuery)notice(S().lockQueryNotice(lockedQuery),'',4000);requestAnimationFrame(frame)
 })();
 </script>
 </body>
