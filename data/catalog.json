@@ -1,6 +1,6 @@
 {
  "schema": "yoolab-catalog-v1",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "note": "Single source for tabs, cards, counts, search, right rail dates and the Next block. Edit here, then run: python3 scripts/sync_site.py",
  "tabs": [
   {
@@ -15,7 +15,7 @@
    "id": "play",
    "label": "Play",
    "href": "/play/",
-   "live": false,
+   "live": true,
    "art": "/assets/play/tile-play.webp",
    "line": "{n} free game for a short break"
   },
@@ -967,6 +967,25 @@
    "status": "soon",
    "words": "spreadsheet excel google sheets bookkeeping",
    "cta": "Email me when it is back"
+  },
+  {
+   "id": "receipt-dodge",
+   "tab": "play",
+   "kind": "Browser game",
+   "title": "Receipt Dodge · 영수증 피하기",
+   "line": "Dodge flying receipts and grab the payment coins in a pixel-art browser game.",
+   "href": "/play/receipt-dodge/",
+   "art": "/assets/play/receipt-dodge-cover.png",
+   "status": "live",
+   "words": "game play receipt dodge arcade pixel fun break short dodge receipts dodge receipts game online free game",
+   "cta": "Play Receipt Dodge",
+   "new": true,
+   "related": [
+    "/play/",
+    "/tools/party/presentation-night-ideas/",
+    "/books/",
+    "/templates/"
+   ]
   }
  ],
  "hub_related": {
@@ -1030,6 +1049,12 @@
    "/books/",
    "/faq/",
    "/tools/freelance/"
+  ],
+  "/play/": [
+   "/play/receipt-dodge/",
+   "/tools/party/presentation-night-ideas/",
+   "/books/",
+   "/templates/"
   ]
  },
  "related_labels": {
@@ -1052,6 +1077,10 @@
   "/faq/": {
    "title": "2027 Q1 freelancer tax FAQ",
    "line": "Five plain answers on 1099s, deadlines and late fees."
+  },
+  "/play/": {
+   "title": "Play: free browser games",
+   "line": "Small free games that run right in your browser."
   }
  }
 }

@@ -18,18 +18,18 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YooLab Studio: free tools, books and templates, with Play coming soon">
+<meta property="og:image:alt" content="YooLab Studio: free tools, books, templates and browser games">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which Invoices Are 30, 60 or 90 Days Overdue? | YooLab Studio">
 <meta name="twitter:description" content="Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.">
 <meta name="twitter:image" content="https://yoolabstudio.com/og-studio.png?v=2">
 <link rel="canonical" href="https://yoolabstudio.com/tools/freelance/invoice-aging/">
 <meta property="og:url" content="https://yoolabstudio.com/tools/freelance/invoice-aging/">
-<link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<link rel="icon" href="/assets/brand/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Aging Calculator","url":"https://yoolabstudio.com/tools/freelance/invoice-aging/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en-US","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Build an accounts receivable aging report from due dates and open balances. See overdue totals, prioritize follow-ups and export a free CSV in your browser.","publisher":{"@type":"Organization","name":"YooLab Studio","url":"https://yoolabstudio.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an invoice due today overdue?","acceptedAnswer":{"@type":"Answer","text":"No. The day after its due date is day one. The tool compares calendar dates, including weekends. Adjust your input if the agreement extends a due date."}},{"@type":"Question","name":"What happens at 30, 60 and 90 days?","acceptedAnswer":{"@type":"Answer","text":"Each band includes its last day. A 30-day balance stays in 1–30, and a 31-day balance enters 31–60. A 91-day balance goes in 91+."}},{"@type":"Question","name":"How do I handle partial payments?","acceptedAnswer":{"@type":"Answer","text":"If $300 of a $500 invoice was paid by the report date, enter $200. Exclude settled invoices and credits. The report does not apply late fees."}},{"@type":"Question","name":"How is the first follow-up picked?","acceptedAnswer":{"@type":"Answer","text":"The oldest past-due invoice comes first. Larger balances break a tie. Check disputes and payment records before contacting anyone. This tool sends no messages."}},{"@type":"Question","name":"Does this upload my invoices?","acceptedAnswer":{"@type":"Answer","text":"No. Up to 25 rows are processed locally. Save locally stores one snapshot in this browser. The CSV stays on your device. Row numbers change if you delete entries."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://yoolabstudio.com/tools/"},{"@type":"ListItem","position":2,"name":"Invoice aging report (30, 60, 90 days overdue)","item":"https://yoolabstudio.com/tools/freelance/invoice-aging/"}]}</script>
@@ -108,7 +108,7 @@ main.wrap>.faq{order:11}
 <!-- yl:head -->
 <script>try{if(localStorage.getItem("yoolab_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/fraunces-studio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio.css?v=2">
 <!-- /yl:head -->
 </head>
 <body>
@@ -119,9 +119,10 @@ main.wrap>.faq{order:11}
 </svg>
 <header class="site-header" data-tab="tools">
   <div class="yl-shell yl-head">
-    <a class="yl-logo" href="/"><img src="/assets/brand/yoolab_AB1_wordmark.svg" alt="YooLab Studio" width="153" height="56"></a>
+    <a class="yl-logo" href="/"><img src="/assets/brand/logo-A-solid.svg" alt="YooLab Studio" width="260" height="64"></a>
     <nav class="yl-tabs" aria-label="Studio">
       <a class="yl-tab" data-tab="tools" href="/tools/" aria-current="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2.4"/><path d="M7 6h6M7 10h.01M10 10h.01M13 10h.01M7 13.5h.01M10 13.5h.01M13 13.5h.01"/></svg>Tools</a>
+      <a class="yl-tab" data-tab="play" href="/play/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 5.5h7.6c2.4 0 3.700 2.300 4 5 .3 2.600-.2 4.200-1.700 4.200-1.300 0-1.800-1.700-3.100-1.700H7c-1.300 0-1.800 1.700-3.100 1.700-1.500 0-2-1.600-1.700-4.200.3-2.700 1.600-5 4-5zM6.700 8v3M5.200 9.500h3M13 8.500h.01M14.700 10.500h.01"/></svg>Play</a>
       <a class="yl-tab" data-tab="books" href="/books/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8.200 3.700 5.500 3.300 2.500 3.500v11.700c3-.2 5.700.2 7.500 1.500 1.800-1.300 4.500-1.700 7.500-1.500V3.500c-3-.2-5.700.2-7.500 1.500zM10 5v11.700"/></svg>Books</a>
       <a class="yl-tab" data-tab="templates" href="/templates/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.500h7l3.500 3.500v11.500H5zM12 2.500V6h3.500M7.500 10.500l1.300 1.300 2.700-2.900M7.500 14.700h5"/></svg>Templates</a>
     </nav>
@@ -237,6 +238,12 @@ main.wrap>.faq{order:11}
           <li><a href="/tools/party/">Party</a></li>
           <li><a href="/tools/learning/">Learning</a></li>
           <li><a href="/tools/meals/">Meals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Play</h2>
+        <ul>
+          <li><a href="/play/receipt-dodge/">Receipt Dodge · 영수증 피하기</a></li>
         </ul>
       </div>
       <div>

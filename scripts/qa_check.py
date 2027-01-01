@@ -43,7 +43,12 @@ Page kinds: "page" (indexable content page — must be in sitemap.xml),
 "noindex" (noindex without meta refresh, e.g. a Coming Soon hub — canonical,
 links and QA guard are checked, it must NOT be in sitemap.xml, and it is
 exempt from the redirect-stub check 6), "stub"
-(redirect stub: noindex + meta refresh + location.replace), "non-html".
+(redirect stub: noindex + meta refresh + location.replace), "asset"
+(embedded game document play/<slug>/game.html — the self-contained, CSP-locked
+game build loaded in an iframe by its indexable wrapper play/<slug>/index.html;
+exempt from checks 1, 2, 5, 6 and 7 because it is kept byte-identical to the
+canonical build and carries no site chrome; its wrapper must embed it with a
+src to /play/<slug>/game.html, checked under check 3), "non-html".
 
 Exit code 0 when every check passes, 1 when any check fails. Failures print
 the file, line and reason for each violation; non-blocking warnings (check 7
@@ -75,6 +80,13 @@ VOID_TAGS = {
 }
 SKIP_URI_SCHEMES = ("mailto:", "tel:", "javascript:", "data:", "sms:", "blob:", "about:")
 SILOS = ("freelance", "meals")
+# Embedded game assets (Play tab, 2027-01-01): play/<slug>/game.html is the
+# self-contained, CSP-locked game document that the indexable wrapper page
+# play/<slug>/index.html loads in an iframe. The raw file is kept byte-identical
+# to the canonical build (sha256 preserved), so it has no canonical, no site
+# chrome and no GoatCounter guard: classified as kind "asset", it must not be
+# in sitemap.xml and must be embedded (src) by its sibling wrapper page.
+GAME_ASSET_RE = re.compile(r"^play/[a-z0-9-]+/game\.html$")
 
 
 # ---------------------------------------------------------------------------
@@ -367,6 +379,8 @@ def parse_pages(root: Path) -> list[dict]:
             kind = "non-html"
         elif has_refresh:
             kind = "stub"
+        elif GAME_ASSET_RE.match(rel):
+            kind = "asset"
         elif noindex:
             kind = "noindex"
         else:
@@ -449,6 +463,7 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
 
     non_html = [p for p in pages if p["kind"] == "non-html"]
     stubs = [p for p in pages if p["kind"] == "stub"]
+    assets = [p for p in pages if p["kind"] == "asset"]
     real_pages = [p for p in pages if p["kind"] == "page"]
     noindex_pages = [p for p in pages if p["kind"] == "noindex"]
     content_pages = real_pages + noindex_pages
@@ -510,6 +525,26 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
                     "3", rel, rec["line"], "broken internal link",
                     f"{rec['attr']}=\"{rec['raw']}\" -> {rec['joined']} (tried: {', '.join(rec['candidates'])})",
                 ))
+
+    # -- Embedded game assets (play/<slug>/game.html) -----------------------
+    # An asset is exempt from the content-page checks, but it may only exist
+    # when its wrapper play/<slug>/index.html embeds it (iframe src), so a raw
+    # game file can never go live without the SEO/OG wrapper around it.
+    game_asset_violations = 0
+    for asset in assets:
+        rel = asset["rel"]
+        slug = rel.split("/")[1]
+        wrapper = f"play/{slug}/index.html"
+        refs = [
+            rec for rec in link_records_by_page.get(wrapper, [])
+            if rec["attr"] == "src" and unquote(rec["path"] or "") == "/" + rel
+        ]
+        if not refs:
+            game_asset_violations += 1
+            violations.append(violation(
+                "3", rel, None, "game asset not embedded by its wrapper page",
+                f"{wrapper} has no src to /{rel} (the indexable wrapper must load the game in an iframe)",
+            ))
 
     # -- 4. silo cross-links ------------------------------------------------
     silo_pages_checked = 0
@@ -924,6 +959,8 @@ def run_checks(root: Path) -> tuple[list[dict], list[dict], dict]:
         "noindex_pages": len(noindex_pages),
         "content_pages": len(content_pages),
         "redirect_stubs": len(stubs),
+        "game_assets": len(assets),
+        "game_asset_violations": game_asset_violations,
         "non_html_files": len(non_html),
         "sitemap_locs": len(sitemap_locs),
         "baseline_urls": len(baseline),
@@ -962,7 +999,7 @@ def print_report(root: Path, violations: list[dict], checks: list[dict], stats: 
     print(
         f"HTML files: {stats['html_files']} "
         f"({stats['non_stub_pages']} pages, {stats.get('noindex_pages', 0)} noindex pages, "
-        f"{stats['redirect_stubs']} redirect stubs, "
+        f"{stats['redirect_stubs']} redirect stubs, {stats.get('game_assets', 0)} game assets, "
         f"{stats['non_html_files']} non-HTML ignored)"
     )
     print()
