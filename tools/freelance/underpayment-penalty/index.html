@@ -301,7 +301,7 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
           <p class="cap" id="cap">Estimated underpayment penalty</p>
           <strong class="big" id="big">—</strong>
           <p class="why" id="why">Enter your required payment for the year to start.</p>
-          <p class="result-cta" data-kit-status="waitlist"><a href="#yl-next" data-cta-tool="underpayment-penalty" data-cta-placement="result_inline" data-cta-campaign="underpayment_penalty_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+          <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="underpayment-penalty" data-cta-placement="result_inline" data-cta-campaign="underpayment_penalty_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
         </div>
         <div class="pad">
           <div id="result" hidden>
@@ -328,6 +328,21 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
       </section>
     </div>
 
+<section class="kit kitbox kit-reminder" id="kit" data-tool="underpayment-penalty" aria-labelledby="kitTitle">
+  <h2 id="kitTitle">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
+  <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
+  <form class="kit-form" id="kitForm" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
+    <label for="kitEmail">Email address</label>
+    <div class="row">
+      <input type="email" id="kitEmail" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="254" required>
+      <button type="submit" class="btn btn-deep" id="kitBtn">Send me the one-pager</button>
+    </div>
+    <input type="hidden" name="fields[utm_campaign]" value="underpayment-penalty">
+    <input type="hidden" name="fields[src]" value="freelance_underpayment-penalty">
+    <p class="small">Only deadline reminders and new free tools. Unsubscribe anytime. Kit stores your email, not what you type in the tool. See the <a href="/privacy/">privacy note</a>.</p>
+    <p class="small note" id="kitStatus" role="status"></p>
+  </form>
+</section>
 <!-- yl:next -->
 <section class="yl-next" id="yl-next" aria-labelledby="yl-next-title">
   <div class="yl-next__step yl-next__step--save">
@@ -359,21 +374,6 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
   </ul>
 </section>
 <!-- /yl:related -->
-      <section class="kit kitbox kit-reminder" id="kit" data-tool="underpayment-penalty" aria-labelledby="kitTitle">
-        <h2 id="kitTitle">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
-        <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>
-        <form class="kit-form" id="kitForm" action="https://app.kit.com/forms/10373460/subscriptions" method="post" target="_blank" rel="noopener" data-sv-form="10373460" data-uid="cd9286e942" data-format="inline" data-version="5" aria-label="Deadline reminders email sign-up">
-          <label for="kitEmail">Email address</label>
-          <div class="row">
-            <input type="email" id="kitEmail" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" maxlength="254" required>
-            <button type="submit" class="btn btn-deep" id="kitBtn">Send me the one-pager</button>
-          </div>
-          <input type="hidden" name="fields[utm_campaign]" value="underpayment-penalty">
-          <input type="hidden" name="fields[src]" value="freelance_underpayment-penalty">
-          <p class="small">Only deadline reminders and new free tools. Unsubscribe anytime. Kit stores your email, not what you type in the tool. See the <a href="/privacy/">privacy note</a>.</p>
-          <p class="small note" id="kitStatus" role="status"></p>
-        </form>
-      </section>
 
       
 
@@ -503,7 +503,7 @@ fieldset{min-width:0;margin:1.1rem 0 0;padding:0;border:0}
     <div class="yl-fine">
       <button class="yl-theme" type="button" data-yl-theme hidden>Dark theme</button>
       <p>Calculators and templates give general estimates. They are not tax, legal or financial advice. Dates can change, so confirm them with the IRS or your tax professional.</p>
-      <p>The numbers you type stay in this browser. © 2026 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
+      <p>The numbers you type stay in this browser. © 2027 YooLab Studio. <a href="mailto:yoolab.studio@gmail.com">yoolab.studio@gmail.com</a>. <a href="https://twelve.tools" rel="noopener" target="_blank">Featured on Twelve Tools</a></p>
     </div>
   </div>
 </footer>
@@ -693,7 +693,7 @@ const FIRST_PAY_DAY = "2026-01-01";   // earliest payment date the form accepts
     if (bad || need === null) {
       $('cap').textContent = 'Estimated underpayment penalty'; $('big').textContent = '—';
       $('why').textContent = bad ? 'Check the fields marked in red.' : 'Enter your required payment for the year to start.';
-      $('result').hidden = true; return;
+      $('result').hidden = true; $('resultCta').hidden = true; return;
     }
     var needC = Math.round(need * 100), r = compute(needC, Math.round((withheld || 0) * 100), pays, endDay);
     var free = !!state.small, pen = free ? 0 : r.pen, endText = pretty(endDay);
@@ -720,7 +720,7 @@ const FIRST_PAY_DAY = "2026-01-01";   // earliest payment date the form accepts
         ' and the penalty is ' + money(s.pen) + '. Waiting until ' + endText + ' adds ' + money(r.pen - s.pen) + '.';
     }
     $('tip').textContent = tip; $('tip').hidden = !tip;
-    $('result').hidden = false;
+    $('result').hidden = false; $('resultCta').hidden = false;
 
     $('text').value = 'Estimated tax underpayment penalty, 2026 tax year: ' + money(pen) + '\n' +
       'Required for the year: ' + whole(needC) + '\n' +

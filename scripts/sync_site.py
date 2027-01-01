@@ -193,7 +193,8 @@ def related_info(cat: dict, ref: str) -> tuple[str, str]:
         return item["title"], item["line"]
     for g in cat["groups"]:
         if g["href"] == ref:
-            return g["label"], f"{live_count(cat, g['id'])} free tools"
+            n = live_count(cat, g["id"])
+            return g["label"], f"{n} free tool" if n == 1 else f"{n} free tools"
     lab = cat.get("related_labels", {}).get(ref)
     if lab:
         return lab["title"], lab["line"]
