@@ -92,10 +92,10 @@
 <!-- yl:head -->
 <script>try{if(localStorage.getItem("yoolab_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/fraunces-studio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/studio.css?v=3">
+<link rel="stylesheet" href="/studio.css?v=4">
 <!-- /yl:head -->
 </head>
-<body class="yl-body">
+<body class="yl-body pl-full">
 <a class="yl-skip" href="#main">Skip to content</a>
 <header class="site-header" data-tab="play">
   <div class="yl-shell yl-head">
@@ -111,11 +111,6 @@
 </header>
 <main id="main" class="yl-page pl-game" data-tab="play">
   <div class="pl-stage">
-    <div class="pl-bar">
-      <a href="/play/">&larr; Play</a>
-      <b>Receipt Dodge</b>
-      <a href="/play/receipt-dodge/game.html" target="_blank" rel="noopener">Full screen &#8599;</a>
-    </div>
     <iframe class="pl-frame" id="game" src="/play/receipt-dodge/game.html" title="Receipt Dodge — free browser game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
   </div>
   <div class="yl-shell yl-with-rail">
@@ -128,7 +123,7 @@
           <li><b>Phone:</b> drag to move, flick up to jump.</li>
           <li><b>Sound:</b> turn the sound on or off in the top-right corner.</li>
         </ul>
-        <p>Your best score and settings stay on this device only. <a href="/play/receipt-dodge/game.html" target="_blank" rel="noopener">Open the game in its own tab</a> for full screen, or add this page to your home screen for a one-tap shortcut.</p>
+        <p>Your best score and settings stay on this device only. The game fills your screen &mdash; use &larr; HOME (top-left) to return to Play, or add this page to your home screen for a one-tap shortcut.</p>
       </section>
     </div>
     <aside class="site-rail" id="site-rail" data-site-rail aria-label="Recent tools and more from the studio">
@@ -262,6 +257,7 @@
     if (e.origin !== window.location.origin) return;
     var d = e.data;
     if (!d || d.source !== 'yoolab-receipt-dodge' || typeof d.ev !== 'string') return;
+    if (d.ev === 'home') { window.location.href = '/play/'; return; }
     var ev = d.ev.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
     if (ev) send(ev);
   });

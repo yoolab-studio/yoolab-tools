@@ -323,3 +323,11 @@ html[data-theme="dark"] body>.wrap,html[data-theme="dark"] body>main:not(.yl-pag
 .pl-keys li{padding:0}
 .pl-keys kbd{display:inline-block;min-width:28px;padding:1px 7px;border:1px solid var(--yl-line);border-radius:6px;background:var(--yl-surface);font:600 .875rem/1.5 var(--yl-sans);text-align:center}
 @media (min-width:900px){.pl-game{--pl-hdr:76px}.pl-bar{padding-inline:24px}}
+
+/* ---- PR3.2 (Receipt Dodge v1.3.2): the game page is a 100dvh full-screen stage ---- */
+body.pl-full{background:#71d6fb}
+body.pl-full>.site-header,body.pl-full>.site-footer{display:none}
+.pl-game{--pl-hdr:0px}
+.pl-stage{display:block;max-width:none;height:100dvh;min-height:0;margin:0;background:#71d6fb}
+.pl-bar{display:none}
+.pl-frame{display:block;width:100%;height:100dvh;border:0;background:#71d6fb}

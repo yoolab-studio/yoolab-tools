@@ -16,7 +16,7 @@
    "label": "Play",
    "href": "/play/",
    "live": true,
-   "art": "/assets/play/tile-play.webp",
+   "art": "/assets/play/tile-play.webp?v=2",
    "line": "{n} free game for a short break"
   },
   {
