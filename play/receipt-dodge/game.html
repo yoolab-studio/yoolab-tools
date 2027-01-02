@@ -73,7 +73,7 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 #muteBtn[aria-pressed=true]{background:#ffdf39}
 #dimBtn[aria-pressed=true]{background:#cfe6ff}
 /* v1.3.1 ⑯: always-on slim horizontal picture guide on the title screen (pointer-events:none) */
-#guide{position:absolute;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:row;align-items:center;gap:6px;padding:3px 10px 3px 6px;background:#fffdf0f2;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #10244342;pointer-events:none;max-width:calc(100vw - 12px);white-space:nowrap}
+#guide{position:absolute;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-direction:row;align-items:center;gap:6px;padding:3px 10px 3px 6px;background:#fffdf0f2;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #10244342;pointer-events:none;max-width:calc(100vw - 12px);white-space:nowrap;width:max-content}
 #guide svg{display:block;height:clamp(24px,3.2vh,32px);width:auto;flex:0 0 auto}
 #guideCap{margin:0;font-weight:900;font-size:clamp(12px,2.9vw,13px);white-space:nowrap;letter-spacing:-.03em;line-height:1.15}
 /* v1.2 P1-1 A1: ?beat= challenge chips */
@@ -113,7 +113,8 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 #fatigue .fTrack{flex:1 1 auto;height:16px;background:#122742cc;border:2px solid #142744;border-radius:999px;overflow:hidden;box-shadow:0 2px 0 #10244342}
 #fatigue .fFill{display:block;height:100%;width:0%;background:#4fd66a;border-radius:999px}
 #fatigue .fPct{flex:0 0 auto;min-width:46px;text-align:right;font-variant-numeric:tabular-nums;background:#142744e0;color:#fffdf0;padding:3px 8px;border-radius:999px;line-height:1}
-#waveBanner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.88);z-index:6;pointer-events:none;opacity:0;transition:opacity .3s ease,transform .3s ease;max-width:calc(100vw - 20px);text-align:center;padding:10px 22px 12px;border-radius:16px;background:#0b2149d9;border:3px solid #fffdf0;box-shadow:0 6px 0 #08163280}
+/* v1.4.1 (v1.3.3): wave banner 65% translucent + 2px backdrop blur, slimmer padding, shorter show */
+#waveBanner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.88);z-index:6;pointer-events:none;opacity:0;transition:opacity .3s ease,transform .3s ease;max-width:calc(100vw - 20px);text-align:center;padding:8px 18px 10px;border-radius:16px;background:#0b2149a6;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:3px solid #fffdf0;box-shadow:0 6px 0 #08163280}
 #waveBanner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #waveBanner b{display:block;font-size:clamp(28px,8vw,52px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.1;text-shadow:0 3px 0 #142744,0 0 10px #142744}
 #waveBanner span{display:block;margin-top:2px;font-size:clamp(13px,4.2vw,22px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.2;text-shadow:0 2px 0 #142744,0 0 6px #142744;white-space:nowrap}
@@ -156,6 +157,7 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
  body.playing #hud i{width:1px;height:12px}
  body.playing #hud #hearts{gap:1px}
  body.playing #hud .heart{width:12px;height:11px}
+ #guideCap{white-space:normal;line-height:1.12;text-align:center}
 }
 #end.clear{background:radial-gradient(circle at 50% 38%,#ffdf39cc 0%,#0b2149ee 72%);gap:clamp(6px,1.3vh,12px)}
 #end.clear #overMsg{font-size:clamp(19px,5.2vw,28px);text-shadow:0 3px 0 #7a2b00}
@@ -193,7 +195,7 @@ button.pixel:active{transform:translateY(3px);--depth:2px}
 <path d="M114 30v50" fill="none" stroke="#c2d6da" stroke-width="2" stroke-dasharray="4 5"/>
 <g><circle cx="160" cy="55" r="19" fill="#ffcf23" stroke="#142744" stroke-width="3"/><path d="M160 42 164 51 174 52 167 59 169 69 160 64 151 69 153 59 146 52 156 51Z" fill="#fff37d" stroke="#142744" stroke-width="2.5" stroke-linejoin="round"/><path d="M160 25v6M160 79v6M130 55h6M184 55h6" fill="none" stroke="#142744" stroke-width="4" stroke-linecap="round"/></g>
 </svg>
-<p id="guideCap">Drag move · flick up jump</p>
+<p id="guideCap">Drag move · flick up: jump · flick again: double jump</p>
 </div>
 </section>
 <div id="topleft">
@@ -279,7 +281,7 @@ const isLocked=m=>m!=='normal'&&!unlocked[m];
 /* ================= i18n ================= */
 const I18N={
   htmlLang:'en',title:'Receipt Dodge',
-  canvasAria:'Dodge receipts and tax invoices, avoid extra requests, and collect payment coins and gold bars. Move with arrow keys, A and D, mouse, or touch. Jump with Up, W, a click, or a flick up.',
+  canvasAria:'Dodge receipts and tax invoices, avoid extra requests, and collect payment coins and gold bars. Move with arrow keys, A and D, mouse, or touch. Jump with Up, W, a click, or a flick up; jump again in midair to double jump.',
   rule:'Dodge receipts, grab the cash!',
   start:'START',startAria:'Start game',
   timeUnit:'s',scoreLabel:'SCORE',timeAria:'Survival time',coinAria:'Payment coins',
@@ -290,8 +292,8 @@ const I18N={
   bgmName:'BGM',bgmAria:'Background music volume',sfxName:'SFX',sfxAria:'Sound effects volume',
   muteAll:'Mute all sound',muteAllOn:'Unmute all sound',
   dimOn:'Dark screen: on',dimOff:'Dark screen: off',grade:'GRADE',gradeNew:'GRADE · NEW BEST!',cardGrade:'GRADE',
-  guideCap:'Drag: dodge & collect · flick up: jump!',
-  helpTitlePc:'←/→ move · ↑/W/click jump · Space pause',helpTitleMobile:'Drag · flick up: jump · top sky tap: pause',
+  guideCap:'Drag: dodge & collect · flick up: jump (again: double jump)!',
+  helpTitlePc:'←/→ move · ↑/W/click: jump · in air: double jump · Space: pause',helpTitleMobile:'Drag move · flick up: jump · flick again in air: double jump · top sky tap: pause',
   toTitle:'↩ Title',toTitleAria:'Back to this game’s title screen',
   lockBest:{hardcore:'Clear Stage 1',hell:'Clear Stage 2'},
   modeLockedAria:m=>'Locked mode: '+({hardcore:'Overtime — unlocks after clearing Stage 1 (Clock-Out)',hell:'Endless Hell — unlocks after clearing Stage 2 (Overtime)'})[m],
@@ -304,7 +306,7 @@ const I18N={
   waveIntro:(n,line)=>'Wave '+n+'  ·  '+line,
   waveNum:n=>'Wave '+n,
   waveBottom:(n,b)=>'Wave '+n+'  ·  Best '+b,
-  helpTouch:'Drag left/right · flick up: jump',helpKeys:'← → / A·D move   ↑ / W / click: jump',
+  helpTouch:'Drag · flick up: jump · again: double jump',helpKeys:'← → / A·D move   ↑ / W / click: jump   ↑ again in air: double jump',
   extraAsk:'Extra ask',tax1:'TAX',tax2:'INVOICE',
   payFloat:'+$50',heartsAria:n=>'Lives '+n+' of 3',
   overMsg:{receipt:'Hit by a receipt!',invoice:'A tax invoice arrived!',bubble:'You accepted an extra request!',asleep:'Fell Asleep! (ZZZ)'},
@@ -638,7 +640,7 @@ let W,H,U,F,unit,heroY,topY,actor,BG=[],cardBlob,shareData,lastResult=null,mode=
 let t=0,coins=0,goldCount=0,fatigue=0,wave=0,items=[],effects=[],next=0,pay=0,goldNext=0,airNext=0,serial=0,dir=1,walking=0,joyT=0,danger=false,lastCause='receipt';
 /* v1.3.2: 3 lives, 1.2s of invulnerability after every non-fatal hit */
 const MAX_HEARTS=3,INVULN_S=1.2;let hearts=MAX_HEARTS,invuln=0,hitFlash=0;
-let jy=0,jv=0,airborne=false,landT=0,wt=0,nowMs=0;
+let jy=0,jv=0,airborne=false,jumps=0,spinT=0,dustT=0,dustX=.5,landT=0,wt=0,nowMs=0; /* v1.4.1 (v1.4.0): jumps 0/1/2 for double jump; spinT & dustT drive the mid-air flip + dust ring */
 let stageIdx=0,bgPrev=0,bgCur=0,bgMix=1;
 let selectedMode='normal',modeKey='normal',bestMap={normal:0,hardcore:0,hell:0};
 let last=0,death=0,toastTimer,hold=null,swipe=null,target=null,keys=new Set();
@@ -810,7 +812,7 @@ const sfx=(()=>{
   start(){noise(.12,.16,2400);tone(340,920,.14,0,'triangle',.55)},
   coin(){tone(940,1120,.09,0,'square',.4);tone(1450,1710,.17,.067,'square',.35);noise(.04,.10,5000)},
   gold(){tone(1047,0,.08,0,'square',.45);tone(1319,0,.08,.06,'square',.4);tone(1568,0,.09,.12,'square',.4);tone(2093,0,.22,.18,'triangle',.45);noise(.06,.1,5000)},
-  jump(){tone(420,780,.15,0,'triangle',.5);noise(.03,.06,3000)},
+  jump(hi){const k=hi?1.18:1;tone(420*k,780*k,.15,0,'triangle',.5);noise(.03,.06,3000)}, /* v1.4.1 (v1.4.0): hi=true = slightly higher double-jump blip */
   land(){noise(.06,.12,600);tone(180,120,.07,0,'triangle',.3)},
   wave(){tone(659,0,.09,0,'triangle',.5);tone(784,0,.09,.09,'triangle',.5);tone(1047,0,.17,.18,'triangle',.5);noise(.16,.11,2600,.02)},
   hit(){noise(.34,.5,1700);tone(295,60,.31,0,'sawtooth',.55)},
@@ -993,7 +995,7 @@ function announceWave(n){
  $('waveBannerLine').textContent=sv.lines[(Math.max(1,n)-1)%sv.lines.length];
  b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
  clearTimeout(bannerTimer);
- bannerTimer=setTimeout(()=>b.classList.remove('show'),1500)
+ bannerTimer=setTimeout(()=>b.classList.remove('show'),1300) /* v1.4.1 (v1.3.3): 1500 -> 1300ms */
 }
 function spawnAt(type,x,y,extra){
  const radius=[11,15,20,11,14][type];
@@ -1013,8 +1015,9 @@ function pickType(){
  return Math.random()<.55?0:Math.random()<.54?1:2
 }
 function drop(){
- const conf=modeInfo(),cyc=modeKey==='hell'?waveCycle(wave+1):0;
- const dropM=conf.drop*(modeKey==='hell'?Math.max(.56,1-cyc*.09):1);
+ const conf=modeInfo();
+ /* v1.4.1 (HELL only): keeps getting harder every wave — the old 14-wave rest cycle is gone. -1.5%/wave, floor 0.60x */
+ const dropM=conf.drop*(modeKey==='hell'?Math.max(.60,Math.pow(.985,wave)):1);
  let x=serial<3?[.19,.81,.29][serial]:0;
  let type=serial<4?(modeKey==='hardcore'?[0,1,1,2][serial]:[0,1,0,2][serial]):pickType();
  if(serial>=3){
@@ -1099,16 +1102,21 @@ function advance(dt){
  /* v1.3.2: invulnerability window (1.2s) and red hit-flash timers run on game time (frozen while paused) */
  if(invuln>0){invuln=Math.max(0,invuln-dt);if(invuln===0)document.body.classList.remove('invuln')}
  if(hitFlash>0)hitFlash=Math.max(0,hitFlash-dt);
+ if(spinT>0)spinT=Math.max(0,spinT-dt);
+ if(dustT>0)dustT=Math.max(0,dustT-dt);
  if(t>=60)track('play_1m');if(t>=180)track('play_3m');if(t>=300)track('play_5m');
  if(conf.waveEnd&&t>=conf.waveEnd){finish('clear');return}
  waveChange();
- fatigue=clamp(fatigue+conf.fatigue*dt,0,100);
+ /* v1.4.1 (HELL only): fatigue rate +0.5%/wave, cap +50% */
+ const fatM=modeKey==='hell'?Math.min(1.5,1+wave*.005):1;
+ fatigue=clamp(fatigue+conf.fatigue*fatM*dt,0,100);
  if(fatigue>=100){lastCause='asleep';finish('asleep');return}
  if(airborne||jy>0){
   jy+=jv*dt;jv-=JUMP_G*dt;
-  if(jy<=0){jy=0;jv=0;airborne=false;landT=.2;sfx.land()}
+  if(jy<=0){jy=0;jv=0;airborne=false;jumps=0;landT=.2;sfx.land()} /* v1.4.1 (v1.4.0): landing resets the double jump */
  }
- const cyc=modeKey==='hell'?waveCycle(wave+1):0;
+ /* v1.4.1 (HELL only): fall speed +0.8%/wave, cap +45% (replaces the old per-14-wave-cycle term 1+cyc*.07) */
+ const waveBoost=modeKey==='hell'?Math.min(1.45,1+wave*.008):1;
  const speed=clamp(560*unit/W,.72,1.35)*conf.speed;
  const move=(keys.has('ArrowRight')||keys.has('KeyD')?1:0)-(keys.has('ArrowLeft')||keys.has('KeyA')?1:0);
  let prev=px;
@@ -1121,7 +1129,7 @@ function advance(dt){
  if(pay<=t)payday();
  if(goldNext<=t)goldDrop();
  if(airNext<=t)airCoin();
- const v=(.342+.005*Math.min(5,t)+.86*(1-Math.exp(-Math.max(0,t-5)/36)))*conf.fall*(1+cyc*.07);
+ const v=(.342+.005*Math.min(5,t)+.86*(1-Math.exp(-Math.max(0,t-5)/36)))*conf.fall*waveBoost;
  const heroCy=heroY-jy*unit;
  let dng=false;
  for(let i=items.length-1;i>=0;i--){
@@ -1155,9 +1163,15 @@ function advance(dt){
  effects=effects.filter(e=>(e.age+=dt)<.68);
  if(bgMix<1)bgMix=Math.min(1,bgMix+dt/2.5);
 }
+/* v1.4.1 (v1.4.0): double jump — one extra jump while airborne, reset to 0 on landing */
 function tryJump(){
- if(mode!=='play'||airborne||jy>0)return;
- jv=JUMP_V;airborne=true;sfx.jump();buzz(15)
+ if(mode!=='play')return;
+ if(jumps===0||(!airborne&&jy<=0)){
+  jv=JUMP_V;airborne=true;jumps=1;sfx.jump();buzz(15);return
+ }
+ if(jumps===1&&(airborne||jy>0)){
+  jv=JUMP_V*.85;jumps=2;spinT=.3;dustT=.26;dustX=px;sfx.jump(true);buzz(12)
+ }
 }
 function drawItem(o){
  const x=o.x*W,y=fallY(o),c=ctx,u=unit,sv=S();
@@ -1194,11 +1208,13 @@ function playfield(){
  const x=px*W;
  const shw=32*u*(1-.32*clamp(jy/40,0,1));
  box(c,x-shw/2,F-2*u,shw,2*u,'#24436985');
+ if(dustT>0){const p=1-dustT/.26;c.save();c.globalAlpha=(1-p)*.85;c.strokeStyle='#fffdf0';c.lineWidth=Math.max(1,2*u);c.beginPath();c.ellipse(dustX*W,F-1*u,(9+24*p)*u,(2.5+6*p)*u,0,0,6.2832);c.stroke();c.restore()} /* v1.4.1: dust ring burst on double jump */
  const blink=invuln>0&&Math.floor(invuln*16)%2===0; /* v1.3.2: blink while invulnerable */
  if(!blink){
  c.save();c.translate(x,F);c.scale(dir,1);
  const step=walking?Math.floor(walking*10)%2:1,hop=airborne?0:(walking?step*2:Math.sin(t*5)*.55);
  const hy=-(20+hop+jy)*u;
+ if(spinT>0){const a=(1-spinT/.3)*Math.PI*2;c.translate(-2*u,hy);c.rotate(a);c.translate(2*u,-hy)} /* v1.4.1: quick mid-air flip on double jump */
  stamp(c,run[step],-2*u,hy,44*u);
  const mood=(mode==='hit'||mode==='over')?'dead':joyT>0?'joy':danger?'scared':'idle';
  faceOverlay(c,-2*u,hy,44*u,mood,t);
@@ -1485,7 +1501,7 @@ function start(){
  const st0=MODE_CONF[m].stage||0;
  stageIdx=st0;bgPrev=st0;bgCur=st0;bgMix=1;sfx.bgmStart(st0);
  clearInput();setSettingsOpen(false);
- px=.5;t=0;coins=0;goldCount=0;fatigue=0;jy=0;jv=0;airborne=false;landT=0;wave=0;items=[];effects=[];dir=1;serial=0;next=0;pay=.47;goldNext=rnd(10,14);airNext=rnd(4,7);joyT=0;danger=false;lastCause='receipt';
+ px=.5;t=0;coins=0;goldCount=0;fatigue=0;jy=0;jv=0;airborne=false;jumps=0;spinT=0;dustT=0;landT=0;wave=0;items=[];effects=[];dir=1;serial=0;next=0;pay=.47;goldNext=rnd(10,14);airNext=rnd(4,7);joyT=0;danger=false;lastCause='receipt';
  hearts=MAX_HEARTS;invuln=0;hitFlash=0;document.body.classList.remove('invuln');heartsUi();
  lastResult=null;shareData=null;cardBlob=null;
  mode='play';last=performance.now();
