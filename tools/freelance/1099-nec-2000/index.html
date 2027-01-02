@@ -257,7 +257,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search),referrer:function(d){var r="";try{r=sessionStorage.getItem("yl_ext_ref")||"";if(r)sessionStorage.removeItem("yl_ext_ref")}catch(e){}return /^https?:\/\//i.test(r)&&!/^https?:\/\/(?:www\.)?yoolabstudio\.com(?:[/:]|$)/i.test(r)?r.slice(0,300):d}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- yl:head -->
 <script>try{if(localStorage.getItem("yoolab_theme_v1")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -334,7 +334,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
             <output class="nt-figure" id="verdict">Enter an amount</output>
             <p id="verdictSub">Enter what one client paid you for services this year.</p>
           </div>
-          <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="1099-nec-2000" data-cta-placement="result_inline" data-cta-campaign="1099_nec_2000_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+          <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#kit-reminder" data-cta-tool="1099-nec-2000" data-cta-placement="result_inline" data-cta-campaign="1099_nec_2000_tool" data-yl-event="tracker">Get the free deadline one-pager&nbsp;→</a></p>
           <div class="nt-result">
             <dl class="nt-ledger">
               <div class="nt-row"><dt>Threshold (per client, per year)</dt><dd id="oThreshold">$2,000</dd></div>
@@ -361,7 +361,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <p class="nt-notice" role="note"><strong>Estimate only, not tax advice.</strong> Applies the general U.S. federal 1099-NEC rule to payments made in 2026 — one recipient, calendar-year total, based on the date each payment was made. Some states and special cases differ, and exceptions apply (for example payments to corporations, attorneys' fees, backup withholding, and card or payment-app payments reported on Form 1099-K). Check the IRS instructions or a tax professional before filing or paying.</p>
     </div>
 
-<section class="kit-reminder" id="kit-reminder" data-tool="1099-nec-2000" aria-labelledby="kit-title-1099-nec-2000">
+<section class="kit-reminder" id="kit-reminder" style="scroll-margin-top:118px" data-tool="1099-nec-2000" aria-labelledby="kit-title-1099-nec-2000">
   <p class="kit-eyebrow">Deadline reminders</p>
   <h2 id="kit-title-1099-nec-2000">Get the free 2027 Estimated Tax Deadline one-pager (PDF)</h2>
   <p>One short email before each major freelancer tax deadline, nothing more. Joining also gets you the free 2027 Estimated Tax Deadline one-pager (PDF). No weekly newsletter.</p>

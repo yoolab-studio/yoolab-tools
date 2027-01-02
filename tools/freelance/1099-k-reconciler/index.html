@@ -67,7 +67,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png?v=3">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png?v=3">
-<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)}</script>
+<script>window.goatcounter={path:function(p){return /[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search)?null:p},no_events:/[?&](?:qa=(?:1|true)|utm_source=qa)(?:&|$)/i.test(location.search),referrer:function(d){var r="";try{r=sessionStorage.getItem("yl_ext_ref")||"";if(r)sessionStorage.removeItem("yl_ext_ref")}catch(e){}return /^https?:\/\//i.test(r)&&!/^https?:\/\/(?:www\.)?yoolabstudio\.com(?:[/:]|$)/i.test(r)?r.slice(0,300):d}}</script>
 <script data-goatcounter="https://yoolab-tools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <link rel="stylesheet" href="/kit-embed.css">
 <!-- yl:head -->
@@ -136,7 +136,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
     <svg class="motif" viewBox="0 0 198 159" aria-hidden="true" fill="none" stroke="#77b9dc" opacity=".16"><g transform="rotate(-16 155 135)"><rect x="65" y="95" width="141" height="133" rx="14"/><rect x="76" y="84" width="145" height="133" rx="14"/><rect x="87" y="73" width="148" height="135" rx="14"/><rect x="98" y="62" width="152" height="137" rx="14"/><rect x="109" y="51" width="155" height="140" rx="14"/><path d="M128 85h70m-70 14h22m-22 20h70m-70 14h70" stroke-width="3" stroke-linecap="round"/></g></svg>
     <div class="labelrow"><h2>Unexplained difference</h2><div class="pill"><svg aria-hidden="true" class="icon"><use href="#check" id="stateIcon"/></svg><span id="state">Balanced</span></div></div>
     <div aria-live="polite" aria-atomic="true"><output id="delta">$0.00</output><p id="explain">All $800.00 of the gap is explained.</p></div>
-    <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#yl-next" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Save this result &amp; see next steps&nbsp;→</a></p>
+    <p class="result-cta" id="resultCta" data-kit-status="waitlist" hidden><a href="#kit-reminder" data-cta-tool="1099-k-reconciler" data-cta-placement="result_inline" data-cta-campaign="1099_k_reconciler_tool" data-yl-event="tracker">Email me the next tax deadline&nbsp;→</a></p>
    </div>
    <div class="ledger">
     <div class="flex"><h3>Where the money went</h3><span id="tag" class="small">Example</span></div>
@@ -156,7 +156,7 @@ footer{padding:23px 0 33px;font-size:.86rem;color:var(--muted);gap:10px;flex-wra
    </div>
   </section>
  </div>
-<section class="kit-reminder" id="kit-reminder" data-tool="1099-k-reconciler" aria-labelledby="kit-title-1099-k-reconciler">
+<section class="kit-reminder" id="kit-reminder" style="scroll-margin-top:118px" data-tool="1099-k-reconciler" aria-labelledby="kit-title-1099-k-reconciler">
   <p class="kit-eyebrow">Deadline reminders</p>
   <h2 id="kit-title-1099-k-reconciler">A heads-up before every major freelancer tax deadline</h2>
   <p>One short email before each major U.S. tax deadline — 4–5 times a year, nothing more. No weekly newsletter, no sales blasts: if there's no deadline, there's no email.</p>
