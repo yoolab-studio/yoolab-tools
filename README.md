@@ -18,6 +18,13 @@ Free, no-sign-up browser tools for freelancers from YooLab Studio.
 
 Everything runs client-side; no data is uploaded. The paid Freelance Income & Expense Tax Set-Aside Tracker is unpublished as of 2026-12-30, so no page links to it: every toolkit slot is a free waitlist slot that links to the free Kit deadline-reminder form (`10373460`).
 
+## 1R 2027-01-02 — `og-receipt-dodge.png` v1.3.2 rebuild and the `/play/` → tax-tool bridge CTA
+
+- **`og-receipt-dodge.png` rebuilt from the real v1.3.2 start screen** (`1200×630`, `110,384 B`, SHA-256 `3352718a6df0fe426b6a936610631416d560acfe9260d359043e9bd7fd2ca6d9`): captured from `play/receipt-dodge/game.html` v1.3.2 (EN-Only, no EN/KO toggle, `[가-힣]` 0) at 1200×630 with only the in-game `← HOME` / sound chrome hidden for the capture; overlaid with the official Logo A (`assets/brand/logo-A-solid.svg` geometry) in a white pill, the `FREE BROWSER GAME · NO SIGN-UP` pill, and a bottom bar `Free browser game · English · No sign-up` + `yoolabstudio.com/play/`. No `EN / KO` or `English / Korean` wording remains.
+- **Cache bust `?v=2`** on `og:image` and `twitter:image` in both `play/index.html` and `play/receipt-dodge/index.html` (the wrapper's JSON-LD `image` keeps the canonical URL). `game.html` is untouched (`104,695 B`, SHA-256 `ce0ab544…6486`).
+- **`/play/` → tax-tool bridge CTA** (`#pl-bridge` section under the "How YooLab games work" box, reusing `.pl-how` / `.yl-btn`): `Played the game? Now the real paperwork.` → `/tools/freelance/underpayment-penalty/` with `data-cta-tool="receipt_dodge" data-cta-placement="bridge" data-cta-campaign="receipt_dodge_bridge"`, so `cta-track.js` sends the GoatCounter event **`cta_receipt_dodge_bridge`** (same `?qa=1` / `skipgc` guard, no URL parameters added). The `100dvh` full-screen wrapper page is unchanged apart from the `?v=2` meta image URL.
+- Not touched: `sitemap.xml` (46 URLs), `studio.css`, tool pages, canonical URLs, internal links.
+
 ## PR3.2 2027-01-01 — Receipt Dodge v1.3.2 (EN-Only) and the 100dvh full-screen wrapper
 
 - **`play/receipt-dodge/game.html` is the v1.3.2 canonical build, byte-identical**: `receipt_dodge_built_v1_3_2.html` `104,695 B`, SHA-256 `ce0ab5441840e87f9773067cd623e438b226331661ee38471a62227ba4336486` (independent #품질팀 QA PASS, 100/100). EN-Only (no EN/KO toggle), hearts 3/2/1 with 1.2 s invulnerability, `$` coins, a single `← HOME` exit.
