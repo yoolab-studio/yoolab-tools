@@ -18,6 +18,8 @@
  *                           a preset rate button, or [data-yl-event="calculate"]
  *        <tool>-example     click on [data-yl-event="example"]
  *        <tool>-copy        click on [data-yl-event="copy"]
+ *        <tool>-print       click on [data-yl-event="print"]
+ *        <tool>-copy_summary click on [data-yl-event="copy_summary"]
  *        <tool>-kit-submit  Kit form submit
  *        <tool>-tracker     click on the result Gumroad CTA [data-yl-event="tracker"]
  *      Events are queued until count.js has defined goatcounter.count and are
@@ -53,6 +55,8 @@
     if (action === 'calculate') return 'Calculate';
     if (action === 'example') return 'Use example';
     if (action === 'copy') return 'Copy result';
+    if (action === 'print') return 'Print';
+    if (action === 'copy_summary') return 'Copy summary';
     if (action === 'kit-submit') return 'Kit form submit';
     return 'Gumroad CTA click';
   }
@@ -173,7 +177,8 @@
     if (!el) return;
     var action = el.getAttribute('data-yl-event');
     if (action === 'calculate') { fireCalculate(); return; }
-    if (action === 'example' || action === 'copy' || action === 'tracker') {
+    if (action === 'example' || action === 'copy' || action === 'tracker' ||
+        action === 'print' || action === 'copy_summary') {
       var path = el.getAttribute('data-yl-event-path') || (tool + '-' + action);
       track(path, titleFor(el, action));
       return;

@@ -238,6 +238,7 @@ el('csv').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));a.download='wholesale-price-calculator.csv';a.click();signal('csv_click');setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 };render();
 </script>
+<script src="/tool-engage.js" defer></script>
 <script src="/cta-track.js" defer></script>
 <script src="/studio.js" defer></script>
 <script src="/site-rail.js" defer></script>
